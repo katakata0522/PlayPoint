@@ -19,11 +19,8 @@ const BLOG_HUB_ALTERNATE_NAMES = Object.freeze([
   'Google Play Points まとめニュース'
 ]);
 
-function renderGuideBrand(isBlog = false) {
-  if (isBlog) {
-    return `<span class="guide-brand-news"><span class="guide-brand-en">Play Points</span><span class="guide-brand-jp">まとめニュース</span></span>`;
-  }
-  return `<span class="guide-brand-full"><span class="guide-wordmark">PlayPoint<span class="guide-brand-points" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="guide-brand-caption">${GUIDE_BRAND}</span></span><span class="guide-brand-short">PlayPoint<span>記事ガイド</span></span>`;
+function renderGuideBrand() {
+  return `<span class="guide-brand-news"><span class="guide-brand-en">Play Points</span><span class="guide-brand-jp">まとめニュース</span></span>`;
 }
 
 const LEGACY_BLOG_TITLES = Object.freeze([
@@ -132,7 +129,7 @@ function syncArticleBrand(html, relativePath) {
 
   const guidePattern = new RegExp(`<a\\b(?=[^>]*\\bclass=["'][^"']*\\b(?:site-logo|logo)\\b[^"']*["'])[^>]*>${escapeRegExp(renderGuideBrand())}<\\/a>`, 'i');
   if (!guidePattern.test(next)) {
-    throw new Error(`${relativePath}: 記事ヘッダーを「${GUIDE_BRAND}」へ同期できませんでした`);
+    throw new Error(`${relativePath}: 記事ヘッダーを「${BLOG_HUB_TITLE}」へ同期できませんでした`);
   }
   if (!new RegExp(`property=["']og:site_name["']\\s+content=["']${escapeRegExp(GUIDE_BRAND)}["']`, 'i').test(next)) {
     throw new Error(`${relativePath}: og:site_nameを「${GUIDE_BRAND}」へ同期できませんでした`);

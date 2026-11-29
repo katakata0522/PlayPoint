@@ -47,14 +47,14 @@ test('日本語記事ハブは「Play Points まとめニュース」を正本�
   assert.equal(syncBlogIndexBrand(html), html, '記事ハブのブランド同期は冪等であること');
 });
 
-test('公開中の日本語記事はヘッダー・OGP・記事一覧導線を完全攻略ガイドへ統一する', () => {
+test('公開中の日本語記事はヘッダーをPlay Points まとめニュースへ、OGPを完全攻略ガイドへ統一する', () => {
   const files = japaneseArticleFiles(root);
   assert.ok(files.length >= 1);
 
   for (const relativePath of files) {
     const html = fs.readFileSync(path.join(root, relativePath), 'utf8');
-    const brand = html.match(/<a\b[^>]*class="(?:site-logo|logo)"[^>]*>([\s\S]*?)<\/a>/)?.[1].replace(/<[^>]*>/g, ' ');
-    assert.ok(brand?.includes(GUIDE_BRAND), `${relativePath}: header brand`);
+    const brand = html.match(/<a\b[^>]*class="(?:site-logo|logo)"[^>]*>([\s\S]*?)<\/a>/)?.[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    assert.ok(brand?.includes(BLOG_HUB_TITLE), `${relativePath}: header brand`);
     assert.ok(html.includes(`property="og:site_name" content="${GUIDE_BRAND}"`), `${relativePath}: og:site_name`);
     assert.equal(html.includes('Google Play Points 計算機 ＆ 攻略ガイド'), false, `${relativePath}: legacy header`);
     assert.equal(html.includes('<span class="nav-sub">全攻略ガイド</span>'), false, `${relativePath}: legacy nav label`);

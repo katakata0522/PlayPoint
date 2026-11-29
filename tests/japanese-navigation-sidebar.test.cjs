@@ -18,7 +18,7 @@ test('日本語の全公開記事は検索・人気5件・次行動1件を持ち
     assert.match(sidebar, /class="sidebar-search-input"[^>]*name="q"/, article.path);
     assert.equal((sidebar.match(/class="sidebar-browse-category"/g) || []).length, BROWSE_CATEGORIES.length, article.path);
     assert.ok(sidebar.includes('/blog/?topic='), article.path);
-    assert.equal((sidebar.match(/class="sidebar-popular-item(?: sidebar-popular-item--featured)?(?: is-current)?"/g) || []).length, 5, article.path);
+    assert.equal((sidebar.match(/class="sidebar-popular-item(?: sidebar-popular-item--(?:featured|thumb))?(?: is-current)?"/g) || []).length, 5, article.path);
     assert.equal((sidebar.match(/sidebar-popular-item--featured/g) || []).length, 1, article.path);
     assert.ok(sidebar.includes('よく読まれている記事'), article.path);
     assert.ok(sidebar.includes('集計期間 ' + POPULAR_GUIDES_WINDOW), article.path);

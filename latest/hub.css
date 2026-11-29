@@ -132,7 +132,7 @@ body.latest-hub .benefit-count { margin:6px 0 10px; font-size:12px; }
 html[lang] body.latest-hub .guide-latest-layout .benefit-card { border-radius:8px; }
 html[lang] body.latest-hub .guide-latest-layout .benefit-featured { border-top:3px solid var(--reading-link); }
 html[lang] body.latest-hub .guide-latest-layout .benefit-card .benefit-card-body { padding:16px 18px; }
-body.latest-hub .benefit-card h3 { font-size:21px; line-height:1.45; margin:8px 0; }
+body.latest-hub .benefit-card h3 { font-size:21px; line-height:1.45; margin:8px 0; word-break:auto-phrase; overflow-wrap:anywhere; }
 body.latest-hub .benefit-card .benefit-reward { font-size:17px; line-height:1.6; margin:8px 0 12px; }
 body.latest-hub .benefit-labels { gap:4px; }
 body.latest-hub :is(.benefit-status,.benefit-tag) { font-size:12px; padding:2px 7px; }
@@ -172,7 +172,7 @@ body.latest-hub :is(summary,a,select,button):focus-visible { outline:3px solid v
 body.latest-hub :is(.lp-ad-container,.google-auto-placed) { box-sizing:border-box; min-width:0; max-width:100% !important; overflow-x:auto; }
 body.latest-hub .lp-ad-container { width:100%; }
 @media(min-width:1100px) {
- html[lang] body.latest-hub .guide-latest-layout .benefit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ html[lang] body.latest-hub .guide-latest-layout .benefit-grid { grid-template-columns:minmax(0,1fr); }
 }
 @media(max-width:380px) {
  html[lang] body.latest-hub .guide-latest-layout .benefit-tabs button { font-size:12px; padding-inline:0; border-width:1px; }
