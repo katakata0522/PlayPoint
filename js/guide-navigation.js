@@ -117,7 +117,7 @@
     const menuButton = button('メニュー', 'guide-menu');
     if (!intl) {
       menuButton.prepend(el('span', 'guide-menu-icon')); menuButton.firstChild.setAttribute('aria-hidden', 'true');
-      if (compactArticle) inner.append(menuButton); else inner.prepend(menuButton);
+      inner.append(menuButton);
     }
     const makeDialog = (id, title, trigger) => {
       const dialog = el('dialog', 'guide-dialog'); dialog.id = id; dialog.setAttribute('aria-labelledby', id + '-title');
@@ -213,11 +213,38 @@
           });
       }
     }
-    const hubCompact = doc.body.classList.contains('blog-index-compact');
-    let search;
-    if (compactArticle || hubCompact) search = articleSearch(inner, button, makeDialog, menu, el);
-    if (!compactArticle && !hubCompact) inner.append(el('span', 'guide-header-spacer'));
     const media = matchMedia(compactArticle ? '(max-width: 950px)' : '(max-width: 760px)');
+    const search = articleSearch(inner, button, makeDialog, menu, el);
+    const syncLibraryBadges = () => {
+      let saved = 0, recent = 0;
+      try {
+        const parsed = JSON.parse(localStorage.getItem('playpoint_reading_library_v1') || '{}');
+        saved = Array.isArray(parsed.saved) ? parsed.saved.length : 0;
+        recent = Array.isArray(parsed.recent) ? parsed.recent.length : 0;
+      } catch {}
+      doc.querySelectorAll('[data-saved-count]').forEach(badge => {
+        badge.hidden = saved === 0;
+        badge.textContent = String(saved);
+      });
+      const hintText = (saved || recent) ? `保存 ${saved}件 · 履歴 ${recent}件` : 'あとで読む・最近見た記事';
+      doc.querySelectorAll('[data-library-hint]').forEach(hint => {
+        hint.textContent = hintText;
+      });
+    };
+    syncLibraryBadges();
+    menu.dialog.addEventListener('close', syncLibraryBadges);
+    window.addEventListener('storage', syncLibraryBadges);
+    doc.addEventListener('click', event => {
+      if (event.target.closest('.reading-tools button')) setTimeout(syncLibraryBadges, 0);
+      if (!doc.body.classList.contains('blog-index-compact') && event.target.closest('[data-open-reading-library]')) {
+        event.preventDefault();
+        const panel = doc.getElementById('reading-library');
+        if (!panel) { location.href = '/blog/#reading-library'; return; }
+        if (menu.dialog.contains(panel) || media.matches) menu.open();
+        panel.open = true;
+        panel.scrollIntoView({ block: 'nearest' });
+      }
+    });
     function layout() {
       menu.dialog.close(); search?.dialog.close();
       for (const { node, marker, target } of moves) { if (media.matches) target.append(node); else marker.after(node); }
