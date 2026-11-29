@@ -10,7 +10,19 @@ const GUIDE_PAGE_TITLE = GUIDE_H1 + ' | PlayPoint';
 const GUIDE_DESCRIPTION = 'Google Play PointsとPlay Passの違い、ランクの特典、ポイントの使い道を、知りたいことから探せる記事ガイドです。必要額の計算や週次リワードの記録にも進めます。';
 const GUIDE_HERO_TEXT = 'ランク・使い方・キャンペーン・トラブル・ゲーム別課金を、公式情報と計算例から探せます。';
 
+const BLOG_HUB_TITLE = 'Play Points まとめニュース';
+const BLOG_HUB_PAGE_TITLE = 'Play Points まとめニュース｜Google Play Points（プレイポイント）攻略・最新情報';
+const BLOG_HUB_DESCRIPTION = 'Google Play Points（プレイポイント）の最新ニュース、ランク維持、クレジット改定、お得な貯め方や使い道、ゲーム別課金比較をわかりやすくまとめる記事サイトです。必要額の計算や週次リワードの記録にも進めます。';
+const BLOG_HUB_ALTERNATE_NAMES = Object.freeze([
+  'プレイポイントまとめニュース',
+  'PlayPoint まとめニュース',
+  'Google Play Points まとめニュース'
+]);
+
 function renderGuideBrand(isBlog = false) {
+  if (isBlog) {
+    return `<span class="guide-brand-news"><span class="guide-brand-en">Play Points</span><span class="guide-brand-jp">まとめニュース</span></span>`;
+  }
   return `<span class="guide-brand-full"><span class="guide-wordmark">PlayPoint<span class="guide-brand-points" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="guide-brand-caption">${GUIDE_BRAND}</span></span><span class="guide-brand-short">PlayPoint<span>記事ガイド</span></span>`;
 }
 
@@ -49,16 +61,16 @@ function escapeRegExp(value) {
 function syncBlogIndexBrand(html) {
   let next = html;
 
-  next = replaceKnownValue(next, LEGACY_BLOG_TITLES, GUIDE_PAGE_TITLE);
-  next = replaceKnownValue(next, LEGACY_BLOG_DESCRIPTIONS, GUIDE_DESCRIPTION);
-  next = replaceKnownValue(next, LEGACY_BLOG_NAMES, GUIDE_BRAND);
+  next = replaceKnownValue(next, [...LEGACY_BLOG_TITLES, GUIDE_PAGE_TITLE], BLOG_HUB_PAGE_TITLE);
+  next = replaceKnownValue(next, [...LEGACY_BLOG_DESCRIPTIONS, GUIDE_DESCRIPTION], BLOG_HUB_DESCRIPTION);
+  next = replaceKnownValue(next, LEGACY_BLOG_NAMES, BLOG_HUB_TITLE);
   next = replaceKnownValue(next, LEGACY_HERO_TEXTS, GUIDE_HERO_TEXT);
-  next = next.replace('<h1 class="hero-title">Google Play Points 記事一覧</h1>', `<h1 class="hero-title">${GUIDE_H1}</h1>`);
-  next = next.replace(/(<meta\b[^>]*(?:name|property)="(?:description|og:description|twitter:description)"[^>]*content=")[^"]*(")/g, '$1' + GUIDE_DESCRIPTION + '$2');
+  next = next.replace(/(<meta\b[^>]*(?:name|property)="(?:description|og:description|twitter:description)"[^>]*content=")[^"]*(")/g, '$1' + BLOG_HUB_DESCRIPTION + '$2');
+  next = next.replace(/(<meta\b[^>]*(?:property|name)="(?:og:title|twitter:title)"[^>]*content=")[^"]*(")/g, '$1' + BLOG_HUB_PAGE_TITLE + '$2');
   next = next.replace(/(<meta\b[^>]*(?:property|name)="(?:og:image|twitter:image)"[^>]*content=")[^"]*(")/g, '$1https://playpoint-sim.com/images/guides/article-guide.jpg$2')
     .replace(/(<meta\b[^>]*property="og:image:alt"[^>]*content=")[^"]*(")/, '$1Google Play Points 記事一覧：基本・ランク・使い道・トラブル・ゲーム別課金$2')
     .replace(/(<meta\b[^>]*property="og:image:type"[^>]*content=")[^"]*(")/, '$1image/jpeg$2');
-  next = next.replace(`class="brand">${GUIDE_BRAND}</a>`, `class="brand">${renderGuideBrand(true)}</a>`);
+  next = next.replace(/(<a\b[^>]*class="brand"[^>]*>)[\s\S]*?(<\/a>)/, `$1${renderGuideBrand(true)}$2`);
 
   next = next.replace(
     /(<meta\s+property=["']og:site_name["']\s+content=["'])(?:PlayPoint Lab\.|Playポイント計算機)(["'][^>]*>)/i,
@@ -73,14 +85,11 @@ function syncBlogIndexBrand(html) {
     `$1${GUIDE_BRAND} Atom$2`
   );
 
-  if (!next.includes(`<title>${GUIDE_PAGE_TITLE}</title>`)) {
-    throw new Error('blog/index.html: 完全攻略ガイドのtitleを同期できませんでした');
-  }
-  if (!next.includes(`<h1 class="hero-title">${GUIDE_H1}</h1>`)) {
-    throw new Error('blog/index.html: 記事一覧のH1がありません');
+  if (!next.includes(`<title>${BLOG_HUB_PAGE_TITLE}</title>`)) {
+    throw new Error('blog/index.html: Play Points まとめニュースのtitleを同期できませんでした');
   }
   if (!next.includes(`class="brand">${renderGuideBrand(true)}</a>`)) {
-    throw new Error('blog/index.html: 完全攻略ガイドのヘッダーブランドを同期できませんでした');
+    throw new Error('blog/index.html: Play Points まとめニュースのヘッダーブランドを同期できませんでした');
   }
   if (!next.includes(`property="og:site_name" content="${GUIDE_BRAND}"`)) {
     throw new Error('blog/index.html: og:site_nameを同期できませんでした');
@@ -177,6 +186,10 @@ module.exports = {
   GUIDE_HERO_TEXT,
   GUIDE_PAGE_TITLE,
   GUIDE_H1,
+  BLOG_HUB_TITLE,
+  BLOG_HUB_PAGE_TITLE,
+  BLOG_HUB_DESCRIPTION,
+  BLOG_HUB_ALTERNATE_NAMES,
   japaneseArticleFiles,
   syncArticleBrand,
   syncArticleHeaderBrand,

@@ -107,7 +107,7 @@
       const node = doc.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node;
     };
     const inner = header.querySelector('.site-header-inner');
-    if (!inner.querySelector('.guide-brand-short')) {
+    if (!inner.querySelector('.guide-brand-short, .guide-brand-news')) {
       const brand = inner.querySelector('.brand,.site-logo'), full = el('span', 'guide-brand-full', brand.textContent), short = el('span', 'guide-brand-short', 'PlayPoint');
       short.append(el('span', '', '記事ガイド')); brand.replaceChildren(full, short);
     }
@@ -159,11 +159,14 @@
       moves.push({ node, marker, target });
       return target;
     }
+    const hasAccordion = node => Boolean(node?.querySelector(':scope > details.sidebar-accordion'));
+    const browseWidget = sidebar?.querySelector('.sidebar-widget--browse');
+    const gamesWidget = sidebar?.querySelector('.sidebar-widget--games');
     moveLater(sidebar?.querySelector('.sidebar-widget--search'));
     moveLater(doc.querySelector('.ja-global-nav'));
     moveLater(sidebar?.querySelector('.sidebar-widget--popular'), 'よく読まれている記事');
-    moveLater(sidebar?.querySelector('.sidebar-widget--browse'), 'すべてのカテゴリー');
-    moveLater(sidebar?.querySelector('.sidebar-widget--games'), 'ゲーム別に探す');
+    moveLater(browseWidget, hasAccordion(browseWidget) ? null : 'すべてのカテゴリー');
+    moveLater(gamesWidget, hasAccordion(gamesWidget) ? null : 'ゲーム別に探す');
     const libraryInline = doc.body.classList.contains('blog-index-compact');
     if (!libraryInline) moveLater(doc.getElementById('reading-library'));
     // 一覧には人気記事を残す。本文では読書を遮らない位置で呼び出す。
@@ -210,9 +213,10 @@
           });
       }
     }
+    const hubCompact = doc.body.classList.contains('blog-index-compact');
     let search;
-    if (compactArticle) search = articleSearch(inner, button, makeDialog, menu, el);
-    else inner.append(el('span', 'guide-header-spacer'));
+    if (compactArticle || hubCompact) search = articleSearch(inner, button, makeDialog, menu, el);
+    if (!compactArticle && !hubCompact) inner.append(el('span', 'guide-header-spacer'));
     const media = matchMedia(compactArticle ? '(max-width: 950px)' : '(max-width: 760px)');
     function layout() {
       menu.dialog.close(); search?.dialog.close();

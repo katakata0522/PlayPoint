@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { INTERNATIONAL_LOCALES } = require('./locale-ids.cjs');
 const PICKS = Object.freeze({
-  ja: ['今の特典', '/latest/', '特典・キャンペーンの対象と期限を確認する', '開催中・開始予定・終了を分けて掲載', null],
+  ja: ['いま注目の改定・特典', '/articles/2026-11-25-play-credit-rate-change-2027.html', 'Playクレジット改定（2027年1月5日〜150pt=100円）｜1月4日までに交換すべき人・残すべき人', '1月4日までの確認ポイント', null],
   en: ['Before you buy', '/en/articles/google-play-points-promotion-not-applied.html', 'Check whether your Play Points offer applies', 'Eligibility, activation and deadlines', null],
   ko: ['구매 전 확인', '/ko/articles/google-play-points-promotion-not-applied.html', '내 구매에 포인트 프로모션이 적용되는지 확인하기', '대상·활성화·기한 확인', null],
   tw: ['購買前確認', '/tw/articles/google-play-points-promotion-not-applied.html', '確認你的購買是否符合點數優惠條件', '適用資格、啟用方式與期限', null]
@@ -11,12 +11,25 @@ const PICKS = Object.freeze({
 function renderSpotlight(locale) {
   const [label, href, title, until, expires] = PICKS[locale];
   const timing = expires ? ` data-expires="${expires}" hidden` : '';
+  if (locale === 'ja') {
+    const thumb = '<div class="hub-spotlight-thumb"><img src="/articles/thumbnails/2026-11-25-play-credit-rate-change-2027-square-v1.webp" alt="" width="108" height="108" loading="eager"></div>';
+    const flame = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>';
+    return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}>${thumb}<div class="hub-spotlight-body"><div class="hub-spotlight-kicker">${flame}<span class="reader-spotlight-label">${label}</span></div><h2 class="hub-spotlight-title"><a href="${href}">${title}</a></h2><span class="reader-spotlight-until">${until}</span></div></aside><!-- reader-spotlight:end -->`;
+  }
   return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}><span class="reader-spotlight-label">${label}</span><a href="${href}">${title}</a><span class="reader-spotlight-until">${until}</span></aside><!-- reader-spotlight:end -->`;
 }
 function syncReaderSpotlights(root) {
   for (const locale of ['ja', ...INTERNATIONAL_LOCALES]) {
     const file = path.join(root, locale === 'ja' ? 'blog/index.html' : locale + '/articles/index.html');
     let html = fs.readFileSync(file, 'utf8').replace(/<!-- reader-spotlight:start -->[\s\S]*?<!-- reader-spotlight:end -->\s*/g, '');
+    if (locale === 'ja') {
+      const entryEnd = '<!-- reader-hub-entry:end -->';
+      if (html.includes(entryEnd)) {
+        html = html.replace(entryEnd, entryEnd + '\n' + renderSpotlight(locale));
+        fs.writeFileSync(file, html);
+        continue;
+      }
+    }
     const anchor = locale === 'ja' ? '<div class="hub-result-toolbar">' : '<section class="intl-hub-browser"';
     if (!html.includes(anchor)) throw Error('注目記事の表示先がありません: ' + file);
     html = html.replace(anchor, renderSpotlight(locale) + '\n' + anchor);

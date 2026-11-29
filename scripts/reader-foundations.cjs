@@ -5,7 +5,7 @@ const { nextFor } = require('./japanese-navigation-sidebar.cjs');
 const { classifyArticleRole } = require('./article-role-registry.cjs');
 const { RELATED_CHOICES } = require('./reader-related-choices.cjs');
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const { GUIDE_H1: HUB_TITLE, GUIDE_DESCRIPTION: HUB_DESCRIPTION } = require('./japanese-guide-brand.cjs');
+const { BLOG_HUB_TITLE: HUB_TITLE, BLOG_HUB_DESCRIPTION: HUB_DESCRIPTION, BLOG_HUB_ALTERNATE_NAMES } = require('./japanese-guide-brand.cjs');
 // 個別に編集されたランク・ポイント記事の末尾導線とアンカーを守る。
 const PRESERVED_FOLLOWTHROUGH = new Set([
   'articles/2026-07-24-play-points-100-value.html',
@@ -19,12 +19,11 @@ const QUESTIONS = [
   ['ゴールドになると何が変わる？', '必要ポイントとランク別の特典', '/articles/2026-08-05-play-points-levels-guide.html'],
   ['ポイントとPlay残高はどう違う？', '交換に使うポイント・支払いに使う残高', '/articles/2025-12-25-check-balance.html']
 ];
-const PURPOSE_ENTRIES = [
-  ['/guides/ranks/', 'ランクを上げる・維持する'],
-  ['/guides/using-points/', '貯まったポイントの使い道を選ぶ'],
-  ['/guides/troubleshooting/', '困っている状況から確認する'],
-  ['/games/', 'ゲームの購入候補・計算機を探す'],
-  ['/latest/', '今の特典・キャンペーンを確認する']
+const PURPOSE_SHORTCUTS = [
+  ['/articles/2025-12-25-getting-started.html', 'はじめての方', 'compass', '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>'],
+  ['/guides/ranks/', 'ランク・維持', 'gold', '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>'],
+  ['/guides/using-points/', '使い道を選ぶ', 'accent', '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>'],
+  ['/guides/troubleshooting/', '困ったとき', 'cobalt', '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>']
 ];
 function replaceBlock(html, key, body, insert) {
   const block = `<!-- ${key}:start -->${body}<!-- ${key}:end -->`;
@@ -116,22 +115,29 @@ function syncReaderFoundations(root, { hubOnly = false } = {}) {
     fs.writeFileSync(file, html);
   }
   const hub = path.join(root, 'blog/index.html'); let html = fs.readFileSync(hub, 'utf8');
-  html = html.replace(/(<h1 class="hero-title">)[\s\S]*?(<\/h1>)/, '$1' + HUB_TITLE + '$2');
   html = html.replace(/([\t ]*<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (_all, start, json, end) => {
     const data = JSON.parse(json);
     // 一覧の入口にはパンくずを表示しない。1項目だけの無効なBreadcrumbListを残さない。
     // 除去位置の前後を連結せず、HTMLのトークン境界を残す。
     if (data['@type'] === 'BreadcrumbList') return '\n';
-    if (data['@type'] === 'Blog') { data.name = HUB_TITLE; data.description = HUB_DESCRIPTION; }
+    if (data['@type'] === 'Blog') {
+      data.name = HUB_TITLE;
+      data.alternateName = BLOG_HUB_ALTERNATE_NAMES;
+      data.description = HUB_DESCRIPTION;
+    }
     return start + JSON.stringify(data) + end;
   });
-  const entry = `<details class="reader-hub-entry"><summary>目的から探す・初めての方</summary><nav class="reader-entry-questions" aria-label="目的別の案内">${PURPOSE_ENTRIES.map(([href, label]) => `<a href="${href}"><strong>${label}</strong></a>`).join('')}</nav><p class="reader-hub-intro">Play Pointsの仕組み、ランクの特典、ポイントの使い道を知りたいことから探せます。</p><nav class="reader-entry-questions" aria-label="まず知っておきたいこと">${QUESTIONS.map(([question, , href]) => `<a href="${href}"><strong>${question}</strong></a>`).join('')}</nav></details>`;
-  html = html.replace(/\s*<!-- reader-hub-entry:start -->[\s\S]*?<!-- reader-hub-entry:end -->\s*/g, '\n');
-  const discovery = html.indexOf('id="blog-discovery-title"');
-  const discoveryEnd = html.indexOf('</section>', discovery);
-  if (discovery < 0 || discoveryEnd < 0) throw Error('記事検索の入口がありません');
+  const chevron = '<svg class="hub-purpose-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  const entry = `<nav class="reader-hub-entry hub-purpose-strip" aria-label="目的から探す">${PURPOSE_SHORTCUTS.map(([href, label, tone, iconPaths]) => `<a class="hub-purpose-link" href="${href}"><span class="hub-purpose-left"><svg class="hub-purpose-icon hub-purpose-icon--${tone}" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths}</svg><span>${label}</span></span>${chevron}</a>`).join('')}</nav>`;
   const entryBlock = '<!-- reader-hub-entry:start -->' + entry + '<!-- reader-hub-entry:end -->';
-  html = html.slice(0, discoveryEnd + 10) + '\n' + entryBlock + html.slice(discoveryEnd + 10).replace(/^\s*/, '\n');
+  if (/<!-- reader-hub-entry:start -->[\s\S]*?<!-- reader-hub-entry:end -->/.test(html)) {
+    html = html.replace(/<!-- reader-hub-entry:start -->[\s\S]*?<!-- reader-hub-entry:end -->/, entryBlock);
+  } else {
+    const mainMatch = html.match(/<main\b[^>]*class="[^"]*guide-hub-main[^"]*"[^>]*>/);
+    if (!mainMatch) throw Error('記事ハブのmain領域がありません');
+    const insertAt = mainMatch.index + mainMatch[0].length;
+    html = html.slice(0, insertAt) + '\n' + entryBlock + html.slice(insertAt);
+  }
   fs.writeFileSync(hub, html);
   for (const relative of ['latest/index.html', 'author/katakata.html']) {
     const file = path.join(root, relative); let body = fs.readFileSync(file, 'utf8');
@@ -139,4 +145,4 @@ function syncReaderFoundations(root, { hubOnly = false } = {}) {
     fs.writeFileSync(file, body);
   }
 }
-module.exports = { HUB_TITLE, HUB_DESCRIPTION, QUESTIONS, syncArticleMetadata, syncMetadata, syncReaderFoundations };
+module.exports = { HUB_TITLE, HUB_DESCRIPTION, QUESTIONS, PURPOSE_SHORTCUTS, syncArticleMetadata, syncMetadata, syncReaderFoundations };

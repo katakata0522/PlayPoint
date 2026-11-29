@@ -11,6 +11,9 @@ const {
   GUIDE_HERO_TEXT,
   GUIDE_PAGE_TITLE,
   GUIDE_H1,
+  BLOG_HUB_TITLE,
+  BLOG_HUB_PAGE_TITLE,
+  BLOG_HUB_DESCRIPTION,
   japaneseArticleFiles,
   syncArticleBrand,
   syncBlogIndexBrand
@@ -26,15 +29,16 @@ const LEGACY_VISIBLE_BRANDS = [
   'Google Play Points 計算機 ＆ 攻略ガイド'
 ];
 
-test('日本語記事ハブは「Google Play Points 完全攻略ガイド」を正本にする', () => {
+test('日本語記事ハブは「Play Points まとめニュース」を正本にする', () => {
   const html = fs.readFileSync(path.join(root, 'blog', 'index.html'), 'utf8');
 
-  assert.match(html, new RegExp(`<title>${GUIDE_PAGE_TITLE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`));
-  assert.ok(html.includes(`content="${GUIDE_DESCRIPTION}"`));
+  assert.match(html, new RegExp(`<title>${BLOG_HUB_PAGE_TITLE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`));
+  assert.ok(html.includes(`content="${BLOG_HUB_DESCRIPTION}"`));
   assert.ok(html.includes(`property="og:site_name" content="${GUIDE_BRAND}"`));
-  const brand = html.match(/<a\b[^>]*class="brand"[^>]*>([\s\S]*?)<\/a>/)?.[1].replace(/<[^>]*>/g, ' ');
-  assert.ok(brand?.includes(GUIDE_BRAND), 'ヘッダーに正式なガイド名がある');
-  assert.ok(html.includes(`<h1 class="hero-title">${GUIDE_H1}</h1>`));
+  const brand = html.match(/<a\b[^>]*class="brand"[^>]*>([\s\S]*?)<\/a>/)?.[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.equal(brand, BLOG_HUB_TITLE, 'ヘッダーにPlay Points まとめニュースがある');
+  assert.equal(html.includes('<h1 class="hero-title">'), false, '重複するページ見出しh1を残さない');
+  assert.ok(html.includes('<h1 class="brand-heading">'), 'ヘッダーのbrand見出しを唯一のh1にする');
   assert.ok(!html.includes('<p class="hero-text">'), '検索前の重複する紹介文を戻さない');
   assert.ok(html.includes(`title="${GUIDE_BRAND} RSS"`));
   assert.ok(html.includes(`title="${GUIDE_BRAND} Atom"`));

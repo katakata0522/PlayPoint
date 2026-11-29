@@ -154,8 +154,10 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
           return channels.length===3 && (t==='dark' ? Math.max(...channels)<128 : Math.min(...channels)>180);
         },theme,{timeout:10000});
         const brand = page.locator('.guide-header .brand');
-        assert(await brand.isVisible() && (await brand.innerText()).includes(width <= 760 ? 'PlayPoint' : 'Google Play Points'),`${theme}/${width}: header brand must be visible`);
-        const selectors = ['h1','.article-card h3','.article-card time','#sort-toggle','#search-input'];
+        const brandText = await brand.innerText();
+        assert(await brand.isVisible() && brandText.includes('Play Points') && brandText.includes('まとめニュース'),`${theme}/${width}: header brand must be visible`);
+        const searchSelector = width >= 901 ? '#sidebar-search-input' : '#search-input';
+        const selectors = ['h1','.article-card h3','.article-card time','#sort-toggle',searchSelector];
         if(await page.locator('.card-category:visible').count()) selectors.push('.card-category');
         const samples = await palette(page, selectors, { settle: true });
         for(const sample of samples) assert(!sample.missing && sample.ratio>=4.5,`${theme}/${width}: ${JSON.stringify(sample)}`);
@@ -218,9 +220,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     const responsive=[];
     for(const width of [320,360,412,421,480,600,640,760,768,1024]) {
       await page.setViewportSize({width,height:844});
-      const state=await page.evaluate(()=>({
+      const state=await page.evaluate(w=>({
         overflow:document.documentElement.scrollWidth>innerWidth,
-        discoveryFit:[...document.querySelectorAll('#search-input,#browse-category-filter,#sort-toggle')].every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=40;}),
+        discoveryFit:[...document.querySelectorAll(w>=901?'#sidebar-search-input,.sidebar-accordion-summary,#sort-toggle':'#search-input,#browse-category-filter,#sort-toggle')].every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=40;}),
         controls:[...document.querySelectorAll('.guide-nav-button')].filter(el=>el.getClientRects().length).every(el=>{const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;}),
         firstArticleY:document.querySelector('.article-card').getBoundingClientRect().top+scrollY,
         menuRight:(()=>{
@@ -229,7 +231,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
           if(!button||!brand) return null;
           return button.getBoundingClientRect().left > brand.getBoundingClientRect().right;
         })()
-      }));
+      }), width);
       assert(!state.overflow&&state.controls,`Responsive overflow at ${width}: ${JSON.stringify(state)}`);
       if(width<=760) {
         const visualCards=await page.locator('.article-card--visual').evaluateAll(cards=>cards.map(card=>({
@@ -248,11 +250,11 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       assert(state.discoveryFit,`Discovery controls must fit and remain tappable at ${width}`);
       if(width<=760) {
         assert(state.firstArticleY<650, `スマホの初期画面に記事が入る: ${width}: ${state.firstArticleY}`);
-        const entry = await page.locator('.reader-hub-entry > summary').boundingBox();
+        const entry = await page.locator('.reader-hub-entry a').first().boundingBox();
         assert(entry&&entry.y>=0&&entry.y+entry.height<=844&&entry.x>=0&&entry.x+entry.width<=width&&entry.height>=44,`記事トップの入門入口を最初の画面で開ける: ${width}`);
         assert(state.menuRight===true,`Mobile menu button must sit to the right of the centered brand at ${width}`);
       } else {
-        assert(await page.locator('.reader-hub-entry > summary').isVisible(),'PCでも入門案内を開ける');
+        assert(await page.locator('.reader-hub-entry a').first().isVisible(),'PCでも入門案内を開ける');
       }
       responsive.push({width,...state});
     }
@@ -305,11 +307,8 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     assert.equal(await page.locator('.reader-hub-entry').isVisible(),false,'再読込でも絞り込み表示を復元');
     await page.locator('.filter-reset-inline').click();
     const readerEntry = page.locator('.reader-hub-entry');
-    assert(await readerEntry.locator('summary').isVisible(),'解除すると入門案内の入口を戻す');
-    assert.equal(await readerEntry.getAttribute('open'),null,'入門案内は必要なときに開く');
-    await readerEntry.locator('summary').click();
-    assert(await page.locator('.reader-entry-questions[aria-label="まず知っておきたいこと"]').isVisible(),'開くと入門記事へのリンクを使える');
-    await readerEntry.locator('summary').click();
+    assert(await readerEntry.locator('a').first().isVisible(),'解除すると入門案内の入口を戻す');
+    assert.equal(await readerEntry.locator('a').count(),4,'目的別の4入口が表示される');
     assert(await page.locator('#reading-library summary').isHidden(),'保存記事は検索結果の前に出さない');
     await openMenu(page);
     assert(await page.locator('#reading-library summary').isVisible(),'メニューから保存記事へ進める');
@@ -442,8 +441,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     assert.equal(await downloaded.failure(),null);
     report.interactions.followthrough={searchHistory:true,campaignArrival:true,guideThemes:true,guideAnchors:true,benefitFilter:true,calendarDownload:true};
     await goto(page,'blog/'); await cards(page);
-    await page.locator('.reader-hub-entry > summary').click();
-    await page.locator('.reader-entry-questions[aria-label="まず知っておきたいこと"] a[href$="#play-pass-basics"]').click();
+    await page.locator('.reader-hub-entry a[href="/articles/2025-12-25-getting-started.html"]').click();
+    await page.waitForURL('**/articles/2025-12-25-getting-started.html');
+    await goto(page,'articles/2026-08-16-play-pass-worth-it.html#play-pass-basics');
     await page.locator('#play-pass-basics').waitFor({state:'visible'});
     assert.equal(new URL(page.url()).hash,'#play-pass-basics');
     assert.equal(await page.locator('.breadcrumbs-wrapper a').first().getAttribute('href'),'/blog/');

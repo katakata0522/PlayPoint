@@ -332,7 +332,7 @@ async function runScenario(options = {}) {
   const page = {
     locator(selector) {
       if (selector === 'html') return { getAttribute: async () => theme };
-      if (selector === '.guide-header .brand') return { isVisible: async () => true, innerText: async () => 'PlayPoint' };
+      if (selector === '.guide-header .brand') return { isVisible: async () => true, innerText: async () => 'Play Points まとめニュース' };
       if (selector === '.card-category:visible') return { count: async () => options.category ? 1 : 0 };
       throw Error('Unexpected locator ' + selector);
     },

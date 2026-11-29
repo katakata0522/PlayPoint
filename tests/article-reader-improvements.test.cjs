@@ -10,7 +10,8 @@ const { GAME_GUIDE_ARTICLES } = require('../scripts/game-guide-article-catalog.c
 const { BROWSE_CATEGORIES } = require('../scripts/japanese-navigation-sidebar.cjs');
 const { TOPIC_GUIDES } = require('../scripts/reader-topic-guides.cjs');
 const { getImageDimensions } = require('../scripts/seo-head-audit.cjs');
-const { syncArticleMetadata, QUESTIONS } = require('../scripts/reader-foundations.cjs');
+const { BLOG_HUB_PAGE_TITLE } = require('../scripts/japanese-guide-brand.cjs');
+const { syncArticleMetadata, QUESTIONS, PURPOSE_SHORTCUTS } = require('../scripts/reader-foundations.cjs');
 
 test('検索・共有・本文の主題は台帳と一致し、短縮タイトルとFAQの内容は維持する', () => {
   for (const article of manifest) {
@@ -23,8 +24,11 @@ test('検索・共有・本文の主題は台帳と一致し、短縮タイト�
   assert.match(transformed, /条件 &quot;引用&quot;/);
   assert.match(transformed, /"name":"質問"/);
   const hub = read('blog/index.html');
-  for (const [question,,href] of QUESTIONS) {
-    assert.ok(hub.includes(question));
+  for (const [href, label] of PURPOSE_SHORTCUTS) {
+    assert.ok(hub.includes(href), href);
+    assert.ok(hub.includes(label), label);
+  }
+  for (const [,,href] of QUESTIONS) {
     const url = new URL(href, 'https://playpoint-sim.com');
     const destination = read(url.pathname.slice(1));
     if (url.hash) assert.ok(destination.includes(`id="${url.hash.slice(1)}"`));
@@ -140,7 +144,7 @@ test('目的別案内は空の絞り込みページではなく、状況・読�
     assert.deepEqual(getImageDimensions(image), { width: 1200, height: 630 });
   }
   const hub = read('blog/index.html');
-  assert.match(hub, /<title>Google Play Points 記事ガイド \| PlayPoint<\/title>/);
+  assert.ok(hub.includes(`<title>${BLOG_HUB_PAGE_TITLE}</title>`));
   assert.match(hub, /images\/guides\/article-guide.jpg/);
 });
 test('海外記事の長い表の前で、本文と到達先を残したまま目次を開ける', () => {
