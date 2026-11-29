@@ -31,6 +31,18 @@ const NAV = Object.freeze([
   ['/guides/troubleshooting/', '困ったときの確認'],
   ['/', '必要額を計算する']
 ]);
+const BLOG_NAV_LABELS = new Map([
+  ['/blog/', 'トップ'],
+  ['/latest/', '開催中の特典'],
+  ['/guides/ranks/', 'ランク・維持'],
+  ['/blog/?topic=' + encodeURIComponent('貯める・キャンペーン'), '貯める・増量'],
+  ['/guides/using-points/', '使い道'],
+  ['/guides/troubleshooting/', 'トラブル'],
+  ['/', '計算機へ']
+]);
+const CALC_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>';
+const BOOKMARK_ICON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>';
+const CHEVRON_ICON_SVG = '<svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SIDEBAR = /<aside\b[^>]*class=["'][^"']*\bsidebar-column\b[^"']*["'][^>]*>[\s\S]*?<\/aside>/i;
 const GLOBAL_NAV = /<nav\b[^>]*class=["'][^"']*\bglobal-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i;
@@ -122,36 +134,75 @@ function isSquareThumbnail(value) {
 
 const isEndedPopularGuide = item => /【(?:開催|会場|応募(?:・抽選)?)?終了】/.test(item && item.title || '');
 
-function renderPopularWidget(article, catalog = [], root = path.resolve(__dirname, '..'), imageCache = new Map()) {
-  const popular = getJapanesePopularGuides(article.href, 5)
+function renderPopularWidget(article, catalog = [], root = path.resolve(__dirname, '..'), imageCache = new Map(), { thumbsTop = 1, compact = false, idAttr = '' } = {}) {
+  const popularAll = getJapanesePopularGuides(article.href, 5)
     .slice()
     .sort((a, b) => Number(isEndedPopularGuide(a)) - Number(isEndedPopularGuide(b)));
+  const popular = compact ? popularAll.slice(0, 3) : popularAll;
   const byHref = new Map(catalog.map(item => [item.href, item]));
-  return `  <section class="sidebar-widget sidebar-widget--popular" data-popular-snapshot="${escapeHtml(POPULAR_GUIDES_SNAPSHOT)}"><h2 class="sidebar-widget-title">よく読まれている記事</h2><div class="sidebar-widget-body"><p class="sidebar-widget-note">集計期間 ${escapeHtml(POPULAR_GUIDES_WINDOW)}</p><ol class="sidebar-popular-list">${popular.map(item => {
+  const itemsHtml = popular.map((item, idx) => {
     const rank = String(item.rank).padStart(2, '0');
     const meta = byHref.get(item.href);
     const featured = item.rank === 1;
-    const thumbnail = featured ? publicThumbnail(meta?.thumbnail, root) : '';
+    const showThumb = idx < thumbsTop;
+    const thumbnail = showThumb ? publicThumbnail(meta?.thumbnail, root) : '';
     const thumbDim = thumbnail ? readPublicImageDimensions(root, thumbnail, imageCache) : null;
     const squareThumbnail = thumbnail && isSquareThumbnail(meta?.thumbnail);
-    const topic = featured && meta?.browseCategory ? `<span class="sidebar-popular-topic">${escapeHtml(meta.browseCategory)}</span>` : '';
+    const topic = showThumb && meta?.browseCategory ? `<span class="sidebar-popular-topic">${escapeHtml(meta.browseCategory)}</span>` : '';
     const title = item.isCurrent
       ? `<span class="sidebar-popular-current-title">${escapeHtml(item.label)}</span><span class="sidebar-popular-reading">閲覧中</span>`
       : `<a class="sidebar-popular-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+    const rankAttr = thumbsTop > 1 ? ` data-rank="${item.rank}"` : '';
     if (featured) {
-      return `<li class="sidebar-popular-item sidebar-popular-item--featured${thumbnail ? '' : ' sidebar-popular-item--text-only'}${item.isCurrent ? ' is-current' : ''}"><span class="sidebar-popular-rank">${rank}</span>${thumbnail ? `<div class="sidebar-popular-thumb${squareThumbnail ? ' sidebar-popular-thumb--square' : ''}"><img src="${escapeHtml(thumbnail)}"${thumbDim ? ` width="${thumbDim.width}" height="${thumbDim.height}"` : ''} alt="" loading="lazy" decoding="async"></div>` : ''}<div class="sidebar-popular-feature-copy">${topic}${title}</div></li>`;
+      return `<li class="sidebar-popular-item sidebar-popular-item--featured${thumbnail ? '' : ' sidebar-popular-item--text-only'}${item.isCurrent ? ' is-current' : ''}"${rankAttr}><span class="sidebar-popular-rank">${rank}</span>${thumbnail ? `<div class="sidebar-popular-thumb${squareThumbnail ? ' sidebar-popular-thumb--square' : ''}"><img src="${escapeHtml(thumbnail)}"${thumbDim ? ` width="${thumbDim.width}" height="${thumbDim.height}"` : ''} alt="" loading="lazy" decoding="async"></div>` : ''}<div class="sidebar-popular-feature-copy">${topic}${title}</div></li>`;
     }
-    return `<li class="sidebar-popular-item${item.isCurrent ? ' is-current' : ''}"><span class="sidebar-popular-rank">${rank}</span><div>${title}</div></li>`;
-  }).join('')}</ol></div></section>`;
+    if (thumbnail) {
+      return `<li class="sidebar-popular-item sidebar-popular-item--thumb${item.isCurrent ? ' is-current' : ''}"${rankAttr}><span class="sidebar-popular-rank">${rank}</span><div class="sidebar-popular-thumb${squareThumbnail ? ' sidebar-popular-thumb--square' : ''}"><img src="${escapeHtml(thumbnail)}"${thumbDim ? ` width="${thumbDim.width}" height="${thumbDim.height}"` : ''} alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">${topic}${title}</div></li>`;
+    }
+    return `<li class="sidebar-popular-item${item.isCurrent ? ' is-current' : ''}"${rankAttr}><span class="sidebar-popular-rank">${rank}</span><div>${title}</div></li>`;
+  }).join('');
+  if (compact) {
+    return `<section class="hub-mobile-popular" aria-label="よく読まれている記事"><h2 class="hub-mobile-popular-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><span>よく読まれている記事</span></h2><ol class="sidebar-popular-list">${itemsHtml}</ol></section>`;
+  }
+  return `  <section${idAttr ? ` id="${idAttr}"` : ''} class="sidebar-widget sidebar-widget--popular" data-popular-snapshot="${escapeHtml(POPULAR_GUIDES_SNAPSHOT)}"><h2 class="sidebar-widget-title">よく読まれている記事</h2><div class="sidebar-widget-body"><p class="sidebar-widget-note">集計期間 ${escapeHtml(POPULAR_GUIDES_WINDOW)}</p><ol class="sidebar-popular-list">${itemsHtml}</ol></div></section>`;
 }
 
 function renderAuthorWidget() {
   return `  <section class="sidebar-widget sidebar-widget--author"><h2 class="sidebar-widget-title">運営者情報</h2><div class="sidebar-widget-body"><div class="sidebar-author-avatar" aria-hidden="true">か</div><p class="sidebar-author-name">かたかた</p><p class="sidebar-author-copy">2026年9月、ついにGoogle Play Pointsのダイヤモンドに到達。本人がいちばんびっくりしつつ、お得なゲーム課金やGoogle Playまわりの情報を、実際に使いながら調べて発信しています。</p><div class="sidebar-author-links"><a href="/author/katakata.html">運営者について</a><a href="https://katakatalab.com/" target="_blank" rel="noopener noreferrer">KatakataLab</a></div></div></section>`;
 }
 
+function renderHubSearchWidget() {
+  return `  <section class="sidebar-widget sidebar-widget--search sidebar-tools-widget"><h2 class="sidebar-widget-title">記事を探す</h2><div class="sidebar-widget-body"><form class="sidebar-search-form" action="/blog/" method="get" role="search"><div class="sidebar-search-wrap"><svg class="sidebar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="sidebar-search-input" class="sidebar-search-input" type="search" name="q" placeholder="キーワード（例：ポケスリ）" aria-label="記事を検索"></div><button class="sidebar-search-button" type="submit">検索</button></form><button type="button" class="sidebar-library-btn" data-open-reading-library><span class="sidebar-library-left">${BOOKMARK_ICON_SVG}<span class="sidebar-library-copy"><strong>保存・閲覧履歴</strong><span data-library-hint>あとで読む・最近見た記事</span></span></span><span class="sidebar-library-right"><span class="saved-badge" data-saved-count hidden>0</span><svg class="sidebar-library-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button></div></section>`;
+}
+
+function renderHubBrowseWidget(catalog = []) {
+  const counts = new Map(BROWSE_CATEGORIES.map(label => [label, 0]));
+  for (const article of catalog) {
+    if (counts.has(article.browseCategory)) counts.set(article.browseCategory, counts.get(article.browseCategory) + 1);
+  }
+  const allItem = `<li class="sidebar-browse-item is-current-topic"><a class="sidebar-browse-category" href="/blog/" data-topic=""><span>すべての記事</span><span class="sidebar-browse-count" aria-label="${catalog.length}件">${catalog.length}</span></a></li>`;
+  const catItems = BROWSE_CATEGORIES.map(label => {
+    const count = counts.get(label) || 0;
+    return `<li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/blog/?topic=${encodeURIComponent(label)}" data-topic="${escapeHtml(label)}"><span>${escapeHtml(label)}</span><span class="sidebar-browse-count" aria-label="${count}件">${count}</span></a></li>`;
+  }).join('');
+  return `  <div class="sidebar-widget sidebar-widget--browse"><details id="sidebar-cats-accordion" class="sidebar-accordion" open><summary class="sidebar-accordion-summary"><span>カテゴリーで絞る</span>${CHEVRON_ICON_SVG}</summary><div class="sidebar-widget-body"><ul class="sidebar-browse-list">${allItem}${catItems}</ul></div></details></div>`;
+}
+
+function renderHubGamesWidget(catalog = []) {
+  const games = BlogUtils.gameTitleFilters(catalog).filter(name => catalog.some(item => item.gameTitle && BlogUtils.articleMatchesGameTitle({ gameTitle: item.gameTitle }, name))).sort((a, b) => a.localeCompare(b, 'ja'));
+  return `  <div class="sidebar-widget sidebar-widget--games"><details id="sidebar-games-accordion" class="sidebar-accordion"><summary class="sidebar-accordion-summary"><span>ゲーム別に探す</span>${CHEVRON_ICON_SVG}</summary><div class="sidebar-widget-body"><ul class="sidebar-game-list">${games.map(name => `<li><a href="/blog/?game=${encodeURIComponent(name)}" data-game="${escapeHtml(name)}">${escapeHtml(name === 'ポケモンスリープ' ? 'ポケスリ' : name)}</a></li>`).join('')}</ul><a class="sidebar-games-calc-link" href="/games/">ゲーム別の計算機を見る →</a></div></details></div>`;
+}
+
+function renderHubAuthorWidget() {
+  return `  <section class="sidebar-widget sidebar-widget--author"><h2 class="sidebar-widget-title">運営者情報</h2><div class="sidebar-widget-body"><div class="sidebar-author-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="sidebar-author-name">かたかた</p><p class="sidebar-author-copy">2026年9月にGoogle Play Pointsのダイヤモンドに到達。お得なゲーム課金やGoogle Playまわりの仕様を、実体験と一次情報をもとに調べて発信しています。</p><div class="author-links sidebar-author-links"><a href="/author/katakata.html">運営者・検証方針</a><a href="https://katakatalab.com/" target="_blank" rel="noopener noreferrer">KatakataLab</a></div></div></section>`;
+}
+
 // 一覧・本文・最新情報で同じ入口と見た目を使う。
 function renderHeader(isBlog = false) {
-  return `<header class="site-header guide-header"><div class="site-header-inner"><a href="/blog/" class="${isBlog ? 'brand' : 'site-logo'}">${renderGuideBrand(isBlog)}</a><div class="site-header-links"><a href="/author/katakata.html">運営者・検証方針</a><button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="テーマ切替">☀️</button></div></div></header>`;
+  if (isBlog) {
+    return `<header class="site-header guide-header"><div class="site-header-inner"><h1 class="brand-heading"><a href="/blog/" class="brand">${renderGuideBrand(true)}</a></h1>${renderNavigation('/blog/', { blogMasthead: true })}<div class="site-header-links"><button type="button" class="header-library-btn" data-open-reading-library aria-label="保存した記事・閲覧履歴" title="保存した記事・閲覧履歴">${BOOKMARK_ICON_SVG}<span class="saved-badge header-saved-badge" data-saved-count hidden>0</span></button><button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="テーマ切替">☀️</button></div></div></header>`;
+  }
+  return `<header class="site-header guide-header"><div class="site-header-inner"><a href="/blog/" class="site-logo">${renderGuideBrand(false)}</a><div class="site-header-links"><a href="/author/katakata.html">運営者・検証方針</a><button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="テーマ切替">☀️</button></div></div></header>`;
 }
 
 function navigationAssets(html) {
@@ -175,15 +226,32 @@ function renderGamesWidget(catalog) {
   return `<section class="sidebar-widget sidebar-widget--games"><h2 class="sidebar-widget-title">ゲーム別に探す</h2><div class="sidebar-widget-body"><ul class="sidebar-game-list">${games.map(name => `<li><a href="/blog/?game=${encodeURIComponent(name)}">${escapeHtml(BlogUtils.gameTitleLabel(name))}</a></li>`).join('')}</ul><a href="/games/">ゲーム別の計算機を見る</a></div></section>`;
 }
 
-function renderNavigation(current) {
+function renderNavigation(current, { blogMasthead = false } = {}) {
   const guideByTopic = { 'ランク・ステータス': '/guides/ranks/', '使う・交換': '/guides/using-points/', 'トラブル・アカウント': '/guides/troubleshooting/' };
   const topic = new URL(current || '/', 'https://playpoint-sim.com').searchParams.get('topic');
   current = guideByTopic[topic] || current;
   return '<nav class="global-nav ja-global-nav" aria-label="目的から探す"><div class="global-nav-inner">'
-    + NAV.map(([href, label]) => `<a class="nav-item" href="${escapeHtml(href)}"${href === current ? ' aria-current="page"' : ''}><span>${label}</span></a>`).join('') + '</div></nav>';
+    + NAV.map(([href, label]) => {
+      if (blogMasthead) {
+        const compactLabel = BLOG_NAV_LABELS.get(href) || label;
+        const isCalc = href === '/';
+        return `<a class="nav-item${isCalc ? ' nav-item--calc' : ''}" href="${escapeHtml(href)}"${href === current ? ' aria-current="page"' : ''}>${isCalc ? CALC_ICON_SVG : ''}<span>${compactLabel}</span></a>`;
+      }
+      return `<a class="nav-item" href="${escapeHtml(href)}"${href === current ? ' aria-current="page"' : ''}><span>${label}</span></a>`;
+    }).join('') + '</div></nav>';
 }
 
 function renderHubSidebar(current, catalog = [], root = path.resolve(__dirname, '..'), imageCache = new Map()) {
+  if (current === '/blog/') {
+    return `<aside class="sidebar-column ja-article-sidebar guide-hub-sidebar" aria-label="検索・お気に入り・人気記事・カテゴリーと運営者情報">
+${renderHubSearchWidget()}
+${renderPopularWidget({ href: current }, catalog, root, imageCache, { thumbsTop: 3 })}
+${renderHubBrowseWidget(catalog)}
+${renderHubGamesWidget(catalog)}
+  <section class="sidebar-widget sidebar-widget--calc"><h2 class="sidebar-widget-title">必要額を計算する</h2><div class="sidebar-widget-body"><div class="sidebar-calc-card"><p>目標ランクまであといくら必要か、現在のステータスとポイントからすぐ逆算できます。</p><a class="sidebar-next-link sidebar-calc-cta" href="/">${CALC_ICON_SVG}<span>Playポイント計算機へ</span></a></div></div></section>
+${renderHubAuthorWidget()}
+</aside>`;
+  }
   return `<aside class="sidebar-column ja-article-sidebar guide-hub-sidebar" aria-label="カテゴリー・人気記事と計算機">
 ${renderSearchWidget()}
 ${renderBrowseWidget(catalog)}
@@ -201,7 +269,7 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
     const before = fs.readFileSync(absolute, 'utf8');
     let html = before;
     const isBlog = current === '/blog/';
-    const header = renderHeader(isBlog) + '\n' + renderNavigation(current);
+    const header = isBlog ? renderHeader(true) : (renderHeader(false) + '\n' + renderNavigation(current));
     if (html.includes('<!-- guide-header:start -->')) {
       html = html.replace(/<!-- guide-header:start -->[\s\S]*?<!-- guide-header:end -->/, `<!-- guide-header:start -->${header}<!-- guide-header:end -->`);
     } else if (isBlog) {
@@ -216,6 +284,15 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
       html = html.replace('</head>', '<script src="/js/reading-theme.js"></script>\n<link rel="stylesheet" href="/articles/reading-theme.css">\n</head>');
     }
     html = html.replace(/<!-- guide-sidebar:start -->[\s\S]*?<!-- guide-sidebar:end -->/, `<!-- guide-sidebar:start -->${renderHubSidebar(current, catalog, root, imageCache)}<!-- guide-sidebar:end -->`);
+    if (isBlog) {
+      const mobilePopular = renderPopularWidget({ href: current }, catalog, root, imageCache, { thumbsTop: 3, compact: true });
+      const popularBlock = `<!-- hub-mobile-popular:start -->${mobilePopular}<!-- hub-mobile-popular:end -->`;
+      if (/<!-- hub-mobile-popular:start -->[\s\S]*?<!-- hub-mobile-popular:end -->/.test(html)) {
+        html = html.replace(/<!-- hub-mobile-popular:start -->[\s\S]*?<!-- hub-mobile-popular:end -->/, popularBlock);
+      } else if (html.includes('<nav class="hub-reading-next"')) {
+        html = html.replace('<nav class="hub-reading-next"', popularBlock + '\n        <nav class="hub-reading-next"');
+      }
+    }
     if (!html.includes('/articles/japanese-shell.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/articles/japanese-shell.css">\n</head>');
     html = navigationAssets(html);
     if (before !== html) fs.writeFileSync(absolute, html);

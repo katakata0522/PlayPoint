@@ -730,15 +730,14 @@ async function verifyBlogPage(browser, baseUrl) {
     // 記事トップで疑問を選べる。記事一覧へ進んだ後は見出し・説明と画像を読む。
     await page.setViewportSize({ width:390, height:844 });
     await page.evaluate(() => scrollTo(0, 0));
-    const entryLinks = {
-      'まず知っておきたいこと': ['/articles/2026-08-16-play-pass-worth-it.html#play-pass-basics', '/articles/2026-08-05-play-points-levels-guide.html', '/articles/2025-12-25-check-balance.html'],
-      '目的別の案内': ['/guides/ranks/', '/guides/using-points/', '/guides/troubleshooting/', '/games/', '/latest/'],
-    };
-    for (const [label, required] of Object.entries(entryLinks)) {
-      const links = page.locator(`.reader-hub-entry nav[aria-label="${label}"] a`);
-      const hrefs = await links.evaluateAll(items => items.map(item => item.getAttribute('href')));
-      for (const href of required) assert(hrefs.includes(href), `${label} に ${href} が見つかりません`);
-    }
+    const requiredEntryHrefs = [
+      '/articles/2025-12-25-getting-started.html',
+      '/guides/ranks/',
+      '/guides/using-points/',
+      '/guides/troubleshooting/'
+    ];
+    const entryHrefs = await page.locator('.reader-hub-entry a').evaluateAll(items => items.map(item => item.getAttribute('href')));
+    for (const href of requiredEntryHrefs) assert(entryHrefs.includes(href), `目的から探す に ${href} が見つかりません`);
     await page.locator('.hub-skip-link').focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => {

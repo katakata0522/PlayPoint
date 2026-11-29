@@ -313,6 +313,22 @@
         if (!tools || !body || !trigger) return;
         body.prepend(tools);
         document.body.classList.add('hub-menu-ready');
+        function syncLibraryBadge() {
+            let saved = 0, recent = 0;
+            try {
+                const parsed = JSON.parse(localStorage.getItem('playpoint_reading_library_v1') || '{}');
+                saved = Array.isArray(parsed.saved) ? parsed.saved.length : 0;
+                recent = Array.isArray(parsed.recent) ? parsed.recent.length : 0;
+            } catch {}
+            document.querySelectorAll('[data-saved-count]').forEach(badge => {
+                badge.hidden = saved === 0;
+                badge.textContent = String(saved);
+            });
+            const hintText = (saved || recent) ? `保存 ${saved}件 · 履歴 ${recent}件` : 'あとで読む・最近見た記事';
+            document.querySelectorAll('[data-library-hint]').forEach(hint => {
+                hint.textContent = hintText;
+            });
+        }
         function openLibrary() {
             if (!menu.open) trigger.click();
             const panel = document.getElementById('reading-library');
@@ -320,6 +336,9 @@
         }
         function fromHash() { if (location.hash === '#reading-library') openLibrary(); }
         document.addEventListener('click', event => {
+            if (event.target.closest('[data-open-reading-library]')) {
+                event.preventDefault(); openLibrary(); return;
+            }
             const link = event.target.closest('a[href]');
             if (!link) return;
             const url = new URL(link.href, location.href);
@@ -327,7 +346,10 @@
                 event.preventDefault(); openLibrary();
             }
         });
+        menu.addEventListener('close', syncLibraryBadge);
+        window.addEventListener('storage', syncLibraryBadge);
         window.addEventListener('hashchange', fromHash);
+        syncLibraryBadge();
         fromHash();
     }
 
@@ -510,28 +532,57 @@
             loadGameCalculators();
 
             // 入力を待たせず暫定結果を描画し、本文索引の取得後も最新の条件だけで描画する。
+            const applySearchValue = async value => {
+                const changed = value !== currentSearch;
+                currentSearch = value;
+                if (dom.searchInput && dom.searchInput.value !== value) dom.searchInput.value = value;
+                document.querySelectorAll('.sidebar-search-input').forEach(el => { if (el !== document.activeElement && el.value !== value) el.value = value; });
+                // 新しい質問は関連度順。検索後に読者が選んだ順序は次の入力まで保つ。
+                if (changed) { sortIsExplicit = false; sortMode = value ? 'relevance' : Storage.getSortOrder() || 'newest'; }
+                if (!value && sortMode === 'relevance') sortMode = Storage.getSortOrder() || 'newest';
+                currentPage = 1;
+                updateURLState(editingSearchHistory ? 'replace' : 'push', true);
+                editingSearchHistory = true;
+                let visibleCount = render();
+                if (value && !bodySearchReady) {
+                    const loaded = await loadBodySearch();
+                    if (currentSearch !== value) return;
+                    if (loaded) visibleCount = render();
+                }
+                if (value) Analytics.trackSearch(value, visibleCount);
+            };
+            const debouncedSearch = debounce(applySearchValue, CONFIG.searchDebounceMs);
             if (dom.searchInput && !dom.searchInput.dataset.bound) {
                 dom.searchInput.dataset.bound = 'true';
-                const debouncedSearch = debounce(async value => {
-                    const changed = value !== currentSearch;
-                    currentSearch = value;
-                    // 新しい質問は関連度順。検索後に読者が選んだ順序は次の入力まで保つ。
-                    if (changed) { sortIsExplicit = false; sortMode = value ? 'relevance' : Storage.getSortOrder() || 'newest'; }
-                    if (!value && sortMode === 'relevance') sortMode = Storage.getSortOrder() || 'newest';
-                    currentPage = 1;
-                    updateURLState(editingSearchHistory ? 'replace' : 'push', true);
-                    editingSearchHistory = true;
-                    let visibleCount = render();
-                    if (value && !bodySearchReady) {
-                        const loaded = await loadBodySearch();
-                        if (currentSearch !== value) return;
-                        if (loaded) visibleCount = render();
-                    }
-                    if (value) Analytics.trackSearch(value, visibleCount);
-                }, CONFIG.searchDebounceMs);
                 dom.searchInput.addEventListener('focus', () => { loadBodySearch(); });
                 dom.searchInput.addEventListener('input', event => debouncedSearch(event.target.value.trim()));
             }
+            document.querySelectorAll('.sidebar-search-input').forEach(input => {
+                if (input.dataset.bound) return;
+                input.dataset.bound = 'true';
+                input.addEventListener('focus', () => { loadBodySearch(); });
+                input.addEventListener('input', event => {
+                    const val = event.target.value.trim();
+                    if (dom.searchInput) dom.searchInput.value = event.target.value;
+                    debouncedSearch(val);
+                });
+                input.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) return;
+                });
+            });
+            document.querySelectorAll('.sidebar-search-form').forEach(form => {
+                if (form.dataset.bound) return;
+                form.dataset.bound = 'true';
+                form.addEventListener('submit', event => {
+                    event.preventDefault();
+                    clearTimeout(searchDebounceTimer);
+                    const input = form.querySelector('.sidebar-search-input, input[type="search"]');
+                    const value = (input?.value || '').trim();
+                    applySearchValue(value);
+                    const menu = document.getElementById('guide-menu');
+                    if (menu?.open) menu.close();
+                });
+            });
             if (dom.sortToggle && !dom.sortToggle.dataset.bound) {
                 dom.sortToggle.dataset.bound = 'true';
                 dom.sortToggle.addEventListener('change', () => {
@@ -1065,28 +1116,59 @@
             option.textContent = `${label} (${topic ? counts[topic] || 0 : candidates.length})`;
         });
         document.querySelectorAll('.sidebar-browse-category').forEach(link => {
-            const topic = link.dataset.topic || new URL(link.href, location.href).searchParams.get('topic');
-            const count = counts[topic] || 0;
+            const hasExplicitTopic = Object.hasOwn(link.dataset, 'topic');
+            const topic = hasExplicitTopic ? link.dataset.topic : (new URL(link.href, location.href).searchParams.get('topic') || '');
+            const count = topic ? (counts[topic] || 0) : candidates.length;
             const badge = link.querySelector('.sidebar-browse-count');
             if (badge) { badge.textContent = count; badge.setAttribute('aria-label', count + '件'); }
             const url = new URL('/blog/', location.href);
-            if (topic !== currentBrowseCategory) url.searchParams.set('topic', topic);
+            if (topic && topic !== currentBrowseCategory) url.searchParams.set('topic', topic);
             if (currentSearch) url.searchParams.set('pp_q', currentSearch);
             if (currentGameTitle) url.searchParams.set('game', currentGameTitle);
             if (sortIsExplicit) url.searchParams.set('sort', sortMode);
             link.href = url.pathname + url.search;
             // topicは元の分類名を保持し、選択解除後の再描画でも失わない。
-            link.dataset.topic = link.dataset.topic || topic;
-            link.parentElement.classList.toggle('is-current-topic', link.dataset.topic === currentBrowseCategory);
-            if (link.dataset.topic === currentBrowseCategory) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+            link.dataset.topic = topic;
+            const isCurrent = topic === currentBrowseCategory && (!currentGameTitle || topic === 'ゲーム別課金');
+            link.parentElement.classList.toggle('is-current-topic', isCurrent);
+            if (isCurrent) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
             if (link.dataset.filterBound) return;
             link.dataset.filterBound = 'true';
             link.addEventListener('click', event => {
                 if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                event.preventDefault(); setBrowseCategory(currentBrowseCategory === link.dataset.topic ? '' : link.dataset.topic);
+                event.preventDefault();
+                const targetTopic = link.dataset.topic;
+                setBrowseCategory(!targetTopic || currentBrowseCategory === targetTopic ? '' : targetTopic);
+                const menu = document.getElementById('guide-menu');
+                if (menu?.open) menu.close();
             });
         });
-        document.querySelectorAll('.sidebar-search-input, .sidebar-search input[type="search"], #guide-menu input[name="q"]').forEach(input => { input.value = currentSearch; });
+        const gamesAcc = document.getElementById('sidebar-games-accordion');
+        if (gamesAcc && currentGameTitle) gamesAcc.open = true;
+        document.querySelectorAll('.sidebar-game-list a[data-game]').forEach(link => {
+            const game = link.dataset.game;
+            const active = game === currentGameTitle;
+            link.classList.toggle('is-active', active);
+            if (active) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+            if (link.dataset.gameBound) return;
+            link.dataset.gameBound = 'true';
+            link.addEventListener('click', event => {
+                if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                const nextGame = currentGameTitle === game ? '' : game;
+                currentGameTitle = nextGame;
+                currentBrowseCategory = nextGame ? 'ゲーム別課金' : '';
+                currentCategory = 'all';
+                currentPage = 1;
+                if (dom.gameTitleFilter) dom.gameTitleFilter.value = nextGame;
+                updateURLState('push');
+                syncCategoryActiveState();
+                render();
+                const menu = document.getElementById('guide-menu');
+                if (menu?.open) menu.close();
+            });
+        });
+        document.querySelectorAll('.sidebar-search-input, .sidebar-search input[type="search"], #guide-menu input[name="q"]').forEach(input => { if (input !== document.activeElement) input.value = currentSearch; });
         document.querySelectorAll('.sidebar-search-form').forEach(form => {
             for (const [name, value] of Object.entries({ game: currentGameTitle, topic: currentBrowseCategory, category: currentCategory === 'all' ? '' : currentCategory })) {
                 let input = form.querySelector(`input[name="${name}"]`);
