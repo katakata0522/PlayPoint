@@ -8,6 +8,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root?.document) return;
   const doc = root.document, media = root.matchMedia('(prefers-color-scheme: dark)');
+  doc.documentElement.dataset.guideJs = '1';
   let storage, readRaw, explicit = false, current;
   try { storage = root.localStorage; readRaw = storage.getItem.bind(storage); } catch { /* 保存拒否でも表示は可能。 */ }
   function settings() { try { const value = JSON.parse(readRaw?.(KEY) || '{}'); return value && typeof value === 'object' && !Array.isArray(value) && !(value.version > 1) ? value : {}; } catch { return {}; } }
