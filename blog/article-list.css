@@ -1217,8 +1217,16 @@ html[lang="ja"] body.blog-index-compact .guide-menu-body :is(.hub-beginner-link,
   font-size:13.5px;
   font-weight:600;
   color:var(--hub-text);
-  text-decoration:none;
   box-sizing:border-box;
+}
+html[lang="ja"] body.blog-index-compact .guide-menu-body .hub-start-links a {
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+  text-decoration-color:var(--hub-muted);
+}
+html[lang="ja"] body.blog-index-compact .guide-menu-body .reader-question-links a {
+  text-decoration:none;
 }
 html[lang="ja"] body.blog-index-compact .guide-menu-body .reader-question-links a + a {
   border-top:1px solid var(--hub-border);
