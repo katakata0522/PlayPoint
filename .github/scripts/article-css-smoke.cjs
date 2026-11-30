@@ -148,6 +148,7 @@ async function readStyleReadiness(page, compatibility) {
       sharedHref: sharedLink?.href || '',
       sharedAttached: Boolean(sharedLink?.sheet),
       readingAttached: !readingLink || Boolean(readingLink.sheet),
+      allAttached: links.length > 0 && links.every(link => Boolean(link.sheet)),
       stylesheetCount: document.styleSheets.length
     };
   }, { compatibility });
@@ -159,7 +160,7 @@ async function waitForArticleStylesReady(page, article, viewport) {
 
   while (Date.now() < deadline) {
     readiness = await readStyleReadiness(page, article.compatibility);
-    if (readiness.compatibilityAttached && readiness.sharedAttached && readiness.readingAttached && readiness.headingToken) return readiness;
+    if (readiness.readyState !== 'loading' && readiness.allAttached && readiness.compatibilityAttached && readiness.sharedAttached && readiness.readingAttached && readiness.headingToken) return readiness;
     await delay(STYLE_READINESS_POLL_MS);
   }
 
