@@ -1305,14 +1305,14 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
 
 /* Mobile & Tablet Unified Header + Drawer Breakpoint (<= 900px) */
 @media(max-width:900px) {
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .ja-global-nav,
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .site-header-links {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav,
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .site-header-links {
     display:none;
   }
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header {
     padding:0 12px;
   }
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .site-header-inner {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .site-header-inner {
     display:grid;
     grid-template-columns:minmax(76px,1fr) auto minmax(76px,1fr);
     align-items:center;
@@ -1321,24 +1321,24 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     gap:4px;
     padding:0;
   }
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .brand-heading {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .brand-heading {
     grid-column:2;
     grid-row:1;
     justify-self:center;
     text-align:center;
   }
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .brand .guide-brand-news {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .brand .guide-brand-news {
     display:inline-flex;
     flex-direction:column;
     align-items:center;
     gap:1px;
     line-height:1.15;
   }
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .brand .guide-brand-en {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .brand .guide-brand-en {
     display:block;
     font-size:15px;
   }
-  html[lang="ja"].guide-navigation-enabled body.blog-index-compact .guide-header .brand .guide-brand-jp {
+  html[lang="ja"]:is([data-guide-js="1"],.guide-navigation-enabled) body.blog-index-compact .guide-header .brand .guide-brand-jp {
     display:block;
     font-size:10.5px;
     font-weight:600;
@@ -1391,10 +1391,10 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     inset:0 0 0 auto;
     box-shadow:-8px 0 40px #102d4330;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header {
     padding:0 12px;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .site-header-inner {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .site-header-inner {
     display:flex;
     flex-wrap:wrap;
     align-items:center;
@@ -1403,14 +1403,14 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     min-height:0;
     padding:10px 0;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .brand-heading {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .brand-heading {
     flex:1 1 auto;
     min-width:0;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .brand .guide-brand-news {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .brand .guide-brand-news {
     white-space:normal;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav {
     order:3;
     flex:1 0 100%;
     width:100%;
@@ -1420,7 +1420,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     border-top:1px solid var(--hub-border);
     border-bottom:0;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .global-nav-inner {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .global-nav-inner {
     display:flex;
     flex-wrap:wrap;
     justify-content:flex-start;
@@ -1428,7 +1428,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     max-width:100%;
     padding:0;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .nav-item {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .nav-item {
     display:inline-flex;
     flex-direction:row;
     align-items:center;
@@ -1446,7 +1446,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     text-decoration:none;
     white-space:nowrap;
   }
-  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .nav-item--calc {
+  html[lang="ja"]:not([data-guide-js="1"]):not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .nav-item--calc {
     background:var(--hub-accent);
     border-color:var(--hub-accent);
     color:var(--hub-on-accent);
