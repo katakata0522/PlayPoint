@@ -471,6 +471,10 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 .latest-visual .lp-trust-line span { padding: 0; border: 0; background: transparent; border-radius: 0; box-shadow: none; color: #475569; font-size: 14px; line-height: 1.7; }
 .benefit-board { margin: 0 0 28px; text-align: left; }
 .benefit-board [hidden] { display: none !important; }
+/* JS有効時は初回描画からタブ・絞込枠・件数行の領域を確保し、hub.js(defer)到達時のCLSを防ぐ（JS無効時はhiddenを維持） */
+html[data-guide-js="1"] .benefit-board .benefit-tabs[hidden] { display: grid !important; }
+html[data-guide-js="1"] .benefit-board .benefit-audience[hidden] { display: block !important; }
+html[data-guide-js="1"] .benefit-board .benefit-count[hidden] { display: block !important; min-height: 1.7em; }
 .benefit-board h2 { border: 0; font-size: 24px; line-height: 1.5; margin: 0 0 8px; }
 .benefit-intro,.benefit-filter-note,.benefit-footnote { color: #475569; line-height: 1.7; }
 .benefit-intro { font-size: 16px; margin: 0 0 10px; }

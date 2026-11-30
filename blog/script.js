@@ -398,7 +398,7 @@
             && currentCategory === 'all'
             && !currentBrowseCategory
             && !currentGameTitle
-            && currentPage === 1
+            && Number(currentPage) === 1
             && sortMode === 'newest'
             && Boolean(dom.grid?.querySelector('[data-blog-initial-card]'));
 
@@ -411,7 +411,15 @@
 
         // 初期表示に必要な12件はHTMLに含まれているため、articles.jsonは操作開始時かload後アイドル時に読む。
         let deferredLoadPromise = null;
-        const ensureLoaded = () => deferredLoadPromise || (deferredLoadPromise = loadArticles());
+        const ensureLoaded = () => {
+            if (allArticles.length) return Promise.resolve();
+            if (!deferredLoadPromise) {
+                deferredLoadPromise = loadArticles().finally(() => {
+                    if (!allArticles.length) deferredLoadPromise = null;
+                });
+            }
+            return deferredLoadPromise;
+        };
         const bindWake = (el, events, handler) => {
             if (!el) return;
             for (const type of events) el.addEventListener(type, handler, { once: true });
@@ -419,9 +427,8 @@
         bindWake(dom.searchInput, ['focus', 'pointerdown'], () => { void ensureLoaded(); });
         bindWake(dom.searchInput, ['input'], async () => {
             if (allArticles.length) return;
-            const val = dom.searchInput.value.trim();
             await ensureLoaded();
-            if (val && dom.searchInput.value.trim() === val) {
+            if (dom.searchInput.value.trim()) {
                 dom.searchInput.dispatchEvent(new Event('input', { bubbles: true }));
             }
         });
@@ -429,9 +436,8 @@
             bindWake(input, ['focus', 'pointerdown'], () => { void ensureLoaded(); });
             bindWake(input, ['input'], async () => {
                 if (allArticles.length) return;
-                const val = input.value.trim();
                 await ensureLoaded();
-                if (val && input.value.trim() === val) {
+                if (input.value.trim()) {
                     input.dispatchEvent(new Event('input', { bubbles: true }));
                 }
             });
@@ -445,12 +451,16 @@
             });
         });
         for (const select of [dom.sortToggle, dom.browseCategoryFilter, dom.gameTitleFilter]) {
+            if (!select) continue;
             bindWake(select, ['pointerdown', 'focus'], () => { void ensureLoaded(); });
             bindWake(select, ['change'], async () => {
                 if (allArticles.length) return;
-                const val = select.value;
+                let latestVal = select.value;
+                const track = () => { latestVal = select.value; };
+                select.addEventListener('change', track);
                 await ensureLoaded();
-                if (select.value !== val) select.value = val;
+                select.removeEventListener('change', track);
+                select.value = latestVal;
                 select.dispatchEvent(new Event('change', { bubbles: true }));
             });
         }
