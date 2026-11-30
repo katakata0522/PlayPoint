@@ -25,10 +25,14 @@ const runtimeEntrypoints = new Set([
   'blog/articles.json',
   // Search data is fetched relative to each hub at runtime.
   'blog/article-search-index.json',
+  'blog/article-search-meta.json',
   'blog/game-calculators.json',
   'en/articles/article-search-index.json',
+  'en/articles/article-search-meta.json',
   'ko/articles/article-search-index.json',
+  'ko/articles/article-search-meta.json',
   'tw/articles/article-search-index.json',
+  'tw/articles/article-search-meta.json',
   'region-selector.css',
   'sw.js'
 ]);

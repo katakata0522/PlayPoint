@@ -217,6 +217,11 @@
         window.setTimeout(() => runWhenIdle(callback), delay);
     }
 
+    function scheduleWeeklyRewardUiLoad() {
+        if (typeof document.getElementById === 'function' && !document.getElementById('diaryMode')) return;
+        void ensureWeeklyRewardUi().catch((error) => console.warn('Weekly reward UI load failed:', error));
+    }
+
     function scheduleThirdPartyLoad() {
         if (thirdPartyScheduled) return;
         thirdPartyScheduled = true;
@@ -226,11 +231,14 @@
         // 初回描画の機会を先に渡す。非表示のページと旧ブラウザではCMP取得を止めない。
         if (typeof window.requestAnimationFrame === 'function' && document.visibilityState !== 'hidden') {
             let started = false;
-            const start = () => { if (!started) { started = true; document.removeEventListener('visibilitychange', onVisibility); void loadAdsense(); } };
+            const start = () => { if (!started) { started = true; document.removeEventListener('visibilitychange', onVisibility); scheduleWeeklyRewardUiLoad(); void loadAdsense(); } };
             const onVisibility = () => { if (document.visibilityState === 'hidden') start(); };
             document.addEventListener('visibilitychange', onVisibility);
             window.requestAnimationFrame(() => window.requestAnimationFrame(start));
-        } else void loadAdsense();
+        } else {
+            scheduleWeeklyRewardUiLoad();
+            void loadAdsense();
+        }
         void runAfterConsent(initializeManagedAds, 'ads');
 
         const scheduleAfterLoad = () => {
@@ -246,7 +254,6 @@
         // Preload failures are recoverable: dependency promises reset and later scheduled work retries.
         void ensureAnalyticsCore().catch((error) => console.warn('Analytics core preload failed:', error));
         void ensureConsentManager().catch((error) => console.warn('Consent manager preload failed:', error));
-        void ensureWeeklyRewardUi().catch((error) => console.warn('Weekly reward UI load failed:', error));
         scheduleThirdPartyLoad();
     }
 

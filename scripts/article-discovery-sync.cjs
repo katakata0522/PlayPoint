@@ -245,6 +245,17 @@ function syncArticleDiscovery(root) {
     const target = locale === 'ja' ? 'blog/article-search-index.json' : `${locale}/articles/article-search-index.json`;
     const file = path.join(root, target), output = JSON.stringify({ version: 1, locale, articles });
     if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== output) fs.writeFileSync(file, output);
+
+    const metaTarget = locale === 'ja' ? 'blog/article-search-meta.json' : `${locale}/articles/article-search-meta.json`;
+    const metaArticles = articles.map(article => ({
+      ...article,
+      sections: Array.isArray(article.sections)
+        ? article.sections.map(section => ({ heading: section.heading || '', text: '' }))
+        : []
+    }));
+    const metaFile = path.join(root, metaTarget);
+    const metaOutput = JSON.stringify({ version: 1, locale, articles: metaArticles });
+    if (!fs.existsSync(metaFile) || fs.readFileSync(metaFile, 'utf8') !== metaOutput) fs.writeFileSync(metaFile, metaOutput);
   }
   for (const relative of hubs) {
     const file = path.join(root, relative);

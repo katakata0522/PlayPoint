@@ -6,7 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { createPhaseRunner } = require('./ci-phase-runner.cjs');
 const { evidenceDir } = require('./ci-evidence.cjs');
 const { generatedFiles } = require('../../scripts/build-targets.cjs');
-const { assetSyncMutableJsTargets, cssTargets } = require('./minify.cjs');
+const { assetSyncMutableJsTargets, cssTargets, jsMinifyTargets = [] } = require('./minify.cjs');
 
 const root = path.resolve(__dirname, '../..');
 if (process.argv.includes('--analytics')) {
@@ -31,7 +31,7 @@ const postMinifyTestFiles = [
 ];
 // 通常検証では、CSS圧縮とasset version同期が触り得る公開資産を元へ戻す。
 // --prepare-deploy は配信用の生成・圧縮差分だけを保持し、記事正規化は常にcheck-onlyで扱う。
-const mutableFiles = [...new Set([...generatedFiles, ...cssTargets, ...assetSyncMutableJsTargets])];
+const mutableFiles = [...new Set([...generatedFiles, ...cssTargets, ...assetSyncMutableJsTargets, ...jsMinifyTargets])];
 const requiredPublicFiles = [
   'index.html',
   'en/index.html',

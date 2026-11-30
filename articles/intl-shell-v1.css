@@ -219,6 +219,15 @@ html body #guide-search { inset:60px auto auto 50%; transform:translateX(-50%); 
 .guide-search-body--intl .guide-search-all { display:flex; align-items:center; min-height:44px; padding:4px 0; box-sizing:border-box; }
 html[lang]:not([lang="ja"]) body .guide-dialog::backdrop { background:rgb(12 30 32 / .6); }
 
+/* 海外記事用のライトテーマトークン（guide-editorial.css 分離後の同一配色を維持） */
+html[lang]:not([lang="ja"])[data-reading-theme="light"] {
+--reading-bg:#f8faf9; --reading-surface:#fff; --reading-soft:#edf4f1;
+--reading-text:#193438; --reading-muted:#51686c; --reading-border:#d4e0db;
+--reading-brand:#126458; --reading-brand-text:#126458; --reading-link:#126458;
+--reading-action:#126458; --reading-on-action:#fff;
+--reading-selected:#126458; --reading-on-selected:#fff; --reading-note-bg:#edf4f1;
+}
+
 html[lang]:not([lang="ja"]) body .reader-spotlight { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:8px 12px; margin:12px 0; padding:12px 0; border-bottom:1px solid var(--reading-border); color:var(--reading-text); }
 html[lang]:not([lang="ja"]) body .reader-spotlight[hidden], html[lang]:not([lang="ja"]) body:is(.blog-is-filtered,.guide-is-filtered,.reader-initial-filter) .reader-spotlight { display:none; }
 .reader-spotlight-label { color:var(--reading-link); font-size:12px; font-weight:800; }

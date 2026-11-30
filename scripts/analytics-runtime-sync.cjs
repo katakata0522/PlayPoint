@@ -13,11 +13,14 @@ const MODULE_OWNED_CORE_PATTERN = /<script\b[^>]*\bsrc=["'][^"']*js\/analytics-c
 const DEFERRED_BODY_SCRIPT_PATTERN = /<script\b[^>]*\bsrc=["'][^"']*(?:js\/(?:analytics-core|intent-tracking|third-party|guide-navigation)|blog\/(?:components|article)|games\/game-sim)\.js(?:\?[^"']*)?["'][^>]*>/gi;
 
 function ensureDeferredBodyScripts(html) {
-  return html.replace(DEFERRED_BODY_SCRIPT_PATTERN, (tag) => (
-    /\b(?:defer|async|type)\s*(?:=|\s|>)/i.test(tag)
+  return html.replace(DEFERRED_BODY_SCRIPT_PATTERN, (tag) => {
+    if (/^<script\s+defer\s+(?=src=)/i.test(tag)) {
+      return tag.replace(/^<script\s+defer\s+/i, '<script ').replace(/>$/, ' defer>');
+    }
+    return /\b(?:defer|async|type)\s*(?:=|\s|>)/i.test(tag)
       ? tag
-      : tag.replace('<script', '<script defer')
-  ));
+      : tag.replace(/>$/, ' defer>');
+  });
 }
 
 function ensureAnalyticsCoreScript(html) {

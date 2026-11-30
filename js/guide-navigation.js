@@ -9,6 +9,7 @@
     const links = [...node.querySelectorAll('a[href]')];
     if (node.matches('a[href]')) links.unshift(node);
     for (const link of links) {
+      if (link.hasAttribute('data-google-vignette')) continue;
       try {
         if (new URL(link.getAttribute('href'), doc.baseURI).origin === location.origin) {
           link.setAttribute('data-google-vignette', 'false');
@@ -24,7 +25,7 @@
       for (const record of records) for (const node of record.addedNodes) protectLinks(node);
     }).observe(doc.body, { childList: true, subtree: true });
   };
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', () => queueMicrotask(init), { once: true }); else queueMicrotask(init);
 })();
 
 /* 注目枠は常設の確認先、または期限付きの1件。本文の追従案内はPCの長い記事だけで使う。 */
@@ -85,7 +86,7 @@
     }
     sidebar.append(nav); sidebar.classList.add('reader-has-follow');
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => queueMicrotask(init), { once:true }); else queueMicrotask(init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();
 
 /* スマホでは既存の入口をメニューへ移す。複製せず、保存状態や操作を引き継ぐ。 */
@@ -296,7 +297,8 @@
     } else if (doc.body.classList.contains('blog-index-compact')) {
       all.hidden = true;
     }
-    let articles, pending;
+    let articles, fullLoaded = false, pending;
+    const filterItems = list => list.filter(a => locale === 'ja' ? /^\/(?:articles\/[^/]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/(?:index\.html)?)$/.test(a.path) : a.path.startsWith(hub) && a.path.endsWith('.html'));
     function render() {
       const query = input.value.trim(); results.replaceChildren();
       all.href = hub + (query ? '?pp_q=' + encodeURIComponent(query) : '');
@@ -319,16 +321,32 @@
       }
     }
     function load() {
-      if (articles || pending) return;
-      retry.hidden = true; status.textContent = copy[7];
+      if (fullLoaded || pending) return;
+      retry.hidden = true; if (!articles) status.textContent = copy[7];
+      const cache = window.__playpointSearchIndexCache = window.__playpointSearchIndexCache || Object.create(null);
+      const modPromise = window.PlayPointSearch ? Promise.resolve() : import(searchModule);
+      if (!cache[hub] && !doc.documentElement.hasAttribute('data-pp-stg-batch')) {
+        Promise.all([
+          modPromise,
+          fetch(hub + 'article-search-meta.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })
+        ]).then(([, meta]) => {
+          if (!fullLoaded && Array.isArray(meta?.articles) && window.PlayPointSearch) {
+            articles = filterItems(meta.articles);
+            render();
+          }
+        }).catch(() => {});
+      }
+      const indexPromise = cache[hub] ? Promise.resolve(cache[hub]) : fetch(hub + 'article-search-index.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); });
       pending = Promise.all([
-        window.PlayPointSearch ? Promise.resolve() : import(searchModule),
-        fetch(hub + 'article-search-index.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })
+        modPromise,
+        indexPromise
       ]).then(([,index]) => {
         if (!Array.isArray(index.articles) || !window.PlayPointSearch) throw Error('Invalid search index');
-        articles = index.articles.filter(a => locale === 'ja' ? /^\/(?:articles\/[^/]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/(?:index\.html)?)$/.test(a.path) : a.path.startsWith(hub) && a.path.endsWith('.html'));
+        cache[hub] = index;
+        fullLoaded = true;
+        articles = filterItems(index.articles);
         render();
-      }).catch(() => { status.textContent = copy[8]; retry.hidden = false; }).finally(() => { pending = null; });
+      }).catch(() => { if (!articles) { status.textContent = copy[8]; retry.hidden = false; } }).finally(() => { pending = null; });
     }
     trigger.addEventListener('click', () => { if (menu?.dialog.open) menu.dialog.close(); input.focus(); render(); load(); });
     input.addEventListener('input', render);

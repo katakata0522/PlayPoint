@@ -1634,3 +1634,12 @@ html[data-ad-requests-paused="true"] :is(.google-auto-placed, ins.adsbygoogle, .
   overflow: hidden !important;
   visibility: hidden !important;
 }
+
+/* 記事別 *-caption.css から統合 */
+@media (max-width: 600px) {
+  html body .main-content-column table.reading-responsive-table > caption {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
