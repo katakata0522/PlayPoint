@@ -78,12 +78,13 @@ async function script(name) {
 }
 let html=await read('blog/index.html');sources['blog/index.html']=sha(html);
 html=html.replace(/<script type="speculationrules">[\s\S]*?<\/script>/,'<!-- stgでは既存の配信対象外ページを先読みしない。 -->');
+html=html.replace(/<script>\(function\(\)\{var d=document\.documentElement,t='';[\s\S]*?<\/script>\r?\n?/,'');
 const scripts=[],headScripts=[],styles=[],compiledScripts=[];
 const linkHelper=await fs.readFile(here+'/blog-links.js','utf8');sources['tools/wordpress/blog-links.js']=sha(linkHelper);
 const bootstrap="window['ga-disable-G-HED6D0FR4L']=true;window['ga-disable-G-V9EZD7RBM3']=true;\n"+linkHelper+'\n;\n';
 for(const match of [...html.matchAll(/<script\b([^>]*\bsrc="([^"]+)"[^>]*)>\s*<\/script>/g)]) {
   const name=resolveFile(match[2],'blog/index.html'),body=await script(name);compiledScripts.push({name,body});
-  if(/\bdefer\b/.test(match[1])){scripts.push({name,body});html=html.replace(match[0],'');}else {
+  if(/\bdefer\b/.test(match[1]) && name!=='js/reading-theme.js'){scripts.push({name,body});html=html.replace(match[0],'');}else {
     const entry=await asset(path.basename(name,'.js'),'js',(headScripts.length===0?bootstrap:'')+body,[...(headScripts.length===0?['tools/wordpress/blog-links.js']:[]),name]);
     const key='__PP_STAGE_SCRIPT_'+headScripts.length+'__';headScripts.push([key,scriptTag(entry)]);html=html.replace(match[0],key);
   }

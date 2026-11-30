@@ -294,8 +294,8 @@ function renderSeoPage(localeKey, pageKey, assetVersions, contentModifiedAt = ge
         <p class="copyright">© 2026 PlayPoint Simulation Tool</p>
     </footer>
 </main>
-<script src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
-<script src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
+<script defer src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
+<script defer src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
 </body>
 </html>
 `;
@@ -456,8 +456,8 @@ ${jsonLd(faqSchema)}
         <p class="site-footer-trademark">${escapeHtml(LOCALES[localeKey].trademarkNotice)}</p>
     </footer>
 </main>
-<script src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
-<script src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
+<script defer src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
+<script defer src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
 </body>
 </html>
 `;
@@ -597,8 +597,8 @@ ${chrome}
 ${mainHtml}
 ${sidebar}
 </div>
-<script src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
-<script src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
+<script defer src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
+<script defer src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
 </body>
 </html>
 `;

@@ -277,7 +277,7 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
       html = html.replace(/(<main class="calculator-wrapper lp-wrapper latest-visual">)/, `<!-- guide-header:start -->${header}<!-- guide-header:end --><div class="guide-hub-layout guide-latest-layout">$1`);
       html = html.replace('</main>', '</main><!-- guide-sidebar:start --><!-- guide-sidebar:end --></div>');
       html = html.replace('<html lang="ja">', '<html lang="ja" data-reading-theme="light">');
-      html = html.replace('</head>', '<script src="/js/reading-theme.js"></script>\n<link rel="stylesheet" href="/articles/reading-theme.css">\n</head>');
+      html = html.replace('</head>', '<script>(function(){var d=document.documentElement,t=\'\';d.dataset.guideJs=\'1\';try{var s=JSON.parse(localStorage.getItem(\'katakata_blog_settings\')||\'{}\');if(s&&typeof s===\'object\'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme===\'light\'||s.theme===\'dark\'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia(\'(prefers-color-scheme:dark)\').matches?\'dark\':\'light\');})()</script>\n<script defer src="/js/reading-theme.js"></script>\n<link rel="stylesheet" href="/articles/reading-theme.css">\n</head>');
     }
     html = html.replace(/<!-- guide-sidebar:start -->[\s\S]*?<!-- guide-sidebar:end -->/, `<!-- guide-sidebar:start -->${renderHubSidebar(current, catalog, root, imageCache)}<!-- guide-sidebar:end -->`);
     if (isBlog) {

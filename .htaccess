@@ -102,7 +102,7 @@ Options -Indexes
 </Files>
 
 <IfModule mod_headers.c>
-  Header append Vary Accept-Encoding
+  Header merge Vary Accept-Encoding
   # 未バージョンのJavaScriptは短時間で再検証し、古いモジュールが長期間残るのを防ぐ。
   <FilesMatch "\.(js|mjs)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"

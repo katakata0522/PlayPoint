@@ -2399,9 +2399,9 @@ ${readingGuidesHtml}          <section class="section game-source-section">
       <p>© 2026 ${loc.siteName} All Rights Reserved.</p>
   </footer>
 
-  <script src="${assetsRelative}js/analytics-core.js"></script>
-  <script src="${assetsRelative}js/third-party.js"></script>
-  <script src="${assetsRelative}games/game-sim.js"></script>
+  <script defer src="${assetsRelative}js/analytics-core.js"></script>
+  <script defer src="${assetsRelative}js/third-party.js"></script>
+  <script defer src="${assetsRelative}games/game-sim.js"></script>
 </body>
 </html>
 `;
@@ -2604,8 +2604,8 @@ function generatePortalPageHtml(localeKey) {
       <p>© 2026 ${loc.siteName} All Rights Reserved.</p>
   </footer>
 
-  <script src="${assetsRelative}js/analytics-core.js"></script>
-  <script src="${assetsRelative}js/third-party.js"></script>
+  <script defer src="${assetsRelative}js/analytics-core.js"></script>
+  <script defer src="${assetsRelative}js/third-party.js"></script>
 </body>
 </html>
 `;

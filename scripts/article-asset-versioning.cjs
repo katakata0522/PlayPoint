@@ -43,7 +43,7 @@ function modulePreloadHref(rootDir, htmlFile, href, revisionFor = createRevision
   // main.jsはHTMLの実行タグも同じ内容ハッシュURLを使う。
   // 依存モジュールはmain.js内の相対import（クエリなし）と完全一致させ、
   // preloadとimportが別URL扱いになって二重取得されるのを防ぐ。
-  if (['main.js', 'analytics-core.js'].includes(path.basename(script))) {
+  if (['main.js', 'analytics-core.js', 'main-calculator-ui.js'].includes(path.basename(script))) {
     return `${href}?v=${revisionFor(script)}`;
   }
   return href;
@@ -78,6 +78,14 @@ function syncPublicAssetVersions(rootDir) {
       );
       updated = updated.replace(
         /(<script\b[^>]*\bsrc=["'])([^"']+\.js)(?:\?v=[a-zA-Z0-9_-]+)?(["'][^>]*>)/gi,
+        (match, prefix, src, suffix) => {
+          const script = resolveLocalAsset(rootDir, htmlFile, src, '.js');
+          if (!script) return match;
+          return `${prefix}${src}?v=${revisionFor(script)}${suffix}`;
+        }
+      );
+      updated = updated.replace(
+        /(\bdata-search-module=["'])([^"']+\.js)(?:\?v=[a-zA-Z0-9_-]+)?(["'])/gi,
         (match, prefix, src, suffix) => {
           const script = resolveLocalAsset(rootDir, htmlFile, src, '.js');
           if (!script) return match;

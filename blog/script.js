@@ -5,7 +5,7 @@
     // Configuration Constants
     // ===========================================
     const CONFIG = {
-        articlesUrl: '/blog/articles.json?v=20260925_sidebar1',
+        articlesUrl: '/blog/articles.json',
         itemsPerPage: 12,
         adInterval: 3,
         newThresholdDays: 7,
@@ -394,9 +394,85 @@
             }
         });
 
-        dom.grid?.setAttribute('aria-busy', 'true');
-        [dom.searchInput, dom.sortToggle, dom.gameTitleFilter, dom.browseCategoryFilter].forEach(control => { if (control) control.disabled = true; });
-        await loadArticles();
+        const isCleanHub = !currentSearch
+            && currentCategory === 'all'
+            && !currentBrowseCategory
+            && !currentGameTitle
+            && currentPage === 1
+            && sortMode === 'newest'
+            && Boolean(dom.grid?.querySelector('[data-blog-initial-card]'));
+
+        if (!isCleanHub) {
+            dom.grid?.setAttribute('aria-busy', 'true');
+            [dom.searchInput, dom.sortToggle, dom.gameTitleFilter, dom.browseCategoryFilter].forEach(control => { if (control) control.disabled = true; });
+            await loadArticles();
+            return;
+        }
+
+        // 初期表示に必要な12件はHTMLに含まれているため、articles.jsonは操作開始時かload後アイドル時に読む。
+        let deferredLoadPromise = null;
+        const ensureLoaded = () => deferredLoadPromise || (deferredLoadPromise = loadArticles());
+        const bindWake = (el, events, handler) => {
+            if (!el) return;
+            for (const type of events) el.addEventListener(type, handler, { once: true });
+        };
+        bindWake(dom.searchInput, ['focus', 'pointerdown'], () => { void ensureLoaded(); });
+        bindWake(dom.searchInput, ['input'], async () => {
+            if (allArticles.length) return;
+            const val = dom.searchInput.value.trim();
+            await ensureLoaded();
+            if (val && dom.searchInput.value.trim() === val) {
+                dom.searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        });
+        document.querySelectorAll('.sidebar-search-input').forEach(input => {
+            bindWake(input, ['focus', 'pointerdown'], () => { void ensureLoaded(); });
+            bindWake(input, ['input'], async () => {
+                if (allArticles.length) return;
+                const val = input.value.trim();
+                await ensureLoaded();
+                if (val && input.value.trim() === val) {
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            });
+        });
+        document.querySelectorAll('.sidebar-search-form').forEach(form => {
+            bindWake(form, ['submit'], async event => {
+                if (allArticles.length) return;
+                event.preventDefault();
+                await ensureLoaded();
+                form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+            });
+        });
+        for (const select of [dom.sortToggle, dom.browseCategoryFilter, dom.gameTitleFilter]) {
+            bindWake(select, ['pointerdown', 'focus'], () => { void ensureLoaded(); });
+            bindWake(select, ['change'], async () => {
+                if (allArticles.length) return;
+                const val = select.value;
+                await ensureLoaded();
+                if (select.value !== val) select.value = val;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        }
+        document.querySelectorAll('.sidebar-browse-category, .sidebar-game-list a[data-game]').forEach(link => {
+            bindWake(link, ['pointerdown', 'focus'], () => { void ensureLoaded(); });
+            link.addEventListener('click', async event => {
+                if (link.dataset.filterBound || link.dataset.gameBound) return;
+                if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                await ensureLoaded();
+                link.click();
+            });
+        });
+        const scheduleIdleLoad = () => {
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(() => { void ensureLoaded(); }, { timeout: 1500 });
+            } else {
+                window.setTimeout(() => { void ensureLoaded(); }, 300);
+            }
+        };
+        if (document.readyState === 'complete') scheduleIdleLoad();
+        else window.addEventListener('load', scheduleIdleLoad, { once: true });
     }
 
     // 本文検索は検索欄を使う時に取得し、記事一覧の初期表示を待たせない。
@@ -426,13 +502,19 @@
         if (bodySearchPromise) return bodySearchPromise;
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 12000);
-        searchNotice('本文も検索できるように読み込んでいます…');
-        dom.grid?.setAttribute('aria-busy', 'true');
-        bodySearchPromise = fetch('/blog/article-search-index.json', { signal: controller.signal }).then(response => {
+        const cache = window.__playpointSearchIndexCache = window.__playpointSearchIndexCache || Object.create(null);
+        const cachedIndex = cache['/blog/'];
+        if (!cachedIndex) {
+            searchNotice('本文も検索できるように読み込んでいます…');
+            dom.grid?.setAttribute('aria-busy', 'true');
+        }
+        const indexPromise = cachedIndex ? Promise.resolve(cachedIndex) : fetch('/blog/article-search-index.json', { signal: controller.signal }).then(response => {
             if (!response.ok) throw new Error('Search index unavailable');
             return response.json();
-        }).then(index => {
+        });
+        bodySearchPromise = indexPromise.then(index => {
             if (!Array.isArray(index?.articles)) throw new Error('Invalid search index');
+            cache['/blog/'] = index;
             const byPath = new Map(index.articles.map(item => [item.path, item]));
             searchDestinations = (index.destinations || []).filter(item => /^\/(?:latest\/|guides\/(?:ranks|using-points|troubleshooting)\/)$/.test(item.path));
             allArticles.forEach(article => { article.sections = byPath.get(new URL(article.file, window.location.href).pathname)?.sections || []; });

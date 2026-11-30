@@ -91,7 +91,7 @@ test('記事とハブは対象内だけを更新し、再実行で不要な再�
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'blog/game-calculators.json'), 'utf8')),
     [{ id: 'fgo', title: 'Fate/Grand Order (FGO)', href: '/games/fgo/' }]);
   const allowed = new Set([...articles,...hubs,'blog/game-calculators.json',
-    ...['blog','en/articles','ko/articles','tw/articles'].map(dir=>dir+'/article-search-index.json')]);
+    ...['blog','en/articles','ko/articles','tw/articles'].flatMap(dir=>[dir+'/article-search-index.json',dir+'/article-search-meta.json'])]);
   assert.ok([...io.writes.keys()].every(file=>allowed.has(file)),'対象外へ書き込まない');
   assert.equal(fs.readFileSync(path.join(root,'docs/unrelated.txt'),'utf8'),'untouched');
 

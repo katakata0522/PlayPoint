@@ -99,10 +99,8 @@ function japaneseArticlePaths(rootDir) {
 }
 
 function insertStaticHeader(html) {
-  if (html.includes(HEADER_MARKER)) return html.replace(/<header\b[^>]*class="[^"]*article-static-header[^"]*"[^>]*>[\s\S]*?<\/header>/, HEADER_HTML.trim());
-  const mainIndex = html.search(/<main\b/i);
-  if (mainIndex < 0) return html;
-  return `${html.slice(0, mainIndex)}${HEADER_HTML}${html.slice(mainIndex)}`;
+  if (!html.includes(HEADER_MARKER)) return html;
+  return html.replace(/^[ \t]*<header\b[^>]*class=["'][^"']*\barticle-static-header\b[^"']*["'][^>]*>[\s\S]*?<\/header>[ \t]*(?:\r?\n)?/im, '');
 }
 
 function findSectionEnd(html, pattern, startIndex, articleEnd) {

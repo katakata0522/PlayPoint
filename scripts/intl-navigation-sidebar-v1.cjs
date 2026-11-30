@@ -376,12 +376,8 @@ function ensureStylesheet(html, newline) {
   if (!next.includes('/articles/japanese-shell.css')) {
     next = next.replace(/<\/head>/i, '<link rel="stylesheet" href="/articles/japanese-shell.css">' + newline + '</head>');
   }
-  if (!next.includes('/articles/guide-navigation.css')) {
-    next = next.replace(/<\/head>/i, '<link rel="stylesheet" href="/articles/guide-navigation.css">' + newline + '</head>');
-  }
-  if (!next.includes('/articles/guide-editorial.css')) {
-    next = next.replace(/<\/head>/i, '<link rel="stylesheet" href="/articles/guide-editorial.css">' + newline + '</head>');
-  }
+  // 海外記事で97%未使用だった日本語専用CSSはintl-shell-v1.cssへ抽出したため、既存参照を除去する。
+  next = next.replace(/[ \t]*<link\b[^>]*\bhref=["'][^"']*\/articles\/(?:guide-navigation|guide-editorial)\.css(?:\?[^"']*)?["'][^>]*>\r?\n?/gi, '');
   return next;
 }
 

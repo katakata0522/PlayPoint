@@ -4,12 +4,24 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { listPublicHtmlFiles, createRevision } = require('./article-asset-versioning.cjs');
 
-const CORE_SCRIPT = '<script src="/js/analytics-core.js"></script>';
+const CORE_SCRIPT = '<script src="/js/analytics-core.js" defer></script>';
 const AD_PRIVACY_SCRIPT = '<script src="/js/ad-url-privacy.js"></script>';
 const RUNTIME_SCRIPT_PATTERN = /(^[ \t]*)?(<script\b[^>]*\bsrc=["'][^"']*(?:js\/intent-tracking|blog\/article|blog\/script)\.js(?:\?[^"']*)?["'][^>]*><\/script>)/im;
 const CORE_SCRIPT_PATTERN = /<script\b[^>]*\bsrc=["'][^"']*js\/analytics-core\.js(?:\?[^"']*)?["'][^>]*><\/script>/i;
 const CORE_RUNTIME_PAIR_PATTERN = /(^[ \t]*)(<script\b[^>]*\bsrc=["'][^"']*js\/analytics-core\.js(?:\?[^"']*)?["'][^>]*><\/script>)\n[ \t]*(<script\b[^>]*\bsrc=["'][^"']*(?:js\/intent-tracking|blog\/article|blog\/script)\.js(?:\?[^"']*)?["'][^>]*><\/script>)/gim;
 const MODULE_OWNED_CORE_PATTERN = /<script\b[^>]*\bsrc=["'][^"']*js\/analytics-core\.js(?:\?[^"']*)?["'][^>]*><\/script>\s*(?=<script\b[^>]*\bsrc=["'][^"']*(?:js\/main|js\/points-cost)\.js)/gi;
+const DEFERRED_BODY_SCRIPT_PATTERN = /<script\b[^>]*\bsrc=["'][^"']*(?:js\/(?:analytics-core|intent-tracking|third-party|guide-navigation)|blog\/(?:components|article)|games\/game-sim)\.js(?:\?[^"']*)?["'][^>]*>/gi;
+
+function ensureDeferredBodyScripts(html) {
+  return html.replace(DEFERRED_BODY_SCRIPT_PATTERN, (tag) => {
+    if (/^<script\s+defer\s+(?=src=)/i.test(tag)) {
+      return tag.replace(/^<script\s+defer\s+/i, '<script ').replace(/>$/, ' defer>');
+    }
+    return /\b(?:defer|async|type)\s*(?:=|\s|>)/i.test(tag)
+      ? tag
+      : tag.replace(/>$/, ' defer>');
+  });
+}
 
 function ensureAnalyticsCoreScript(html) {
   // タグ除去で前後のHTMLトークンを連結しない。
@@ -58,8 +70,10 @@ function syncAnalyticsRuntimeScripts(rootDir) {
   const privacyVersion = createRevision(path.join(rootDir, 'js/ad-url-privacy.js'));
   for (const htmlFile of listPublicHtmlFiles(rootDir)) {
     const original = fs.readFileSync(htmlFile, 'utf8');
-    const updated = ensureCollapsedBottomAnchorAds(
-      ensureAdPrivacyScript(ensureAnalyticsCoreScript(original), privacyVersion)
+    const updated = ensureDeferredBodyScripts(
+      ensureCollapsedBottomAnchorAds(
+        ensureAdPrivacyScript(ensureAnalyticsCoreScript(original), privacyVersion)
+      )
     );
     if (updated === original) continue;
     fs.writeFileSync(htmlFile, updated, 'utf8');
@@ -102,6 +116,7 @@ module.exports = {
   CORE_SCRIPT,
   AD_PRIVACY_SCRIPT,
   ensureAnalyticsCoreScript,
+  ensureDeferredBodyScripts,
   ensureAdPrivacyScript,
   ensureCollapsedBottomAnchorAds,
   syncAnalyticsRuntimeScripts

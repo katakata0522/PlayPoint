@@ -1,12 +1,12 @@
 'use strict';
 
 const CACHE_PREFIX = 'playpoint-calc-v';
-const CACHE_NAME = 'playpoint-calc-v20261130_1135-d9e43bcc';
+const CACHE_NAME = 'playpoint-calc-v20261130_1135-16b79ea3';
 // 初回は計算機の必須シェルだけを先読みし、記事・日記などは実利用時にキャッシュする。
 const ASSETS = [
   './js/ad-url-privacy.js?v=23412c06ee',
   './',
-  './style.css?v=187f16bdd3',
+  './style.css?v=db7a010935',
   './region-selector.css?v=01460f47c6',
   './favicon.svg',
   './manifest.json',
@@ -65,8 +65,11 @@ self.addEventListener('activate', (event) => {
         })
       );
     }).then(async () => {
+      if (self.registration?.navigationPreload) {
+        await self.registration.navigationPreload.enable().catch(() => {});
+      }
       // 以前の版で多く保存された端末も、起動資産を残して上限へ揃える。
-      await trimRuntimeCache(await openRuntimeCache());
+      await trimRuntimeCache(await openRuntimeCache(), true);
       return self.clients.claim();
     })
   );
@@ -110,21 +113,33 @@ async function matchRuntimeCache(cache, key) {
   try { return cache ? await cache.match(key) : undefined; } catch { return undefined; }
 }
 
+let runtimeExtraCount = null;
+
 async function storeRuntimeResponse(cache, key, response) {
   if (!cache || !response || !response.ok || response.type !== 'basic') return;
-  try { await cache.put(key, response.clone()); } catch {
+  let forceTrim = false;
+  try {
+    await cache.put(key, response.clone());
+    if (!CORE_CACHE_KEYS.has(key) && runtimeExtraCount !== null) {
+      runtimeExtraCount += 1;
+    }
+  } catch {
     // 容量不足などの保存失敗で、取得済みの正常な応答を失わせない。
+    forceTrim = true;
   }
-  await trimRuntimeCache(cache);
+  await trimRuntimeCache(cache, forceTrim);
 }
 
-async function trimRuntimeCache(cache) {
+async function trimRuntimeCache(cache, force = false) {
   if (!cache) return;
+  if (!force && runtimeExtraCount !== null && runtimeExtraCount <= MAX_RUNTIME_ENTRIES) return;
   try {
     const extra = (await cache.keys()).filter(request => !CORE_CACHE_KEYS.has(request.url));
-    for (const request of extra.slice(0, Math.max(0, extra.length - MAX_RUNTIME_ENTRIES))) {
+    const excess = Math.max(0, extra.length - MAX_RUNTIME_ENTRIES);
+    for (const request of extra.slice(0, excess)) {
       await cache.delete(request);
     }
+    runtimeExtraCount = extra.length - excess;
   } catch {
     // 補助保存の整理が失敗しても、応答と有効化を妨げない。
   }
@@ -133,15 +148,18 @@ async function trimRuntimeCache(cache) {
 // HTMLはネットワーク優先。通信が失敗した時だけ同一ページ／トップへ戻す。
 const OFFLINE_FALLBACK_URL = new URL('./', self.registration.scope).toString();
 
-// 応答ヘッダーだけでなく本文の読み込みにも待機上限を設ける。
-async function fetchWithTimeout(request, timeoutMs = 4000) {
+// フォールバック可能なHTML遷移では本文の停滞も監視し、静的資産と初回表示はそのままストリーム返却する。
+async function fetchWithTimeout(request, timeoutMs = 4000, waitForBody = false, preloadPromise = null) {
   const controller = new AbortController();
   let timer;
   try {
     return await Promise.race([
       (async () => {
-        const response = await fetch(request, { signal: controller.signal });
-        if (typeof response.clone().arrayBuffer === 'function') await response.clone().arrayBuffer();
+        const preloaded = preloadPromise ? await preloadPromise.catch(() => null) : null;
+        const response = preloaded || await fetch(request, { signal: controller.signal });
+        if (waitForBody && typeof response.clone().arrayBuffer === 'function') {
+          await response.clone().arrayBuffer();
+        }
         return response;
       })(),
       new Promise((_, reject) => {
@@ -163,12 +181,15 @@ function trackResponseStorage(event) {
 async function handleNavigationRequest(request, cacheKey, event) {
   const finish = trackResponseStorage(event);
   const cache = await openRuntimeCache();
+  const cachedResponse = await matchRuntimeCache(cache, cacheKey);
+  const fallback = cachedResponse || await matchRuntimeCache(cache, OFFLINE_FALLBACK_URL);
+  const preloadPromise = event.preloadResponse
+    ? Promise.resolve(event.preloadResponse).catch(() => null)
+    : null;
   try {
-    const networkResponse = await fetchWithTimeout(request);
+    const networkResponse = await fetchWithTimeout(request, 4000, Boolean(fallback), preloadPromise);
     // 通信できてもサーバー障害なら、保存済みの正常画面を使う。404はそのまま返す。
     if (networkResponse.status >= 500) {
-      const cached = await matchRuntimeCache(cache, cacheKey);
-      const fallback = cached || await matchRuntimeCache(cache, OFFLINE_FALLBACK_URL);
       finish();
       return fallback || networkResponse;
     }
@@ -176,8 +197,6 @@ async function handleNavigationRequest(request, cacheKey, event) {
     return networkResponse;
   } catch (error) {
     finish();
-    const cachedResponse = await matchRuntimeCache(cache, cacheKey);
-    const fallback = cachedResponse || await matchRuntimeCache(cache, OFFLINE_FALLBACK_URL);
     if (fallback) return fallback;
     throw error;
   }

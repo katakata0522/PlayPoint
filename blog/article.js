@@ -190,7 +190,10 @@
     }
 
     function setupBreadcrumbStructuredData() {
-        if (document.querySelector('script[data-article-breadcrumbs]')) return;
+        if (document.querySelector('script[data-article-breadcrumbs], script[data-intl-breadcrumbs]')) return;
+        const hasExistingBreadcrumb = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+            .some((el) => /"@type"\s*:\s*"BreadcrumbList"/.test(el.textContent || ''));
+        if (hasExistingBreadcrumb) return;
         const title = document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim() || document.title;
         const crumb = getArticleBreadcrumbCopy();
         const script = document.createElement('script');
@@ -657,8 +660,8 @@
                     const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
                     const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
                     if (scrollHeight > 0) {
-                        const scrolled = Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100));
-                        progressBar.style.width = scrolled + '%';
+                        const ratio = Math.min(1, Math.max(0, scrollTop / scrollHeight));
+                        progressBar.style.transform = 'scaleX(' + ratio + ')';
                     }
                     ticking = false;
                 });
