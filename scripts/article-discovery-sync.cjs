@@ -189,9 +189,10 @@ function buildDiscoveryAssets(root) {
     if (!versions.has(asset)) versions.set(asset, createRevision(path.join(root, asset)));
     return versions.get(asset);
   };
+  const READING_THEME_BOOTSTRAP = `<script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>`;
   const block = assets => {
     const scripts = assets.map(asset => `<script defer src="/${asset}?v=${version(asset)}"></script>`).join('\n');
-    return `\n<!-- discovery-assets:start -->\n<script src="/js/reading-theme.js?v=${version('js/reading-theme.js')}"></script>\n<link rel="stylesheet" href="/articles/article-discovery.css?v=${version('articles/article-discovery.css')}">\n<link rel="stylesheet" href="/articles/reading-theme.css?v=${version('articles/reading-theme.css')}">\n${scripts}\n<!-- discovery-assets:end -->\n`;
+    return `\n<!-- discovery-assets:start -->\n${READING_THEME_BOOTSTRAP}\n<script defer src="/js/reading-theme.js?v=${version('js/reading-theme.js')}"></script>\n<link rel="stylesheet" href="/articles/article-discovery.css?v=${version('articles/article-discovery.css')}">\n<link rel="stylesheet" href="/articles/reading-theme.css?v=${version('articles/reading-theme.css')}">\n${scripts}\n<!-- discovery-assets:end -->\n`;
   };
   // 検索は一覧、表の拡張は本文だけ。保存とテーマは両方で使う。
   return {

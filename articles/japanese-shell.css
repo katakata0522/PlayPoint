@@ -196,3 +196,53 @@ html[lang] body .guide-latest-layout .lp-hero h1 { font-size:24px; }
 html[lang] body .guide-latest-layout .benefit-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 :is(.ja-article-sidebar, .intl-article-sidebar) .sidebar-popular-item.sidebar-popular-item--text-only { grid-template-columns: 30px minmax(0, 1fr); }
+
+/* 記事共通コンポーネント（旧common-components.css動的読込からの静的統合） */
+.site-footer { text-align: center; padding: 2rem; color: #666; font-size: 0.85rem; background: #f8f9fa; margin-top: auto; }
+.site-footer a { color: #666; text-decoration: none; transition: color 0.2s; display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a:hover { color: #22c55e; }
+.site-footer a:focus-visible { outline: 3px solid #58a6ff; outline-offset: 2px; border-radius: 6px; }
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(90deg, #00875a, #4285f4, #ea4335, #fbbc05);
+  z-index: 99999;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+.reading-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+  border: 1px solid #e2e8f0;
+  letter-spacing: 0.02em;
+}
+ins.adsbygoogle[data-ad-status="unfilled"],
+.google-auto-placed:has(> ins.adsbygoogle[data-ad-status="unfilled"]),
+.article-ad:has(> ins.adsbygoogle[data-ad-status="unfilled"]),
+.blog-bottom-ad:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
+html[data-ad-requests-paused="true"] :is(.google-auto-placed, ins.adsbygoogle, .article-ad, .blog-bottom-ad) {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}

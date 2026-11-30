@@ -164,7 +164,8 @@ function renderIntlAuthorPage(localeKey, assetVersions = {}) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${sharedHref}">
   <link rel="stylesheet" href="${intlHref}">
-  <script src="/js/reading-theme.js"></script>
+  <script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>
+  <script defer src="/js/reading-theme.js"></script>
   <link rel="stylesheet" href="/articles/reading-theme.css">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="${escapeHtml(locale.siteName)}">

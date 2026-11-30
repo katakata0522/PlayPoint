@@ -190,10 +190,12 @@
     }
 
     function ensureCommonStyles() {
-        if (document.querySelector('link[data-common-components-style]')) return;
+        // 共通シェルCSSが既に読込済みのページでは、遅延CSSの動的追加を行わない。
+        if (document.querySelector('link[data-common-components-style]')
+            || document.querySelector('link[href*="/articles/japanese-shell.css"]')) return;
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = rootPath + 'blog/common-components.css?v=7d99e1710f';
+        stylesheet.href = rootPath + 'blog/common-components.css?v=e16afac12e';
         stylesheet.dataset.commonComponentsStyle = 'true';
         document.head.appendChild(stylesheet);
     }

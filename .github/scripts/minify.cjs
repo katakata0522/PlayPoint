@@ -4,45 +4,49 @@ const path = require('path');
 const root = path.resolve(__dirname, '../..');
 
 function minifyCSS(content) {
-  return content
-    .replace(/\/\*[\s\S]*?\*\//g, '') // コメント削除
-    .replace(/\r?\n\s*/g, '\n') // 改行とインデントを詰める
-    .replace(/\n+/g, '\n') // 連続する改行を1つに
+  const preserved = [];
+  const hold = (token) => `\u0000${preserved.push(token) - 1}\u0000`;
+  // 文字列リテラル・url()・コメントを順に扱い、calc()内の演算子空白と子孫結合子の空白は壊さない。
+  let stripped = content.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\(\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^)]*)\s*\)/gi, (match) => {
+    if (match.startsWith('/*')) return '';
+    return hold(match);
+  });
+  stripped = stripped
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/([;{][ \t]*[a-zA-Z_-]+)\s*:\s+/g, '$1:')
+    .replace(/;}/g, '}')
     .trim();
+  return stripped.replace(/\u0000(\d+)\u0000/g, (_m, idx) => preserved[Number(idx)]);
 }
 
-const cssTargets = [
+function listCssInDir(relativeDir) {
+  const dir = path.join(root, relativeDir);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter(file => file.endsWith('.css'))
+    .sort()
+    .map(file => path.posix.join(relativeDir, file));
+}
+
+const cssTargets = [...new Set([
   'style.css',
   'region-selector.css',
   'visitor-thanks.css',
   'site-shell-vnext.css',
-  'articles/guide-navigation.css',
-  'articles/guide-editorial.css',
   'points-cost.css',
-  'articles/article-legacy.css',
-  'articles/article-modern.css',
-  'articles/article-shared.css',
-  'articles/article-discovery.css',
-  'articles/contextual-guide-links.css',
-  'articles/game-guide-article.css',
-  'articles/intl-article.css',
-  'articles/intl-cash-conversion.css',
-  'articles/intl-hub.css',
-  'articles/intl-shell-v1.css',
-  'articles/japanese-shell.css',
-  'articles/reading-theme.css',
-  'articles/source-notice.css',
   'blog/style.css',
   'blog/common-components.css',
   'blog/index-compact.css',
+  'blog/article-list.css',
+  'blog/noscript.css',
   'games/games.css',
-  ...fs.existsSync(path.join(root, 'articles', 'styles'))
-    ? fs.readdirSync(path.join(root, 'articles', 'styles'))
-      .filter(file => file.endsWith('.css'))
-      .sort()
-      .map(file => path.join('articles', 'styles', file))
-    : []
-];
+  'games/directory.css',
+  'latest/hub.css',
+  'maintenance/intl-maintenance.css',
+  ...listCssInDir('articles'),
+  ...listCssInDir('articles/styles')
+])].filter(file => fs.existsSync(path.join(root, file)));
 
 // JSは圧縮しない。下記はasset version同期によって実際に内容が変わり得るJSだけ。
 // preflightの通常実行時に作業ツリーを復元するため、変更可能範囲を明示する。

@@ -44,7 +44,8 @@ function renderTopicGuide(root, guide) {
   const css = ['articles/article-modern.css', 'articles/japanese-shell.css', 'articles/guide-navigation.css', 'articles/guide-editorial.css', 'articles/article-discovery.css', 'articles/reading-theme.css'];
   const js = ['js/reading-theme.js', 'js/analytics-core.js', 'js/guide-navigation.js', 'js/third-party.js'];
   const assets = css.map(asset => `<link rel="stylesheet" href="/${asset}?v=${createRevision(path.join(root, asset))}">`).join('\n');
-  const scripts = js.map((asset, i) => `<script${i ? ' defer' : ''} src="/${asset}?v=${createRevision(path.join(root, asset))}"></script>`).join('\n');
+  const themeBootstrap = `<script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>`;
+  const scripts = themeBootstrap + '\n' + js.map(asset => `<script defer src="/${asset}?v=${createRevision(path.join(root, asset))}"></script>`).join('\n');
   const structured = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': url, url, name: guide.title, description: guide.description, inLanguage: 'ja', dateModified: MODIFIED, author: { '@type': 'Person', name: 'かたかた', url: ORIGIN + '/author/katakata.html' } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '記事トップ', item: ORIGIN + '/blog/' }, { '@type': 'ListItem', position: 2, name: guide.label, item: url }] }
