@@ -48,6 +48,11 @@ width: 62px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--read
 border-radius: 7px; background: var(--reading-soft, #f5f8fa);
 }
 :is(.ja-article-sidebar, .intl-article-sidebar) .sidebar-popular-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-reading-theme="dark"] :is(.ja-article-sidebar, .intl-article-sidebar) .sidebar-popular-thumb {
+border-color: color-mix(in srgb, var(--reading-border, #52647a) 70%, transparent);
+background: var(--reading-soft, #253446);
+}
+html[data-reading-theme="dark"] :is(.ja-article-sidebar, .intl-article-sidebar) .sidebar-popular-thumb img { filter: brightness(0.9) contrast(1.03); }
 :is(.ja-article-sidebar, .intl-article-sidebar) .sidebar-popular-feature-copy { min-width: 0; }
 :is(.ja-article-sidebar, .intl-article-sidebar) .sidebar-popular-topic {
 display: block; margin-bottom: 3px; color: var(--reading-muted, #64748b);

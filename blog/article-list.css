@@ -1050,6 +1050,9 @@ html[lang="ja"] body.blog-index-compact .sidebar-popular-thumb {
 html[lang="ja"][data-reading-theme="dark"] body.blog-index-compact :is(.card-thumb,.hub-spotlight-thumb,.sidebar-popular-thumb) {
   outline-color:rgb(255 255 255 / .12);
 }
+html[lang="ja"][data-reading-theme="dark"] body.blog-index-compact :is(.card-thumb,.hub-spotlight-thumb,.sidebar-popular-thumb) img {
+  filter:brightness(0.9) contrast(1.03);
+}
 html[lang="ja"] body.blog-index-compact .sidebar-popular-thumb img {
   display:block;
   width:100%;
