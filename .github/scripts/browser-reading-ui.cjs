@@ -46,6 +46,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     // 初期カードは台帳より先に読める。操作・カテゴリの検証は取得完了を待つ。
     await page.waitForFunction(() =>
       document.querySelector('#browse-category-filter option[value="ゲーム別課金"]')
+      && document.querySelector('#browse-category-filter')?.dataset.bound === 'true'
       && document.querySelector('#article-grid')?.getAttribute('aria-busy') !== 'true'
       && document.querySelector('#search-input')?.disabled === false,
       null, {timeout:30000});
@@ -116,7 +117,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     const firstCard = await initialPage.locator('.article-card').first().elementHandle();
     const initialTitle = await firstCard.$eval('h3', node => node.textContent);
     assert(initialTitle.trim(), '台帳の追加通信前に見出しを読める');
-    assert(await initialPage.locator('#search-input').isDisabled(), '台帳の取得中は検索準備が完了していない');
+    assert(!(await initialPage.locator('#search-input').isDisabled()), '初期表示の検索欄は台帳待機中も入力を受け付ける');
+    assert(await initialPage.locator('#browse-category-filter').evaluate(el => el.dataset.bound !== 'true'), '台帳の取得前は一覧操作の初期化が完了していない');
+    await initialPage.locator('#search-input').focus();
     releaseCatalog();
     await cards(initialPage);
     await initialPage.locator('.pagination-next').waitFor({state:'visible'});

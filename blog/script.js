@@ -411,7 +411,15 @@
 
         // 初期表示に必要な12件はHTMLに含まれているため、articles.jsonは操作開始時かload後アイドル時に読む。
         let deferredLoadPromise = null;
-        const ensureLoaded = () => deferredLoadPromise || (deferredLoadPromise = loadArticles());
+        const ensureLoaded = () => {
+            if (allArticles.length) return Promise.resolve();
+            if (!deferredLoadPromise) {
+                deferredLoadPromise = loadArticles().finally(() => {
+                    if (!allArticles.length) deferredLoadPromise = null;
+                });
+            }
+            return deferredLoadPromise;
+        };
         const bindWake = (el, events, handler) => {
             if (!el) return;
             for (const type of events) el.addEventListener(type, handler, { once: true });
