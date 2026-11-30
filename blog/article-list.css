@@ -1391,6 +1391,67 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     inset:0 0 0 auto;
     box-shadow:-8px 0 40px #102d4330;
   }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header {
+    padding:0 12px;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .site-header-inner {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 10px;
+    min-height:0;
+    padding:10px 0;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .brand-heading {
+    flex:1 1 auto;
+    min-width:0;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .brand .guide-brand-news {
+    white-space:normal;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav {
+    order:3;
+    flex:1 0 100%;
+    width:100%;
+    min-width:0;
+    padding:8px 0 2px;
+    background:transparent;
+    border-top:1px solid var(--hub-border);
+    border-bottom:0;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .global-nav-inner {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    gap:6px;
+    max-width:100%;
+    padding:0;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .nav-item {
+    display:inline-flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    flex:1 0 auto;
+    min-height:36px;
+    padding:6px 10px;
+    border:1px solid var(--hub-border);
+    border-radius:8px;
+    background:var(--hub-surface-2);
+    color:var(--hub-text);
+    font-size:12px;
+    line-height:1.3;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  html[lang="ja"]:not(.guide-navigation-enabled) body.blog-index-compact .guide-header .ja-global-nav .nav-item--calc {
+    background:var(--hub-accent);
+    border-color:var(--hub-accent);
+    color:var(--hub-on-accent);
+    font-weight:700;
+  }
 }
 
 /* Mobile Layout (<= 760px) */
