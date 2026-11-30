@@ -311,7 +311,11 @@
         const body = menu?.querySelector('.guide-menu-body');
         const trigger = document.querySelector('[aria-controls="guide-menu"]');
         if (!tools || !body || !trigger) return;
-        body.prepend(tools);
+        const navSlot = body.querySelector('[data-guide-slot="global-nav"]')
+            || body.querySelector('.ja-global-nav')?.closest('.guide-menu-slot')
+            || body.querySelector('.guide-menu-slot');
+        if (navSlot) navSlot.after(tools);
+        else body.prepend(tools);
         document.body.classList.add('hub-menu-ready');
         function syncLibraryBadge() {
             let saved = 0, recent = 0;

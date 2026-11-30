@@ -61,9 +61,11 @@ function syncTopicGuides(root) {
   html = html.replace(/<!-- reader-topics:start -->[\s\S]*?<!-- reader-topics:end -->\s*/g, '');
   const links = '<!-- reader-topics:start --><details class="reader-topic-disclosure"><summary>目的別の読む順番</summary><nav class="reader-topic-entry" aria-label="目的別の読む順番">' + TOPIC_GUIDES.map(guide => `<a href="/guides/${guide.slug}/">${guide.label}</a>`).join('') + '</nav></details><!-- reader-topics:end -->';
   html = html.replace('<!-- hub-library-mount -->', links + '\n        <!-- hub-library-mount -->');
-  const searchExample = '例：Play Pass、ポケスリ';
+  const searchExample = 'キーワードで検索';
+  const hubSearchSvg = '<svg class="hub-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>';
   html = html.replace(/(id="search-input"\s+placeholder=")[^"]*/, '$1' + searchExample);
-  if (!html.includes('class="search-input-wrap"')) html = html.replace(/(<input\b[^>]*id="search-input"[^>]*>)/, '<div class="search-input-wrap">$1<span class="search-example" aria-hidden="true">' + searchExample + '</span></div>');
+  if (!html.includes('class="search-input-wrap"')) html = html.replace(/(<input\b[^>]*id="search-input"[^>]*>)/, '<div class="search-input-wrap">' + hubSearchSvg + '$1<span class="search-example" aria-hidden="true">' + searchExample + '</span></div>');
+  else if (!html.includes('class="hub-search-icon"')) html = html.replace('<div class="search-input-wrap">', '<div class="search-input-wrap">' + hubSearchSvg);
   html = html.replace(/(<span class="search-example" aria-hidden="true">)[^<]*/, '$1' + searchExample);
   html = html.replace(/<!-- reader-questions:start -->[\s\S]*?<!-- reader-questions:end -->\s*/g, '');
   const questions = '<!-- reader-questions:start --><nav class="reader-question-links" aria-label="気になることから読む"><a href="/latest/#next-campaign-title" data-reader-question="current_benefits">次の増量はいつ？</a><a href="/articles/2025-12-25-best-use.html" data-reader-question="use_points">お得な交換先は？</a><a href="/articles/2026-07-31-google-play-quests.html#article-section-9" data-reader-question="troubleshooting">クエストが反映されない</a></nav><!-- reader-questions:end -->\n';

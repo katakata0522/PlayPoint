@@ -237,7 +237,7 @@
         if (!state[type].length) controls.append(element('p', copy[7]));
         for (const item of state[type]) {
           const row = element('li'), link = element('a', item.title); link.href = item.path;
-          const remove = element('button', copy[5]); remove.type = 'button'; remove.dataset.readingFocus = type + ':' + item.path; remove.setAttribute('aria-label', copy[5] + ': ' + item.title);
+          const remove = element('button', '×'); remove.className = 'reading-library-remove'; remove.type = 'button'; remove.dataset.readingFocus = type + ':' + item.path; remove.setAttribute('aria-label', copy[5] + ': ' + item.title);
           remove.addEventListener('click', () => attempt(() => { store.remove(type, item.path); render(); })); row.append(link, remove); list.append(row);
         }
         controls.append(list);
