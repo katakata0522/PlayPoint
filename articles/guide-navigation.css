@@ -3,7 +3,9 @@
 .sidebar-game-list { list-style:none; padding:0; margin:0 0 12px; }
 .sidebar-game-list a { display:block; padding:10px 0; }
 .sidebar-widget--games { display:none; }
-html.guide-dialog-open { overflow:hidden; }
+dialog:modal { overscroll-behavior:contain; }
+dialog::backdrop { overflow:hidden; overscroll-behavior:contain; }
+html.guide-dialog-open .guide-header { z-index:80; }
 html body .guide-dialog { position:fixed; inset:0 auto 0 0; margin:0; padding:0; width:min(360px, calc(100% - 24px)); height:100%; height:100dvh; max-width:none; max-height:none; box-sizing:border-box; border:0; border-radius:0; background:var(--reading-surface, #fff); color:var(--reading-text, #203d43); box-shadow:8px 0 40px #102d4330; font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Meiryo,sans-serif; text-align:left; overflow-y:auto; overscroll-behavior:contain; }
 .guide-dialog::backdrop { background:#142d3cd1; }
 html body .guide-dialog-header { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; padding:0 16px; border-bottom:1px solid var(--reading-border, #d7e3df); background:var(--reading-surface, #fff); }

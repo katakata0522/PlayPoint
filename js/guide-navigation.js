@@ -120,14 +120,19 @@
       inner.append(menuButton);
     }
     const makeDialog = (id, title, trigger) => {
-      const dialog = el('dialog', 'guide-dialog'); dialog.id = id; dialog.setAttribute('aria-labelledby', id + '-title');
+      const dialog = el('dialog', 'guide-dialog'); dialog.id = id; dialog.setAttribute('aria-labelledby', id + '-title'); dialog.setAttribute('closedby', 'any');
       const closeText = {ja:'閉じる',en:'Close',ko:'닫기',tw:'關閉'}[locale];
-      const top = el('div', 'guide-dialog-header'), heading = el('h2', '', title), close = el('button', 'guide-close', closeText + ' ×');
-      heading.id = id + '-title'; close.type = 'button'; close.autofocus = true; close.setAttribute('aria-label', intl ? closeText : title + 'を閉じる'); top.append(heading, close); dialog.append(top); doc.body.append(dialog);
+      const top = el('div', 'guide-dialog-header'), heading = el('h2', '', title), close = el('button', 'guide-close');
+      heading.id = id + '-title'; close.type = 'button'; close.autofocus = true; close.setAttribute('aria-label', intl ? closeText : title + 'を閉じる');
+      close.innerHTML = `<span>${closeText}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+      top.append(heading, close); dialog.append(top); doc.body.append(dialog);
       const finish = () => { trigger.setAttribute('aria-expanded', String(dialog.open)); if (!doc.querySelector('.guide-dialog[open]')) doc.documentElement.classList.remove('guide-dialog-open'); };
       const open = () => { if (dialog.open) return; dialog.showModal(); dialog.scrollTop = 0; trigger.setAttribute('aria-expanded', 'true'); doc.documentElement.classList.add('guide-dialog-open'); };
       trigger.addEventListener('click', open); close.addEventListener('click', () => dialog.close()); dialog.addEventListener('close', finish);
-      dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
+      const outside = event => { const r = dialog.getBoundingClientRect(); return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom; };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', event => { pressedOutside = event.target === dialog && outside(event); });
+      dialog.addEventListener('pointerup', event => { if (pressedOutside && event.target === dialog && outside(event)) dialog.close(); pressedOutside = false; });
       dialog.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); dialog.close(); } });
       return { dialog, open };
     };
@@ -162,13 +167,14 @@
     const hasAccordion = node => Boolean(node?.querySelector(':scope > details.sidebar-accordion'));
     const browseWidget = sidebar?.querySelector('.sidebar-widget--browse');
     const gamesWidget = sidebar?.querySelector('.sidebar-widget--games');
+    const navSlot = moveLater(doc.querySelector('.ja-global-nav'));
+    if (navSlot) navSlot.dataset.guideSlot = 'global-nav';
     moveLater(sidebar?.querySelector('.sidebar-widget--search'));
-    moveLater(doc.querySelector('.ja-global-nav'));
-    moveLater(sidebar?.querySelector('.sidebar-widget--popular'), 'よく読まれている記事');
-    moveLater(browseWidget, hasAccordion(browseWidget) ? null : 'すべてのカテゴリー');
-    moveLater(gamesWidget, hasAccordion(gamesWidget) ? null : 'ゲーム別に探す');
     const libraryInline = doc.body.classList.contains('blog-index-compact');
     if (!libraryInline) moveLater(doc.getElementById('reading-library'));
+    moveLater(browseWidget, hasAccordion(browseWidget) ? null : 'すべてのカテゴリー');
+    moveLater(gamesWidget, hasAccordion(gamesWidget) ? null : 'ゲーム別に探す');
+    moveLater(sidebar?.querySelector('.sidebar-widget--popular'), 'よく読まれている記事');
     // 一覧には人気記事を残す。本文では読書を遮らない位置で呼び出す。
     if (sidebar) for (const widget of sidebar.querySelectorAll(':scope > .sidebar-widget')) {
       if (moves.some(item => item.node === widget)) continue;
@@ -213,7 +219,7 @@
           });
       }
     }
-    const media = matchMedia(compactArticle ? '(max-width: 950px)' : '(max-width: 760px)');
+    const media = matchMedia(compactArticle ? '(max-width: 950px)' : (libraryInline ? '(max-width: 900px)' : '(max-width: 760px)'));
     const search = articleSearch(inner, button, makeDialog, menu, el);
     const syncLibraryBadges = () => {
       let saved = 0, recent = 0;
@@ -268,7 +274,7 @@
   function articleSearch(inner, button, makeDialog, menu, el, locale = 'ja') {
     const searchModule = doc.querySelector('script[src*="/js/guide-navigation.js"]')?.dataset.searchModule || '/js/article-search.js';
     const copy = {
-      ja: ['記事を検索','キーワード','原神、支払い方法、ポイントなど','検索','もう一度読み込む','記事一覧で探す →','ゲーム名や気になる言葉で探せます。','記事を読み込んでいます…','検索を読み込めませんでした。再読み込みするか、記事一覧から探せます。','該当する記事がありません。別の言葉でも試してみてください。'],
+      ja: ['記事を検索','キーワード','Play Pass、ランク、反映…','検索','もう一度読み込む','記事一覧で探す →','ゲーム名や気になる言葉で探せます。','記事を読み込んでいます…','検索を読み込めませんでした。再読み込みするか、記事一覧から探せます。','該当する記事がありません。別の言葉でも試してみてください。'],
       en: ['Search guides','Keyword','Game, payment method, points…','Search','Try again','Browse all guides →','Search by game or topic.','Loading guides…','Search is unavailable. Try again or browse all guides.','No matching guides. Try another keyword.'],
       ko: ['가이드 검색','키워드','게임, 결제 수단, 포인트…','검색','다시 시도','전체 가이드 보기 →','게임 이름이나 주제로 검색하세요.','가이드를 불러오는 중…','검색을 불러오지 못했습니다. 다시 시도하거나 전체 가이드를 확인하세요.','일치하는 가이드가 없습니다. 다른 키워드로 검색해 보세요.'],
       tw: ['搜尋指南','關鍵字','遊戲、付款方式、點數…','搜尋','重試','瀏覽所有指南 →','依遊戲名稱或主題搜尋。','正在載入指南…','無法載入搜尋，請重試或瀏覽所有指南。','找不到符合的指南，請試試其他關鍵字。']
@@ -280,18 +286,25 @@
     const search = makeDialog('guide-search', copy[0], trigger);
     if (locale === 'ja') search.dialog.querySelector('.guide-close').setAttribute('aria-label', '検索を閉じる');
     const body = el('div', 'guide-search-body');
-    body.innerHTML = `<form action="${hub}" method="get" role="search"><label for="guide-search-input">${copy[1]}</label><div class="guide-search-line"><input id="guide-search-input" type="search" name="pp_q" placeholder="${copy[2]}" autocomplete="off"><button type="submit">${copy[3]}</button></div></form><p class="guide-search-status" role="status" aria-live="polite"></p><div class="guide-search-results"></div><button type="button" class="guide-search-retry" hidden>${copy[4]}</button><a class="guide-search-all" href="${hub}">${copy[5]}</a>`;
+    const searchIcon = '<svg class="guide-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>';
+    body.innerHTML = `<form action="${hub}" method="get" role="search"><label for="guide-search-input">${copy[1]}</label><div class="guide-search-line"><div class="guide-search-field">${searchIcon}<input id="guide-search-input" type="search" name="pp_q" placeholder="${copy[2]}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div><button type="submit">${copy[3]}</button></div></form><p class="guide-search-status" role="status" aria-live="polite"></p><div class="guide-search-results"></div><button type="button" class="guide-search-retry" hidden>${copy[4]}</button><a class="guide-search-all" href="${hub}">${copy[5]}</a>`;
     search.dialog.append(body);
     const input = body.querySelector('input'), status = body.querySelector('[role="status"]'), results = body.querySelector('.guide-search-results'), retry = body.querySelector('.guide-search-retry'), all = body.querySelector('.guide-search-all');
     if (locale !== 'ja') {
       body.classList.add('guide-search-body--intl');
       status.after(all);
+    } else if (doc.body.classList.contains('blog-index-compact')) {
+      all.hidden = true;
     }
     let articles, pending;
     function render() {
       const query = input.value.trim(); results.replaceChildren();
       all.href = hub + (query ? '?pp_q=' + encodeURIComponent(query) : '');
       if (locale !== 'ja') all.textContent = query ? ({en:'See all results →',ko:'전체 검색 결과 보기 →',tw:'查看所有搜尋結果 →'})[locale] : copy[5];
+      else if (doc.body.classList.contains('blog-index-compact')) {
+        all.hidden = !query;
+        if (query) all.textContent = `「${query}」で記事一覧を絞り込む →`;
+      }
       if (!articles) return;
       if (!query) { status.textContent = copy[6]; return; }
       const engine = window.PlayPointSearch;
