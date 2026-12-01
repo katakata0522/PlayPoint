@@ -313,6 +313,11 @@ async function inspectIntlReading(browser, baseUrl) {
       const articleSearch = dialog.locator('input');
       await articleSearch.fill(item.query);
       await dialog.locator('.guide-search-result').first().waitFor({state:'visible'});
+      // 軽量メタ描画後に本索引の読込完了で再描画が走るため、本索引の反映完了を待ってからDOM検証へ進む。
+      await page.waitForFunction(
+        hub => Boolean(window.__playpointSearchIndexCache && window.__playpointSearchIndexCache[hub]),
+        '/' + item.locale + '/articles/'
+      );
       const excerpts = await dialog.locator('.guide-search-result > span').allTextContents();
       assert(excerpts.length && excerpts.every(text => Array.from(text).length <= ({en:162,ko:102,tw:82})[item.locale]), item.locale + ': スマホの抜粋を短く比較できる');
       const targets = await dialog.locator('.guide-search-result').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
