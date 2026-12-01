@@ -28,9 +28,7 @@ const RETIRED_CONTENT_URLS = new Set([
   `${SITE_ORIGIN}/articles/2025-12-25-playpoints-not-reflected.html`,
   `${SITE_ORIGIN}/en/articles/google-play-points-reflection-timing.html`
 ]);
-const SEARCH_QUALITY_HOLD_URLS = new Set([
-  `${SITE_ORIGIN}/articles/2026-08-17-diamond-valley-festival-guide.html`
-]);
+const SEARCH_QUALITY_HOLD_URLS = new Set([]);
 const DEDICATED_SITEMAP_PATTERN = /^sitemap-intl-.*\.xml$/;
 const GENERATED_LISTED_START = '<!-- generated-listed-articles:start -->';
 const GENERATED_LISTED_END = '<!-- generated-listed-articles:end -->';
