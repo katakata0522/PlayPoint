@@ -83,13 +83,13 @@ const DISTINCT_MAPPING = {
   },
   // Previously ogp.png (4)
   '2026-08-17-diamond-valley-festival-guide.html': {
-    image: 'diamond-valley-history-20261101.jpg',
-    title: 'Diamond Valley<br>宝探しと景品応募のしくみ',
+    image: '2026-08-17-diamond-valley-festival-guide.jpg',
+    title: 'Google Play 大感謝祭2026<br>日程と景品応募ガイド',
     template: 'diamond-valley',
-    category: 'Google Playのイベント解説',
-    subtitle: '過去の開催例と、日本向け情報の見分け方',
-    points: ['ゲーム内でダイヤを集める', '開催年・地域を確認', '日本2026は条件未確認'],
-    accentColor: '#818cf8'
+    category: 'Google Play イベント解説',
+    subtitle: '11/30事前登録開始・12/7本編スタート',
+    points: ['事前登録 12/7 8:59まで', '12/7 0:00 ランク判定', '先着14,000名トートあり'],
+    accentColor: '#38bdf8'
   },
   '2026-09-19-monst-in-app-packs-guide.html': {
     image: '2026-09-19-monst-in-app-packs-guide.png',

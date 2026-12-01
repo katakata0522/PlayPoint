@@ -2177,22 +2177,41 @@
   },
   {
     "id": "diamond-valley-festival-guide",
-    "title": "Google Play「Diamond Valley」の過去実績と2026年の確認ポイント",
+    "title": "Google Play 大感謝祭2026はいつから？ 先着トート・景品の応募方法",
     "date": "2026-08-17",
     "category": "キャンペーン",
     "tags": [
       "Play Points",
+      "Google Play 大感謝祭",
       "Diamond Valley",
       "公式情報",
       "開催情報"
     ],
-    "description": "Diamond Valleyは、宝探しで集めたダイヤを景品への応募に使うGoogle Playのミニゲーム。日本向けサイトの現在の表示と、地域・年を分けた過去の開催例、参加前に見る条件を紹介します。",
+    "description": "Google Play 大感謝祭2026（DIAMOND VALLEY）の事前登録期間、ランク判定の日時、プラチナ・ダイヤモンド限定先着トートの条件と、Samsungハウスを含む景品別の応募方法をまとめます。",
     "file": "../articles/2026-08-17-diamond-valley-festival-guide.html",
-    "thumbnail": "../articles/ogp/campaign.png",
-    "listed": false,
-    "browseCategory": "貯める・キャンペーン",
-    "ogp": "../articles/ogp/diamond-valley-history-20261101.jpg",
-    "modified": "2026-11-01"
+    "thumbnail": "../articles/thumbnails/diamond-valley-festival-guide-square-v1.webp",
+    "listed": true,
+    "browseCategory": "最新情報・イベント",
+    "ogp": "../articles/ogp/2026-08-17-diamond-valley-festival-guide.jpg",
+    "modified": "2026-12-02",
+    "listTitle": "Google Play 大感謝祭2026｜日程と先着トート応募",
+    "listDescription": "事前登録12/7 8:59まで、ランク判定12/7 0:00、先着14,000名トートやSamsungハウスの応募手順を整理。",
+    "thumbnailKind": "generic",
+    "source": "editorial",
+    "related": [
+      [
+        "/articles/2025-12-25-diamond-vip.html",
+        "ようこそダイヤモンドへ！Google Play Pointsの特典と楽しみ方"
+      ],
+      [
+        "/articles/2026-11-25-december-rank-maintenance-checklist-2026.html",
+        "12月のPlay Pointsランク維持｜2026年末までに見る期限・不足ポイント・必要額"
+      ],
+      [
+        "/articles/2026-08-17-tgs-google-play-vip.html",
+        "TGS2026のGoogle Playブースを振り返る｜ダイヤモンドラウンジと限定グッズ【会場終了】"
+      ]
+    ]
   },
   {
     "id": "play-pass-worth-it",
@@ -3030,14 +3049,30 @@
       "Google One",
       "アプリ内定期購入"
     ],
-    "description": "Google Oneやアプリ・ゲーム内の定期購入でGoogle Play Pointsが貯まる条件を解説。AndroidからのGoogle One契約、Google Play経由の請求、初回ボーナス、更新時の付与、外部決済との違いを整理します。",
+    "description": "Google Oneやアプリ・ゲーム内の定期購入（サブスク）でPlay Pointsが貯まる条件を解説。Google AI Proで870pt獲得した実例と、請求経路・ポイント履歴・返金時の扱いを整理します。",
     "file": "../articles/2025-12-25-subscription.html",
     "thumbnail": "../articles/thumbnails/subscription-square-v1.webp",
-    "modified": "2026-10-28",
+    "modified": "2026-12-02",
     "browseCategory": "貯める・キャンペーン",
     "ogp": "../articles/ogp/subscription.png",
     "thumbnailKind": "generic",
-    "listDescription": "定期購入で貯まるかをGoogle Play経由の請求で確認。Google Oneの契約経路、初回・更新時と外部決済の違いが分かります。"
+    "listDescription": "Google AI Pro 870ptの実例と定期購入一覧の確認手順、クエスト判定や返金時の減算ルールを整理。",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-16-payment-methods-points.html",
+        "キャリア決済・クレカ・ギフトカードでPlayポイントは貯まる？還元の違い"
+      ],
+      [
+        "/articles/2026-03-10-play-points-reflection-timing.html",
+        "Google Play Pointsが反映されない・遅い時は？いつ付くかと確認する順番"
+      ],
+      [
+        "/articles/2025-12-25-refund.html",
+        "Google Play Pointsは返金でどうなる？残高・ランクへの影響"
+      ]
+    ]
   },
   {
     "id": "weekly-reward",
@@ -3461,6 +3496,233 @@
       [
         "/articles/2025-12-25-best-use.html",
         "Play Pointsの交換先の選び方"
+      ]
+    ]
+  },
+  {
+    "id": "2026-11-30-tgs-special-code-year-boundary",
+    "title": "TGS2026のPlay Points特典コード、いつ使う？ 年内・年明けの判断基準",
+    "listTitle": "TGS2026特典コード｜年内・年明けの判断基準",
+    "date": "2026-11-30",
+    "modified": "2026-12-02",
+    "category": "ランク",
+    "browseCategory": "ランク・ステータス",
+    "tags": [
+      "Play Points",
+      "TGS2026",
+      "シリアルコード",
+      "ランク維持",
+      "レート改定"
+    ],
+    "description": "TGS2026関連のGoogle Play施策で届いた2,000ポイントのシリアルコードを、年内に使うか年明けに回すか。現在の維持期限と2027年1月5日のレート変更を踏まえた判断基準を整理します。",
+    "listDescription": "維持期限と2027年1月5日のレート改定を踏まえ、2,000ptシリアルコードの最適な入力時期を3パターンで整理。",
+    "file": "../articles/2026-11-30-tgs-special-code-year-boundary.html",
+    "thumbnail": "../articles/thumbnails/2026-11-30-tgs-special-code-year-boundary-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-11-30-tgs-special-code-year-boundary.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-11-25-december-rank-maintenance-checklist-2026.html",
+        "12月のPlay Pointsランク維持｜2026年末までに見る期限・不足ポイント・必要額"
+      ],
+      [
+        "/articles/2026-11-25-play-credit-rate-change-2027.html",
+        "Playクレジットの交換レートが一部変更へ｜1月5日の改定前にいくら換える？"
+      ],
+      [
+        "/articles/2026-08-17-tgs-google-play-vip.html",
+        "TGS2026のGoogle Playブースを振り返る｜ダイヤモンドラウンジと限定グッズ【会場終了】"
+      ]
+    ]
+  },
+  {
+    "id": "2026-11-30-pokepoke-poke-gold-paid-free",
+    "title": "ポケポケのポケゴールドはWebとアプリどっち？ 有償・無償とPlay Pointsの違い",
+    "listTitle": "ポケポケ課金｜Webストアとアプリ内の違い",
+    "date": "2026-11-30",
+    "modified": "2026-12-02",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "ポケポケ",
+    "tags": [
+      "ポケポケ",
+      "ポケゴールド",
+      "Webストア",
+      "有償・無償",
+      "Play Points"
+    ],
+    "description": "ポケポケのポケゴールドは公式Webストアとアプリ内のどちらで買うべきか。通常パックは同価格という前提と、Web限定セット、有償・無償の内訳、Play Pointsの違いを整理します。",
+    "listDescription": "通常パックはWebもアプリも同額。限定大容量セット・有償分・Play Pointsの使い分けと所持上限を解説。",
+    "file": "../articles/2026-11-30-pokepoke-poke-gold-paid-free.html",
+    "thumbnail": "../articles/thumbnails/2026-11-30-pokepoke-poke-gold-paid-free-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-11-30-pokepoke-poke-gold-paid-free.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-11-28-play-store-pc-webstore-three-billing-routes.html",
+        "スマホ・PC版Google Play Games・ゲーム公式Webストアの課金を比べる方法"
+      ],
+      [
+        "/games/pokepoke/premium-pass-guide/",
+        "ポケポケのプレミアムパスで1日1パック追加！特典と14日無料体験"
+      ]
+    ]
+  },
+  {
+    "id": "2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play",
+    "title": "モンハンアウトランダーズの課金比較｜Midasbuyの価格と「最大28%」の意味",
+    "listTitle": "モンハンアウトランダーズ｜MidasbuyとGoogle Play比較",
+    "date": "2026-11-28",
+    "modified": "2026-12-02",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "モンハンアウトランダーズ",
+      "Midasbuy",
+      "Webストア",
+      "課金比較",
+      "Play Points"
+    ],
+    "description": "モンハンアウトランダーズの公式Webチャージ「Midasbuy」の円価格表と「最大28%」ボーナスの意味を解説。初回・2回目以降の単価と、Google Play決済を選ぶべき具体的条件を整理します。",
+    "listDescription": "Midasbuy「最大28%」の仕組みと7価格帯の初回合計を一覧化。Play Pointsでアプリ決済を選ぶ判断基準も解説。",
+    "file": "../articles/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play.html",
+    "thumbnail": "../articles/thumbnails/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-11-28-play-store-pc-webstore-three-billing-routes.html",
+        "スマホ・PC版Google Play Games・ゲーム公式Webストアの課金を比べる方法"
+      ],
+      [
+        "/articles/2026-11-27-google-play-balance-use-up.html",
+        "Google Play残高を使い切る方法｜余った10円・100円はどう使う？"
+      ]
+    ]
+  },
+  {
+    "id": "2026-11-28-battlecats-webstore-vs-google-play",
+    "title": "にゃんこ大戦争のネコカンはどこで買う？公式Webの価格とGoogle Play課金を比較",
+    "listTitle": "にゃんこ大戦争｜公式WebとGoogle Playの比較",
+    "date": "2026-11-28",
+    "modified": "2026-12-02",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "にゃんこ大戦争",
+      "にゃんこ大商店オンライン",
+      "Webストア",
+      "Play Points"
+    ],
+    "description": "にゃんこ大戦争のネコカンはにゃんこ大商店オンラインとGoogle Playのどちらが得か。Webストアの価格表、18歳未満購入不可や連携条件、Play Pointsを加味した比較方法を整理します。",
+    "listDescription": "にゃんこ大商店オンラインの価格表・18歳未満制限・コード連携条件と、Play Pointsを含めた単価比較を解説。",
+    "file": "../articles/2026-11-28-battlecats-webstore-vs-google-play.html",
+    "thumbnail": "../articles/thumbnails/2026-11-28-battlecats-webstore-vs-google-play-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-11-28-battlecats-webstore-vs-google-play.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-06-20-discount-gift-cards.html",
+        "Google Playギフトカードをお得に買う方法｜楽天・コンビニの割引と還元"
+      ],
+      [
+        "/articles/2026-11-19-google-play-balance-combine-payment.html",
+        "Google Play残高とクレカ・携帯決済は併用できる？不足分の払い方"
+      ]
+    ]
+  },
+  {
+    "id": "2026-11-30-google-play-winning-notice-safety",
+    "title": "Google Playの当選メール・SMSは本物？ 受け取り前の確認手順",
+    "listTitle": "Google Playの当選メール・SMS｜真偽の見分け方",
+    "date": "2026-11-30",
+    "modified": "2026-12-02",
+    "category": "トラブル",
+    "browseCategory": "トラブル・アカウント",
+    "tags": [
+      "Play Points",
+      "大感謝祭",
+      "当選メール",
+      "SMS",
+      "フィッシング対策"
+    ],
+    "description": "Google Playのキャンペーンから当選メールやSMSが届いたとき、本物かフィッシング詐欺かを安全に見分ける手順を整理。大感謝祭2026の発表時期や、詐欺と判断できるNG要求をまとめます。",
+    "listDescription": "大感謝祭2026の公式発表時期と正規事務局の照合手順、パスワードやギフトコード要求を見抜く確認方法。",
+    "file": "../articles/2026-11-30-google-play-winning-notice-safety.html",
+    "thumbnail": "../articles/thumbnails/2026-11-30-google-play-winning-notice-safety-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-11-30-google-play-winning-notice-safety.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2025-12-25-diamond-vip.html",
+        "ようこそダイヤモンドへ！Google Play Pointsの特典と楽しみ方"
+      ],
+      [
+        "/articles/2026-11-25-december-rank-maintenance-checklist-2026.html",
+        "12月のPlay Pointsランク維持｜2026年末までに見る期限・不足ポイント・必要額"
+      ],
+      [
+        "/articles/2026-03-10-play-points-reflection-timing.html",
+        "Google Play Pointsが反映されない・遅い時は？いつ付くかと確認する順番"
+      ]
+    ]
+  },
+  {
+    "id": "2026-11-30-play-games-sprint-rewards",
+    "title": "Google Play GamesスプリントでPlayポイントは貯まる？ 報酬と参加方法",
+    "listTitle": "Play Gamesスプリント｜報酬とPlay Pointsの違い",
+    "date": "2026-11-30",
+    "modified": "2026-12-02",
+    "category": "使い方",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "Play Points",
+      "Google Play Games",
+      "スプリント",
+      "クエスト"
+    ],
+    "description": "Google Play Gamesの48時間対戦チャレンジ「スプリント」の報酬内容と参加条件を解説。Play Pointsは貯まるのか、クエストやリーグとの違い、参加ボタンが出ないときの確認点をまとめます。",
+    "listDescription": "スプリント報酬にPlay Pointsは含まれるか、48時間タイマーの開始タイミングとプロフィール21日要件を整理。",
+    "file": "../articles/2026-11-30-play-games-sprint-rewards.html",
+    "thumbnail": "../articles/thumbnails/2026-11-30-play-games-sprint-rewards-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-11-30-play-games-sprint-rewards.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-07-31-google-play-quests.html",
+        "Google Playのクエストとは？始め方・達成条件・反映されない時の確認"
+      ],
+      [
+        "/articles/2025-12-25-play-games.html",
+        "Google Play Gamesで遊ぶとポイントは貯まる？Play Pointsとの違い"
+      ],
+      [
+        "/articles/2026-08-16-pc-play-games-points.html",
+        "PC版Google Play Gamesの課金とPlay Points｜PC限定ブーストの見分け方"
       ]
     ]
   }

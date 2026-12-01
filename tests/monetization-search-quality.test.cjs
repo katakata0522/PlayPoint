@@ -36,29 +36,19 @@ test('記事・LP・ゲームの広告初期化経路が共通runtimeと広告Co
   assert.match(sharedRuntime, /runAfterConsent\([^,\n]+,\s*['"]ads['"]\)/, 'LP・ゲーム広告が広告Consent用途を指定していません');
 });
 
-test('未確認の未来イベント記事は検索品質保留としてnoindex・サイトマップ除外する', () => {
-  const files = [
-    'articles/2026-08-17-diamond-valley-festival-guide.html'
-  ];
-  const mainSitemap = read('sitemap.xml');
-  const blogSitemap = read('blog/sitemap.xml');
-  const rss = read('feed.xml');
-  const atom = read('atom.xml');
+test('公式発表済みの大感謝祭2026記事はindex対象へ戻し、現行公式条件を保持する', () => {
+  const file = 'articles/2026-08-17-diamond-valley-festival-guide.html';
+  const html = read(file);
   const catalog = JSON.parse(read('blog/articles.json'));
-  for (const file of files) {
-    const html = read(file);
-    const name = path.basename(file);
-    const item = catalog.find(entry => entry.file === '../' + file);
-    assert.match(html, /name=\"robots\" content=\"noindex, follow, max-image-preview:large\"/);
-    assert.match(html, /公式発表待ち|未確認/);
-    assert.ok(!mainSitemap.includes(name), name + ': main sitemapに残っています');
-    assert.ok(!blogSitemap.includes(name), name + ': blog sitemapに残っています');
-    assert.ok(!rss.includes(name), name + ': RSSに残っています');
-    assert.ok(!atom.includes(name), name + ': Atomに残っています');
-    assert.ok(!read('blog/index.html').includes(name), name + ': ブログ静的一覧に残っています');
-    assert.ok(!read('sitemap.html').includes(name), name + ': 人向けサイトマップに残っています');
-    assert.equal(item.listed, false, name + ': 記事台帳で非掲載になっていません');
-  }
+  const item = catalog.find(entry => entry.file === '../' + file);
+  assert.match(html, /name="robots" content="index, follow, max-image-preview:large"/);
+  assert.doesNotMatch(html, /公式発表待ち|日本2026は条件未確認/);
+  assert.match(html, /12月7日/);
+  assert.match(html, /0:00/);
+  assert.match(html, /14,000名/);
+  assert.match(html, /Samsung ハウス/);
+  assert.ok(item && item.listed !== false, 'Diamond Valley 2026 article must be listed');
+  assert.equal(item.modified, html.match(/name="last-modified" content="([^"]+)"/)[1]);
 });
 
 test('公式発表済みのTGS 2026記事はindex対象へ戻し、現行公式条件を保持する', () => {
@@ -198,16 +188,16 @@ test('ゲーム計算機は固定のポイント換金価値を断定しない',
   assert.ok(!runtime.includes('実質 約${min.toLocaleString()}円'));
 });
 
-test('品質保留記事はタイトル・OGP・構造化データ・記事台帳を保守的表現へ統一する', () => {
+test('品質保留記事がない場合はタイトル・OGP・構造化データ・記事台帳の整合を検証する', () => {
   const catalog = JSON.parse(read('blog/articles.json'));
   for (const [file, id] of [
     ['articles/2026-08-17-diamond-valley-festival-guide.html', 'diamond-valley-festival-guide']
   ]) {
     const html = read(file);
-    const title = (html.match(/<h1>([^<]+)<\/h1>/) || [])[1];
+    const title = (html.match(/<h1[^>]*>([^<]+)<\/h1>/) || [])[1];
     assert.ok(title);
-    assert.ok(html.includes('content=\"' + title + '\"'));
-    assert.ok(html.includes('\"headline\": \"' + title + '\"'));
+    assert.ok(html.includes('content="' + title + '"'));
+    assert.ok(html.includes('"headline":"' + title + '"') || html.includes('"headline": "' + title + '"'));
     const item = catalog.find(entry => entry.id === id);
     assert.equal(item.title, title);
   }
