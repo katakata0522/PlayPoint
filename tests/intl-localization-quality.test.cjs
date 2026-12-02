@@ -155,3 +155,35 @@ test('partial translations link only the languages that have real counterparts',
     }
   }
 });
+
+test('international article titles, headings, and hubs follow locale punctuation and clean-title rules', () => {
+  for (const locale of ['en', 'ko', 'tw']) {
+    const dir = path.join(root, locale, 'articles');
+    const files = fs.readdirSync(dir).filter(file => file.endsWith('.html'));
+    assert.ok(files.length > 0, locale + ': articles directory must contain HTML files');
+    for (const file of files) {
+      const html = fs.readFileSync(path.join(dir, file), 'utf8');
+      const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] || '';
+      const h1 = html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] || '';
+      assert.ok(!/・/.test(title), `${locale}/articles/${file}: Japanese middle dot in <title>: ${title}`);
+      assert.ok(!/・/.test(h1), `${locale}/articles/${file}: Japanese middle dot in <h1>: ${h1}`);
+      if (locale !== 'tw') {
+        assert.ok(!/｜/.test(title), `${locale}/articles/${file}: Japanese fullwidth pipe in <title>: ${title}`);
+        assert.ok(!/｜/.test(h1), `${locale}/articles/${file}: Japanese fullwidth pipe in <h1>: ${h1}`);
+      }
+      if (file !== 'index.html') {
+        assert.doesNotMatch(
+          title,
+          /\|\s*Google Play Points\s*(?:Calculator|계산기|計算器)/i,
+          `${locale}/articles/${file}: redundant calculator site suffix in <title>: ${title}`
+        );
+      }
+    }
+
+    const hubHtml = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+    assert.ok(!/・/.test(hubHtml), `${locale}/articles/index.html must not contain Japanese middle dot`);
+    if (locale !== 'tw') {
+      assert.ok(!/｜/.test(hubHtml), `${locale}/articles/index.html must not contain Japanese fullwidth pipe`);
+    }
+  }
+});

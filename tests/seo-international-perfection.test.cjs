@@ -77,3 +77,41 @@ test('structural metadata, breadcrumbs, clean internal links, and sidebar image 
     assert.match(html, /class="sidebar-popular-thumb[^"]*"><img\b[^>]*\bwidth="\d+"\s+height="\d+"/i, `${file} sidebar img dimensions`);
   }
 });
+
+test('international article hubs expose synced descriptions, Blog JSON-LD, clean RSS/Atom feeds, and regional hub redirects', () => {
+  for (const locale of ['en', 'ko', 'tw']) {
+    const html = read(`${locale}/articles/index.html`);
+    const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || '';
+    const ogDesc = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i)?.[1] || '';
+    const twDesc = html.match(/<meta\s+name="twitter:description"\s+content="([^"]*)"/i)?.[1] || '';
+    assert.ok(desc.length > 0, `${locale}: hub meta description missing`);
+    assert.equal(ogDesc, desc, `${locale}: hub og:description must match description`);
+    assert.equal(twDesc, desc, `${locale}: hub twitter:description must match description`);
+
+    assert.match(html, /"@type"\s*:\s*\[\s*"CollectionPage"\s*,\s*"Blog"\s*\]/, `${locale}: hub JSON-LD must include CollectionPage and Blog`);
+    assert.match(
+      html,
+      new RegExp(`<link\\b[^>]*type="application/rss\\+xml"[^>]*href="${ORIGIN}/${locale}/feed\\.xml"`, 'i'),
+      `${locale}: hub missing RSS alternate link`
+    );
+    assert.match(
+      html,
+      new RegExp(`<link\\b[^>]*type="application/atom\\+xml"[^>]*href="${ORIGIN}/${locale}/atom\\.xml"`, 'i'),
+      `${locale}: hub missing Atom alternate link`
+    );
+
+    const rss = read(`${locale}/feed.xml`);
+    const atom = read(`${locale}/atom.xml`);
+    assert.ok(rss.includes('<item>'), `${locale}/feed.xml has no items`);
+    assert.ok(atom.includes('<entry>'), `${locale}/atom.xml has no entries`);
+    assert.doesNotMatch(rss, /&amp;(?:amp|quot|#)/, `${locale}/feed.xml has double-escaped entities`);
+    assert.doesNotMatch(atom, /&amp;(?:amp|quot|#)/, `${locale}/atom.xml has double-escaped entities`);
+  }
+
+  const htaccess = read('.htaccess');
+  assert.ok(htaccess.includes('RewriteRule ^hk/articles/?$ /tw/articles/ [R=301,L,NE]'), '.htaccess missing /hk/articles/ 301 redirect');
+  assert.ok(htaccess.includes('RewriteRule ^in/articles/?$ /en/articles/ [R=301,L,NE]'), '.htaccess missing /in/articles/ 301 redirect');
+
+  assert.match(read('hk/google-play-points-guide.html'), /hreflang="x-default"/i, 'hk guide missing x-default');
+  assert.match(read('in/google-play-points-guide.html'), /hreflang="x-default"/i, 'in guide missing x-default');
+});
