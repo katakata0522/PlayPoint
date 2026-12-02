@@ -54,6 +54,8 @@ Node/ブラウザ/Lighthouseが変わった前後のscore差を、そのまま�
 
 ## 故障注入と反復
 
+共通アクセシビリティの失敗では、該当 attempt の `accessibility.json` で最後のページと幅を確認する。横スクロールは左右の実キーそれぞれで `scrollend` 後の位置を記録する。記事一覧のサイズ検査は幅に対応した検索欄の表示後に行い、欠けた操作部と40px未満の操作部を失敗として記録する。再検証には復元先と配信対象の成果物を区別して使う。
+
 `tests/ci-stability.test.cjs`は依存skip・独立工程継続・例外・中断分類・retry・秘密情報除外・shellのNode不一致/npm失敗/Chromium失敗を検証する。`tests/ci-performance-sampling.test.cjs`はbyte最大値、外れ値の保存、欠損、重複、環境混在、追加測定、CLI失敗、途中manifestを検証する。
 
 同一SHAの反復はコードを変更せず実施し、実行ID/attempt・checkout SHA/tree・fingerprint・全失敗を記録する。同一runner上の反復は再現性の限定的な検査であり、別runner間・長期のflaky率の証明ではない。成功した回だけ採用したり、コード修正前後を同一SHAの反復と称したりしない。通常PRへ常時5倍の測定を追加しない。

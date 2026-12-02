@@ -80,6 +80,31 @@ function measureTextContrast(scope = "body") {
   return measurements;
 }
 
+async function scrollWithArrow(page, region, key, label) {
+  const probe = await region.evaluateHandle((el, direction) => {
+    const start = el.scrollLeft;
+    const state = { start, end: null };
+    const onEnd = () => {
+      if ((el.scrollLeft - start) * direction > 0) state.end = el.scrollLeft;
+    };
+    el.addEventListener('scrollend', onEnd);
+    state.stop = () => el.removeEventListener('scrollend', onEnd);
+    return state;
+  }, key === 'ArrowRight' ? 1 : -1);
+  try {
+    await page.keyboard.press(key);
+    const settled = await page.waitForFunction(state => state.end !== null, probe);
+    await settled.dispose();
+    return await probe.evaluate(state => state.end);
+  } catch (error) {
+    const current = await region.evaluate(el => ({ left: el.scrollLeft, max: el.scrollWidth - el.clientWidth, focused: el === document.activeElement }));
+    throw new Error(`${label} ${key}: ${JSON.stringify(current)} (${error.message})`, { cause: error });
+  } finally {
+    await probe.evaluate(state => state.stop());
+    await probe.dispose();
+  }
+}
+
 async function verifyCommonAccessibility(browser, baseUrl, blockExternalRequests, artifactDir) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'ja-JP' });
   await blockExternalRequests(context, new URL(baseUrl).origin);
@@ -153,26 +178,11 @@ async function verifyCommonAccessibility(browser, baseUrl, blockExternalRequests
           await page.keyboard.press('Shift+Tab');
           assert.equal(await region.evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none' && parseFloat(getComputedStyle(el).outlineWidth) >= 2), true, pathname + ': キーボードフォーカス');
           await region.evaluate(el => { el.scrollLeft = 0; });
-          await page.keyboard.press('ArrowRight');
-          await page.waitForFunction(el => el.scrollLeft > 0, await region.elementHandle());
-          // ブラウザーのキーによるスクロールはアニメーションする。
-          // 開始直後の数pxを基準に逆操作すると、前の移動が続いて誤判定になる。
-          const right = await region.evaluate(el => new Promise((resolve, reject) => {
-            const started = performance.now();
-            let previous = el.scrollLeft, stableFrames = 0;
-            function frame() {
-              const current = el.scrollLeft;
-              stableFrames = current === previous ? stableFrames + 1 : 0;
-              previous = current;
-              if (stableFrames >= 6) return resolve(current);
-              if (performance.now() - started > 10000) return reject(new Error('Keyboard scroll did not settle'));
-              requestAnimationFrame(frame);
-            }
-            requestAnimationFrame(frame);
-          }));
-          await page.keyboard.press('ArrowLeft');
-          await page.waitForFunction(({ el, right }) => el.scrollLeft < right, { el: await region.elementHandle(), right });
-          row.keyboardScroll.push({ width, name: size.name, max: size.max, right });
+          // 左移動の途中で次の幅に切り替えると、次の矢印が前のアニメーションに吸収される。
+          const label = `${pathname} ${width}px ${size.name}`;
+          const right = await scrollWithArrow(page, region, 'ArrowRight', label);
+          const left = await scrollWithArrow(page, region, 'ArrowLeft', label);
+          row.keyboardScroll.push({ width, name: size.name, max: size.max, right, left });
         }
       }
       await page.setViewportSize({ width: 390, height: 844 });
@@ -234,4 +244,4 @@ async function verifyCommonAccessibility(browser, baseUrl, blockExternalRequests
   }
 }
 
-module.exports = { measureTextContrast, verifyCommonAccessibility };
+module.exports = { measureTextContrast, verifyCommonAccessibility, scrollWithArrow };
