@@ -271,6 +271,32 @@ const INTL_FEED_CONFIG = Object.freeze({
   }
 });
 
+const INTL_HTML_ENTITY_TEXT = Object.freeze({
+  '&nbsp;': ' ',
+  '&amp;': '&',
+  '&quot;': '"',
+  '&apos;': "'",
+  '&#39;': "'",
+  '&#x27;': "'",
+  '&lt;': '<',
+  '&gt;': '>'
+});
+
+function decodeHtmlText(value) {
+  return String(value ?? '').replace(/&(?:nbsp|amp|quot|apos|lt|gt|#39|#x27|#\d+);/gi, entity => {
+    const normalized = entity.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(INTL_HTML_ENTITY_TEXT, normalized)) {
+      return INTL_HTML_ENTITY_TEXT[normalized];
+    }
+    const numeric = normalized.match(/^&#(\d+);$/);
+    if (!numeric) return entity;
+    const codePoint = Number(numeric[1]);
+    return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+      ? String.fromCodePoint(codePoint)
+      : entity;
+  });
+}
+
 function collectIntlFeedArticles(rootDir, locale) {
   const dir = path.join(rootDir, locale, 'articles');
   if (!fs.existsSync(dir)) return [];
@@ -279,9 +305,10 @@ function collectIntlFeedArticles(rootDir, locale) {
     if (!file.endsWith('.html') || file === 'index.html') continue;
     const html = fs.readFileSync(path.join(dir, file), 'utf8');
     if (/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(html)) continue;
-    const title = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '')
-      .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-    const description = (html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] || '').trim();
+    const rawTitle = html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] || html.match(/<title>([^<]*)<\/title>/i)?.[1] || '';
+    const title = decodeHtmlText(rawTitle).replace(/\s+/g, ' ').trim();
+    const rawDesc = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] || '';
+    const description = decodeHtmlText(rawDesc).replace(/\s+/g, ' ').trim();
     const date = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || '';
     const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || date;
     if (!title || !date) continue;

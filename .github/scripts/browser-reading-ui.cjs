@@ -746,7 +746,8 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       await goto(ip,`${locale}/articles/`);
       const visibleGuides=ip.locator('[data-guide-grid] [data-guide-card]:visible');
       const initialCount=await visibleGuides.count();
-      const gamePaths=await visibleGuides.filter({has:ip.locator('[data-game]')})
+      const allGuides=ip.locator('[data-guide-grid] [data-guide-card]');
+      const gamePaths=await allGuides.filter({has:ip.locator('[data-game]')})
         .evaluateAll(cards=>cards.map(card=>card.getAttribute('href')).sort());
       assert(gamePaths.some(href=>href.endsWith('/monster-hunter-now-web-store-vs-google-play.html')),locale+': Monster Hunter Now is in the game catalog');
       const game=ip.locator('[data-guide-game]'),topic=ip.locator('[data-guide-topic]');
@@ -754,7 +755,22 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       assert.equal(await game.isVisible(),true,locale+': additional filters open on request');
       await game.focus();await ip.keyboard.press('Home');await ip.keyboard.press('ArrowDown');
       await ip.waitForFunction(()=>document.querySelector('[data-guide-game]').value==='games');
-      const filteredPaths=await visibleGuides.evaluateAll(cards=>cards.map(card=>card.getAttribute('href')).sort());
+      const filteredPages=[];
+      const collectPageHrefs=async()=>{
+        const hrefs=await visibleGuides.evaluateAll(cards=>cards.map(card=>card.getAttribute('href')));
+        assert(hrefs.length<=12,locale+': keyboard game filter page exceeds 12 cards');
+        return hrefs;
+      };
+      filteredPages.push(...await collectPageHrefs());
+      const pageButtons=ip.locator('[data-guide-pagination] button.pagination-page');
+      const remainingPages=await pageButtons.evaluateAll(buttons=>buttons.map(button=>button.textContent.trim()));
+      for(const pageNumber of remainingPages){
+        await pageButtons.filter({hasText:new RegExp(`^${pageNumber}$`)}).click();
+        await ip.waitForFunction(expected=>document.querySelector('[data-guide-pagination] .pagination-page.is-current')?.textContent.trim()===expected,pageNumber);
+        filteredPages.push(...await collectPageHrefs());
+      }
+      assert.equal(new Set(filteredPages).size,filteredPages.length,locale+': keyboard game filter has duplicate hrefs across pages');
+      const filteredPaths=filteredPages.sort();
       assert.deepEqual(filteredPaths,gamePaths,locale+': keyboard game filter shows all and only game guides');
       await game.selectOption('pokepoke');await topic.selectOption('trial');
       assert.equal(await visibleGuides.count(),1,locale+': game + trial');
