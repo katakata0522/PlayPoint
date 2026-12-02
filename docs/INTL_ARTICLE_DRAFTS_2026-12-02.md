@@ -33,7 +33,7 @@
 
 - US MHO: 公式FAQ全7面額の再購入・初回数量を確認。公式開服ガイドには初回特典がゲーム内とMidasbuyで共有される記載がある。FAQと開服ガイドの再購入数量の矛盾は残す。28%は基本数量比、200/8,080は約2.48%。
 - ポケポケ3地域: 公式ストア掲載の通常商品6種類（$199.99/有償1,000＋無償500を追加）。公開検索索引はUS版2日前・TW/KO版約2か月前の取得表示であり、動的ストアの現地ログイン後の価格を確認したものではない。$99.99の44%と$199.99の50%は有償数量に対する加算。購入履歴は直近90日・100件。地域別公式サポートでログイン条件を再照合。無料ボーナスが有償専用商品に使えると誤解させない。
-- US懸賞: hl=en は再取得時404。米国対象と明記された hl=en-PH / hl=en-IN の同一ヘルプと検索索引で開催期間・通知元・税務記載を再確認。過去イベントの例に限定し、普遍的な税務基準や送信元の保証としない。
+- US懸賞: hl=en は再取得時404。米国対象と明記された hl=en-PH / hl=en-IN の同一ヘルプと検索索引で開催期間・通知元・税務記載を再確認。ただし再取得時には別言語設定も404になるため、恒久的に参照できるとみなさない。過去イベントの例に限定し、普遍的な税務基準や送信元の保証としない。
 - Sprints: 公式ヘルプで48時間、1～4人とのマッチング、年齢・アカウント条件、報酬を再確認。全員が離れた場合の勝利条件とメンテナンス時の非表示も記載。
 - HK/TW/KR: Google地域別等級表、香港積分計算・獎賞、韓国公式Mshop告知、台湾Garenaの検索索引上の商品一覧、香港警務處の注意喚起を再照合。Naver/Garenaの動的ページは直接取得では本文が表示されなかったため、検索索引で確認できた公式記事・商品表の範囲に限定。
 - 原稿品質: 具体例と購入判断を先に置き、広告のような購買の煽り、出典のない断定、編集者向けの調査事情の長い説明を除く。本文の参考資料は主張を支える箇所にまとめ、記事ごとに読者の次の行動を限定する。
@@ -103,7 +103,7 @@ An extra 220 Poké gold can make a difference if you’re already planning to bu
 
 Here are six regular packs listed on the US storefront (checked December 2, 2026). Limited offers and your final checkout total can differ.
 
-| Price | Paid Poké gold | Web bonus (non-paid) | Total |
+| Price | Paid Poké gold | Extra non-paid gold | Total |
 |---|---:|---:|---:|
 | $4.99 | 25 | 3 | 28 |
 | $9.99 | 50 | 11 | 61 |
@@ -148,15 +148,15 @@ Start by opening the Play Store yourself or searching the original official rule
 
 ## When tax information may be legitimate
 
-For that summer sweepstakes, the Help Center said winners might owe taxes on prizes valued above $2,000, or a lower threshold required by state law. It also said Google would request tax information from winners. That explains why a legitimate US prize claim can involve tax details, but it does not authenticate an unexpected form. Verify the campaign and contact its official support independently before sharing sensitive information.
+For that summer sweepstakes, Google’s published help page said winners might need to provide tax information. The event’s stated prize-value threshold was $2,000, or lower where state law required it. Those are historical campaign conditions, not tax advice or proof of a genuine message. That explains why a legitimate US prize claim can involve tax details, but it does not authenticate an unexpected form. Verify the campaign and contact its official support independently before sharing sensitive information.
 
 Do not send passwords, two-factor codes, gift card codes or money in response to an unexpected demand. If a message pressures you to pay a fee or threatens immediate loss of the prize, stop and use an official contact channel.
 
 ## If you have not received a notification
 
-Check the account you used to enter, including spam and other inbox categories. Look up the original notification schedule. For that summer event, the Help Center lists a dedicated contact form. Use the contact route in the rules of the promotion you entered rather than an unsolicited social media message. If the old help page is no longer available in your locale, consult the original rules or Google Play support rather than relying on a forwarded copy.
+Check the account you used to enter, including spam and other inbox categories. Look up the original notification schedule. Use the contact route in the original rules or open Google Play support independently, especially if the past campaign’s help page is no longer accessible. Do not rely on a forwarded form or an unsolicited social media message.
 
-Sources: [Google Play US sweepstakes help](https://support.google.com/googleplay/answer/17499462?hl=en-IN), [Google Play Team’s US-only announcement](https://support.google.com/googleplay/thread/463169295/get-ready-for-the-google-play-points-sweepstakes-for-us-only?hl=en), [Google Play scam guidance](https://support.google.com/googleplay/answer/9057338?hl=en_).
+Sources: [Google Play US sweepstakes help (historical; availability varies)](https://support.google.com/googleplay/answer/17499462?hl=en-IN), [Google Play Team’s US-only announcement](https://support.google.com/googleplay/thread/463169295/get-ready-for-the-google-play-points-sweepstakes-for-us-only?hl=en), [Google Play scam guidance](https://support.google.com/googleplay/answer/9057338?hl=en_).
 
 ---
 
@@ -176,7 +176,7 @@ Seen a Join Sprint button for a game you already play? It lets you compete for 4
 
 ## How a Sprint works
 
-You are matched with one to four other players in the same game. Once matching is complete with at least one opponent, the 48-hour competition begins. A Sprint might track coins collected or levels cleared, depending on the game. The highest score wins, with ties decided by who reached that score first. If every other player leaves or is removed, you win automatically only if your score is above zero. Those leaderboard scores are not your Play Points balance.
+You are matched with one to four other players in the same game. Once matching is complete with at least one opponent, the 48-hour competition begins. A Sprint might track coins collected or levels cleared, depending on the game. The highest score wins, with ties decided by who reached that score first. If all the other players leave, you win automatically only if your score is above zero. Those leaderboard scores are not your Play Points balance.
 
 ## Where to join
 
@@ -286,9 +286,9 @@ OGP headline: 《魔物獵人：旅人》台灣儲值：Garena 還是 Google Pla
 
 ## 官方儲值中心有哪些赤翎幣面額？
 
-台灣 Garena 官方儲值中心公開商品頁的索引列出 60、300、980、1,280、1,980、3,280 和 6,480 共七種基本面額（頁面以英文 Crimson Crest Coin 顯示）。可以從遊戲選單選擇 Monster Hunter Outlanders，再登入對應的玩家 ID 或平台帳號。這些數字是赤翎幣數量，不是台幣售價。
+台灣 Garena 官方儲值中心的商品資料列有 60、300、980、1,280、1,980、3,280 和 6,480 共七種基本面額（頁面以英文 Crimson Crest Coin 顯示）。可以從遊戲選單選擇 Monster Hunter Outlanders，再登入對應的玩家 ID 或平台帳號。這些數字是赤翎幣數量，不是台幣售價。
 
-登入後再看台幣價格及這次能領到的加贈。目前未核實台灣帳號的完整結帳價目及付款方式，國際版 Midasbuy 宣傳的最高 28% 也不是台灣版已確認的優惠。
+登入後再看台幣價格、付款方式及這次能領到的加贈。台灣帳號的完整結帳價目尚未確認，不能直接套用國際版 Midasbuy 的最高 28% 加贈。
 
 ## 把 Play 點數也放進比較
 
@@ -296,7 +296,7 @@ OGP headline: 《魔物獵人：旅人》台灣儲值：Garena 還是 Google Pla
 
 ## 首儲與回購分開算
 
-首次購買特定面額可能有與回購不同的獎勵。兩個管道都只計入這次確定可以領到的加贈，並確認是同一個角色。例如兩個通路的同面額商品若價格不同，可以用實際到帳的赤翎幣數量除以實付金額，比較每一元能買到多少赤翎幣。
+首次購買特定面額可能有與回購不同的獎勵。兩個管道都只計入這次確定可以領到的加贈，並確認是同一個角色。例如兩邊同面額的商品若價格不同，可以用實際到帳的赤翎幣數量除以實付金額，比較每一元能買到多少赤翎幣。
 
 資料來源：[Garena 台灣官方儲值中心](https://shop.garena.tw/?app=100161)、[台灣 Google Play Points](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DTW&hl=zh-Hant)、[Garena 官方發行公告](https://www.garena.sg/news/XFR3UH)。
 
@@ -314,7 +314,7 @@ OGP headline: Pokémon TCG Pocket 寶可金塊怎麼買？官方網路商店與 
 
 # Pokémon TCG Pocket 寶可金塊怎麼買？官方網路商店與 Play 點數
 
-想多開幾包卡牌包時，可以看看《Pokémon Trading Card Game Pocket》官方網路商店的寶可金塊組合。以 US$99.99 的商品為例，500 個付費寶可金塊還會加贈 220 個免費寶可金塊。總共 720 個很吸引人，不過如果要買的道具限定使用付費金塊，這兩種金塊就不能混在一起算。
+想多開幾包卡牌包時，可以看看《Pokémon Trading Card Game Pocket》官方網路商店的寶可金塊組合。以 US$99.99 的商品為例，500 個付費寶可金塊還會加贈 220 個免費寶可金塊。總共 720 個，開卡牌包時很方便；若道具限定使用付費金塊，能用的仍是其中的 500 個。
 
 ## 台灣玩家可以使用官方網路商店嗎？
 
@@ -322,7 +322,7 @@ OGP headline: Pokémon TCG Pocket 寶可金塊怎麼買？官方網路商店與 
 
 ## 網路商店的金塊組合
 
-以下是繁中官方頁面的公開商品索引所列的六種常規組合。美元標價不是台幣售價，商品更新或結帳時也可能不同。
+繁中官方網路商店曾列出以下六種常規組合。表內為美元標價，並非台幣實際扣款金額；最新商品與價格以結帳頁面為準。
 
 | 標價 | 付費金塊 | 免費加贈 | 合計 |
 |---|---:|---:|---:|
@@ -409,13 +409,13 @@ OGP headline: 포켓몬 카드 게임 Pocket 포켓골드: Web 스토어와 구�
 
 ## 한국 계정도 Web 스토어를 이용할 수 있나요?
 
-포켓몬코리아의 공식 FAQ에 따르면 팔라우, 세르비아, 슬로바키아, 상투메프린시페로 설정한 저장 데이터는 Web 스토어를 이용할 수 없습니다. 한국은 해당 목록에 없으니 앱 저장 데이터와 연동된 어카운트로 로그인해 보세요. 한국어 페이지의 가격은 달러로 표시되며 국내 계정의 실제 결제 금액은 확인하지 못했습니다.
+포켓몬코리아의 공식 FAQ에 따르면 팔라우, 세르비아, 슬로바키아, 상투메프린시페로 설정한 저장 데이터는 Web 스토어를 이용할 수 없습니다. 한국은 해당 목록에 없으니 앱 저장 데이터와 연동된 어카운트로 로그인해 보세요. 한국어 페이지의 가격은 달러로 표시되며 국내 계정의 실제 결제 금액은 최종 결제 화면에서 확인할 수 있습니다.
 
 ## Web 스토어의 일반 상품과 보너스
 
-한국어 공식 페이지의 공개 상품 검색 결과에서 확인할 수 있는 일반 상품 6종입니다. 미국 달러(USD) 표시 가격으로, 국내 원화 판매가나 실청구액은 아닙니다. 상품 구성은 변경될 수 있습니다.
+한국어 공식 Web 스토어에 안내된 일반 상품 6종의 표시 가격입니다. 미국 달러(USD) 기준이며 실제 원화 청구액과는 다를 수 있습니다. 상품 구성과 가격은 변경될 수 있습니다.
 
-| 표시 가격 | 유료 | 무료 Web 보너스 | 합계 |
+| 표시 가격 | 유료 포켓골드 | 무료 포켓골드 | 합계 |
 |---|---:|---:|---:|
 | US$4.99 | 25 | 3 | 28 |
 | US$9.99 | 50 | 11 | 61 |
@@ -437,6 +437,21 @@ OGP headline: 포켓몬 카드 게임 Pocket 포켓골드: Web 스토어와 구�
 출처: [한국어 공식 Web 스토어](https://store.pokemontcgpocket.com/ko-KR), [포켓몬코리아 로그인 FAQ](https://www.pokemonkorea.co.kr/game_support/pokemon_tcg_pocket_FAQ/view/2733?ca=&pn=1&sw=), [Web 스토어 포켓골드 미반영 FAQ](https://www.pokemonkorea.co.kr/game_support/pokemon_tcg_pocket_FAQ/view/2734?ca=&pn=1&sw=), [결제 지원 FAQ](https://www.pokemonkorea.co.kr/game_support/pokemon_tcg_pocket_FAQ/view/2731?ca=&pn=1&sw=), [한국 Play Points 등급](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DKR&hl=ko), [Google Play 대체 결제](https://support.google.com/googleplay/answer/11174377?hl=en).
 
 ---
+
+## 関連記事の公開時導線（編集用・本文外）
+
+既存mainの対象HTMLとtitleを取得できたリンクだけを選定した。原則1〜2件、記事末尾に置く。安全性記事には購入促進CTAを追加しない。既存コンテンツと検索意図を重複させない。
+
+- 01: `/en/articles/web-store-external-billing-play-points.html` / `/en/articles/google-play-points-use-coupons.html`
+- 02: `/en/articles/pokemon-tcg-pocket-premium-pass.html` / `/en/articles/web-store-external-billing-play-points.html`
+- 03: `/en/articles/google-play-points-weekly-reward.html`
+- 04: `/en/articles/google-play-quests.html` / `/en/articles/google-play-points-earn-free.html`
+- 05: `/hk/google-play-points-guide.html`
+- 06: `/hk/google-play-points-guide.html`
+- 07: `/tw/articles/web-store-external-billing-play-points.html`
+- 08: `/tw/articles/pokemon-tcg-pocket-premium-pass.html` / `/tw/articles/web-store-external-billing-play-points.html`
+- 09: `/ko/articles/web-store-external-billing-play-points.html`
+- 10: `/ko/articles/pokemon-tcg-pocket-premium-pass.html` / `/ko/articles/web-store-external-billing-play-points.html`
 
 ## 公開前検証・引継ぎ
 
