@@ -5,7 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const { auditSeoHeads, ORIGIN } = require('../scripts/seo-head-audit.cjs');
+const {
+  auditSeoHeads, ORIGIN, parseAttributes, normalizeText, sitemapFilesFromRobots, urlToLocalHtml
+} = require('../scripts/seo-head-audit.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = relativePath => fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
@@ -114,4 +116,94 @@ test('international article hubs expose synced descriptions, Blog JSON-LD, clean
 
   assert.match(read('hk/google-play-points-guide.html'), /hreflang="x-default"/i, 'hk guide missing x-default');
   assert.match(read('in/google-play-points-guide.html'), /hreflang="x-default"/i, 'in guide missing x-default');
+});
+
+test('overseas pages keep synced titles, descriptions, JSON-LD descriptions, canonical site names, and fresh sitemap lastmod dates', () => {
+  const metaMap = head => {
+    const out = new Map();
+    for (const match of head.matchAll(/<meta\b[^>]*>/gi)) {
+      const attrs = parseAttributes(match[0]);
+      const key = (attrs.property || attrs.name || '').toLowerCase();
+      if (key && attrs.content !== undefined && !out.has(key)) out.set(key, normalizeText(attrs.content));
+    }
+    return out;
+  };
+  const expectedSiteName = rel => {
+    if (rel === 'attention.html' || rel.startsWith('en/') || rel.startsWith('in/')) return 'Google Play Points Calculator';
+    if (rel.startsWith('ko/')) return 'Google Play Points 계산기';
+    if (rel.startsWith('tw/')) return 'Google Play Points 計算器';
+    if (rel.startsWith('hk/')) return 'Google Play Points 計算器（香港）';
+    throw new Error(`Unexpected path for canonical site name: ${rel}`);
+  };
+  const collectHtml = (dir, out = []) => {
+    for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      const rel = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) collectHtml(rel, out);
+      else if (entry.name.endsWith('.html')) out.push(rel);
+    }
+    return out;
+  };
+
+  const targetFiles = [
+    ...collectHtml('en/articles'),
+    ...collectHtml('ko/articles'),
+    ...collectHtml('tw/articles'),
+    ...collectHtml('en/author'),
+    ...collectHtml('ko/author'),
+    ...collectHtml('tw/author'),
+    ...collectHtml('en/maintenance'),
+    ...collectHtml('ko/maintenance'),
+    ...collectHtml('tw/maintenance'),
+    'hk/index.html',
+    'hk/google-play-points-guide.html',
+    'in/index.html',
+    'in/google-play-points-guide.html',
+    'attention.html'
+  ].sort();
+
+  for (const rel of targetFiles) {
+    const html = read(rel);
+    const head = html.split(/<\/head>/i)[0] || html;
+    const metas = metaMap(head);
+    if (/noindex/i.test(metas.get('robots') || '')) continue;
+
+    const title = normalizeText(head.match(/<title>([^<]*)<\/title>/i)?.[1] || '');
+    const desc = metas.get('description') || '';
+    assert.ok(title.length > 0, `${rel}: missing <title>`);
+    assert.ok(desc.length > 0, `${rel}: missing meta description`);
+    assert.equal(metas.get('og:title'), title, `${rel}: og:title must match <title>`);
+    assert.equal(metas.get('twitter:title'), title, `${rel}: twitter:title must match <title>`);
+    assert.equal(metas.get('og:description'), desc, `${rel}: og:description must match description`);
+    assert.equal(metas.get('twitter:description'), desc, `${rel}: twitter:description must match description`);
+    assert.equal(metas.get('og:site_name'), expectedSiteName(rel), `${rel}: og:site_name must match canonical locale site name`);
+
+    for (const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      const parsed = JSON.parse(m[1]);
+      const items = parsed['@graph'] ? parsed['@graph'] : [parsed];
+      for (const item of items) {
+        const types = [].concat(item?.['@type'] || []);
+        if (types.some(t => t === 'Article' || t === 'BlogPosting' || t === 'NewsArticle') && typeof item.description === 'string') {
+          assert.equal(normalizeText(item.description), desc, `${rel}: JSON-LD description must match meta description`);
+        }
+      }
+    }
+  }
+
+  const sitemaps = sitemapFilesFromRobots(ROOT);
+  assert.ok(sitemaps.length >= 9, 'expected at least 9 sitemaps from robots.txt');
+  for (const sm of sitemaps) {
+    const xml = read(sm);
+    for (const match of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>)?/g)) {
+      const url = match[1];
+      const lastmod = match[2] || '';
+      if (!lastmod) continue;
+      const rel = urlToLocalHtml(url);
+      if (!rel || !fs.existsSync(path.join(ROOT, rel))) continue;
+      const html = read(rel);
+      const dateModified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || '';
+      if (dateModified) {
+        assert.ok(lastmod >= dateModified, `${sm}: ${rel} lastmod (${lastmod}) is older than dateModified (${dateModified})`);
+      }
+    }
+  }
 });

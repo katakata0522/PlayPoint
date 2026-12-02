@@ -90,6 +90,7 @@ function buildHongKongPage(source) {
   html = replaceMetaContent(html, 'name="description"', config.description);
   html = replaceMetaContent(html, 'property="og:title"', config.title);
   html = replaceMetaContent(html, 'property="og:description"', config.description);
+  html = replaceMetaContent(html, 'property="og:site_name"', 'Google Play Points 計算器（香港）');
   html = replaceMetaContent(html, 'property="og:locale"', 'zh_HK');
   html = replaceMetaContent(html, 'property="og:image"', `${SITE_ORIGIN}/images/ogp/pages/hk-home.jpg`);
   html = replaceMetaContent(html, 'name="twitter:image"', `${SITE_ORIGIN}/images/ogp/pages/hk-home.jpg`);

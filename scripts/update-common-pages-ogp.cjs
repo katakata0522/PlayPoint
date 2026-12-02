@@ -27,7 +27,7 @@ function escapeAttribute(value) {
   return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl) {
+function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl, metaDesc = '') {
   return headHtml.replace(/(<script\b([^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*)>)([\s\S]*?)(<\/script>)/gi, (full, open, _attrs, raw, close) => {
     let data;
     try {
@@ -36,6 +36,8 @@ function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl) {
       return full;
     }
     let mutated = false;
+    const isIntl = Boolean(bcp47Lang && bcp47Lang !== 'ja');
+    const normalizedMetaDesc = normalizeText(metaDesc);
     const visit = node => {
       if (Array.isArray(node)) { node.forEach(visit); return; }
       if (!node || typeof node !== 'object') return;
@@ -46,6 +48,16 @@ function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl) {
       }
       if (canonicalUrl && types.some(t => ARTICLE_SCHEMA_TYPES.has(t)) && node.mainEntityOfPage === undefined) {
         node.mainEntityOfPage = { '@type': 'WebPage', '@id': canonicalUrl };
+        mutated = true;
+      }
+      if (
+        isIntl &&
+        normalizedMetaDesc &&
+        types.some(t => ARTICLE_SCHEMA_TYPES.has(t)) &&
+        typeof node.description === 'string' &&
+        normalizeText(node.description) !== normalizedMetaDesc
+      ) {
+        node.description = normalizedMetaDesc;
         mutated = true;
       }
       Object.values(node).forEach(visit);
@@ -89,12 +101,32 @@ function completeHeadOgp(html, rootDir, imageCache = new Map()) {
   const locale = LOCALES[lang];
   if (!locale) throw new Error(`未対応の共有言語: ${lang}`);
   const bcp47Lang = BCP47_BY_LANG[lang];
-  const title = value('og:title') || normalizeText(head[1].match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
-  if (!title) throw new Error('共有画像の代替説明を生成できません');
+  const isIntl = Boolean(bcp47Lang && bcp47Lang !== 'ja');
+  const pageTitle = normalizeText(head[1].match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+  const existingOgTitle = value('og:title');
+  const effectiveTitle = isIntl ? (pageTitle || existingOgTitle) : (existingOgTitle || pageTitle);
+  if (!effectiveTitle) throw new Error('共有画像の代替説明を生成できません');
   const ogDesc = value('og:description');
   const metaDesc = value('description', 'name');
-  const ogAlt = value('og:image:alt') || title;
-  const twDesc = ogDesc || metaDesc || value('twitter:description', 'name');
+  const effectiveDesc = isIntl ? (metaDesc || ogDesc) : (ogDesc || metaDesc);
+  const existingOgAlt = value('og:image:alt');
+  const staleIntlAlt = Boolean(
+    isIntl &&
+    existingOgAlt &&
+    (
+      (existingOgTitle && existingOgAlt === existingOgTitle && existingOgAlt !== effectiveTitle) ||
+      (lang !== 'zh-tw' && lang !== 'zh-hant' && lang !== 'zh-hk' && /[｜・]/.test(existingOgAlt)) ||
+      /・/.test(existingOgAlt)
+    )
+  );
+  const ogAlt = staleIntlAlt ? effectiveTitle : (existingOgAlt || effectiveTitle);
+  const twTitle = isIntl ? effectiveTitle : (value('twitter:title', 'name') || effectiveTitle);
+  const twDesc = effectiveDesc || value('twitter:description', 'name');
+  const twAlt = staleIntlAlt ? ogAlt : (value('twitter:image:alt', 'name') || ogAlt);
+  const existingSiteName = value('og:site_name');
+  const effectiveSiteName = isIntl
+    ? (existingSiteName === 'PlayPoint Calculator' ? existingSiteName : SITE_NAME_BY_LANG[lang])
+    : (existingSiteName || SITE_NAME_BY_LANG[lang]);
   const canonicalUrl = linkTags.find(attrs => String(attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical'))?.href || value('og:url');
   const existingRobots = value('robots', 'name');
   const nextRobots = !existingRobots
@@ -104,16 +136,18 @@ function completeHeadOgp(html, rootDir, imageCache = new Map()) {
       : `${existingRobots}, max-image-preview:large`;
   const updates = [
     ['name', 'robots', nextRobots],
-    ['property', 'og:site_name', value('og:site_name') || SITE_NAME_BY_LANG[lang]],
+    ['property', 'og:site_name', effectiveSiteName],
+    ...(isIntl && effectiveTitle ? [['property', 'og:title', effectiveTitle]] : []),
+    ...(isIntl && effectiveDesc ? [['property', 'og:description', effectiveDesc]] : []),
     ['property', 'og:image:width', String(metadata.width)],
     ['property', 'og:image:height', String(metadata.height)],
     ['property', 'og:image:alt', ogAlt],
     ['property', 'og:image:type', metadata.mime],
     ['property', 'og:locale', locale],
-    ['name', 'twitter:title', value('twitter:title', 'name') || title],
+    ['name', 'twitter:title', twTitle],
     ...(twDesc ? [['name', 'twitter:description', twDesc]] : []),
     ['name', 'twitter:image', image],
-    ['name', 'twitter:image:alt', value('twitter:image:alt', 'name') || ogAlt]
+    ['name', 'twitter:image:alt', twAlt]
   ];
   let output = head[1];
   const missingOgp = [];
@@ -159,7 +193,7 @@ function completeHeadOgp(html, rootDir, imageCache = new Map()) {
     }
   }
 
-  output = enrichJsonLdHead(output, bcp47Lang, canonicalUrl);
+  output = enrichJsonLdHead(output, bcp47Lang, canonicalUrl, metaDesc);
   return html.slice(0, head.index) + head[0].replace(head[1], () => output) + html.slice(head.index + head[0].length);
 }
 

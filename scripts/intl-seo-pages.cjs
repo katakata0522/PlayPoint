@@ -386,7 +386,7 @@ function renderArticle(article, assetVersions) {
     <link rel="stylesheet" href="/articles/intl-article.css?v=${assetVersions.cssVersion}">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="${escapeHtml(siteName)}">
-    <meta property="og:title" content="${escapeHtml(article.title)}">
+    <meta property="og:title" content="${escapeHtml(article.seoTitle || article.title)}">
     <meta property="og:description" content="${escapeHtml(article.description)}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="https://playpoint-sim.com/ogp.png">
@@ -559,13 +559,14 @@ ${buckets[key].map(([href, title]) => `                <li><a href="${escapeHtml
   </main>`;
   const chrome = renderArticleChrome(localeKey, content.title, '\n', { isHub: true });
   const sidebar = renderSidebar(localeKey, '\n');
+  const hubTitle = content.titleTag || `${content.title} | ${locale.siteName}`;
 
   return `<!DOCTYPE html>
 <html lang="${locale.lang}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(content.titleTag || `${content.title} | ${locale.siteName}`)}</title>
+    <title>${escapeHtml(hubTitle)}</title>
     <meta name="description" content="${escapeHtml(content.description)}">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="last-modified" content="${modifiedAt}">
@@ -581,12 +582,12 @@ ${buckets[key].map(([href, title]) => `                <li><a href="${escapeHtml
     <link rel="stylesheet" href="/articles/intl-article.css?v=${assetVersions.cssVersion}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${escapeHtml(locale.siteName)}">
-    <meta property="og:title" content="${escapeHtml(content.title)}">
+    <meta property="og:title" content="${escapeHtml(hubTitle)}">
     <meta property="og:description" content="${escapeHtml(content.description)}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="https://playpoint-sim.com/${ogpPathForRelativePage(`${localeKey}/articles/index.html`)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${escapeHtml(content.title)}">
+    <meta name="twitter:title" content="${escapeHtml(hubTitle)}">
     <meta name="twitter:description" content="${escapeHtml(content.description)}">
     <meta name="twitter:image" content="https://playpoint-sim.com/${ogpPathForRelativePage(`${localeKey}/articles/index.html`)}">
     <script type="application/ld+json">
