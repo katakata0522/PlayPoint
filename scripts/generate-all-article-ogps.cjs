@@ -84,7 +84,7 @@ const DISTINCT_MAPPING = {
   // Previously ogp.png (4)
   '2026-08-17-diamond-valley-festival-guide.html': {
     image: '2026-08-17-diamond-valley-festival-guide.jpg',
-    title: 'Google Play 大感謝祭2026<br>日程と景品応募ガイド',
+    title: '12月7日0時のランク判定に注意！<br>Google Play 大感謝祭2026',
     template: 'diamond-valley',
     category: 'Google Play イベント解説',
     subtitle: '11/30事前登録開始・12/7本編スタート',

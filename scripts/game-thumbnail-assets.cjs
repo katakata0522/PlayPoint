@@ -32,6 +32,16 @@ const GAME_THUMBNAIL_ASSETS = Object.freeze({
     'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.nianticlabs.monsterhunter',
     'https://play-lh.googleusercontent.com/k2wh-QCwxCiJoLTgNFoCZe3d6xAnL_jb5_R6E7Mr9F0vXP2aVEd-E94K_Nw6iWsHHMCwoyPfiWP2eyK7iiEf=s0-br30', '2026-11-28'
   ),
+  'モンハンアウトランダーズ': activeAsset(
+    'monster-hunter-outlanders', 'モンハンアウトランダーズ', 'Level Infinite',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.tencent.mhadv',
+    'https://play-lh.googleusercontent.com/B4uYewhDjtnfuwQShUr2EMiptP5GlTOFk6tlWtVMXucGz9GBWboePEzEVVHm_lM16BZLIpi9cRbhZikcrxjmQQ=s0-br30', '2026-12-02'
+  ),
+  'にゃんこ大戦争': activeAsset(
+    'battlecats', 'にゃんこ大戦争', 'PONOS Corporation',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=jp.co.ponos.battlecats',
+    'https://play-lh.googleusercontent.com/mdStROmKj3ZBINHq2QUBJoknFrZmaCOnrZJ4sZs5QbFjM1sG16SPkTzd7LbjJ_bJC2In5b2-yvtA8GDDaniF=s0-br30', '2026-12-02'
+  ),
   FGO: activeAsset(
     'fgo', 'FGO', 'Aniplex Inc.',
     'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.aniplex.fategrandorder',
