@@ -19,16 +19,16 @@
 .intl-hub-purpose-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0 0 18px;
+  gap: 8px;
+  margin: 0 0 14px;
 }
 
 .intl-hub-purpose-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
-  padding: 12px 12px;
+  padding: 10px 11px;
   border: 1px solid var(--reading-border, #d7e3df);
   border-radius: 10px;
   background: var(--reading-surface, #ffffff);
@@ -246,8 +246,8 @@
 }
 
 .intl-hub-start {
-  margin: 22px 0 26px;
-  padding: 16px;
+  margin: 16px 0 20px;
+  padding: 14px;
   border: 1px solid var(--reading-border, #d7e3df);
   border-radius: 12px;
   background: var(--reading-soft, #eaf2ef);
@@ -257,6 +257,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.intl-guide-start-grid > .intl-guide-card--featured:first-child {
+  grid-column: 1 / -1;
 }
 
 .intl-guide-card.intl-guide-card--featured {
@@ -323,7 +327,8 @@
 
 .intl-guide-card:not(.intl-guide-card--featured) {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
   gap: 0;
   min-width: 0;
   border: 1px solid var(--reading-border, #d7e3df);
@@ -351,7 +356,12 @@
   display: grid;
   place-items: center;
   width: 112px;
-  min-height: 112px;
+  height: 112px;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  flex-shrink: 0;
+  margin: 12px 0 12px 12px;
+  border-radius: 8px;
   background: var(--reading-soft, #eaf2ef);
   overflow: hidden;
 }
@@ -364,9 +374,9 @@
 }
 
 .intl-guide-card__thumb--app-icon img {
-  width: 92px;
-  height: 92px;
-  border-radius: 20px;
+  width: 84px;
+  height: 84px;
+  border-radius: 18px;
   object-fit: contain;
 }
 
@@ -560,16 +570,18 @@ html[lang="en"] .intl-guide-card__summary {
     grid-template-columns: 1fr;
   }
   .intl-guide-card:not(.intl-guide-card--featured) {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 94px minmax(0, 1fr);
   }
   .intl-guide-card__thumb {
-    width: 88px;
-    min-height: 96px;
+    width: 84px;
+    height: 84px;
+    min-height: 84px;
+    margin: 10px 0 10px 10px;
   }
   .intl-guide-card__thumb--app-icon img {
-    width: 70px;
-    height: 70px;
-    border-radius: 16px;
+    width: 68px;
+    height: 68px;
+    border-radius: 15px;
   }
   .intl-guide-card__body,
   html[lang="en"] .intl-guide-card__body {

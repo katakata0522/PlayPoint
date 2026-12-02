@@ -90,8 +90,32 @@ const PURPOSE_ICONS = Object.freeze({
 const JP_TEXT_THUMBNAILS = new Set([
   'google-play-fest-2026-editorial-square-v1.webp',
   'play-pass-fest-bonus-2026-square-v1.webp',
-  'google-play-balance-combine-payment-square-v1.webp'
+  'google-play-balance-combine-payment-square-v1.webp',
+  'play-points-stamp-cards-square-v1.webp',
+  'play-credit-subscription-2026-square-v1.webp',
+  'google-play-credit-uses-square-v1.webp',
+  'google-play-gift-card-not-working-square-v1.webp',
+  'google-play-pass-after-cancellation-square-v1.webp',
+  'google-play-payment-failed-square-v1.webp'
 ]);
+
+const SLUG_THUMBNAIL_OVERRIDES = Object.freeze({
+  'google-play-credit-uses': '/articles/thumbnails/best-use-square-v1.webp',
+  'google-play-gift-card-not-working': '/articles/thumbnails/gift-card-square-v1.webp',
+  'google-play-pass-after-cancellation': '/articles/thumbnails/play-pass-worth-it-square-v1.webp',
+  'google-play-payment-failed': '/articles/thumbnails/play-credit-not-working-square-v1.webp',
+  'google-play-credit-subscriptions': '/articles/thumbnails/subscription-square-v1.webp',
+  'google-play-points-stamp-cards': '/articles/thumbnails/earn-play-points-free-square-v1.webp',
+  '2026-10-12-google-play-fest-2026': '/articles/thumbnails/play-fest-2026-deals-square-v1.webp',
+  '2026-10-12-play-pass-double-points-6x': '/articles/thumbnails/play-pass-worth-it-square-v1.webp',
+  'google-play-balance-combine-payment': '/articles/thumbnails/payment-methods-points-square-v1.webp',
+  'google-play-points-platinum-diamond-cost': '/articles/thumbnails/diamond-worth-it-square-v1.webp',
+  'google-play-points-reward-codes': '/articles/thumbnails/promo-code-square-v1.webp',
+  'google-play-points-rounding-tax': '/articles/thumbnails/points-value-100-square-v1.webp',
+  'google-play-points-country-differences': '/articles/thumbnails/play-country-change-points-square-v1.webp',
+  'google-play-points-level-maintenance-reset': '/articles/thumbnails/january-rank-reset-square-v1.webp',
+  'google-play-points-promotion-not-applied': '/articles/thumbnails/play-points-promotion-not-showing-square-v1.webp'
+});
 
 const CATEGORY_FALLBACK_THUMBNAIL = Object.freeze({
   levels: '/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp',
@@ -152,13 +176,18 @@ function extractHubLinks(articleHtml) {
   return links;
 }
 
-function resolveCardThumbnail(rootDir, href, category, sourceHtml, blogThumbByFile) {
+function resolveCardThumbnail(rootDir, href, category, sourceHtml, blogThumbByFile = new Map()) {
   const game = gameMetadata(href);
   const gameId = game?.id || (/bluearchive-recruitment-stack-update-2026\.html$/i.test(href) ? 'bluearchive' : (/gakuen-idolmaster-/i.test(href) ? 'gakumas' : ''));
   if (gameId && fs.existsSync(path.join(rootDir, 'images', 'game-icons', `${gameId}.webp`))) {
     return { src: `/images/game-icons/${gameId}.webp`, kind: 'app-icon' };
   }
-  const jaHref = sourceHtml.match(/<link[^>]*hreflang=["']ja["'][^>]*href=["']https:\/\/playpoint-sim\.com\/([^"']+)["']/i)?.[1];
+  const rawSlug = path.posix.basename(String(href || '').split(/[?#]/, 1)[0], '.html').toLowerCase();
+  const slugOverride = SLUG_THUMBNAIL_OVERRIDES[rawSlug] || SLUG_THUMBNAIL_OVERRIDES[rawSlug.replace(/^\d{4}-\d{2}-\d{2}-/, '')];
+  if (slugOverride && fs.existsSync(path.join(rootDir, slugOverride.replace(/^\//, '')))) {
+    return { src: slugOverride, kind: 'visual' };
+  }
+  const jaHref = String(sourceHtml || '').match(/<link[^>]*hreflang=["']ja["'][^>]*href=["']https:\/\/playpoint-sim\.com\/([^"']+)["']/i)?.[1];
   if (jaHref) {
     const mapped = blogThumbByFile.get(jaHref.replace(/\/index\.html$/, '/'));
     if (mapped) {
@@ -173,17 +202,19 @@ function resolveCardThumbnail(rootDir, href, category, sourceHtml, blogThumbByFi
   return { src: fallback, kind: 'visual' };
 }
 
-function collectLinkMetadata(rootDir, links) {
-  let blogThumbByFile = new Map();
+function loadBlogThumbMap(rootDir) {
   const blogJsonPath = path.join(rootDir, 'blog', 'articles.json');
-  if (fs.existsSync(blogJsonPath)) {
-    const blogArticles = JSON.parse(fs.readFileSync(blogJsonPath, 'utf8'));
-    blogThumbByFile = new Map(
-      blogArticles
-        .filter(item => item && item.file && item.thumbnail)
-        .map(item => [String(item.file).replace(/^\.\.\//, '').replace(/\/index\.html$/, '/'), String(item.thumbnail)])
-    );
-  }
+  if (!fs.existsSync(blogJsonPath)) return new Map();
+  const blogArticles = JSON.parse(fs.readFileSync(blogJsonPath, 'utf8'));
+  return new Map(
+    blogArticles
+      .filter(item => item && item.file && item.thumbnail)
+      .map(item => [String(item.file).replace(/^\.\.\//, '').replace(/\/index\.html$/, '/'), String(item.thumbnail)])
+  );
+}
+
+function collectLinkMetadata(rootDir, links) {
+  const blogThumbByFile = loadBlogThumbMap(rootDir);
   const metaByHref = new Map();
   for (const link of links) {
     const filePath = path.join(rootDir, link.href.replace(/^\//, '').replace(/\/$/, '/index.html'));
@@ -347,6 +378,8 @@ function syncIntlHubDiscovery(rootDir) {
 module.exports = {
   HUB_COPY,
   extractHubLinks,
+  loadBlogThumbMap,
   renderHubBody,
+  resolveCardThumbnail,
   syncIntlHubDiscovery
 };

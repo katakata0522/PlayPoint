@@ -100,16 +100,17 @@ color: var(--reading-brand, #126458);
 }
 body .intl-layout-container .main-card .content :is(h2) {
 display: block;
-background: linear-gradient(90deg, var(--article-accent-soft, var(--reading-note-bg, #f0f7fa)) 0%, var(--reading-surface, #ffffff) 100%);
-color: var(--article-ds-text, #193438);
-border: 1px solid var(--article-ds-border, #d7e3df);
-border-left: 5px solid var(--article-accent, #164e63);
-border-radius: 8px;
+background: transparent;
+color: var(--reading-text, #193438);
+border: 0;
+border-bottom: 2px solid var(--reading-border, #d7e3df);
+border-radius: 0;
 box-shadow: none;
-padding: 11px 14px;
-margin: 38px 0 18px;
-font-size: 1.25rem;
-line-height: 1.5;
+padding: 0 0 8px;
+margin: 36px 0 16px;
+font-size: 1.3rem;
+font-weight: 800;
+line-height: 1.45;
 text-wrap: balance;
 scroll-margin-top: 24px;
 }
@@ -125,6 +126,17 @@ padding: 3px 0 3px 12px;
 margin: 28px 0 14px;
 font-size: 1.1rem;
 line-height: 1.5;
+}
+body .intl-layout-container .main-card a:not(.cta-btn):not(.article-calculator-prompt__button):not(.intl-guide-card):not(.intl-hub-purpose-card),
+body .intl-layout-container .author-box a {
+color: var(--reading-link, #126458);
+font-weight: 600;
+text-decoration: underline;
+text-underline-offset: 0.18em;
+}
+body .intl-layout-container .main-card a:not(.cta-btn):not(.article-calculator-prompt__button):not(.intl-guide-card):not(.intl-hub-purpose-card):hover,
+body .intl-layout-container .author-box a:hover {
+color: var(--reading-brand, #0e4f45);
 }
 body .intl-layout-container .content > :is(.answer-box, .editorial-answer) {
 position: relative;
@@ -147,13 +159,26 @@ top: 18px;
 font-size: 24px;
 line-height: 1;
 }
-body .intl-layout-container .content > :is(.answer-box, .editorial-answer, .summary-box) > h2 {
-margin: 0 0 12px;
+body .intl-layout-container .content > :is(.answer-box, .editorial-answer, .summary-box) > h2,
+body .intl-layout-container .content :is(.decision-box, .official-source-note, .source-list) h2 {
+margin: 0 0 10px;
 font-size: 1.15rem;
 background: none;
 border: 0;
 padding: 0;
 color: var(--reading-brand, #164e63);
+}
+.faq-item {
+padding: 14px 16px;
+margin: 12px 0;
+border: 1px solid var(--reading-border, #d7e3df);
+border-radius: 8px;
+background: var(--reading-soft, #f8fafc);
+}
+.faq-item h3 {
+margin-top: 0 !important;
+border-left: 0 !important;
+padding-left: 0 !important;
 }
 body .intl-layout-container .content > .intro {
 border: 0 !important;

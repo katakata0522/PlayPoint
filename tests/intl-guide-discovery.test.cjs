@@ -191,7 +191,9 @@ test('international hubs keep media-card layout, language-neutral thumbnails, pa
   const jpThumbnails = [
     'google-play-fest-2026-editorial-square-v1.webp',
     'play-pass-fest-bonus-2026-square-v1.webp',
-    'google-play-balance-combine-payment-square-v1.webp'
+    'google-play-balance-combine-payment-square-v1.webp',
+    'play-points-stamp-cards-square-v1.webp',
+    'play-credit-subscription-2026-square-v1.webp'
   ];
   const expectedAllTargets = ['/blog/', '/en/articles/', '/ko/articles/', '/tw/articles/', '/hk/', '/in/'];
 
@@ -204,7 +206,7 @@ test('international hubs keep media-card layout, language-neutral thumbnails, pa
     assert.match(html, /data-guide-pagination/, `${locale}: missing pagination container`);
 
     for (const jpThumb of jpThumbnails) {
-      assert.ok(!html.includes(jpThumb), `${locale}: Japanese-text thumbnail ${jpThumb} must not appear on intl hub`);
+      assert.ok(!html.includes(jpThumb), `${locale}: Japanese-text or clashing badge thumbnail ${jpThumb} must not appear on intl hub`);
     }
 
     const switcher = html.match(/<div class="site-region-menu"[\s\S]*?<\/div>/)?.[0] || '';
@@ -212,5 +214,16 @@ test('international hubs keep media-card layout, language-neutral thumbnails, pa
     const actualHrefs = [...switcher.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
     const expectedHrefs = expectedAllTargets.filter(target => target !== `/${locale}/articles/`);
     assert.deepEqual(actualHrefs, expectedHrefs, `${locale}: region switcher must target regional article hubs`);
+
+    assert.match(html, /class="site-footer intl-site-footer"/, `${locale}: hub missing full-width site footer`);
+    assert.ok(html.indexOf('</aside>') < html.indexOf('class="site-footer intl-site-footer"'), `${locale}: hub footer must sit outside layout-container`);
+    const popularSection = html.match(/id="reader-popular"[\s\S]*?<\/section>/)?.[0] || '';
+    const popularThumbs = popularSection.match(/class="sidebar-popular-thumb sidebar-popular-thumb--square"/g) || [];
+    assert.equal(popularThumbs.length, 3, `${locale}: popular widget must show 3 square thumbnails (#01-#03)`);
+
+    const article = read(`${locale}/articles/google-play-points-levels.html`);
+    assert.match(article, /<input class="sidebar-search-input"[^>]*placeholder="[^"]+"/i, `${locale}: article sidebar search input missing placeholder`);
+    assert.match(article, /class="site-footer intl-site-footer"/, `${locale}: article missing full-width site footer`);
+    assert.doesNotMatch(article, /class="article-footer"/, `${locale}: trapped article-footer must be removed`);
   }
 });

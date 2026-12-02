@@ -15,7 +15,9 @@ const COPY = Object.freeze({
     authorTitle: 'Who runs PlayPoint?', authorRole: 'PlayPoint operator & editor',
     authorTrust: "Reached Diamond tier in September 2026 myself! I run this calculator and edit guides using hands-on mobile game spending experience alongside Google's official rules.",
     authorCta: 'About Katakata', labCta: 'KatakataLab ↗', browseTitle: 'Browse guides', reading: 'Reading now',
-    searchTitle: 'Find a guide', searchLabel: 'Search guides', searchButton: 'Search', allGuides: 'See all guides', countUnit: 'guides', themeLabel: 'Switch theme', brandCaption: 'Google Play Points Guide',
+    searchTitle: 'Find a guide', searchLabel: 'Search guides', searchPlaceholder: 'Search (e.g. Genshin, coupons)', searchButton: 'Search', allGuides: 'See all guides', countUnit: 'guides', themeLabel: 'Switch theme', brandCaption: 'US Guides & News', brandShortSub: 'Guides & News',
+    footerLinks: Object.freeze({ calc: 'Calculator', guides: 'Guides', about: 'About Katakata', privacy: 'Privacy', terms: 'Terms' }),
+    footerDisclaimer: 'PlayPoint is an unofficial Google Play Points guide & calculator.',
     hub: Object.freeze({ kicker: 'Play Points guide', title: 'Use the guide, then calculate', body: 'Browse the topic you need first, then use the calculator with the conditions shown for your own account.', cta: 'Open calculator', target: 'calculator' }),
     role: Object.freeze({
       calculator_bridge: Object.freeze({ kicker: 'Next step', title: 'Calculate with your own numbers', body: 'Turn the guide into a personal estimate using your remaining points and the final earn rate shown in Google Play.', cta: 'Open calculator', target: 'calculator' }),
@@ -37,7 +39,9 @@ const COPY = Object.freeze({
     authorTitle: 'PlayPoint 운영자', authorRole: 'PlayPoint 운영·편집',
     authorTrust: '2026년 9월 직접 다이아몬드 등급에 도달한 운영자가 실제 모바일 게임 결제 경험과 Google 공식 안내를 바탕으로 계산기와 가이드를 운영·편집합니다.',
     authorCta: 'Katakata 소개', labCta: 'KatakataLab ↗', browseTitle: '가이드 찾아보기', reading: '읽는 중',
-    searchTitle: '가이드 찾기', searchLabel: '가이드 검색', searchButton: '검색', allGuides: '모든 가이드 보기', countUnit: '개', themeLabel: '테마 전환', brandCaption: 'Google Play Points 가이드',
+    searchTitle: '가이드 찾기', searchLabel: '가이드 검색', searchPlaceholder: '키워드 검색 (예: 원신, 쿠폰)', searchButton: '검색', allGuides: '모든 가이드 보기', countUnit: '개', themeLabel: '테마 전환', brandCaption: '한국 가이드 & 공략', brandShortSub: '가이드·공략',
+    footerLinks: Object.freeze({ calc: '계산기', guides: '가이드', about: '운영자 소개', privacy: '개인정보처리방침', terms: '이용약관' }),
+    footerDisclaimer: 'PlayPoint는 비공식 Google Play Points 가이드·계산기 사이트입니다.',
     hub: Object.freeze({ kicker: 'Play Points 가이드', title: '가이드 확인 후 직접 계산', body: '먼저 필요한 주제를 확인한 뒤, 실제 계정에 표시된 조건으로 계산기를 사용하세요.', cta: '계산기 열기', target: 'calculator' }),
     role: Object.freeze({
       calculator_bridge: Object.freeze({ kicker: '다음 단계', title: '내 조건으로 직접 계산하기', body: '남은 포인트와 Google Play에 표시된 최종 적립률을 넣어 개인별 예상치로 바꿔 보세요.', cta: '계산기 열기', target: 'calculator' }),
@@ -59,7 +63,9 @@ const COPY = Object.freeze({
     authorTitle: '誰在維護 PlayPoint？', authorRole: 'PlayPoint 營運與編輯',
     authorTrust: '站長自己在 2026 年 9 月達成鑽石級！結合平時手遊課金與 Google 官方規則，持續維護這份計算機與實用指南。',
     authorCta: '關於 Katakata', labCta: 'KatakataLab ↗', browseTitle: '瀏覽指南', reading: '正在閱讀',
-    searchTitle: '尋找指南', searchLabel: '搜尋指南', searchButton: '搜尋', allGuides: '查看所有指南', countUnit: '篇', themeLabel: '切換主題', brandCaption: 'Google Play Points 指南',
+    searchTitle: '尋找指南', searchLabel: '搜尋指南', searchPlaceholder: '輸入關鍵字（例：原神、優惠券）', searchButton: '搜尋', allGuides: '查看所有指南', countUnit: '篇', themeLabel: '切換主題', brandCaption: '台灣指南與攻略', brandShortSub: '指南與攻略',
+    footerLinks: Object.freeze({ calc: '計算器', guides: '指南', about: '關於站長', privacy: '隱私權政策', terms: '使用條款' }),
+    footerDisclaimer: 'PlayPoint 為非官方 Google Play Points 指南與計算器網站。',
     hub: Object.freeze({ kicker: 'Play Points 指南', title: '先看指南，再用自己的條件計算', body: '先找到最接近問題的主題，再依實際帳號顯示的條件使用計算機。', cta: '開啟計算機', target: 'calculator' }),
     role: Object.freeze({
       calculator_bridge: Object.freeze({ kicker: '下一步', title: '換成自己的條件計算', body: '輸入尚缺點數與 Google Play 顯示的最終積點率，把文章資訊轉成個人估算。', cta: '開啟計算機', target: 'calculator' }),
