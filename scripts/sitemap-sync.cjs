@@ -274,6 +274,36 @@ function getLocalizedGameGuideSitemapEntries() {
   })));
 }
 
+function syncSitemapLastmodsFromHtml(rootDir) {
+  const sitemaps = ['sitemap.xml', ...fs.readdirSync(rootDir).filter(name => DEDICATED_SITEMAP_PATTERN.test(name))];
+  let changedFiles = 0;
+  for (const smFile of sitemaps) {
+    const smPath = path.join(rootDir, smFile);
+    if (!fs.existsSync(smPath)) continue;
+    const before = fs.readFileSync(smPath, 'utf8');
+    const after = before.replace(
+      /(<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>[\s\S]*?<\/url>)/g,
+      (full, prefix, url, lastmod, suffix) => {
+        if (!url.startsWith(`${SITE_ORIGIN}/`)) return full;
+        const rel = url.slice(`${SITE_ORIGIN}/`.length).replace(/\/$/, '/index.html');
+        const htmlPath = path.join(rootDir, rel);
+        if (!fs.existsSync(htmlPath) || fs.statSync(htmlPath).isDirectory()) return full;
+        const html = fs.readFileSync(htmlPath, 'utf8');
+        const dateModified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || '';
+        if (dateModified && dateModified > lastmod) {
+          return `${prefix}${dateModified}${suffix}`;
+        }
+        return full;
+      }
+    ).replace(/\r\n/g, '\n');
+    if (after !== before) {
+      fs.writeFileSync(smPath, after, 'utf8');
+      changedFiles += 1;
+    }
+  }
+  return changedFiles;
+}
+
 function syncSitemap(rootDir) {
   const sitemapPath = path.join(rootDir, 'sitemap.xml');
   if (!fs.existsSync(sitemapPath)) {
@@ -314,6 +344,7 @@ function syncSitemap(rootDir) {
 
   fs.writeFileSync(sitemapPath, content, 'utf8');
   fs.writeFileSync(path.join(rootDir, 'blog', 'sitemap.xml'), renderBlogSitemap(blogEntries), 'utf8');
+  syncSitemapLastmodsFromHtml(rootDir);
   const regionalAmountLabelCount = syncHumanSitemapRegionalAmountLabels(rootDir);
   const humanSitemapCount = syncHumanSitemapListedArticles(rootDir);
   console.log(`Updated sitemap.xml and blog/sitemap.xml with current article dates (${blogEntries.length} articles).`);

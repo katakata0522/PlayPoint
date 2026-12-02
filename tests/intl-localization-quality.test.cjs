@@ -157,19 +157,36 @@ test('partial translations link only the languages that have real counterparts',
 });
 
 test('international article titles, headings, and hubs follow locale punctuation and clean-title rules', () => {
+  const { parseAttributes, normalizeText } = require('../scripts/seo-head-audit.cjs');
+  const metaValue = (html, key) => {
+    for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+      const attrs = parseAttributes(m[0]);
+      if ((attrs.property || attrs.name || '').toLowerCase() === key) return normalizeText(attrs.content);
+    }
+    return '';
+  };
+
   for (const locale of ['en', 'ko', 'tw']) {
     const dir = path.join(root, locale, 'articles');
     const files = fs.readdirSync(dir).filter(file => file.endsWith('.html'));
     assert.ok(files.length > 0, locale + ': articles directory must contain HTML files');
     for (const file of files) {
       const html = fs.readFileSync(path.join(dir, file), 'utf8');
-      const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] || '';
-      const h1 = html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] || '';
-      assert.ok(!/・/.test(title), `${locale}/articles/${file}: Japanese middle dot in <title>: ${title}`);
-      assert.ok(!/・/.test(h1), `${locale}/articles/${file}: Japanese middle dot in <h1>: ${h1}`);
-      if (locale !== 'tw') {
-        assert.ok(!/｜/.test(title), `${locale}/articles/${file}: Japanese fullwidth pipe in <title>: ${title}`);
-        assert.ok(!/｜/.test(h1), `${locale}/articles/${file}: Japanese fullwidth pipe in <h1>: ${h1}`);
+      const title = normalizeText(html.match(/<title>([^<]*)<\/title>/i)?.[1] || '');
+      const h1 = normalizeText(html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] || '');
+      const checks = [
+        ['<title>', title],
+        ['<h1>', h1],
+        ['og:title', metaValue(html, 'og:title')],
+        ['twitter:title', metaValue(html, 'twitter:title')],
+        ['og:image:alt', metaValue(html, 'og:image:alt')],
+        ['twitter:image:alt', metaValue(html, 'twitter:image:alt')]
+      ];
+      for (const [label, text] of checks) {
+        assert.ok(!/・/.test(text), `${locale}/articles/${file}: Japanese middle dot in ${label}: ${text}`);
+        if (locale !== 'tw') {
+          assert.ok(!/｜/.test(text), `${locale}/articles/${file}: Japanese fullwidth pipe in ${label}: ${text}`);
+        }
       }
       if (file !== 'index.html') {
         assert.doesNotMatch(
