@@ -186,3 +186,31 @@ test('ゲーム入口は全ゲームの実記事に対応し、地域固有の�
   assert.ok(metadata('/en/articles/monster-strike-google-play-vs-web-shop.html').tags.includes('version'));
   assert.equal(metadata('/en/articles/google-play-points-gift-cards.html'), null);
 });
+
+test('international hubs keep media-card layout, language-neutral thumbnails, pagination, and hub region switcher', () => {
+  const jpThumbnails = [
+    'google-play-fest-2026-editorial-square-v1.webp',
+    'play-pass-fest-bonus-2026-square-v1.webp',
+    'google-play-balance-combine-payment-square-v1.webp'
+  ];
+  const expectedAllTargets = ['/blog/', '/en/articles/', '/ko/articles/', '/tw/articles/', '/hk/', '/in/'];
+
+  for (const locale of INTERNATIONAL_LOCALES) {
+    const html = read(`${locale}/articles/index.html`);
+    const purposeCount = (html.match(/class="intl-hub-purpose-card"/g) || []).length;
+    assert.equal(purposeCount, 4, `${locale}: expected 4 purpose cards`);
+    assert.match(html, /<section class="intl-hub-start" data-guide-start\b/, `${locale}: missing curated start section`);
+    assert.match(html, /data-page-size="12"/, `${locale}: missing 12-per-page pagination size`);
+    assert.match(html, /data-guide-pagination/, `${locale}: missing pagination container`);
+
+    for (const jpThumb of jpThumbnails) {
+      assert.ok(!html.includes(jpThumb), `${locale}: Japanese-text thumbnail ${jpThumb} must not appear on intl hub`);
+    }
+
+    const switcher = html.match(/<div class="site-region-menu"[\s\S]*?<\/div>/)?.[0] || '';
+    assert.ok(switcher, `${locale}: missing region switcher menu`);
+    const actualHrefs = [...switcher.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    const expectedHrefs = expectedAllTargets.filter(target => target !== `/${locale}/articles/`);
+    assert.deepEqual(actualHrefs, expectedHrefs, `${locale}: region switcher must target regional article hubs`);
+  }
+});
