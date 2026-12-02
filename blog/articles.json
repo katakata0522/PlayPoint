@@ -3556,8 +3556,8 @@
     "description": "ポケポケのポケゴールドは公式Webストアとアプリ内のどちらで買うべきか。通常パックは同価格という前提と、Web限定セット、有償・無償の内訳、Play Pointsの違いを整理します。",
     "listDescription": "通常パックはWebもアプリも同額。限定大容量セット・有償分・Play Pointsの使い分けと所持上限を解説。",
     "file": "../articles/2026-11-30-pokepoke-poke-gold-paid-free.html",
-    "thumbnail": "../articles/thumbnails/2026-11-30-pokepoke-poke-gold-paid-free-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/pokepoke.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-11-30-pokepoke-poke-gold-paid-free.jpg",
     "source": "editorial",
     "listed": true,
@@ -3574,7 +3574,8 @@
         "/games/pokepoke/premium-pass-guide/",
         "ポケポケのプレミアムパスで1日1パック追加！特典と14日無料体験"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/pokepoke-2x.webp"
   },
   {
     "id": "2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play",
@@ -3594,8 +3595,8 @@
     "description": "モンハンアウトランダーズの公式Webチャージ「Midasbuy」の円価格表と「最大28%」ボーナスの意味を解説。初回・2回目以降の単価と、Google Play決済を選ぶべき具体的条件を整理します。",
     "listDescription": "Midasbuy「最大28%」の仕組みと7価格帯の初回合計を一覧化。Play Pointsでアプリ決済を選ぶ判断基準も解説。",
     "file": "../articles/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play.html",
-    "thumbnail": "../articles/thumbnails/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/monster-hunter-outlanders.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play.jpg",
     "source": "editorial",
     "listed": true,
@@ -3612,7 +3613,8 @@
         "/articles/2026-11-27-google-play-balance-use-up.html",
         "Google Play残高を使い切る方法｜余った10円・100円はどう使う？"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/monster-hunter-outlanders-2x.webp"
   },
   {
     "id": "2026-11-28-battlecats-webstore-vs-google-play",
@@ -3631,8 +3633,8 @@
     "description": "にゃんこ大戦争のネコカンはにゃんこ大商店オンラインとGoogle Playのどちらが得か。Webストアの価格表、18歳未満購入不可や連携条件、Play Pointsを加味した比較方法を整理します。",
     "listDescription": "にゃんこ大商店オンラインの価格表・18歳未満制限・コード連携条件と、Play Pointsを含めた単価比較を解説。",
     "file": "../articles/2026-11-28-battlecats-webstore-vs-google-play.html",
-    "thumbnail": "../articles/thumbnails/2026-11-28-battlecats-webstore-vs-google-play-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/battlecats.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-11-28-battlecats-webstore-vs-google-play.jpg",
     "source": "editorial",
     "listed": true,
@@ -3649,7 +3651,8 @@
         "/articles/2026-11-19-google-play-balance-combine-payment.html",
         "Google Play残高とクレカ・携帯決済は併用できる？不足分の払い方"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/battlecats-2x.webp"
   },
   {
     "id": "2026-11-30-google-play-winning-notice-safety",
