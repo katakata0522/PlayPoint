@@ -1800,7 +1800,7 @@ const MANUAL_FEST_ARTICLES = [
   {
     "file": "ko/articles/2026-10-12-google-play-fest-2026.html",
     "lang": "ko",
-    "title": "한국 Play 페스타 2026 기록｜교환 상품과 해피 아워",
+    "title": "한국 Play 페스타 2026 기록: 교환 상품과 해피 아워",
     "publishedAt": "2026-10-12",
     "modifiedAt": "2026-10-12",
     "manual": true
@@ -1861,10 +1861,11 @@ const INTL_ARTICLES = [
 
 const ARTICLE_HUB_CONTENT = {
   en: {
-    title: 'Google Play Points guides',
-    description: 'Browse Google Play Points guides about levels, point timing, promotions, gift cards, and country-specific checks.',
-    eyebrow: 'Guide library',
-    intro: 'Choose the rule that matches your situation. Each guide gives the answer first, then shows what to verify in Google Play.',
+    title: 'Google Play Points Guides & Updates',
+    titleTag: 'Google Play Points Guides & Updates | US Levels, Promos & Game Billing',
+    description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
+    eyebrow: 'US Guides & Billing Hub',
+    intro: 'Choose the guide or calculation that matches your goal. Each article puts the answer first and notes what to check in Google Play.',
     priorityArticles: [
       ['/en/articles/google-play-points-cash-conversion.html', 'Can you cash out Google Play Points?'],
       ['/en/articles/google-play-points-expiration.html', 'Do Google Play Points expire?'],
@@ -1895,10 +1896,11 @@ const ARTICLE_HUB_CONTENT = {
     ]
   },
   ko: {
-    title: 'Google Play Points 가이드',
-    description: '등급, 점수 반영, 캠페인, 기프트카드와 국가별 확인 사항을 다루는 Google Play Points 가이드 모음입니다.',
-    eyebrow: '가이드 모음',
-    intro: '지금 궁금한 규칙부터 선택하세요. 각 가이드는 결론을 먼저 제시하고 Google Play에서 확인할 항목을 안내합니다.',
+    title: 'Google Play Points 가이드 & 공략',
+    titleTag: 'Google Play Points 가이드 & 공략 | 한국 등급·프로모션·게임 결제',
+    description: '대한민국 공식 조건을 확인한 Google Play Points 등급표, 적립·사용법, 프로모션, 계정 문제 해결과 게임별 결제 비교 가이드 모음입니다.',
+    eyebrow: '한국 가이드 · 공략 허브',
+    intro: '지금 궁금한 주제나 게임부터 선택하세요. 각 가이드는 결론을 먼저 정리하고 Google Play에서 확인할 항목을 안내합니다.',
     priorityArticles: [
       ['/ko/articles/google-play-points-cash-conversion.html', 'Play Points 현금화 가능할까?'],
       ['/ko/articles/google-play-points-expiration.html', 'Play Points 유효기간은 언제까지일까?'],
@@ -1929,10 +1931,11 @@ const ARTICLE_HUB_CONTENT = {
     ]
   },
   tw: {
-    title: 'Google Play Points 指南',
-    description: '瀏覽 Google Play Points 的等級、點數反映、活動、禮物卡與地區確認指南。',
-    eyebrow: '指南庫',
-    intro: '先選擇最符合目前問題的規則。每篇指南先提供結論，再列出應在 Google Play 確認的項目。',
+    title: 'Google Play Points 指南與攻略',
+    titleTag: 'Google Play Points 指南與攻略 | 台灣等級、活動加碼與遊戲課金',
+    description: '依台灣官方條件核對的 Google Play Points 等級表、積點與兌換方式、活動加碼、帳號疑難排解與手遊課金比較指南總覽。',
+    eyebrow: '台灣指南與攻略總覽',
+    intro: '先選擇最符合目前需求的主題或遊戲。每篇指南先提供重點結論，再列出應在 Google Play 確認的項目。',
     priorityArticles: [
       ['/tw/articles/google-play-points-cash-conversion.html', 'Play Points 可以換現金嗎？'],
       ['/tw/articles/google-play-points-expiration.html', 'Play Points 有效期限多久？'],

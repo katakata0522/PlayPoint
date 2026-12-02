@@ -18,6 +18,7 @@ const SHELL_STYLESHEET = '/articles/intl-shell-v1.css';
 const SECTION_ORDER = ['home', 'guides', 'troubleshooting', 'earn', 'levels', 'account'];
 const SECTION_ANCHORS = Object.freeze({ account: 'intl-hub-account', earn: 'intl-hub-earn', levels: 'intl-hub-levels', troubleshooting: 'intl-hub-trouble' });
 const REGION_PATHS = Object.freeze({ ja: '/', en: '/en/', ko: '/ko/', tw: '/tw/', hk: '/hk/', in: '/in/' });
+const HUB_REGION_PATHS = Object.freeze({ ja: '/blog/', en: '/en/articles/', ko: '/ko/articles/', tw: '/tw/articles/', hk: '/hk/', in: '/in/' });
 
 function publicThumbnail(value, rootDir = path.resolve(__dirname, '..')) {
   const relative = String(value || '').replace(/^\.\.\//, '');
@@ -81,8 +82,9 @@ function resolveTarget(localeKey, target) {
   return '/' + localeKey + '/articles/';
 }
 
-function renderRegionSwitcher(localeKey, copy) {
-  const options = Object.entries(REGION_PATHS).map(([key, href]) => {
+function renderRegionSwitcher(localeKey, copy, variant) {
+  const paths = variant === 'hub' ? HUB_REGION_PATHS : REGION_PATHS;
+  const options = Object.entries(paths).map(([key, href]) => {
     const label = copy.regionNames[key];
     if (key === localeKey) return '        <span class="site-region-current" aria-current="true">' + escapeHtml(label) + '</span>';
     return '        <a href="' + href + '">' + escapeHtml(label) + '</a>';
@@ -191,7 +193,7 @@ function renderChrome(localeKey, title, section, variant, newline) {
     '    <a class="site-logo" href="' + guidesHref + '"><span class="guide-brand-full"><span class="guide-wordmark">PlayPoint<span class="guide-brand-points" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="guide-brand-caption">' + escapeHtml(copy.brandCaption) + '</span></span><span class="guide-brand-short">PlayPoint<span>' + escapeHtml(locale.blog) + '</span></span></a>',
     '    <div class="site-header-links site-header-tools">',
     '      <a class="site-about-link" href="' + policyHref + '">' + escapeHtml(copy.about) + '</a>',
-    ...renderRegionSwitcher(localeKey, copy),
+    ...renderRegionSwitcher(localeKey, copy, variant),
     '      <details class="intl-mobile-menu"><summary>' + ({ en: 'Menu', ko: '메뉴', tw: '選單' })[localeKey] + '</summary><nav aria-label="' + escapeHtml(copy.primary) + '">',
     ...SECTION_ORDER.map(key => '        <a href="' + navLinks[key][0] + '">' + escapeHtml(navLinks[key][1]) + '</a>'),
     '        <a href="#reader-popular" data-reader-popular>' + escapeHtml(copy.popularTitle) + '</a>',

@@ -159,13 +159,13 @@ function extractPageInfo(rootDir, rel) {
   } else if (/\/campaign\/|^campaign\//.test(rel)) {
     category = { ja: 'キャンペーン倍率比較', en: 'Promotion Multiplier Calculator', ko: '프로모션 배율 비교', tw: '加碼活動倍率比較' }[loc];
   } else if (/articles\/index\.html$/.test(rel)) {
-    category = { ja: '公式情報ガイド', en: 'Official Rules & Guides Hub', ko: '공식 규칙·가이드 허브', tw: '官方規則指南總覽' }[loc];
+    category = { ja: '公式情報ガイド', en: 'US Guides & Billing Hub', ko: '한국 가이드 · 공략 허브', tw: '台灣指南與攻略總覽' }[loc];
   } else if (/author\/katakata\.html$/.test(rel)) {
     category = { ja: '運営者・検証方針', en: 'Editorial Verification Standards', ko: '운영자·검증 원칙', tw: '營運者與查證標準' }[loc];
   }
 
   // Keep subtitle compact and informative
-  const subtitle = desc.length > 105 ? desc.slice(0, 102).trimEnd() + '…' : desc;
+  const subtitle = desc.length > 155 ? desc.slice(0, 152).trimEnd() + '…' : desc;
   return { rel, loc, title, subtitle, category, gameIconDataUri, outRel: ogpPathForRelativePage(rel) };
 }
 
@@ -183,7 +183,7 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri }) {
   const fontStack = loc === 'ko'
     ? '"Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif'
     : (loc === 'tw' || loc === 'hk')
-      ? '"Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif'
+      ? '"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC","Segoe UI",sans-serif'
       : loc === 'ja'
         ? '"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif'
         : '"Segoe UI","Inter",system-ui,sans-serif';
@@ -265,10 +265,10 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri }) {
     overflow-wrap: break-word;
   }
   p.sub {
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1.5;
     color: #cbd5e1;
-    font-weight: 500;
+    font-weight: 400;
   }
   .icon-frame {
     flex: 0 0 192px;
@@ -328,7 +328,10 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri }) {
 async function generateAll(rootDir = ROOT) {
   const { chromium } = require('playwright-core');
   const onlyMissing = process.argv.includes('--only-missing');
+  const onlyArg = process.argv.find(arg => arg.startsWith('--only='));
+  const onlyList = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',')) : null;
   const targets = collectFallbackPages(rootDir).filter(rel => {
+    if (onlyList && !onlyList.has(rel)) return false;
     if (!onlyMissing) return true;
     const outPath = path.join(rootDir, ogpPathForRelativePage(rel));
     return !fs.existsSync(outPath);

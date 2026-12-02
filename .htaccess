@@ -28,6 +28,8 @@ Options -Indexes
 
   # 記事ディレクトリへの直接アクセスを記事一覧へ恒久転送する（403防止）
   RewriteRule ^articles/?$ /blog/ [R=301,L,NE]
+  RewriteRule ^hk/articles/?$ /tw/articles/ [R=301,L,NE]
+  RewriteRule ^in/articles/?$ /en/articles/ [R=301,L,NE]
 
   # 旧URLをトップへ統一
   RewriteCond %{THE_REQUEST} \s/+calculator\.html[\s?] [NC]

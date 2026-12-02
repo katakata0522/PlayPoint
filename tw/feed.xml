@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Google Play Points 指南與攻略</title>
+    <link>https://playpoint-sim.com/tw/articles/</link>
+    <description>依台灣官方條件核對的 Google Play Points 等級表、積點與兌換方式、活動加碼、帳號疑難排解與手遊課金比較指南總覽。</description>
+    <language>zh-TW</language>
+    <lastBuildDate>Sat, 28 Nov 2026 03:00:00 GMT</lastBuildDate>
+    <atom:link href="https://playpoint-sim.com/tw/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2027 年 1 月 5 日起，台灣部分 Play 抵用金改為 150 點換 NT$30</title>
+      <link>https://playpoint-sim.com/tw/articles/play-credit-rate-change-2027.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/play-credit-rate-change-2027.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>用 300 點試算台灣 Play 抵用金的新兌換率，並比較遊戲優待券、結帳折抵與兌換後的效期。</description>
+    </item>
+    <item>
+      <title>《Monster Hunter Now》寶石怎麼買？台灣 Web Store 與 Google Play 比較</title>
+      <link>https://playpoint-sim.com/tw/articles/monster-hunter-now-web-store-vs-google-play.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/monster-hunter-now-web-store-vs-google-play.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>比較首購寶石、通行證獎勵與 Play Points。用自己結帳頁的新台幣價格，算出這一次購買每元能拿多少寶石。</description>
+    </item>
+    <item>
+      <title>Google Play Points 怎麼用？優惠券、Play 抵用金與兌換方式</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-use-coupons.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-use-coupons.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 可以換什麼？比較優惠券、Play 抵用金、App/遊戲內商品與合作夥伴優待券，整理怎麼用、最低消費、期限、退款與選擇方式。</description>
+    </item>
+    <item>
+      <title>Google Play 抵用金無法使用：兌換前後的排解順序</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-play-credit-not-working.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-play-credit-not-working.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play 抵用金無法使用？查兌換記錄、帳號、幣別和餘額期限。若卡在台灣超商付款，可核對玉山電子支付帳戶、參考編號的有效期及訂單狀態。</description>
+    </item>
+    <item>
+      <title>Google Play Points 折價券沒有自動套用時</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-coupon-not-applied.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-coupon-not-applied.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 折價券沒有套用時，依序確認適用 App、購買金額、其他優惠、帳號、國家/地區與幣別。</description>
+    </item>
+    <item>
+      <title>Google Play Points 可以換現金嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-cash-conversion.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-cash-conversion.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 不能兌換現金或匯入銀行帳戶。整理 Play 餘額、折價券、遊戲道具的差異、兌換方式與安全注意事項。</description>
+    </item>
+    <item>
+      <title>Google Play 付款失敗怎麼辦？先查訂單，再查超商代碼或信用卡</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-payment-failed.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-payment-failed.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>整理台灣 Google Play 刷卡失敗、玉山超商繳費編號無法產生，以及已付款卻沒收到遊戲商品的查詢方式。</description>
+    </item>
+    <item>
+      <title>取消 Google Play Pass 後，遊戲和存檔還在嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-pass-after-cancellation.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-pass-after-cancellation.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>看懂取消 Play Pass 當天和訂閱到期後的差別，以及付費遊戲、廣告、內購內容和家人共享會怎麼變。</description>
+    </item>
+    <item>
+      <title>Google Play 抵用金怎麼用？餘額可以買什麼</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-credit-uses.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-credit-uses.html</guid>
+      <pubDate>Wed, 14 Oct 2026 03:00:00 GMT</pubDate>
+      <description>Google Play 抵用金與餘額可以買什麼？整理台灣遊戲、付費 App、電子書及適用訂閱的付款方式、使用限制與注意事項。</description>
+    </item>
+    <item>
+      <title>遊戲官方 Web 商店與外部付款，也能累積 Play Points 嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/web-store-external-billing-play-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/web-store-external-billing-play-points.html</guid>
+      <pubDate>Thu, 19 Nov 2026 03:00:00 GMT</pubDate>
+      <description>不少手遊都在推官方網頁商店送加碼虛寶，在裡面課金也能順便拿 Play Points 嗎？整理 Google Play 計費差異、餘額限制、比價算法與退款窗口。</description>
+    </item>
+    <item>
+      <title>Google Play Games 電腦版課金也能拿 Play Points 嗎？電腦版點數倍增規則整理</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-games-pc-play-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-games-pc-play-points.html</guid>
+      <pubDate>Thu, 19 Nov 2026 03:00:00 GMT</pubDate>
+      <description>用電腦版 Google Play Games 儲值可以累積 Play Points 嗎？整理電腦版積點資格、電腦點數倍增為何不適用手機付款，以及任務與集章卡限制。</description>
+    </item>
+    <item>
+      <title>Play Pass 雙倍點數與 6 倍優惠：台灣 Play 盛典 2026 紀錄</title>
+      <link>https://playpoint-sim.com/tw/articles/2026-10-12-play-pass-double-points-6x.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/2026-10-12-play-pass-double-points-6x.html</guid>
+      <pubDate>Mon, 12 Oct 2026 03:00:00 GMT</pubDate>
+      <description>記錄 10 月 Play 盛典當時介紹的每週雙倍獎勵、40 點與 6 倍優惠。目前福利須依自己優惠卡的資格和期限分開確認。</description>
+    </item>
+    <item>
+      <title>台灣 Play 盛典 2026 回顧：聯賽、任務與點數優惠</title>
+      <link>https://playpoint-sim.com/tw/articles/2026-10-12-google-play-fest-2026.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/2026-10-12-google-play-fest-2026.html</guid>
+      <pubDate>Mon, 12 Oct 2026 03:00:00 GMT</pubDate>
+      <description>10 月 13 至 19 日的 Play 盛典已結束。回顧台灣官方介紹中的聯賽、任務與點數優惠，並區分活動紀錄和目前福利。</description>
+    </item>
+    <item>
+      <title>Google Play Points 活動加碼沒入帳？先查啟用、期限與上限</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-promotion-not-applied.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-promotion-not-applied.html</guid>
+      <pubDate>Fri, 10 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 活動加碼比預期少，或還沒入帳？分開核對一般點數、啟用狀態、適用 App、期限與加碼上限，找出需要追查的部分。</description>
+    </item>
+    <item>
+      <title>Google Play Points 每週獎勵不見？台灣星期五重設與 Play Pass 星期四差異</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-weekly-reward.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-weekly-reward.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>台灣 Google Play Points 每週獎勵不見或沒有顯示？先檢查銀級資格、星期五重設、是否已領取、Play 國家/地區，再分辨 Play Pass 星期四福利與超級每週。</description>
+    </item>
+    <item>
+      <title>Google Play Points 超級每週獎勵：超級票券領取與重抽規則</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-super-weekly-reward.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-super-weekly-reward.html</guid>
+      <pubDate>Sat, 01 Aug 2026 03:00:00 GMT</pubDate>
+      <description>超級每週獎勵的資格與庫存依帳號而異。說明超級票券（Super Ticket）的每週發放對象、48 小時儲存期限、8 週後到期與重抽時替換原獎勵的風險。</description>
+    </item>
+    <item>
+      <title>台灣 Google Play Points 白金與鑽石：升級金額、積點率和福利比較</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-platinum-diamond-cost.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-platinum-diamond-cost.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>台灣帳號白金從 4,000 點、鑽石從 15,000 點開始。比較官方積點率、維持等級的預估消費金額、共同福利與原定消費情境。</description>
+    </item>
+    <item>
+      <title>台灣 Google Play Points 等級表｜門檻、積點率與每週獎勵</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-levels.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-levels.html</guid>
+      <pubDate>Tue, 07 Jul 2026 03:00:00 GMT</pubDate>
+      <description>比較台灣銅級、銀級、黃金級、白金級、鑽石級門檻、每 NT$30 積點率與每週獎勵資格，並說明年度等級進度與可用點數餘額的差別。</description>
+    </item>
+    <item>
+      <title>Google Play Points 等級何時重設？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-level-maintenance-reset.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-level-maintenance-reset.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>說明 Google Play Points 等級維持到次年年底的規則、年初依前一年累積點數重新判定，以及點數餘額和等級進度的差別。</description>
+    </item>
+    <item>
+      <title>台灣 Google Play Points 無法加入｜加入按鈕、帳號與付款資料檢查</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-join-eligibility.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-join-eligibility.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>台灣帳號找不到 Play Points 加入按鈕時，依序確認支援地區、受管理帳號、付款方式、帳單地址與 Play 國家／地區。</description>
+    </item>
+    <item>
+      <title>台灣 Google Play Points 銀級攻略：用原定消費累積 250 點</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-fastest-silver.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-fastest-silver.html</guid>
+      <pubDate>Wed, 05 Aug 2026 03:00:00 GMT</pubDate>
+      <description>對照台灣銀級 250 點門檻，先檢查年度累積進度與已啟用加碼活動，將原本計畫好的消費集中在最高積點率時完成以提升達標效率。</description>
+    </item>
+    <item>
+      <title>Google Play Points 有效期限多久？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-expiration.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-expiration.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 會在最後一次獲得或使用點數後一年到期。整理哪些操作會更新日期、與等級期限的差異，以及實際查詢步驟。</description>
+    </item>
+    <item>
+      <title>Google Play Points 免費獲得方式：每週獎勵、安裝與任務</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-earn-free.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-earn-free.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>彙整台灣 Google Play 帳號常見的每週獎勵、指定安裝、任務、Play Pass 與原定消費活動，區分免額外課金與須先啟用的優惠方式。</description>
+    </item>
+    <item>
+      <title>Google Play Points 餘額和等級進度不是同一個數字</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-balance-history-progress.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-balance-history-progress.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>分清可使用的 Play Points 餘額、點數記錄與年度等級進度，並依台灣 NT$30 積點單位說明查詢位置、退款與期限差異。</description>
+    </item>
+    <item>
+      <title>用 Google Play 抵用金付訂閱：第一次扣款與後續續訂這樣看</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-credit-subscriptions.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-credit-subscriptions.html</guid>
+      <pubDate>Wed, 14 Oct 2026 03:00:00 GMT</pubDate>
+      <description>想用 Play Points 換來的 Google Play 抵用金支付訂閱嗎？先看清請款平台、帳號幣別是否相符，再帶你看懂 NT$180 對 NT$120 的差額範例與續訂提醒。</description>
+    </item>
+    <item>
+      <title>Google Play Points 序號在哪裡？獎勵代碼的查找與使用方法</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-reward-codes.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-reward-codes.html</guid>
+      <pubDate>Thu, 15 Oct 2026 03:00:00 GMT</pubDate>
+      <description>找不到 Google Play Points 序號？分清合作夥伴獎勵代碼、內購優惠券與抵用金，找到保存位置、兌換平台和無法使用時的支援管道。</description>
+    </item>
+    <item>
+      <title>Google Play 禮物卡會累積 Play Points 嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-gift-cards.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-gift-cards.html</guid>
+      <pubDate>Fri, 10 Jul 2026 03:00:00 GMT</pubDate>
+      <description>購買或兌換 Google Play 禮物卡本身通常不會累積 Play Points。Google 官方禮物卡提供國家清單目前未列出台灣，購買序號前應先確認國家、幣別與帳號資格。</description>
+    </item>
+    <item>
+      <title>絕區零繩網會員：每日菲林與立即儲值怎麼選？</title>
+      <link>https://playpoint-sim.com/tw/articles/zenless-inter-knot-membership.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/zenless-inter-knot-membership.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《絕區零》繩網會員與立即儲值怎麼挑？按實際登入天數比較當下菲林底片與每日獎勵，並對照台灣 Google Play Points 的回饋條件。</description>
+    </item>
+    <item>
+      <title>賽馬娘每日寶石包：把每天的獎勵算進下一次抽卡計畫</title>
+      <link>https://playpoint-sim.com/tw/articles/umamusume-umasuku-google-play-vs-webstore.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/umamusume-umasuku-google-play-vs-webstore.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《賽馬娘》每日寶石包與單次儲值怎麼挑？先把購買當下、每日領取和卡池截止前能拿到的寶石分開算，再把符合條件的付款計入 Google Play Points 回饋。</description>
+    </item>
+    <item>
+      <title>Puzzle &amp; Dragons：通行證資訊與魔法石儲值怎麼比較？</title>
+      <link>https://playpoint-sim.com/tw/articles/puzzle-and-dragons-pass.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/puzzle-and-dragons-pass.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>比較《龍族拼圖》通行證與魔法石儲值的差異，先確認版本、關卡與領取時間，再依實際台幣消費估算 Google Play Points 回饋。</description>
+    </item>
+    <item>
+      <title>Prospi A 日版儲值：比較 Energy 數量與 KONAMI 商店回饋</title>
+      <link>https://playpoint-sim.com/tw/articles/prospi-a-google-play-vs-konami-store.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/prospi-a-google-play-vs-konami-store.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>玩日版 Prospi A 前，先比較 App 內購與 KONAMI Games Store 同預算的 Energy 數量，再把商店特典和 Google Play Points 分開來算。</description>
+    </item>
+    <item>
+      <title>Pokémon TCG Pocket 特級護照：獎勵、試用與取消方式</title>
+      <link>https://playpoint-sim.com/tw/articles/pokemon-tcg-pocket-premium-pass.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/pokemon-tcg-pocket-premium-pass.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>比較 Pokémon TCG Pocket 特級護照的每日追加開包、14 天免費試用與取消方式，並計算適用 Google Play Points 的實際消費。</description>
+    </item>
+    <item>
+      <title>Pokémon Sleep 進階票證：1 個月還是 6 個月？從每天領的福利挑起</title>
+      <link>https://playpoint-sim.com/tw/articles/pokemon-sleep-premium-pass-plans.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/pokemon-sleep-premium-pass-plans.html</guid>
+      <pubDate>Wed, 14 Oct 2026 03:00:00 GMT</pubDate>
+      <description>猶豫 Pokémon Sleep 進階票證要買 1 個月還是 6 個月嗎？一起看懂每日 100 睡眠點數、進階兌換處福利、台灣售價算法，以及換方案重設連續訂閱的細節。</description>
+    </item>
+    <item>
+      <title>Pokémon GO：Google Play vs Web Store，寶可幣、獎勵之路與 Play Points</title>
+      <link>https://playpoint-sim.com/tw/articles/pokemon-go-google-play-vs-web-store.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/pokemon-go-google-play-vs-web-store.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《Pokémon GO》Google Play 與 Web Store 儲值怎麼選？以相同預算比較寶可幣、禮盒、獎勵之路進度以及 Google Play Points。</description>
+    </item>
+    <item>
+      <title>怪物彈珠：先看會員，再比較 Google Play 與網路商店</title>
+      <link>https://playpoint-sim.com/tw/articles/monster-strike-google-play-vs-web-shop.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/monster-strike-google-play-vs-web-shop.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《怪物彈珠》會員與網路商店寶珠包怎麼挑？比較本地會員特典、同一預算實拿寶珠，並分清怪彈點數與 Google Play Points。</description>
+    </item>
+    <item>
+      <title>咒術迴戰幻影夜行全球版：儲值前先算抽卡需要的資源</title>
+      <link>https://playpoint-sim.com/tw/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《咒術迴戰 幻影夜行》全球版儲值前，先用繁中客戶端商品分清今天可用的資源與後續獎勵，並估算台灣 Google Play 結帳可累積的點數。</description>
+    </item>
+    <item>
+      <title>《崩壞：星穹鐵道》列車補給憑證值不值得？星瓊與 Play Points</title>
+      <link>https://playpoint-sim.com/tw/articles/honkai-star-rail-express-supply-pass.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/honkai-star-rail-express-supply-pass.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《崩壞：星穹鐵道》列車補給憑證與立即儲值怎麼比？依實際登入天數和卡池截止日估算星瓊，同時試算 Google Play Points 回饋。</description>
+    </item>
+    <item>
+      <title>崩壞3rd 水晶儲值：Google Play 與官方儲值中心比較</title>
+      <link>https://playpoint-sim.com/tw/articles/honkai-impact-3rd-google-play-vs-top-up-center.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/honkai-impact-3rd-google-play-vs-top-up-center.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《崩壞3rd》水晶儲值怎麼比？先對齊伺服器與月卡或立即商品，再分開比較官方儲值中心回饋與 Google Play Points。</description>
+    </item>
+    <item>
+      <title>緋染天空月費方案：輕型、尊爵與 WEBSHOP 優惠怎麼選？</title>
+      <link>https://playpoint-sim.com/tw/articles/heaven-burns-red-google-play-vs-web-shop.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/heaven-burns-red-google-play-vs-web-shop.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《緋染天空》輕型與尊爵月費方案怎麼挑？比較特典、可領石英與官方 WEBSHOP 差異，同時對照台灣 Google Play Points 回饋條件。</description>
+    </item>
+    <item>
+      <title>Google Play 任務：沒有顯示或無法完成時怎麼查</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-quests.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-quests.html</guid>
+      <pubDate>Sat, 01 Aug 2026 03:00:00 GMT</pubDate>
+      <description>說明 Google Play 任務的帳號個別條件、哪些交易算購買、Play 遊戲登入、個人化設定、退款後進度，以及進度未更新時的檢查順序。</description>
+    </item>
+    <item>
+      <title>Google Play 訂閱也會累積 Play Points 嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-subscriptions.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-subscriptions.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>完整說明 Google Play 訂閱項目的 Play Points 累積規則，包括首次訂閱加碼、自動續訂、帳號核對與更換國家／地區時的影響條件。</description>
+    </item>
+    <item>
+      <title>Google Play Points 集章卡怎麼算？購買次數與單筆門檻一次看懂</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-stamp-cards.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-stamp-cards.html</guid>
+      <pubDate>Wed, 14 Oct 2026 03:00:00 GMT</pubDate>
+      <description>看到集章卡只差一格好心動？用單筆 NT$150 範例看懂集點卡次數計算、為什麼跟點數加倍和任務不同，以及手機限定規則與領獎期限。</description>
+    </item>
+    <item>
+      <title>Google Play Points 沒有顯示：帳號、訂單與活動加碼怎麼查</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-not-showing.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-not-showing.html</guid>
+      <pubDate>Tue, 07 Jul 2026 03:00:00 GMT</pubDate>
+      <description>當 Google Play Points 沒有顯示時，依序確認帳號、購買紀錄、適用資格、活動條件、退款與地區差異的繁體中文指南。</description>
+    </item>
+    <item>
+      <title>Google Play Points 折扣後怎麼算？從商品價格與積點率看起</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-discounts-promo-codes.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-discounts-promo-codes.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>依台灣帳號說明商店折扣、促銷代碼、Play Points 折價券與加倍積點的差異，並檢查含稅價格、帳號、新台幣與地區限制。</description>
+    </item>
+    <item>
+      <title>Google Play Points 入門：台灣積點方式、兌換與會員等級一次看懂</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-basics.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-basics.html</guid>
+      <pubDate>Wed, 14 Oct 2026 03:00:00 GMT</pubDate>
+      <description>剛加入 Google Play Points 嗎？用台灣銅級每 NT$30 累積 1 點的實例，帶你分清點數餘額、Play 餘額與年度等級進度，挑出真正用得到的回饋。</description>
+    </item>
+    <item>
+      <title>買 App、訂閱或圖書，哪些能累積 Google Play Points？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-apps-books-purchases.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-apps-books-purchases.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>依台灣規則說明付費 App、遊戲、應用程式內購買、訂閱與 Google Play 圖書的積點條件，並整理 NT$30 單位、稅金與每月圖書加碼。</description>
+    </item>
+    <item>
+      <title>《原神》空月祝福值不值得？創世結晶、原石與 Google Play 點數</title>
+      <link>https://playpoint-sim.com/tw/articles/genshin-welkin-moon-play-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/genshin-welkin-moon-play-points.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《原神》空月祝福適合每天登入嗎？依實際領取天數比較每日原石與創世結晶立即儲值，並計算符合資格的消費可獲得多少 Google Play Points。</description>
+    </item>
+    <item>
+      <title>學園偶像大師日版課金：Google Play、WEB SHOP 與 DMM 怎麼選？</title>
+      <link>https://playpoint-sim.com/tw/articles/gakuen-idolmaster-japan-google-play-vs-web-shop.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/gakuen-idolmaster-japan-google-play-vs-web-shop.html</guid>
+      <pubDate>Tue, 13 Oct 2026 03:00:00 GMT</pubDate>
+      <description>比較《學園偶像大師》日版 Google Play、官方 WEB SHOP 與 DMM 的購買路線，整理日圓商品、付費寶石、共用限購與 Play Points，避免把台灣積點率套到日本交易。</description>
+    </item>
+    <item>
+      <title>FGO 確定召喚預算：聖晶石、呼符與儲值金額怎麼算？</title>
+      <link>https://playpoint-sim.com/tw/articles/fgo-guaranteed-summon-play-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/fgo-guaranteed-summon-play-points.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>FGO 確定召喚前先算進手上已有的聖晶石、呼符與剩餘抽數，把美版規則與付費限定召喚分開看，再估算台灣 Google Play Points 回饋。</description>
+    </item>
+    <item>
+      <title>Google Play 點數 vs eFootball™點數：兩套完全不同的回饋系統</title>
+      <link>https://playpoint-sim.com/tw/articles/efootball-google-play-points-vs-efootball-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/efootball-google-play-points-vs-efootball-points.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>分清 eFootball™ 點數、金幣與 Google Play Points 的用途：先看想要的道具需要哪種餘額，再決定要兌換點數還是購買金幣包。</description>
+    </item>
+    <item>
+      <title>七龍珠Z 爆裂激戰儲值比較：Google Play、Web Store 與龍石回饋</title>
+      <link>https://playpoint-sim.com/tw/articles/dokkan-google-play-vs-web-store.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/dokkan-google-play-vs-web-store.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《七龍珠Z 爆裂激戰》儲值比價：對照 Google Play 與官方 Web Store 的實拿龍石、當期加量以及 Google Play Points 回饋。</description>
+    </item>
+    <item>
+      <title>世界計畫通行證怎麼選？先分清抽卡水晶、家具與任務獎勵</title>
+      <link>https://playpoint-sim.com/tw/articles/colorful-stage-google-play-vs-web-store.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/colorful-stage-google-play-vs-web-store.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《世界計畫》通行證怎麼選？分清世界通行證與我的「世界」任務通行證的內容差異並依進度比較，再對照實際結帳計算 Google Play Points。</description>
+    </item>
+    <item>
+      <title>明日方舟月卡：限定尋訪前，先算領得到的資源</title>
+      <link>https://playpoint-sim.com/tw/articles/arknights-monthly-card-limited-headhunting.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/arknights-monthly-card-limited-headhunting.html</guid>
+      <pubDate>Sun, 13 Sep 2026 03:00:00 GMT</pubDate>
+      <description>《明日方舟》月卡的每日資源趕得上限定尋訪嗎？分開計算當下取得、截止前累積與立即儲值源石，同時估算 Google Play Points 積點。</description>
+    </item>
+    <item>
+      <title>Google Play Points 稅金、四捨五入與分開購買怎麼算？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-rounding-tax.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-rounding-tax.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>說明台灣 Google Play Points 如何排除稅金、依每 NT$30 的等級積點率計算並四捨五入，以及分開購買為何可能與合計估算不同。</description>
+    </item>
+    <item>
+      <title>Google Play Points 500 點與 1,000 點需要消費多少？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-500-1000-cost.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-500-1000-cost.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>比較台灣帳號累積 500 與 1,000 點的固定積點率估算與途中升級差異，並依未稅價格、逐筆四捨五入與結帳畫面顯示積點率核對。</description>
+    </item>
+    <item>
+      <title>Google Play Points 100 點要花多少？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-100-value.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-100-value.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>依台灣各等級積點率計算 Google Play Points 100 點所需消費，並說明 100 點沒有固定現金價值、兌換前應確認哪些條件。</description>
+    </item>
+    <item>
+      <title>Google Play 餘額可以和其他付款方式一起使用嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-balance-combine-payment.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-balance-combine-payment.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>說明 Google Play 餘額不足時能否搭配信用卡等付款方式、Play Points、Play 抵用金與折價券的差異，以及結帳前應確認的順序。</description>
+    </item>
+    <item>
+      <title>Google Play Points 規則取決於 Play 國家／地區</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-country-differences.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-country-differences.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>整理台灣、美國、韓國、香港、印度與日本 Google Play Points 的基礎積點單位與各會員等級門檻，並引導至各地區計算器與說明。</description>
+    </item>
+    <item>
+      <title>Google Play Points 可以轉移或合併到其他帳號嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-multiple-accounts.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-multiple-accounts.html</guid>
+      <pubDate>Sat, 25 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 不能在 Google 帳號之間轉移或合併。說明多個帳號、家庭付款方式、帳號切換、加入前購買與國家/地區變更時的規則。</description>
+    </item>
+    <item>
+      <title>台灣 Google Play Points 倍率會疊加嗎？｜最高積點率計算</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-promotion-stacking.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-promotion-stacking.html</guid>
+      <pubDate>Wed, 05 Aug 2026 03:00:00 GMT</pubDate>
+      <description>同一筆消費的多個 Google Play Points 活動不會疊加倍率。說明台灣帳號如何判定最高積點率、活動啟用條件、未稅計算與四捨五入。</description>
+    </item>
+    <item>
+      <title>變更 Google Play 國家／地區後，台灣 Play Points 會怎樣？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-country-change.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-country-change.html</guid>
+      <pubDate>Wed, 05 Aug 2026 03:00:00 GMT</pubDate>
+      <description>從台灣變更或改到台灣 Play 國家／地區時，確認所在地、當地付款方式、90 天、家庭群組、點數與等級、餘額及內容影響。</description>
+    </item>
+    <item>
+      <title>Google Play 禮物卡折扣：台灣帳號先確認能不能用</title>
+      <link>https://playpoint-sim.com/tw/articles/2026-06-20-discount-gift-cards.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/2026-06-20-discount-gift-cards.html</guid>
+      <pubDate>Sat, 20 Jun 2026 03:00:00 GMT</pubDate>
+      <description>Google 官方禮物卡提供國家清單目前未列出台灣。先確認官方提供狀態、帳戶國家與幣別，再判斷網路上的禮物卡折扣是否真的可用。</description>
+    </item>
+    <item>
+      <title>換手機後 Google Play Points 沒有顯示時怎麼辦？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-device-change.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-device-change.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>換手機後 Play Points 看似消失時，依序確認相同 Google 帳號、Play 國家/地區、付款資料與點數記錄，避免誤改高風險設定。</description>
+    </item>
+    <item>
+      <title>Google Play Games 經驗值不等於 Google Play Points</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-games-vs-play-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-games-vs-play-points.html</guid>
+      <pubDate>Tue, 04 Aug 2026 03:00:00 GMT</pubDate>
+      <description>分清 Play Games 個人檔案的經驗值與成就、Google Play Points 餘額和等級，並說明任務、PC 購買與帳號不一致的情況。</description>
+    </item>
+    <item>
+      <title>Google Play 退款後 Play Points 怎麼辦？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-refund.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-refund.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play 購買退款後，原本獲得的點數會從餘額與等級進度扣除。說明負數餘額、等級下降與使用點數付款的退款差異。</description>
+    </item>
+    <item>
+      <title>Google Play Points 可以和家人共享嗎？</title>
+      <link>https://playpoint-sim.com/tw/articles/google-play-points-family-sharing.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/tw/articles/google-play-points-family-sharing.html</guid>
+      <pubDate>Fri, 24 Jul 2026 03:00:00 GMT</pubDate>
+      <description>Google Play Points 無法在家庭成員帳號間轉移或合併。整理家庭媒體庫、家庭付款方式與購買內容共享的差異。</description>
+    </item>
+  </channel>
+</rss>

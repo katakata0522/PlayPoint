@@ -405,10 +405,10 @@ async function inspectIntlReading(browser, baseUrl) {
         assert(await rankingHeading.evaluate(el => el === document.activeElement), item.locale + ': 人気記事の見出しへフォーカスを移す');
         await menu.locator(':scope > summary').click();
         await menu.locator('a[href="/' + item.locale + '/articles/#intl-hub-earn"]').click();
-        await page.waitForFunction(() => document.querySelector('[data-guide-category]').value === 'earn');
+        await page.waitForFunction(() => document.querySelector('[data-guide-filter="earn"]')?.getAttribute('aria-pressed') === 'true');
         assert(!await menu.evaluate(el => el.open), item.locale + ': 分類へ移動した後はメニューを閉じる');
         assert(await page.locator('[data-guide-grid] [data-guide-card]:visible').evaluateAll(cards => cards.length > 0 && cards.every(card => card.dataset.category === 'earn')), item.locale + ': メニューから選んだ分類を表示する');
-        await page.locator('[data-guide-category]').selectOption('all');
+        await page.locator('[data-guide-filter="all"]').click();
         const regions = page.locator('.site-region-switcher');
         await regions.locator(':scope > summary').click();
         assert(await regions.locator('.site-region-menu a:visible').count() === 5, item.locale + ': region destinations must be visible');
@@ -449,12 +449,12 @@ async function inspectIntlReading(browser, baseUrl) {
       assert(await page.locator('.search-recovery button').count() >= 1, item.locale + ': empty search has no recovery');
       await search.fill('');
       await start.waitFor({ state: 'visible' });
-      await page.locator('[data-guide-category]').selectOption('levels');
+      await page.locator('[data-guide-filter="levels"]').click();
       assert(await page.locator('[data-guide-filter="levels"]').getAttribute('aria-pressed') === 'true', item.locale + ': selected category state missing');
       assert(!await start.isVisible(), item.locale + ': curated entrances obscure filtered results');
       const categories = await page.locator('[data-guide-grid] [data-guide-card]:visible').evaluateAll(cards => cards.map(card => card.dataset.category));
       assert(categories.length && categories.every(category => category === 'levels'), item.locale + ': category filter returned unrelated guides');
-      await page.locator('[data-guide-category]').selectOption('all');
+      await page.locator('[data-guide-filter="all"]').click();
       for (const theme of ['light', 'dark']) {
         if (theme === 'dark') await page.locator('.reading-theme-toggle').click();
         const state = await page.evaluate(() => ({ theme: document.documentElement.dataset.readingTheme, overflow: document.documentElement.scrollWidth - innerWidth }));

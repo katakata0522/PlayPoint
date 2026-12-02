@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Google Play Points 가이드 &amp; 공략</title>
+  <subtitle>대한민국 공식 조건을 확인한 Google Play Points 등급표, 적립·사용법, 프로모션, 계정 문제 해결과 게임별 결제 비교 가이드 모음입니다.</subtitle>
+  <link href="https://playpoint-sim.com/ko/articles/" rel="alternate" type="text/html" />
+  <link href="https://playpoint-sim.com/ko/atom.xml" rel="self" type="application/atom+xml" />
+  <id>https://playpoint-sim.com/ko/articles/</id>
+  <updated>2026-11-28T12:00:00+09:00</updated>
+  <author>
+    <name>Katakata</name>
+    <uri>https://playpoint-sim.com/ko/author/katakata.html</uri>
+  </author>
+  <entry>
+    <title>2027년 1월 5일, 한국 Play 크레딧 교환율이 바뀝니다</title>
+    <link href="https://playpoint-sim.com/ko/articles/play-credit-rate-change-2027.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/play-credit-rate-change-2027.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>한국의 일부 Play 크레딧이 150포인트당 1,000원으로 바뀝니다. 교환 시점과 게임 쿠폰, 크레딧 유효기간을 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>몬스터 헌터 나우 보석, 웹스토어와 구글 플레이 어디서 살까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/monster-hunter-now-web-store-vs-google-play.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/monster-hunter-now-web-store-vs-google-play.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>한국 공식 표의 16,600원 보석 팩과 헌터 패스 보너스를 비교하고, 첫 구매와 재구매 때 달라지는 조건을 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 사용법: 쿠폰·Play 크레딧 교환 방법</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-use-coupons.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-use-coupons.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>Google Play Points를 어떻게 쓰는지 확인하세요. 쿠폰, Play 크레딧, 인앱 아이템 교환 방법과 유효기간·환불 조건을 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 포인트 현금화 가능할까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-cash-conversion.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-cash-conversion.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>구글 플레이 포인트는 현금화하거나 계좌로 출금할 수 없어요. 한국의 Play 크레딧 교환 비율과 유효기간, 충전한 기프트 카드 잔액의 환불 조건을 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 결제 실패 시 주문 내역부터 확인하세요</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-payment-failed.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-payment-failed.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>카드 승인 거절, 카카오페이·토스·네이버페이 결제 문제, 결제 후 게임 아이템 미지급을 각각 어디서 확인하는지 안내합니다.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 패스 해지 후 게임과 저장 데이터는 어떻게 될까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-pass-after-cancellation.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-pass-after-cancellation.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>해지 신청일과 이용 종료일, 기기에 남는 저장 데이터, 유료 앱 재구매와 가족 이용 종료 시점을 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 기프트 카드 등록 오류, 어디에 문의하나요?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-gift-card-not-working.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-gift-card-not-working.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>한국 기프트 카드의 판매처 활성화, 이미 등록된 코드, 국가 오류와 50만 원 잔액 한도를 오류별로 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>블루아카이브 모집 스택 개편 안내: 천장·이월·마일리지</title>
+    <link href="https://playpoint-sim.com/ko/articles/bluearchive-recruitment-stack-update-2026.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/bluearchive-recruitment-stack-update-2026.html</id>
+    <updated>2026-11-28T12:00:00+09:00</updated>
+    <summary>한국 블루아카이브의 11월 10일 모집 개편 안내를 정리합니다. 일반·특별 스택, 이월, 픽업 획득 시 초기화와 모집 마일리지의 차이를 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 크레딧 사용법과 사용처: 게임·도서·구독</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-credit-uses.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-credit-uses.html</id>
+    <updated>2026-11-26T12:00:00+09:00</updated>
+    <summary>구글 플레이 크레딧으로 무엇을 살 수 있을까요? 게임, 전자책, 영화와 일부 구독에 Google Play 잔액을 사용하는 방법과 사용 제한을 알아보세요.</summary>
+  </entry>
+  <entry>
+    <title>게임사 공식 웹 스토어나 외부 결제에서도 Play Points가 쌓일까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/web-store-external-billing-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/web-store-external-billing-play-points.html</id>
+    <updated>2026-11-19T12:00:00+09:00</updated>
+    <summary>보너스 재화를 더 주는 게임 공식 웹 상점이나 앱 내 대체 결제, Google Play Points도 같이 적립될까요? 적립과 Play 잔액 사용, 공정한 비교 기준과 환불 창구까지 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>PC용 Google Play Games 결제와 Play Points: PC 전용 부스트 주의할 점</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-games-pc-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-games-pc-play-points.html</id>
+    <updated>2026-11-19T12:00:00+09:00</updated>
+    <summary>컴퓨터에서 PC용 Google Play Games로 결제해도 Play Points가 쌓일까요? 기본 적립 조건부터 PC 전용 부스트가 폰 결제에 안 붙는 이유, 퀘스트 제한까지 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 슈퍼티켓 얻는 법·사용법: Super Weekly Prize</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-super-weekly-reward.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-super-weekly-reward.html</id>
+    <updated>2026-11-04T12:00:00+09:00</updated>
+    <summary>Super Weekly Prize의 계정별 자격과 재고를 확인하세요. 슈퍼티켓의 주간 지급 대상, 48시간 저장 기한, 8주 후 만료와 재도전 시 보상 교체를 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Play Pass 포인트 2배·6배 부스트: 한국 Play 페스타 2026 기록</title>
+    <link href="https://playpoint-sim.com/ko/articles/2026-10-12-play-pass-double-points-6x.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/2026-10-12-play-pass-double-points-6x.html</id>
+    <updated>2026-10-28T12:00:00+09:00</updated>
+    <summary>10월 Play 페스타 당시 안내된 주간 보너스 2배·40포인트와 6배 부스트의 기록입니다. 현재 혜택은 본인 카드의 조건과 구분해 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>한국 Play 페스타 2026 기록: 교환 상품과 해피 아워</title>
+    <link href="https://playpoint-sim.com/ko/articles/2026-10-12-google-play-fest-2026.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/2026-10-12-google-play-fest-2026.html</id>
+    <updated>2026-10-28T12:00:00+09:00</updated>
+    <summary>10월 13~19일 Play 페스타는 종료됐습니다. 한국 공식 안내에서 확인했던 교환 상품, 리그, 퀘스트와 포인트 혜택을 기록으로 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>한국 Google Play Points 주간 리워드: 목요일과 금요일에 받을 혜택</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-weekly-reward.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-weekly-reward.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>한국의 일반 주간 리워드 대상 등급과 최대 포인트, 금요일 갱신, 별도 Play Pass 목요일 혜택과 슈퍼 위클리 표시를 구분합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 플래티넘과 다이아몬드: 혜택 차이와 필요한 금액</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-platinum-diamond-cost.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-platinum-diamond-cost.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>한국 계정은 플래티넘 2,400점, 다이아몬드 15,000점부터입니다. 공식 적립률과 등급 유지에 필요한 예상 결제액, 공통 혜택을 원래 계획한 결제액과 비교합니다.</summary>
+  </entry>
+  <entry>
+    <title>한국 Google Play Points 등급표: 조건·적립률·주간 리워드</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-levels.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-levels.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>한국 계정의 브론즈·실버·골드·플래티넘·다이아몬드 조건, ₩1,000당 적립률, 주간 혜택 종류와 기본 필요 금액을 비교합니다.</summary>
+  </entry>
+  <entry>
+    <title>한국에서 Google Play Points 가입이 안 될 때: 가입 버튼·계정·결제 프로필 확인</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-join-eligibility.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-join-eligibility.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>한국 Google Play Points 가입 버튼이 없을 때 지원 국가, 관리 계정, 결제수단, 청구지 주소, Play 국가를 순서대로 확인합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 유효기간은 언제까지일까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-expiration.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-expiration.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>Google Play Points는 마지막 적립 또는 사용 후 1년이 지나면 소멸합니다. 날짜가 갱신되는 활동, 등급 기간과의 차이, 정확한 확인 방법을 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>새 결제 없이 Google Play Points를 모으는 방법</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-earn-free.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-earn-free.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>한국 계정의 주간 리워드, 무료 앱 설치, 구매 단계가 없는 퀘스트로 Play Points를 모으는 조건을 안내합니다. 구독·결제가 필요한 Play Pass와 구매 프로모션은 따로 구분합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 쿠폰이 자동 적용되지 않을 때</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-coupon-not-applied.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-coupon-not-applied.html</id>
+    <updated>2026-10-16T12:00:00+09:00</updated>
+    <summary>Google Play Points 쿠폰이 적용되지 않을 때 대상 앱, 구매 금액, 다른 할인, 계정, 국가와 통화를 순서대로 확인하는 가이드입니다.</summary>
+  </entry>
+  <entry>
+    <title>젠레스 존 제로 로프넷 회원: 매일 받는 폴리크롬과 일반 충전 비교</title>
+    <link href="https://playpoint-sim.com/ko/articles/zenless-inter-knot-membership.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/zenless-inter-knot-membership.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>젠레스 존 제로 로프넷 회원과 일반 충전을 변조 일정에 맞춰 비교하고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>우마무스메 먼슬리 우마: 쥬얼 충전 전에 따져볼 혜택</title>
+    <link href="https://playpoint-sim.com/ko/articles/umamusume-umasuku-google-play-vs-webstore.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/umamusume-umasuku-google-play-vs-webstore.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>우마무스메 먼슬리 우마와 일반 쥬얼 충전을 가챠 일정에 맞춰 비교하고, 한국 Google Play 결제 시 예상 Play Points 적립액도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>퍼드패스: 전용 던전과 마법석 충전, 어떤 쪽이 맞을까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/puzzle-and-dragons-pass.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/puzzle-and-dragons-pass.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>퍼드패스 전용 던전과 마법석 충전을 이번 달 플레이 일정에 맞춰 비교하고, 한국 Google Play 결제 기준의 포인트 적립도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>프로스피A 일본판: 에너지 충전과 KONAMI Games Store</title>
+    <link href="https://playpoint-sim.com/ko/articles/prospi-a-google-play-vs-konami-store.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/prospi-a-google-play-vs-konami-store.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>일본판 프로스피A 에너지 상품을 인앱 구매와 KONAMI Games Store에서 비교하고, 상점 추가 혜택과 Google Play Points를 구분해 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>포켓몬 카드 게임 Pocket 프리미엄 패스: 혜택·체험·해지 정리</title>
+    <link href="https://playpoint-sim.com/ko/articles/pokemon-tcg-pocket-premium-pass.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/pokemon-tcg-pocket-premium-pass.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>포켓몬 카드 게임 Pocket 프리미엄 패스의 14일 무료 체험과 추가 개봉·해지 조건을 정리하고, Google Play Points 적립 기준도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>포켓몬 슬립 프리미엄 패스: 1개월과 6개월 플랜, 매일 혜택으로 고르기</title>
+    <link href="https://playpoint-sim.com/ko/articles/pokemon-sleep-premium-pass-plans.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/pokemon-sleep-premium-pass-plans.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>Pokémon Sleep 프리미엄 패스를 1개월로 쓸지 6개월로 끊을지 고민되시나요? 하루 100 슬립 포인트, 한국 스토어 가격 비교법, 플랜 변경 시 연속 구독 규칙까지 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>Pokémon GO Google Play vs Web Store: 포켓코인·리워드 로드·Play Points</title>
+    <link href="https://playpoint-sim.com/ko/articles/pokemon-go-google-play-vs-web-store.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/pokemon-go-google-play-vs-web-store.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>Pokémon GO 인앱 상점과 Web Store의 포켓코인·번들을 비교하고, 리워드 로드와 Google Play Points 적립을 나누어 계산해 봅니다.</summary>
+  </entry>
+  <entry>
+    <title>몬스터 스트라이크 일본판: 오브 구매와 웹샵 비교</title>
+    <link href="https://playpoint-sim.com/ko/articles/monster-strike-google-play-vs-web-shop.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/monster-strike-google-play-vs-web-shop.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>일본판 몬스터 스트라이크의 인앱 결제와 웹샵 오브 수량을 비교하고, 결제 계정에 따른 Google Play Points 적립 기준을 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>주술회전 팬텀 퍼레이드: 글로벌판 결제와 가챠 예산</title>
+    <link href="https://playpoint-sim.com/ko/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>주술회전 팬텀 퍼레이드 글로벌판 월간·주간 상품을 비교하고, 일본 웹샵과의 차이 및 Google Play Points 적립 기준을 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>붕괴: 스타레일 열차 보급 허가증: 30일 동안 받을 성옥 계산</title>
+    <link href="https://playpoint-sim.com/ko/articles/honkai-star-rail-express-supply-pass.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/honkai-star-rail-express-supply-pass.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>붕괴: 스타레일 열차 보급 허가증과 즉시 충전을 비교하고, 한국 Google Play Points 적립 기준까지 한눈에 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>붕괴3rd Google Play vs 공식 충전 센터: 수정·월정액·Play Points</title>
+    <link href="https://playpoint-sim.com/ko/articles/honkai-impact-3rd-google-play-vs-top-up-center.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/honkai-impact-3rd-google-play-vs-top-up-center.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>붕괴3rd 수정 충전과 월정액을 같은 서버 기준으로 비교하고, Google Play와 공식 충전 센터의 Play Points 적용 차이를 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>헤븐 번즈 레드 라이트·프리미엄 패스: 예산에 맞게 고르기</title>
+    <link href="https://playpoint-sim.com/ko/articles/heaven-burns-red-google-play-vs-web-shop.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/heaven-burns-red-google-play-vs-web-shop.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>헤븐 번즈 레드 라이트·프리미엄 패스의 혜택을 픽업 전 쿼츠 구매와 비교하고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 정기 결제도 Play Points가 적립될까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-subscriptions.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-subscriptions.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>Google Play 정기 결제의 Play Points 적립, 첫 구독 보너스, 갱신, 계정과 국가 변경 조건을 확인하는 한국어 가이드입니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 스탬프 카드: 구매 횟수와 건별 최소 금액 읽는 법</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-stamp-cards.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-stamp-cards.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>한 번만 더 사면 보상을 받는 스탬프 카드, 어떻게 채워질까요? 5,000원 예시로 보는 금액과 횟수 조건, 부스트나 퀘스트와의 차이, 모바일 전용 규칙을 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 계산법: 세금과 구매별 반올림을 예시로 이해하기</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-rounding-tax.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-rounding-tax.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>한국 Google Play Points가 세금을 제외한 상품 가격에 등급별 적립률을 적용하고 가장 가까운 정수로 반올림하는 방식과 분할 구매 시 차이를 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 보너스가 안 들어올 때: 적용 조건과 확인 순서</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-promotion-not-applied.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-promotion-not-applied.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>Google Play Points 보너스가 예상보다 적거나 안 들어왔나요? 일반 적립과 보너스를 나누어 활성화·기간·대상 앱·상한·반영 시점을 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 크레딧 교환·사용이 안 될 때 확인할 것</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-play-credit-not-working.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-play-credit-not-working.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>포인트로 Google Play 크레딧을 교환할 수 없거나 교환한 잔액을 쓸 수 없다면, 계정·만료일·통화·대상 구매부터 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points가 안 보일 때: 계정부터 적립 내역까지 확인</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-not-showing.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-not-showing.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>Google Play Points가 보이지 않을 때 계정, 결제 내역, 대상 결제, 캠페인, 환불, 국가별 조건을 순서대로 확인하는 한국어 체크리스트입니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 할인 후 계산법: 쿠폰·프로모션 코드 적용 기준</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-discounts-promo-codes.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-discounts-promo-codes.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>대한민국에서 스토어 할인, 프로모션 코드, Play Points 쿠폰, 추가 적립 캠페인을 구분하고 결제 금액·세금·계정·원화 조건을 확인하는 방법입니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 국가별 차이: 6개 지역 비교</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-country-differences.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-country-differences.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>한국, 미국, 대만, 홍콩, 인도, 일본 Google Play Points의 기본 단위와 상위 등급 기준을 비교하고, 지역별 계산기와 가이드로 연결합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 시작하기: 한국 적립률부터 사용법과 등급까지</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-basics.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-basics.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>가입부터 포인트 적립, 쿠폰과 크레딧 교환, 등급 기준까지 한눈에 정리했습니다. 한국 브론즈 10,000원 예시와 잔액, 연간 진행도의 차이를 쉽게 알아보세요.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 잔액·내역·등급 진행도 확인 방법</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-balance-history-progress.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-balance-history-progress.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>사용 가능한 포인트 잔액, 포인트 내역, 연간 등급 진행도의 차이를 대한민국 기준으로 구분하고 확인 메뉴와 환불 시 변화를 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>유료 앱부터 도서까지: Google Play Points 적립 대상 확인하기</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-apps-books-purchases.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-apps-books-purchases.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>대한민국에서 유료 앱과 게임, 인앱 결제, 정기 결제, Google Play 도서 구매가 Play Points 적립 대상이 되는 조건과 세금·계정 확인 방법을 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 500·1,000포인트 모으기: 등급별 필요 금액</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-500-1000-cost.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-500-1000-cost.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>500·1,000포인트의 고정 적립률별 예상 금액과 중간 승급에 따른 차이를 설명합니다. 한국 기준 세금 제외 가격과 구매별 반올림, 실제 결제 적립률을 확인하세요.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 100포인트는 얼마일까요?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-100-value.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-100-value.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>한국에서 Google Play Points 100포인트를 모으는 데 필요한 결제액을 등급별로 계산하고, 100포인트의 사용 가치가 고정 현금가가 아닌 이유를 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 크레딧으로 구독 결제하기: 첫 결제부터 다음 갱신까지</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-credit-subscriptions.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-credit-subscriptions.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>모아 둔 Play Points를 크레딧으로 바꿔 정기 구독에 쓰는 법을 정리했습니다. 청구 스토어와 통화 일치, 6,000원 대 4,000원 같은 잔액 부족 예시, 자동 갱신 관리까지 알아보세요.</summary>
+  </entry>
+  <entry>
+    <title>원신 공월 축복은 얼마나 이득일까? 창세의 결정·원석·Play Points</title>
+    <link href="https://playpoint-sim.com/ko/articles/genshin-welkin-moon-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/genshin-welkin-moon-play-points.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>원신 공월 축복의 매일 원석 90개를 실제 로그인 일수에 맞춰 계산해 보고, 창세의 결정 충전 및 한국 Google Play Points 적립과 함께 비교합니다.</summary>
+  </entry>
+  <entry>
+    <title>FGO 확정 소환 준비: 성정석과 호부로 부족한 횟수 계산하기</title>
+    <link href="https://playpoint-sim.com/ko/articles/fgo-guaranteed-summon-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/fgo-guaranteed-summon-play-points.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>FGO 확정 소환 조건에 보유 중인 성정석과 호부를 먼저 반영해 충전 예산을 세우고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>eFootball™ 포인트와 Google Play Points: 사용처부터 다릅니다</title>
+    <link href="https://playpoint-sim.com/ko/articles/efootball-google-play-points-vs-efootball-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/efootball-google-play-points-vs-efootball-points.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>eFootball™ 포인트·코인과 Google Play Points의 쓰임새를 구분하고, 필요한 잔액에 맞춰 구매와 교환을 선택해 봅니다.</summary>
+  </entry>
+  <entry>
+    <title>드래곤볼 Z 폭렬격전: Google Play와 웹 스토어의 용석 혜택 비교</title>
+    <link href="https://playpoint-sim.com/ko/articles/dokkan-google-play-vs-web-store.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/dokkan-google-play-vs-web-store.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>드래곤볼 Z 폭렬격전의 Google Play 결제와 공식 웹 스토어 간 용석 수량 및 Google Play Points 적립 가치를 나란히 비교합니다.</summary>
+  </entry>
+  <entry>
+    <title>프로젝트 세카이 컬러풀·미션 패스: 내 목표에 맞는 상품 고르기</title>
+    <link href="https://playpoint-sim.com/ko/articles/colorful-stage-google-play-vs-web-store.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/colorful-stage-google-play-vs-web-store.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>프로젝트 세카이 컬러풀 패스와 프리미엄 미션 패스의 유료·무료 크리스탈 및 보상을 비교하고, 한국 Google Play Points 적립 조건도 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>명일방주 한정 헤드헌팅 준비: 즉시 재화와 일일 보상 나누기</title>
+    <link href="https://playpoint-sim.com/ko/articles/arknights-monthly-card-limited-headhunting.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/arknights-monthly-card-limited-headhunting.html</id>
+    <updated>2026-10-14T12:00:00+09:00</updated>
+    <summary>명일방주 한정 헤드헌팅 전에 월정액의 일일 보상과 오리지늄 충전을 비교하고, 한국 Google Play Points 적립 기준까지 함께 살펴봅니다.</summary>
+  </entry>
+  <entry>
+    <title>구글 플레이 퀘스트란? 안 뜸·완료 안됨 원인과 확인 순서</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-quests.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-quests.html</id>
+    <updated>2026-10-05T12:00:00+09:00</updated>
+    <summary>구글 플레이 퀘스트가 안 뜨거나 완료되지 않을 때 계정별 대상, 구매 인정 조건, Play 게임즈 로그인, 맞춤설정, 환불 후 진행 상태를 순서대로 확인합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points 등급은 언제 초기화될까요?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-level-maintenance-reset.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-level-maintenance-reset.html</id>
+    <updated>2026-09-12T12:00:00+09:00</updated>
+    <summary>Google Play Points 등급 유지 기간, 다음 해 말까지 유지되는 규칙, 전년도 적립 포인트에 따른 연초 재산정, 잔액과 등급 진행 상황의 차이를 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 잔액과 다른 결제 수단을 함께 사용할 수 있나요?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-balance-combine-payment.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-balance-combine-payment.html</id>
+    <updated>2026-09-12T12:00:00+09:00</updated>
+    <summary>Google Play 잔액이 부족할 때 카드나 다른 결제 수단을 함께 쓸 수 있는 조건, Play Points·Play 크레딧·쿠폰의 차이와 결제 화면 확인 순서를 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>한국 Google Play Points 배율은 중복될까?: 가장 높은 적립률 계산</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-promotion-stacking.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-promotion-stacking.html</id>
+    <updated>2026-08-05T12:00:00+09:00</updated>
+    <summary>한 구매에 여러 Google Play Points 프로모션은 합산되지 않습니다. 한국의 최고 적립률, 활성화, 세금 제외 금액과 상품별 반올림을 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>한국 Google Play Points 실버를 빠르고 알뜰하게 달성하는 방법</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-fastest-silver.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-fastest-silver.html</id>
+    <updated>2026-08-05T12:00:00+09:00</updated>
+    <summary>한국 실버 150포인트까지 남은 진행도, 대상 오퍼 활성화, 예정된 결제와 가장 높은 적립률을 조합해 효율적으로 달성합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 국가 변경 시 한국 Play Points는 어떻게 될까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-country-change.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-country-change.html</id>
+    <updated>2026-08-05T12:00:00+09:00</updated>
+    <summary>한국으로 또는 한국에서 Play 국가를 변경할 때 현지 결제수단, 90일, 가족 그룹, 포인트·등급 소멸, 잔액과 콘텐츠 영향을 확인합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 기프트카드 할인: 실제로 아끼는 금액 비교하기</title>
+    <link href="https://playpoint-sim.com/ko/articles/2026-06-20-discount-gift-cards.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/2026-06-20-discount-gift-cards.html</id>
+    <updated>2026-08-05T12:00:00+09:00</updated>
+    <summary>한국 Google Play 기프트카드의 실질 결제액, 공인 판매처, 원화와 계정 국가, 혜택 한도, 예정 사용액을 기준으로 할인 조건을 비교합니다.</summary>
+  </entry>
+  <entry>
+    <title>휴대전화 변경 후 Google Play Points가 보이지 않을 때</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-device-change.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-device-change.html</id>
+    <updated>2026-08-04T12:00:00+09:00</updated>
+    <summary>휴대전화를 바꾼 뒤 Play Points가 사라진 것처럼 보일 때 같은 Google 계정, Play 국가, 결제 프로필과 포인트 내역을 안전한 순서로 확인합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Games 경험치는 Google Play Points가 아닙니다</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-games-vs-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-games-vs-play-points.html</id>
+    <updated>2026-08-04T12:00:00+09:00</updated>
+    <summary>Play Games 프로필의 경험치와 업적, Google Play Points의 적립 포인트와 등급을 구분하고 퀘스트·PC 결제·계정 불일치까지 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 기프트카드로 Play Points가 적립될까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-gift-cards.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-gift-cards.html</id>
+    <updated>2026-08-03T12:00:00+09:00</updated>
+    <summary>Google Play 기프트카드 구매나 등록 자체로는 일반적으로 Play Points가 적립되지 않습니다. 충전 잔액으로 대상 콘텐츠를 구매할 때의 적립 조건과 국가·통화 제한을 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points를 다른 계정과 합칠 수 있을까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-multiple-accounts.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-multiple-accounts.html</id>
+    <updated>2026-07-25T12:00:00+09:00</updated>
+    <summary>여러 Google 계정, 가족 결제수단, 계정 전환, 포인트 이전, 가입 전 구매와 국가 변경 시 Play Points 규칙을 설명합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play 환불 후 Play Points는 어떻게 될까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-refund.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-refund.html</id>
+    <updated>2026-07-24T12:00:00+09:00</updated>
+    <summary>Google Play 구매가 환불되면 적립 포인트가 잔액과 등급 진행도에서 차감됩니다. 마이너스 잔액, 등급 하락, 포인트 결제 환불을 정리합니다.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points를 가족과 공유할 수 있을까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-family-sharing.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-family-sharing.html</id>
+    <updated>2026-07-24T12:00:00+09:00</updated>
+    <summary>Google Play Points는 가족 계정끼리 이전하거나 합산할 수 없습니다. 패밀리 라이브러리, 가족 결제 수단, 구매 콘텐츠 공유와의 차이를 정리합니다.</summary>
+  </entry>
+</feed>

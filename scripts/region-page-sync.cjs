@@ -100,6 +100,8 @@ function buildHongKongPage(source) {
   html = replaceMetaContent(html, 'name="twitter:description"', config.description);
   html = html.replace(/("@type": "SoftwareApplication",[\s\S]*?"description": ")[^"]*(")/, `$1${config.description}$2`);
   html = html.replaceAll(`${SITE_ORIGIN}/tw/`, `${SITE_ORIGIN}/hk/`);
+  html = html.replaceAll(`${SITE_ORIGIN}/hk/feed.xml`, `${SITE_ORIGIN}/tw/feed.xml`);
+  html = html.replaceAll(`${SITE_ORIGIN}/hk/atom.xml`, `${SITE_ORIGIN}/tw/atom.xml`);
   html = html.replaceAll(`${SITE_ORIGIN}/hk/author/katakata.html`, `${SITE_ORIGIN}/tw/author/katakata.html`);
   html = html.replaceAll(`${SITE_ORIGIN}/hk/articles/`, `${SITE_ORIGIN}/tw/articles/`);
   html = html.replace(/"href_matches": "\/tw\/status\/\*"/g, '"href_matches": "/hk/google-play-points-guide.html"');
@@ -149,6 +151,8 @@ function buildIndiaPage(source) {
   html = replaceMetaContent(html, 'name="twitter:description"', config.description);
   html = html.replace(/("@type": "SoftwareApplication",[\s\S]*?"description": ")[^"]*(")/, `$1${config.description}$2`);
   html = html.replaceAll(`${SITE_ORIGIN}/en/`, `${SITE_ORIGIN}/in/`);
+  html = html.replaceAll(`${SITE_ORIGIN}/in/feed.xml`, `${SITE_ORIGIN}/en/feed.xml`);
+  html = html.replaceAll(`${SITE_ORIGIN}/in/atom.xml`, `${SITE_ORIGIN}/en/atom.xml`);
   html = html.replaceAll(`${SITE_ORIGIN}/in/author/katakata.html`, `${SITE_ORIGIN}/en/author/katakata.html`);
   html = html.replaceAll(`${SITE_ORIGIN}/in/articles/`, `${SITE_ORIGIN}/en/articles/`);
   html = html.replace(/"href_matches": "\/en\/status\/\*"/g, '"href_matches": "/in/google-play-points-guide.html"');

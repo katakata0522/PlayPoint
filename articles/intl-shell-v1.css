@@ -283,5 +283,6 @@ html[lang]:not([lang="ja"]) body :is(.main-content-column,.main-card) .content :
 .source-list-toggle { margin:24px 0; border-top:1px solid var(--reading-border); padding-top:12px; }
 .source-list-toggle > summary { cursor:pointer; color:var(--reading-link); font-weight:600; }
 .intl-article-sidebar .sidebar-widget--next { order:0; }
+@media(min-width:761px) { .intl-article-sidebar details.sidebar-discovery { display:contents; } .intl-article-sidebar details.sidebar-discovery > summary { display:none; } }
 @media(max-width:760px) { .intl-article-sidebar details.sidebar-discovery > summary { padding:14px; font-weight:700; cursor:pointer; } .intl-article-sidebar details.sidebar-discovery { border:1px solid var(--reading-border); border-radius:8px; margin:12px 0; } }
 

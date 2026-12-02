@@ -373,7 +373,7 @@ function renderArticle(article, assetVersions) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(article.seoTitle || (localeKey === 'en' ? article.title : `${article.title} | ${siteName}`.length > 65 ? article.title : `${article.title} | ${siteName}`))}</title>
+    <title>${escapeHtml(article.seoTitle || article.title)}</title>
     <meta name="description" content="${escapeHtml(article.description)}">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="${escapeHtml(authorName)}">
@@ -531,7 +531,7 @@ ${buckets[key].map(([href, title]) => `                <li><a href="${escapeHtml
   const articleCssVersion = assetVersions.articleSharedCssVersion || assetVersions.cssVersion;
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
+    '@type': ['CollectionPage', 'Blog'],
     name: content.title,
     description: content.description,
     url: canonical,
@@ -565,7 +565,7 @@ ${buckets[key].map(([href, title]) => `                <li><a href="${escapeHtml
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(content.title)} | ${escapeHtml(locale.siteName)}</title>
+    <title>${escapeHtml(content.titleTag || `${content.title} | ${locale.siteName}`)}</title>
     <meta name="description" content="${escapeHtml(content.description)}">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="last-modified" content="${modifiedAt}">
@@ -574,6 +574,8 @@ ${buckets[key].map(([href, title]) => `                <li><a href="${escapeHtml
     <link rel="alternate" hreflang="ko" href="https://playpoint-sim.com/ko/articles/">
     <link rel="alternate" hreflang="zh-TW" href="https://playpoint-sim.com/tw/articles/">
     <link rel="alternate" hreflang="x-default" href="https://playpoint-sim.com/en/articles/">
+    <link rel="alternate" type="application/rss+xml" title="${escapeHtml(content.title)} RSS" href="https://playpoint-sim.com/${localeKey}/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="${escapeHtml(content.title)} Atom" href="https://playpoint-sim.com/${localeKey}/atom.xml">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/articles/article-shared.css?v=${articleCssVersion}">
     <link rel="stylesheet" href="/articles/intl-article.css?v=${assetVersions.cssVersion}">
