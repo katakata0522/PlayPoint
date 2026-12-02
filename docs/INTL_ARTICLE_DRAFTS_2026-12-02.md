@@ -7,7 +7,7 @@
 - 米国4本: MHO、Poké Gold、懸賞通知、Sprints。
 - 香港2本: MHO（香港向けGoogle Play掲載と決済元判定を確認。香港向けGarena公式決済の価格表は未確認）、詐欺対策（個別キャンペーンの実在や応募資格は断定しない）。
 - 台湾2本: MHO（公式Garena儲値センター）、Poké Gold（繁中公式入口あり。現地価格・利用資格未確認のため条件付き）。
-- 韓国2本: MHO（Garena配信報道。韓国の具体的な公式決済価格未確認）、Poké Gold（韓国語公式WebストアのUSD表示は調査時点の掲載。KRW換算を断定しない）。
+- 韓国2本: MHO（Garena提供の韓国向け発表と10/29の配信報道。韓国の具体的な公式決済価格未確認）、Poké Gold（韓国語公式WebストアのUSD表示は調査時点の掲載。KRW換算を断定しない）。
 - 中国本土: Play Points対象外。MHO中国本土版は2027年以降とカプコン発表。独立記事の量産はしない。
 - にゃんこ大戦争: 韓国語・英語・繁体字版の存在は確認。PONOSの11/25日本向け発表と台湾媒体の配信記事はあるが、新ストアの各国対応・通貨・アカウント連携は未確認。全地域で価格比較は保留。
 - TGS特典: 日本向けイベント条件を外国のアカウントに転用しない。
@@ -17,35 +17,55 @@
 
 ---
 
+
+## 再監査・編集判定（2026-12-02 JST）
+
+既存の EN/TW/KO Monster Hunter Now 課金比較、HK 決済トラブル記事、AGENTS.md、専用 OGP 生成スクリプトを基準に再編集した。最初の段落で読者の疑問に答える、判断を変える数字を先に置く、出典・制限は該当箇所にまとめる、不要な注意の反復・教科書的締めを削る。実体験は創作しない。各原稿の Title と Description はSEO用、H1 は読者向け。専用 OGP は同じ見出し・地域・カテゴリで生成する。
+
+- 優先（原稿として可、公開検証は別）: US MHO・Poké Gold・当選メール・Sprints、TW MHO。
+- 条件付き: HK MHO、KO MHO は現地公式外部決済の価格が未確認のため、値引き比較を約束せず地域版と決済の確認ガイドにする。
+- 保留: TW/KO Poké Gold は現地語ストアが USD 表示で対象地域の購入可否を確定できない。HK当選メールは香港独自キャンペーンの一次資料が得られるまで独立公開を保留し、既存の安全案内との重複も確認する。
+- US MHO は旧ガイドと現行公式FAQの再購入数量が矛盾。現行FAQの8,080対8,280と計算根拠を優先し、旧記載も明示。実際の購入画面は未確認。日本語記事にも同じ誤解がないか要照合。
+- 公式の基本還元率: HK HK$7/1点、TW NT$30/1点、KR ₩1,000/1点。いずれもブロンズ、税金を含めない適格金額。各国公式レベル表を参照する。
+
 ## 01 — US / Monster Hunter Outlanders
 
 URL: /en/articles/monster-hunter-outlanders-midasbuy-vs-google-play.html
 
-Description: Compare US Midasbuy and Google Play purchases for Monster Hunter Outlanders, including first top-up bonuses, repeat packs and Play Points.
+Title: Monster Hunter Outlanders: Midasbuy vs Google Play
 
-# Monster Hunter Outlanders: Midasbuy or Google Play for Crimson Crest Coin?
+Description: Compare first and repeat top-ups in the US, what Midasbuy’s 28% bonus actually means, and where Play Points fit in.
 
-For US players buying Crimson Crest Coin in Monster Hunter Outlanders, Midasbuy is worth looking at, especially when you have already used a pack's first-purchase bonus. The official top-up guide shows additional coins on repeat purchases, while an eligible purchase billed by Google Play can earn Play Points.
+OGP headline: Monster Hunter Outlanders: Midasbuy vs Google Play
 
-## A $99.99 pack after the first purchase
+# Monster Hunter Outlanders: Midasbuy vs Google Play
 
-Midasbuy's published comparison lists 6,480 Crimson Crest Coin for a repeat in-game purchase and 8,280 on Midasbuy at $99.99. That's 1,800 additional coins, or roughly 27.8% more than the repeat in-game pack. It is an increase in coin quantity, not a 28% reduction in the amount charged.
+If you are topping up Crimson Crest Coin in the US, Midasbuy’s extra coins are worth a look. The advertised “up to 28%” is a bonus on the base pack, though—not necessarily 28% more than buying in-game. The difference is smaller once you include the in-game bonus.
 
-For a first purchase, the same guide lists 12,960 in-game and 13,160 on Midasbuy. The difference is only 200 coins because both routes have a first-purchase offer in that example. Check whether the bonus remains on the specific pack in your account before choosing a store.
+## What $99.99 buys on each route
 
-## Where Play Points fit in
+Midasbuy’s US FAQ currently lists the following amounts for the same $99.99 pack.
 
-At US Bronze, an eligible $99.99 pre-tax purchase through Google Play normally earns about 100 points. A separate Play promotion or a coupon for the game could change your calculation. Midasbuy uses its own checkout and its purchases do not earn Google Play Points.
+| Purchase | In-game | Midasbuy | Extra coins on Midasbuy |
+|---|---:|---:|---:|
+| First eligible top-up | 12,960 | 13,160 | 200 |
+| Repeat top-up | 8,080 | 8,280 | 200 |
 
-Start with the final dollar cost, then compare the usable coins in each pack. If a coupon is available, subtract its applicable discount from the Google Play price before dividing the number of coins by the amount you will actually pay.
+On a repeat top-up, the web store adds 1,800 coins to the base 6,480. That is the roughly 28% bonus in the headline. Compared with the 8,080 coins listed for an in-game repeat purchase, the extra 200 works out to about 2.5%.
 
-## Make sure you are using the right version
+An earlier Midasbuy guide lists only 6,480 coins for repeat in-game purchases, so the two official pages disagree. The comparison above follows the more detailed US FAQ. Use the amounts on your own two checkout screens before treating either figure as a guaranteed offer.
 
-The North American global version is the one covered by Midasbuy's US guide. Garena also publishes a separate version for other regions. Use the official link and verify the game account and server before payment; do not assume a top-up for one version will reach the other.
+## When Google Play Points make a difference
 
-**Bottom line:** For the published repeat-purchase example, the extra coins make Midasbuy attractive. First-purchase bonuses and eligible Play coupons deserve a fresh comparison.
+A $99.99 eligible pre-tax Google Play purchase earns about 100 points at US Bronze. If the game has a points promotion or a coupon you can actually use, that may matter more than 200 extra coins. Midasbuy’s own checkout does not earn Play Points. Compare the final price and the number of coins you can use, including only offers available to your account.
 
-Sources: [US Midasbuy guide](https://www.midasbuy.com/midasbuy/us/article/midasbuy-mho-mhoutlanders-topup-recharge-coins-news_err9yt), [Midasbuy US FAQ](https://www.midasbuy.com/midasbuy/us/content/news_hdpsuw), [Google US earning rules](https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3DUS&hl=en), [Capcom](https://www.capcom.co.jp/ir/english/news/html/e260929.html).
+## First top-up or repeat purchase?
+
+The first-top-up bonus applies once per eligible pack denomination according to Midasbuy. Check whether you still have it for the pack you want. The US global version is the one covered here; Garena operates separate versions in other regions, so use the official store for your game account and server.
+
+If you already know what you want to buy, comparing those two final screens is usually enough. The headline percentage alone cannot tell you which checkout is better for you.
+
+Sources: [Midasbuy US FAQ and comparison](https://www.midasbuy.com/midasbuy/us/content/news_hdpsuw), [Midasbuy earlier guide](https://www.midasbuy.com/midasbuy/ua/article/monster-hunter-outlanders-top-up-news_err9yt), [Midasbuy US store](https://www.midasbuy.com/midasbuy/us/buy/monster-hunter-outlanders?lang=en), [Google US earning rules](https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3DUS&hl=en), [Google alternative billing](https://support.google.com/googleplay/answer/11174377?hl=en).
 
 ---
 
@@ -53,9 +73,13 @@ Sources: [US Midasbuy guide](https://www.midasbuy.com/midasbuy/us/article/midasb
 
 URL: /en/articles/pokemon-tcg-pocket-poke-gold-web-store.html
 
-Description: Compare paid Poké gold and web store bonus gold in the US, and see when Google Play Points or a coupon might make in-game purchases worthwhile.
+Title: Pokémon TCG Pocket: Web Store or Google Play for Poké Gold?
 
-# Pokémon TCG Pocket: paid Poké gold, bonus gold and the US web store
+Description: Compare paid and non-paid Poké Gold in the US, including web store bonuses, the actual price and eligible Play Points.
+
+OGP headline: Pokémon TCG Pocket: Web Store or Google Play for Poké Gold?
+
+# Pokémon TCG Pocket: Web Store or Google Play for Poké Gold?
 
 The official Pokémon TCG Pocket web store can give you more Poké gold for a purchase, but some of that extra gold is non-paid. Before comparing packs, decide whether you need gold for opening packs or for an item that specifically requires paid gold.
 
@@ -89,15 +113,19 @@ Sources: [Official US web store](https://store.pokemontcgpocket.com/en-US), [Pok
 
 URL: /en/articles/google-play-points-sweepstakes-winning-email.html
 
-Description: Check whether a Google Play Points prize email is genuine, using official US sweepstakes rules and safe steps before sharing information.
+Title: Google Play Points winning email: Is it real?
 
-# Is your Google Play Points winning email real? A US sweepstakes guide
+Description: Received a prize email? Use Google’s past US sweepstakes rules to check the notification and claim process before sharing information.
+
+OGP headline: Google Play Points winning email: Is it real?
+
+# Google Play Points winning email: Is it real?
 
 A physical prize from Google Play is possible, so a message about winning is not automatically fake. The important question is whether it matches a real promotion you entered and the notification procedure in that promotion's rules.
 
 ## What Google's US sweepstakes actually said
 
-The US Google Play Points Sweepstakes held August 17–September 14, 2026 allowed eligible US residents to enter with points or via a mail-in method. Its official help page identifies googleplay-noreply@google.com as the winner-notification address for that specific event. That does not establish the sender for every other promotion.
+The US Google Play Points Sweepstakes ran August 17–September 14, 2026 and is now closed. It allowed eligible US residents to enter with points or via a mail-in method. Its official help page identifies googleplay-noreply@google.com as the winner-notification address for that specific event. That does not establish the sender for every other promotion.
 
 Start by opening the Play Store yourself or searching the original official rules without clicking the incoming message. Match the campaign name, dates, prize, notification channel and claim deadline. An email display name alone is not proof of identity, and a matching address shown on screen is not sufficient on its own.
 
@@ -113,7 +141,7 @@ Check the account you used to enter, including spam and other inbox categories. 
 
 A real sweepstakes can be exciting. Taking a few minutes to compare the notification with its official rules helps you claim a genuine reward without handing account details to a scammer.
 
-Sources: [Google Play US sweepstakes help](https://support.google.com/googleplay/answer/17499462?hl=en-IN), [Google Play scam guidance](https://support.google.com/googleplay/answer/9057338?hl=en_).
+Sources: [Google Play US sweepstakes help](https://support.google.com/googleplay/answer/17499462?hl=en-PH), [Google Play scam guidance](https://support.google.com/googleplay/answer/9057338?hl=en_).
 
 ---
 
@@ -121,19 +149,23 @@ Sources: [Google Play US sweepstakes help](https://support.google.com/googleplay
 
 URL: /en/articles/google-play-games-sprints-rewards.html
 
-Description: Learn how the 48-hour Google Play Games Sprints work, what winners receive and whether the score is the same as Play Points.
+Title: Do Google Play Games Sprints earn Play Points?
 
-# Do Google Play Games Sprints give you Play Points?
+Description: See how 48-hour Sprints work, how to join and what winning gives you. Game scores and Play Points are different.
+
+OGP headline: Do Google Play Games Sprints earn Play Points?
+
+# Do Google Play Games Sprints earn Play Points?
 
 Google Play Games Sprints are short competitions in supported games. The official Sprints help page describes temporary profile effects and a victory highlight as the rewards. It does not list a standard Play Points payout for winning.
 
 ## How a Sprint works
 
-You compete with a small group of other players in the same game. Once matching is complete with at least one opponent, the 48-hour competition begins. Each game tracks its own score, such as coins collected or levels finished. The highest score wins, and ties go to the player who reached that score first. A score in a game is not automatically a Google Play Points balance.
+You are matched with one to four other players in the same game. Once matching is complete with at least one opponent, the 48-hour competition begins. Each game tracks its own score, such as coins collected or levels finished. The highest score wins, and ties go to the player who reached that score first. A score in a game is not automatically a Google Play Points balance.
 
 ## Where to join
 
-Open the Play Store's You tab and look for Challenges, or the Sidekick menu in a supported game. If the Join Sprint option appears, choose a game you want to play. Only one Sprint can be active at a time. Google requires an eligible personal account, a Play Games profile at least 21 days old, and a supported official game version connected to that profile.
+Open the Play Store's You tab and look for Challenges, or the Sidekick menu in a supported game. If the Join Sprint option appears, choose a game you want to play. Only one Sprint can be active at a time. Once it begins, you cannot pause the clock or leave the competition. Google requires an eligible personal account, a Play Games profile created at least 21 days before joining, a supported device and the latest eligible game version installed from Google Play and linked to that profile.
 
 ## What you get for winning
 
@@ -151,29 +183,31 @@ Source: [Google Play Games Sprints help](https://support.google.com/googleplay/a
 
 URL: /hk/monster-hunter-outlanders-top-up.html
 
-Description: 香港《魔物獵人：旅人》Garena 版課金指南：辨認遊戲版本、以港幣比較赤翎幣及 Google Play Points。
+Title: 《魔物獵人：旅人》香港課金：Garena 版與 Play Points
 
-# 《魔物獵人：旅人》香港課金攻略：Garena 版與 Google Play 點數怎樣比較？
+Description: 先辨認 Garena 版本，再用港幣比較赤翎幣與 Play Points；不要把國際服儲值優惠當作香港優惠。
 
-香港 Google Play 上架的《Monster Hunter Outlanders》包括由 Garena Online Private Limited 發行的版本。網上看到日本、美國的 Midasbuy 加贈攻略，不一定適合你的角色；先確定自己玩的版本，再比較儲值才有意義。
+OGP headline: 《魔物獵人：旅人》香港課金：Garena 版與 Play Points
 
-## 先找對版本
+# 《魔物獵人：旅人》香港課金：Garena 版與 Play Points
 
-在 Google Play 的應用程式資料頁查看發行商。Garena 版應從遊戲內的公告、官方網站或官方客服尋找本地儲值入口。國際版的 Midasbuy 儲值活動不能直接當作港澳台服的優惠。即使兩邊都是同一款遊戲名稱，也不要假定帳戶或儲值會互通。
+如果你玩的是香港 Garena 版《魔物獵人：旅人》，網上美國版 Midasbuy 的加贈數字不一定適用。先認清遊戲版本，才值得花時間比價。香港 Google Play 亦有自己的點數累積比率。
 
-## 用港幣算這次能拿多少赤翎幣
+## 國際服的儲值攻略適用嗎？
 
-打開自己帳戶的遊戲內商店，記下商品實付港幣、這次可取得的赤翎幣和仍然有效的首儲獎勵。若官方遊戲渠道提供可用的香港儲值方式，再把同一商品的最終收費及獎勵列在一起。以總數除以實付港幣，就能比較每港元拿到多少赤翎幣。
+香港 Google Play 的遊戲資料列出 Garena 為發行商。國際服的 Midasbuy 公告則介紹北美、日本及歐洲等地的商品。從遊戲內公告或官方網站尋找你所玩版本的儲值入口，不要把國際服的「最高 28%」當成香港版優惠。
 
-目前未核實香港官方外部儲值的完整價目表，本文不把台灣或日本價格換算成港幣當作香港售價，也不推薦需要把帳戶密碼交給第三者的代儲。
+## HK$70 的 Google Play 消費可以累積多少點？
 
-## Play Points 有甚麼影響？
+香港銅級會員每 HK$7 的合資格消費可累積 1 點，金級為 1.5 點。以 HK$70 的合資格金額為例，分別約為 10 點和 15 點。若遊戲商提供獨立的官方儲值渠道，該渠道自行收款的交易不會累積 Google Play Points。
 
-香港新加入的會員，符合資格的 Google Play 消費每 HK$7 可累積 1 點。例如 HK$70 的合資格金額，基本比率約得 10 點；其他等級和活動依帳戶顯示。若在遊戲商自己的網站付款，並非 Google Play 收款的交易，不應計入 Play Points 回贈。
+手上如果已有適用的遊戲優惠券，可以把折扣和本次實際取得的赤翎幣一起比較。重點是實付港幣與到帳數量，不是另一個地區的宣傳數字。
 
-如已經有適用的遊戲優惠券，可以用扣除折扣後的金額再計算。比較的是這次實際拿到的商品，而非另一個地區宣傳的最高加贈。
+## 首儲和回購分開看
 
-資料來源：[香港 Google Play 遊戲資料](https://play.google.com/store/apps/details?gl=HK&id=com.garena.game.mho)、[Garena 官方遊戲網站](https://mho.garena.com)、[香港 Google Play Points 說明](https://support.google.com/googleplay/answer/9077312?co=GENIE.CountryCode%3DHK&hl=en-Ifyou)、[Midasbuy 國際版適用地區](https://www.midasbuy.com/midasbuy/us/content/news_hdpsuw)。
+先在同一遊戲帳戶記下商品金額、赤翎幣數量與仍可使用的首儲獎勵，再對照官方渠道的結帳頁。香港官方外部儲值的完整價目未能核實，因此這裡不提供假設的港幣價格。
+
+資料來源：[香港 Google Play 遊戲資料](https://play.google.com/store/apps/details?gl=HK&id=com.garena.game.mho)、[Garena 官方遊戲網站](https://mho.garena.com)、[香港 Play Points 等級和回饋](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DHK&hl=en)、[Midasbuy 國際版 FAQ](https://www.midasbuy.com/midasbuy/us/content/news_hdpsuw)、[Google Play 與其他計費系統](https://support.google.com/googleplay/answer/11174377?hl=en).
 
 ---
 
@@ -181,9 +215,13 @@ Description: 香港《魔物獵人：旅人》Garena 版課金指南：辨認遊
 
 URL: /hk/google-play-points-prize-notification-safety.html
 
-Description: 收到 Google Play 抽獎中獎電郵或短訊？核對香港活動資格、官方通知及領獎方式，防止假冒領獎詐騙。
+Title: Google Play 中獎電郵是真是假？香港領獎核對指南
 
-# Google Play 中獎電郵或短訊是真的嗎？香港玩家領獎前的核對方法
+Description: 收到 Play Points 中獎電郵或短訊？從原本的活動公告核對地區資格、通知和領獎方式，避免誤信假冒通知。
+
+OGP headline: Google Play 中獎電郵是真是假？香港領獎核對指南
+
+# Google Play 中獎電郵是真是假？香港領獎核對指南
 
 收到「你中了手機」或「Play Points 獎品等候領取」的訊息，先想想自己曾否參加那個活動。Google Play 的會員計劃與各地限定活動並不完全相同，外地曾經推出的獎品不代表香港帳戶也有資格參加。
 
@@ -211,15 +249,19 @@ Description: 收到 Google Play 抽獎中獎電郵或短訊？核對香港活動
 
 URL: /tw/articles/monster-hunter-outlanders-garena-vs-google-play.html
 
-Description: 台灣《魔物獵人：旅人》Garena 官方儲值中心的赤翎幣面額、付款方式與 Google Play 點數怎麼比。
+Title: 《魔物獵人：旅人》台灣儲值：Garena 還是 Google Play？
 
-# 《魔物獵人：旅人》台灣儲值：Garena 官方儲值中心還是 Google Play？
+Description: 台灣 Garena 官方儲值中心有哪些赤翎幣面額與付款方式？再把新台幣金額、首儲和 Play 點數放在一起比較。
+
+OGP headline: 《魔物獵人：旅人》台灣儲值：Garena 還是 Google Play？
+
+# 《魔物獵人：旅人》台灣儲值：Garena 還是 Google Play？
 
 如果你玩的是 Garena 發行的《魔物獵人：旅人》，台灣有自己的官方儲值中心，不用直接套用日本或美國版的 Midasbuy 比價表。
 
 ## 官方儲值中心有哪些選項？
 
-調查時台灣 Garena 儲值中心列出赤翎幣 60、300、980、1,280、1,980、3,280、6,480 等面額。可見的付款選項包含信用卡、Apple Pay、街口支付、貝殼幣及部分電信帳單代收。實際可用的付款方式和優惠仍取決於選擇的商品及帳戶。
+台灣 Garena 儲值中心的商品列表可見赤翎幣 60、300、980、1,280、1,980、3,280、6,480 等面額。可見的付款選項包含信用卡、Apple Pay、街口支付、貝殼幣及部分電信帳單代收。實際可用的付款方式和優惠仍取決於選擇的商品及帳戶。
 
 登入自己的遊戲帳號後，再記下對應面額的新台幣價格、首儲獎勵及額外加贈。官網未能提供完整的結帳價格供本次查證，因此不把面額直接當成價格，也不把國際版的最高 28% 增量寫成台灣保證優惠。
 
@@ -231,7 +273,7 @@ Description: 台灣《魔物獵人：旅人》Garena 官方儲值中心的赤翎
 
 首次購買特定面額可能有與回購不同的獎勵。兩個渠道都只計入當下帳戶確定可以領取的加贈，並確認是同一個角色。如此一來，不管是街口支付方便，還是手上已有 Play 優待券，都能在付款前選擇真正適合自己的一邊。
 
-資料來源：[Garena 台灣官方儲值中心](https://shop.garena.tw/?app=100161)、[台灣 Google Play Points](https://support.google.com/googleplay/answer/9077312?co=GENIE.CountryCode%3DTW&hl=zh-Hant)、[Garena 官方發行公告](https://www.garena.sg/news/XFR3UH)。
+資料來源：[Garena 台灣官方儲值中心](https://shop.garena.tw/?app=100161)、[台灣 Google Play Points](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DTW&hl=en)、[Garena 官方發行公告](https://www.garena.sg/news/XFR3UH)。
 
 ---
 
@@ -239,15 +281,19 @@ Description: 台灣《魔物獵人：旅人》Garena 官方儲值中心的赤翎
 
 URL: /tw/articles/pokemon-tcg-pocket-poke-gold-web-store.html
 
-Description: Pokémon TCG Pocket 官方網路商店的付費與免費寶可金塊有何差別？用台灣帳戶實際結帳條件比較 Play 點數。
+Title: Pokémon TCG Pocket 寶可金塊：網路商店與 Play 點數
 
-# 《Pokémon TCG Pocket》寶可金塊怎麼買？先分清付費與免費金塊
+Description: 官方網路商店的付費與免費寶可金塊有什麼差別？以台灣帳戶實際顯示的購買條件比較。
+
+OGP headline: Pokémon TCG Pocket 寶可金塊：網路商店與 Play 點數
+
+# Pokémon TCG Pocket 寶可金塊：網路商店與 Play 點數
 
 官方網路商店有額外贈送金塊的商品，但比較之前，要先了解兩個數字：付費金塊和免費金塊。假如你想買的是指定付費金塊才能兌換的商品，免費加贈不能當成同樣的購買力。
 
 ## 先看自己的帳戶能不能使用網路商店
 
-官方提供繁體中文網路商店入口。以與遊戲存檔連結的帳戶登入；官方支援指出，若存檔設定在不提供網路商店的地區，可能無法登入。這次未能核實台灣帳戶的全部商品及本地價格，所以不直接把美國商店的美元金額換算成新台幣售價。
+官方提供繁體中文網路商店入口，但這次看到的標價是美元（US$），並非台幣。以與遊戲存檔連結的帳戶登入；官方支援指出，若存檔設定在不提供網路商店的地區，可能無法登入。語言選單不代表台灣存檔一定可以結帳；本地購買資格與價格仍待確認。
 
 若成功進入商店，記下同一商品在網路商店和遊戲內的價格。額外贈送的金塊要按照頁面所示的付費或免費分類，不要只比較兩邊的合計。
 
@@ -259,7 +305,7 @@ Description: Pokémon TCG Pocket 官方網路商店的付費與免費寶可金�
 
 先關閉並重新開啟遊戲，再到網路商店核對購買記錄及確認電郵。官方將付款、幣別和退款問題交由 Xsolla 處理；登入問題則應先確認遊戲存檔所連結的帳戶。不要在第一筆訂單尚未釐清前重複購買。
 
-資料來源：[繁體中文官方網路商店](https://store.pokemontcgpocket.com/zh-TW)、[Pokémon 官方網路商店 FAQ](https://support.pokemon.com/hc/en-us/articles/44985710277268-Pok%C3%A9mon-TCG-Pocket-Web-Store-FAQ)、[台灣 Google Play Points](https://support.google.com/googleplay/answer/9077312?co=GENIE.CountryCode%3DTW&hl=zh-Hant)。
+資料來源：[繁體中文官方網路商店](https://store.pokemontcgpocket.com/zh-TW)、[Pokémon 官方網路商店 FAQ](https://support.pokemon.com/hc/en-us/articles/44985710277268-Pok%C3%A9mon-TCG-Pocket-Web-Store-FAQ)、[台灣 Google Play Points](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DTW&hl=en)。
 
 ---
 
@@ -267,29 +313,29 @@ Description: Pokémon TCG Pocket 官方網路商店的付費與免費寶可金�
 
 URL: /ko/articles/monster-hunter-outlanders-garena-vs-google-play.html
 
-Description: 한국 몬스터헌터 아웃랜더스의 Garena 버전과 Google Play 결제, 첫 충전 보너스 및 Play Points 비교 방법을 알아봅니다.
+Title: 몬스터헌터 아웃랜더스 과금: 가레나 버전과 Play Points
 
-# 몬스터헌터 아웃랜더스 과금, Garena 버전과 Play Points부터 확인하세요
+Description: 국내 가레나 버전과 해외 Midasbuy 안내를 구분하고, 원화 결제 금액과 실제 적립 포인트를 비교해 보세요.
 
-몬스터헌터 아웃랜더스의 해외 충전 정보를 검색하면 Midasbuy의 추가 보너스를 쉽게 볼 수 있습니다. 한국에서 플레이하는 Garena 버전에는 북미·일본 글로벌 버전의 충전 조건을 그대로 적용하면 안 됩니다. 같은 게임이라도 서비스 버전과 결제 경로가 다를 수 있기 때문입니다.
+OGP headline: 몬스터헌터 아웃랜더스 과금: 가레나 버전과 Play Points
 
-## 내가 플레이하는 버전부터 구분하기
+# 몬스터헌터 아웃랜더스 과금: 가레나 버전과 Play Points
 
-Google Play의 앱 정보에서 배급사 이름을 확인하고, 게임 내 공지와 Garena 공식 사이트에서 이용 가능한 충전 경로를 찾으세요. 글로벌 버전을 대상으로 안내된 Midasbuy 상품은 한국 Garena 계정에도 적용된다고 단정할 수 없습니다.
+몬스터헌터 아웃랜더스의 해외 충전 정보를 찾아보면 Midasbuy의 추가 보너스가 눈에 띕니다. 하지만 국내 서비스는 가레나가 맡고 있습니다. 해외 글로벌 버전의 혜택을 국내 계정에 그대로 적용할 수 있다고 생각하면 구매처를 잘못 고를 수 있습니다.
 
-한국용 공식 외부 충전 가격표는 이번 조사에서 확인하지 못했습니다. 일본 엔화나 미국 달러 가격을 원화로 환산해 국내 판매가로 소개하지 않습니다.
+## 한국 버전은 어느 쪽인가요?
 
-## 첫 충전과 재충전은 따로 계산하기
+가레나가 제공한 한국 출시 발표와 10월 29일 출시 보도에서 국내 서비스를 확인할 수 있습니다. 게임 내 공지와 가레나 공식 사이트에서 한국 계정에 맞는 충전 경로를 찾는 것이 먼저입니다. 이번 확인에서는 국내 공식 외부 충전 가격표를 확보하지 못했으므로 해외 가격을 원화로 바꿔 국내 가격처럼 비교하지 않습니다.
 
-같은 계정으로 구매할 상품을 열어 원화 결제 금액과 실제 받을 재화 수량을 기록합니다. 아직 적용되는 첫 충전 보너스만 포함하고, 이미 받은 보너스는 다시 합산하지 않습니다. 공식 외부 결제가 제공된다면 같은 상품의 최종 금액과 수량으로 비교합니다.
+## 10,000원 결제라면 포인트는 얼마나 쌓일까?
 
-한국 Play Points 기본 적립률은 Google Play에서 적격 결제 1,000원당 1포인트입니다. 예를 들어 적격 구매 금액 10,000원은 기본 적립률로 약 10포인트입니다. 게임사가 직접 처리하는 별도 결제는 Play Points 적립 대상이 아닙니다. 앱 안에서 결제하더라도 청구 주체가 Google Play인지 확인하는 것이 중요합니다.
+한국 브론즈 회원의 적격 Google Play 결제 1,000원당 기본 적립률은 1포인트, 골드 회원은 1.3포인트입니다. 적격 금액 10,000원을 기준으로 하면 각각 약 10포인트와 13포인트입니다. 게임사가 직접 청구하는 별도의 결제는 Play Points 적립 대상이 아닙니다.
 
-## 쿠폰이 있다면 결제 직전 한 번 더
+## 첫 충전과 재충전은 나눠서 비교하기
 
-사용 가능한 게임 쿠폰이 있으면 할인된 금액을 기준으로 재화 수량을 비교합니다. 실제로 쓸 예정인 쿠폰과 보너스가 선택을 바꿀 수 있습니다. 다른 버전의 높은 충전 혜택만 보고 결제하기보다는 현재 플레이하는 계정의 조건을 먼저 확인하세요.
+원하는 상품이 정해졌다면 원화 결제 금액과 받을 재화 수량을 확인하세요. 첫 충전 혜택은 이번 구매에 남아 있는 것만 계산합니다. 사용할 수 있는 게임 쿠폰이 있다면 할인 후 금액으로 비교해 보면 됩니다. 국내 서비스에서 이용할 수 있는 공식 충전 경로가 확인되기 전에는 국제 버전의 최고 보너스만 보고 결제할 이유는 없습니다.
 
-출처: [Garena 공식 게임 사이트](https://mho.garena.com), [한국 출시 보도](https://www.invenglobal.com/articles/27863/garena-officially-launches-monster-hunter-outlanders), [한국 Play Points](https://support.google.com/googleplay/answer/9077312?co=GENIE.CountryCode%3DKR&hl=ko), [Google Play 대체 결제](https://support.google.com/googleplay/answer/11174377?hl=en).
+출처: [가레나 제공 한국 서비스 발표](https://m.inven.co.kr/webzine/wznews.php?idx=319954&p=1&site=mhf), [한국 출시 보도](https://www.etnews.com/20261029000324), [한국 Play Points 등급별 적립률](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DKR&hl=ko), [Google Play 대체 결제](https://support.google.com/googleplay/answer/11174377?hl=en).
 
 ---
 
@@ -297,15 +343,19 @@ Google Play의 앱 정보에서 배급사 이름을 확인하고, 게임 내 공
 
 URL: /ko/articles/pokemon-tcg-pocket-poke-gold-web-store.html
 
-Description: 포켓몬 카드 게임 Pocket 공식 Web 스토어의 유료·무료 포켓골드와 구글 플레이 포인트를 비교합니다.
+Title: 포켓몬 카드 게임 Pocket 포켓골드: Web 스토어와 구글 플레이
 
-# 포켓몬 카드 게임 Pocket 포켓골드, 공식 Web 스토어와 구글 플레이 중 어디서 살까?
+Description: 유료 포켓골드와 무료 Web 보너스의 차이, 실제 결제 통화와 구글 플레이 포인트를 함께 비교합니다.
+
+OGP headline: 포켓몬 카드 게임 Pocket 포켓골드: Web 스토어와 구글 플레이
+
+# 포켓몬 카드 게임 Pocket 포켓골드: Web 스토어와 구글 플레이
 
 포켓골드를 구매할 때는 총수량만 보기보다 유료 포켓골드와 무료 포켓골드가 각각 얼마나 들어오는지 확인하는 것이 좋습니다. 유료 포켓골드가 필요한 상품을 구매하려면 웹 보너스가 모두 같은 가치로 쓰이는 것은 아니기 때문입니다.
 
 ## Web 스토어 보너스는 무료 포켓골드
 
-한국어 공식 Web 스토어에는 유료 포켓골드에 Web 보너스를 추가하는 상품이 표시됩니다. 조사 시 확인한 한국어 페이지는 일부 가격을 미국 달러로 표시했습니다. 이것을 국내 원화 결제 가격이라고 볼 수는 없습니다. 실제 결제 화면의 표시 통화와 최종 금액을 기준으로 비교하세요.
+한국어 공식 Web 스토어 페이지에는 유료 포켓골드에 Web 보너스를 추가하는 상품이 표시됩니다. 조사 시 확인한 한국어 페이지는 일부 가격을 미국 달러로 표시했습니다. 한국어로 표시된다고 해서 국내 저장 데이터가 구매할 수 있다는 뜻은 아닙니다. 국내 계정의 이용 가능 여부와 원화 가격은 아직 확인하지 못했습니다. 실제 결제 화면의 표시 통화와 최종 금액을 기준으로 비교하세요.
 
 공식 안내에 따르면 Web 스토어 보너스 포켓골드는 게임에서 무료 포켓골드로 사용할 수 있습니다. 원하는 상품이 어떤 종류의 포켓골드를 요구하는지 먼저 확인하면, 보너스를 포함한 총수량만 보고 잘못 선택하는 일을 줄일 수 있습니다.
 
@@ -319,7 +369,7 @@ Description: 포켓몬 카드 게임 Pocket 공식 Web 스토어의 유료·무�
 
 이미 계획한 상품의 유료·무료 구성과 최종 결제 금액을 기준으로 두 상점을 비교하면 됩니다. 보너스를 받으려고 원래 필요하지 않던 큰 상품을 살 필요는 없습니다.
 
-출처: [한국어 공식 Web 스토어](https://store.pokemontcgpocket.com/ko-KR), [Pokémon Web 스토어 공식 FAQ](https://support.pokemon.com/hc/en-us/articles/44985710277268-Pok%C3%A9mon-TCG-Pocket-Web-Store-FAQ), [한국 Play Points](https://support.google.com/googleplay/answer/9077312?co=GENIE.CountryCode%3DKR&hl=ko).
+출처: [한국어 공식 Web 스토어](https://store.pokemontcgpocket.com/ko-KR), [Pokémon Web 스토어 공식 FAQ](https://support.pokemon.com/hc/en-us/articles/44985710277268-Pok%C3%A9mon-TCG-Pocket-Web-Store-FAQ), [한국 Play Points](https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DKR&hl=ko).
 
 ---
 
