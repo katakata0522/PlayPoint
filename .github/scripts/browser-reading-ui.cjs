@@ -4,6 +4,23 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { INTERNATIONAL_LOCALES } = require('../../scripts/locale-ids.cjs');
 
+async function verifyDiscoveryControls(page, width) {
+  const selectors = width >= 901
+    ? ['#sidebar-search-input', '.sidebar-accordion-summary', '#sort-toggle']
+    : ['#search-input', '#browse-category-filter', '#sort-toggle'];
+  // 幅変更後、対象レイアウトの検索欄が描画された時点で同じ画面の全操作部を測る。
+  await page.locator(selectors[0]).waitFor({ state: 'visible', timeout: 10000 });
+  const failures = await page.evaluate(selectors => selectors.flatMap(selector => {
+    const elements = [...document.querySelectorAll(selector)];
+    if (!elements.length) return [{ selector, missing: true }];
+    return elements.flatMap(el => {
+      const { left, right, height } = el.getBoundingClientRect();
+      return left >= 0 && right <= innerWidth && height >= 40 ? [] : [{ selector, left, right, height }];
+    });
+  }), selectors);
+  assert.deepEqual(failures, [], `記事一覧の操作部 ${width}px: ${JSON.stringify(failures)}`);
+}
+
 // 同じPR Gate/本番ブラウザsuiteに統合。外部広告は押さず、故障条件はこのcontextだけへ注入する。
 async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifactDir, { syntheticFixtures = true } = {}) {
   const origin = new URL(baseUrl).origin;
@@ -223,9 +240,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     const responsive=[];
     for(const width of [320,360,412,421,480,600,640,760,768,1024]) {
       await page.setViewportSize({width,height:844});
-      const state=await page.evaluate(w=>({
+      await verifyDiscoveryControls(page, width);
+      const state=await page.evaluate(()=>({
         overflow:document.documentElement.scrollWidth>innerWidth,
-        discoveryFit:[...document.querySelectorAll(w>=901?'#sidebar-search-input,.sidebar-accordion-summary,#sort-toggle':'#search-input,#browse-category-filter,#sort-toggle')].every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=40;}),
         controls:[...document.querySelectorAll('.guide-nav-button')].filter(el=>el.getClientRects().length).every(el=>{const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;}),
         firstArticleY:document.querySelector('.article-card').getBoundingClientRect().top+scrollY,
         menuRight:(()=>{
@@ -234,7 +251,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
           if(!button||!brand) return null;
           return button.getBoundingClientRect().left > brand.getBoundingClientRect().right;
         })()
-      }), width);
+      }));
       assert(!state.overflow&&state.controls,`Responsive overflow at ${width}: ${JSON.stringify(state)}`);
       if(width<=760) {
         const visualCards=await page.locator('.article-card--visual').evaluateAll(cards=>cards.map(card=>({
@@ -250,7 +267,6 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         })));
         assert(visualCards.length>0&&visualCards.every(card=>card.titleWidth>=150&&card.titleLeft>=card.imageRight+8&&card.titleRight<=card.cardRight+1&&card.imageFrames===1&&Math.abs(card.titleTop-card.imageTop)<=1),`スマホの記事は画像と見出しを同じ開始行に揃え、見出しの可読幅を確保する: ${width}: ${JSON.stringify(visualCards)}`);
       }
-      assert(state.discoveryFit,`Discovery controls must fit and remain tappable at ${width}`);
       if(width<=760) {
         assert(state.firstArticleY<650, `スマホの初期画面に記事が入る: ${width}: ${state.firstArticleY}`);
         const entry = await page.locator('.reader-hub-entry a').first().boundingBox();
@@ -259,7 +275,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       } else {
         assert(await page.locator('.reader-hub-entry a').first().isVisible(),'PCでも入門案内を開ける');
       }
-      responsive.push({width,...state});
+      responsive.push({width,discoveryFit:true,...state});
     }
     report.interactions.responsive=responsive;
     await page.setViewportSize({width:390,height:844});
@@ -593,6 +609,34 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
 
     // 架空の表・強制した通信障害・合成の検索順位はPRで再現する。本番では実カタログの操作を検査する。
     if (syntheticFixtures) {
+      const fixturePage = await page.context().newPage();
+      try {
+        const { scrollWithArrow } = require('./accessibility-browser.cjs');
+        await fixturePage.setContent('<style>button,input{height:44px}</style><input id="sidebar-search-input" hidden><button class="sidebar-accordion-summary">分類</button><button id="sort-toggle">順序</button><pre tabindex="0" style="width:80px;overflow:auto"><span style="display:block;width:500px">code</span></pre>');
+        await fixturePage.evaluate(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+          document.querySelector('input').hidden = false;
+        })));
+        await verifyDiscoveryControls(fixturePage, 1024);
+        await fixturePage.locator('#sort-toggle').evaluate(el => { el.style.height = '20px'; });
+        await assert.rejects(verifyDiscoveryControls(fixturePage, 1024), /"height":20/);
+        await fixturePage.locator('.sidebar-accordion-summary').evaluate(el => el.remove());
+        await assert.rejects(verifyDiscoveryControls(fixturePage, 1024), /"missing":true/);
+
+        const region = fixturePage.locator('pre');
+        await region.focus();
+        for (const width of [320, 1440]) {
+          await fixturePage.setViewportSize({ width, height: 844 });
+          const right = await scrollWithArrow(fixturePage, region, 'ArrowRight', 'fixture');
+          const left = await scrollWithArrow(fixturePage, region, 'ArrowLeft', 'fixture');
+          assert.ok(right > left);
+        }
+        await region.evaluate(el => el.addEventListener('keydown', event => event.preventDefault()));
+        fixturePage.setDefaultTimeout(500);
+        await assert.rejects(scrollWithArrow(fixturePage, region, 'ArrowRight', 'fixture'), /fixture ArrowRight.*"focused":true.*Timeout/s);
+        report.interactions.responsiveMeasurement = true;
+      } finally {
+        await fixturePage.close();
+      }
       // 画面外の表を強制計測せず、接近・幅変更・履歴復帰でも操作を準備できる。
       const tableContext = await context();
       await tableContext.addInitScript(() => {
@@ -794,4 +838,4 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     throw error;
   } finally { for(const value of contexts) await value.close(); }
 }
-module.exports={verifyReadingUi};
+module.exports={verifyReadingUi,verifyDiscoveryControls};
