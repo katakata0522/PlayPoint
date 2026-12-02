@@ -250,6 +250,109 @@ ${atomEntries}
   };
 }
 
+const INTL_FEED_CONFIG = Object.freeze({
+  en: {
+    language: 'en-US',
+    title: 'Google Play Points Guides & Updates',
+    description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
+    author: 'Katakata'
+  },
+  ko: {
+    language: 'ko-KR',
+    title: 'Google Play Points 가이드 & 공략',
+    description: '대한민국 공식 조건을 확인한 Google Play Points 등급표, 적립·사용법, 프로모션, 계정 문제 해결과 게임별 결제 비교 가이드 모음입니다.',
+    author: 'Katakata'
+  },
+  tw: {
+    language: 'zh-TW',
+    title: 'Google Play Points 指南與攻略',
+    description: '依台灣官方條件核對的 Google Play Points 等級表、積點與兌換方式、活動加碼、帳號疑難排解與手遊課金比較指南總覽。',
+    author: 'Katakata'
+  }
+});
+
+function collectIntlFeedArticles(rootDir, locale) {
+  const dir = path.join(rootDir, locale, 'articles');
+  if (!fs.existsSync(dir)) return [];
+  const items = [];
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.html') || file === 'index.html') continue;
+    const html = fs.readFileSync(path.join(dir, file), 'utf8');
+    if (/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(html)) continue;
+    const title = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '')
+      .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const description = (html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] || '').trim();
+    const date = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || '';
+    const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || date;
+    if (!title || !date) continue;
+    items.push({ file: `${locale}/articles/${file}`, title, description, date, modified });
+  }
+  return items.sort((a, b) => String(b.modified || b.date).localeCompare(String(a.modified || a.date)) || b.file.localeCompare(a.file));
+}
+
+function generateIntlFeeds(rootDir) {
+  let count = 0;
+  for (const [locale, cfg] of Object.entries(INTL_FEED_CONFIG)) {
+    const articles = collectIntlFeedArticles(rootDir, locale);
+    if (!articles.length) continue;
+    const latestDate = getArticleUpdatedDate(articles[0]);
+    const hubUrl = `${SITE_ORIGIN}/${locale}/articles/`;
+    const rssItems = articles.map(article => {
+      const url = `${SITE_ORIGIN}/${article.file}`;
+      return `    <item>
+      <title>${escapeXml(article.title)}</title>
+      <link>${escapeXml(url)}</link>
+      <guid isPermaLink="true">${escapeXml(url)}</guid>
+      <pubDate>${toRssDate(article.date)}</pubDate>
+      <description>${escapeXml(article.description)}</description>
+    </item>`;
+    }).join('\n');
+    const atomEntries = articles.map(article => {
+      const url = `${SITE_ORIGIN}/${article.file}`;
+      return `  <entry>
+    <title>${escapeXml(article.title)}</title>
+    <link href="${escapeXml(url)}" rel="alternate" type="text/html" />
+    <id>${escapeXml(url)}</id>
+    <updated>${toAtomDate(getArticleUpdatedDate(article))}</updated>
+    <summary>${escapeXml(article.description)}</summary>
+  </entry>`;
+    }).join('\n');
+
+    const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(cfg.title)}</title>
+    <link>${hubUrl}</link>
+    <description>${escapeXml(cfg.description)}</description>
+    <language>${cfg.language}</language>
+    <lastBuildDate>${toRssDate(latestDate)}</lastBuildDate>
+    <atom:link href="${SITE_ORIGIN}/${locale}/feed.xml" rel="self" type="application/rss+xml" />
+${rssItems}
+  </channel>
+</rss>
+`;
+    const atom = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${escapeXml(cfg.title)}</title>
+  <subtitle>${escapeXml(cfg.description)}</subtitle>
+  <link href="${hubUrl}" rel="alternate" type="text/html" />
+  <link href="${SITE_ORIGIN}/${locale}/atom.xml" rel="self" type="application/atom+xml" />
+  <id>${hubUrl}</id>
+  <updated>${toAtomDate(latestDate)}</updated>
+  <author>
+    <name>${escapeXml(cfg.author)}</name>
+    <uri>${SITE_ORIGIN}/${locale}/author/katakata.html</uri>
+  </author>
+${atomEntries}
+</feed>
+`;
+    fs.writeFileSync(path.join(rootDir, locale, 'feed.xml'), rss, 'utf8');
+    fs.writeFileSync(path.join(rootDir, locale, 'atom.xml'), atom, 'utf8');
+    count += articles.length;
+  }
+  return count;
+}
+
 function generateBlogFeeds(rootDir) {
   const articlesPath = path.join(rootDir, 'blog/articles.json');
   if (!fs.existsSync(articlesPath)) return;
@@ -260,9 +363,10 @@ function generateBlogFeeds(rootDir) {
 
   fs.writeFileSync(path.join(rootDir, 'feed.xml'), feeds.rss, 'utf8');
   fs.writeFileSync(path.join(rootDir, 'atom.xml'), feeds.atom, 'utf8');
+  const intlCount = generateIntlFeeds(rootDir);
   const indexSync = syncBlogStaticArticleIndex(rootDir, articles);
   const synchronizedTitles = syncBlogStaticArticleTitles(rootDir, articles);
-  console.log(`Generated blog feeds (${feeds.articleCount} articles).`);
+  console.log(`Generated blog feeds (${feeds.articleCount} ja + ${intlCount} intl articles).`);
   console.log(`[blog-index] synchronized static article index: listed=${indexSync.listed} latest=${indexSync.latest} changed=${indexSync.changed}`);
   console.log(`[blog-index] synchronized static article titles: ${synchronizedTitles}`);
 }

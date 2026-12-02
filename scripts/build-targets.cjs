@@ -66,6 +66,7 @@ const generatedFiles = [
   'articles/intl-article.css',
   'feed.xml',
   'atom.xml',
+  ...INTERNATIONAL_LOCALES.flatMap(locale => [`${locale}/feed.xml`, `${locale}/atom.xml`]),
   'sw.js',
   'js/third-party.js',
   'js/main.js',

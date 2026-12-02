@@ -88,7 +88,7 @@ test('Korean balance-check intent has one clear owner and descriptive internal a
   );
   assert.match(
     balance,
-    /Google Play Points 사용법｜쿠폰·Play 크레딧 교환 방법/
+    /Google Play Points 사용법: 쿠폰·Play 크레딧 교환 방법/
   );
 
   const useCoupons = read('ko/articles/google-play-points-use-coupons.html');

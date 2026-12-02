@@ -7,7 +7,7 @@ const { getLocalizedGameGuideLinks, ALL_GUIDES } = require('./intl-game-guide-ex
 const HUB_CONTENT = {
   en: {
     modifiedAt: '2026-10-12',
-    description: 'Browse region-checked Google Play Points guides for US levels, eligibility, promotions, account issues and game-specific purchase decisions.',
+    description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
     links: [
       ['/en/articles/google-play-points-super-weekly-reward.html', 'Super Weekly Prize eligibility, prize stock and Super Tickets'],
       ['/en/articles/google-play-quests.html', 'Google Play quest not working? Check progress and purchase rules']
@@ -15,7 +15,7 @@ const HUB_CONTENT = {
   },
   ko: {
     modifiedAt: '2026-10-12',
-    description: '대한민국 공식 조건을 확인한 Google Play Points 등급, 가입, 프로모션, 계정 문제와 게임별 결제 판단 가이드입니다.',
+    description: '대한민국 공식 조건을 확인한 Google Play Points 등급표, 적립·사용법, 프로모션, 계정 문제 해결과 게임별 결제 비교 가이드 모음입니다.',
     links: [
       ['/ko/articles/google-play-points-super-weekly-reward.html', 'Super Weekly Prize 대상·재고·슈퍼 티켓'],
       ['/ko/articles/google-play-quests.html', 'Google Play 퀘스트가 표시되지 않거나 완료되지 않을 때']
@@ -23,7 +23,7 @@ const HUB_CONTENT = {
   },
   tw: {
     modifiedAt: '2026-10-12',
-    description: '瀏覽依台灣官方條件核對的 Google Play Points 等級規則、加入資格、活動加碼、帳號疑難排解與遊戲課金計算與購買前判斷指南。',
+    description: '依台灣官方條件核對的 Google Play Points 等級表、積點與兌換方式、活動加碼、帳號疑難排解與手遊課金比較指南總覽。',
     links: [
       ['/tw/articles/google-play-points-super-weekly-reward.html', '超級每週獎勵資格、庫存與超級票券'],
       ['/tw/articles/google-play-quests.html', 'Google Play 任務沒有顯示或無法完成']
@@ -45,6 +45,7 @@ function syncArticleHub(rootDir, locale, config) {
   html = html.replace(/<meta name="description" content="[^"]+">/, `<meta name="description" content="${config.description}">`);
   html = html.replace(/<meta name="last-modified" content="\d{4}-\d{2}-\d{2}">/, `<meta name="last-modified" content="${modifiedAt}">`);
   html = html.replace(/<meta property="og:description" content="[^"]+">/, `<meta property="og:description" content="${config.description}">`);
+  html = html.replace(/<meta name="twitter:description" content="[^"]+">/, `<meta name="twitter:description" content="${config.description}">`);
   html = html.replace(/("description":\s*)"[^"]+"/, `$1${JSON.stringify(config.description)}`);
   html = html.replace(/(<p class="hero-meta">[^<]*?)\d{4}-\d{2}-\d{2}(<\/p>)/, `$1${modifiedAt}$2`);
 

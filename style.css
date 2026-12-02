@@ -523,6 +523,9 @@ background-size: 14px 14px;
 padding-right: 2.5em;
 line-height: 1.4;
 }
+select::picker-icon {
+display: none;
+}
 input[type="number"] {
 display: block;
 }

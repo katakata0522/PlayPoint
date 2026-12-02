@@ -94,7 +94,7 @@ function completeHeadOgp(html, rootDir, imageCache = new Map()) {
   const ogDesc = value('og:description');
   const metaDesc = value('description', 'name');
   const ogAlt = value('og:image:alt') || title;
-  const twDesc = value('twitter:description', 'name') || ogDesc || metaDesc;
+  const twDesc = ogDesc || metaDesc || value('twitter:description', 'name');
   const canonicalUrl = linkTags.find(attrs => String(attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical'))?.href || value('og:url');
   const existingRobots = value('robots', 'name');
   const nextRobots = !existingRobots

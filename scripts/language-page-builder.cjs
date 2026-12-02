@@ -93,14 +93,15 @@ function buildLocalizedHtml(indexHtml, langDir, config) {
   output = output.replace(/<title>[^<]+<\/title>/, `<title>${config.title}</title>`);
   output = output.replace(/<meta name="description" content="[^"]+">/g, `<meta name="description" content="${config.description}">`);
 
-  // RSS/Atomの代替フィード名も、JavaScript実行前から各言語のサイト名に合わせる。
+  // RSS/Atomの代替フィード名・URLも、JavaScript実行前から各言語に合わせる。
+  const feedLocalePrefix = ['en', 'ko', 'tw'].includes(langDir) ? `${langDir}/` : '';
   output = output.replace(
-    /(<link rel="alternate" type="application\/rss\+xml" title=")[^"]+(" href="https:\/\/playpoint-sim\.com\/feed\.xml">)/,
-    `$1${config.appName} RSS$2`
+    /(<link rel="alternate" type="application\/rss\+xml" title=")[^"]+(" href=")https:\/\/playpoint-sim\.com\/feed\.xml(">)/,
+    `$1${config.appName} RSS$2https://playpoint-sim.com/${feedLocalePrefix}feed.xml$3`
   );
   output = output.replace(
-    /(<link rel="alternate" type="application\/atom\+xml" title=")[^"]+(" href="https:\/\/playpoint-sim\.com\/atom\.xml">)/,
-    `$1${config.appName} Atom$2`
+    /(<link rel="alternate" type="application\/atom\+xml" title=")[^"]+(" href=")https:\/\/playpoint-sim\.com\/atom\.xml(">)/,
+    `$1${config.appName} Atom$2https://playpoint-sim.com/${feedLocalePrefix}atom.xml$3`
   );
 
   // 3. OGP & Twitter tags 置換
