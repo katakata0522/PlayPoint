@@ -226,6 +226,11 @@ function addPracticalToc(html, file, locale) {
   if (headings.length < 5) return html;
   const label = {en:'On this page',ko:'이 글의 목차',tw:'本頁目錄'}[locale];
   const toc = `<details class="intl-article-toc reader-toc"><summary>${label}</summary><nav aria-label="${label}"><ol>${headings.map(h => `<li><a href="#${h[1]}">${stripHtmlTags(h[2])}</a></li>`).join('')}</ol></nav></details>`;
+  const ansMatch = body.match(/^\s*<article\b[^>]*>\s*(<section\b[^>]*class="[^"]*\banswer-box\b[^"]*"[^>]*>[\s\S]*?<\/section>)/);
+  if (ansMatch && /<h2\b/.test(body.slice(ansMatch[0].length))) {
+    const afterAns = ansMatch[0].length;
+    return html.slice(0, match.index + afterAns) + '\n' + toc + html.slice(match.index + afterAns);
+  }
   const headingStart = body.indexOf(headings[0][0]), prefix = body.slice(0, headingStart);
   const section = prefix.lastIndexOf('<section');
   const first = section > prefix.lastIndexOf('</section>') ? section : headingStart;

@@ -30,7 +30,7 @@ html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .conte
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 12px;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   padding: 0;
 }
 
@@ -52,10 +52,10 @@ html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .conte
 }
 
 .intl-article-hub .intl-hub-intro {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--reading-muted, #51686c);
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 /* 1. 目的別クイック導線 4枚（日本版 /blog/ と同構造の1行コンパクト帯） */
@@ -63,7 +63,7 @@ html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .conte
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
 
 .intl-hub-purpose-card {
@@ -288,7 +288,7 @@ html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .conte
   gap: 12px;
   padding: 0 0 10px;
   margin: 0 0 10px;
-  border-bottom: 2px solid var(--reading-text, #193438);
+  border-bottom: 1px solid var(--reading-border, #dce4e0);
 }
 
 .intl-hub-result-heading {
@@ -399,15 +399,15 @@ html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .conte
 }
 
 .intl-guide-card__thumb--app-icon {
-  background: linear-gradient(145deg, #103b3e 0%, #19585c 100%);
+  background: transparent;
 }
 
 .intl-guide-card__thumb--app-icon img {
-  width: 78px;
-  height: 78px;
-  border-radius: 17px;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
   object-fit: cover;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  box-shadow: none;
 }
 
 .intl-guide-card__body {
@@ -570,15 +570,26 @@ html[lang="en"] .intl-guide-card__summary {
   display: none !important;
 }
 
-/* 記事ハブでは本文上に全幅検索欄があるため、サイドバー側の重複検索フォームだけを隠し、保存・履歴ボタンは残す */
-.intl-layout-container:has(.intl-article-hub) .intl-article-sidebar .sidebar-widget--search .sidebar-search-form,
-.intl-layout-container:has(.intl-article-hub) .intl-article-sidebar .sidebar-widget--search .sidebar-search-footer {
-  display: none;
+/* サイドバー内検索フォームは /blog/ と同じ導線として全ロケールで表示する */
+@media (min-width: 761px) and (max-width: 960px) {
+  .intl-hub-purpose-strip {
+    gap: 8px;
+  }
+  .intl-hub-purpose-card {
+    padding: 9px 10px;
+  }
+  .intl-hub-purpose-card__title {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .intl-hub-purpose-chevron {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {
   html[lang] body .intl-article-hub .hero {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   html[lang] body .intl-article-hub .hero h1 {
     font-size: 20px !important;
@@ -592,6 +603,7 @@ html[lang="en"] .intl-guide-card__summary {
     gap: 8px;
   }
   .intl-hub-purpose-card {
+    height: 100%;
     white-space: normal;
     padding: 9px 10px;
     gap: 4px;
@@ -613,9 +625,9 @@ html[lang="en"] .intl-guide-card__summary {
     margin: 10px 0 10px 10px;
   }
   .intl-guide-card__thumb--app-icon img {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
   }
   .intl-guide-card__body,
   html[lang="en"] .intl-guide-card__body {

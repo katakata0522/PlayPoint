@@ -154,12 +154,21 @@
         return panel;
       };
       adoptLibraryPanel();
+      const pathLocale = (value) => {
+        try {
+          const pathname = new URL(String(value || ''), location.href).pathname;
+          const m = pathname.match(/^\/(en|ko|tw)(?:\/|$)/);
+          return m ? m[1] : 'ja';
+        } catch {
+          return 'ja';
+        }
+      };
       const syncIntlLibraryBadges = () => {
         let saved = 0, recent = 0;
         try {
           const parsed = JSON.parse(localStorage.getItem('playpoint_reading_library_v1') || '{}');
-          saved = Array.isArray(parsed.saved) ? parsed.saved.length : 0;
-          recent = Array.isArray(parsed.recent) ? parsed.recent.length : 0;
+          saved = Array.isArray(parsed.saved) ? parsed.saved.filter((item) => item && pathLocale(item.path) === locale).length : 0;
+          recent = Array.isArray(parsed.recent) ? parsed.recent.filter((item) => item && pathLocale(item.path) === locale).length : 0;
         } catch {}
         doc.querySelectorAll('[data-saved-count]').forEach(badge => {
           badge.hidden = saved === 0;
@@ -216,14 +225,6 @@
       if (!/^\/(?:en|ko|tw)\/articles\/[^/]+\.html$/.test(location.pathname)) return;
       const search = articleSearch(inner.querySelector('.site-header-tools'), button, makeDialog, null, el, locale);
       const trigger = header.querySelector('[aria-controls="guide-search"]'); trigger.classList.add('intl-search-trigger');
-      // 検索の追加で見出しを折り返さないよう、表示設定は既存メニュー内へ移す。
-      const theme = header.querySelector('#theme-toggle'), nav = header.querySelector('.intl-mobile-menu nav');
-      if (theme && nav) {
-        const marker = doc.createComment('表示設定を戻す位置'); theme.before(marker);
-        const media = matchMedia('(max-width:760px)');
-        const layout = () => { if (media.matches) nav.append(theme); else marker.after(theme); };
-        layout(); media.addEventListener('change', layout);
-      }
       trigger.addEventListener('click', () => { for (const panel of header.querySelectorAll('details[open]')) panel.open = false; });
       window.addEventListener('pagehide', () => search.dialog.close());
       return;
@@ -297,12 +298,21 @@
     }
     const media = matchMedia(compactArticle ? '(max-width: 950px)' : (libraryInline ? '(max-width: 900px)' : '(max-width: 760px)'));
     const search = articleSearch(inner, button, makeDialog, menu, el);
+    const jaPathLocale = (value) => {
+      try {
+        const pathname = new URL(String(value || ''), location.href).pathname;
+        const m = pathname.match(/^\/(en|ko|tw)(?:\/|$)/);
+        return m ? m[1] : 'ja';
+      } catch {
+        return 'ja';
+      }
+    };
     const syncLibraryBadges = () => {
       let saved = 0, recent = 0;
       try {
         const parsed = JSON.parse(localStorage.getItem('playpoint_reading_library_v1') || '{}');
-        saved = Array.isArray(parsed.saved) ? parsed.saved.length : 0;
-        recent = Array.isArray(parsed.recent) ? parsed.recent.length : 0;
+        saved = Array.isArray(parsed.saved) ? parsed.saved.filter((item) => item && jaPathLocale(item.path) === 'ja').length : 0;
+        recent = Array.isArray(parsed.recent) ? parsed.recent.filter((item) => item && jaPathLocale(item.path) === 'ja').length : 0;
       } catch {}
       doc.querySelectorAll('[data-saved-count]').forEach(badge => {
         badge.hidden = saved === 0;
