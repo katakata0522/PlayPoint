@@ -56,6 +56,8 @@ test('four-language synonym search finds body-only information and links to its 
     assert.equal(search.suggest([article],query+' zzznothing',locale).length,1);
   }
   assert.equal(search.matches({title:'Play Points'},'ＰＬＡＹＰＯＩＮＴＳ','en'),true);
+  assert.equal(search.matches({title:'Google Play 禮品卡儲值條件'},'禮物卡','tw'),true);
+  assert.equal(search.matches({title:'Google Play Points 計算器'},'計算機','tw'),true);
 });
 test('all indexed section anchors exist, are unique and contain body text', () => {
   for(const locale of ['ja','en','ko','tw']) {

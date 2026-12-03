@@ -789,7 +789,7 @@ const EN_ARTICLES = [
 const ADDITIONAL_EN_ARTICLES = [
   {
     file: 'en/articles/google-play-points-country-differences.html',
-    title: 'Google Play Points Available Countries: Full List and 6-Region Comparison',
+    title: 'Google Play Points Countries: Full List & 6-Region Guide',
     description: 'See the 36 countries and regions Google lists for Play Points, plus earning rates and level thresholds for the six regions supported by our calculator.',
     h1: 'Google Play Points Available Countries: Full List and 6-Region Comparison',
     badge: 'Country differences',
@@ -1154,7 +1154,7 @@ const TW_ARTICLES = [
       ['/author/katakata.html', '營運與驗證方針']
     ],
     title: 'Google Play Points 沒有顯示：帳號、訂單與活動加碼怎麼查',
-    description: '當 Google Play Points 沒有顯示時，依序確認帳號、購買紀錄、適用資格、活動條件、退款與地區差異的繁體中文指南。',
+    description: 'Google Play Points 沒有顯示或課金沒入點？依序檢查登入的 Google 帳號、Play 訂單是否仍在處理中、帳號資格、活動啟用按鈕、退款扣回與地區支援清單。',
     h1: 'Google Play Points 沒有顯示：帳號、訂單與活動加碼怎麼查',
     badge: '問題確認',
     lead: '如果 Play Points 沒有顯示，不要只看最後餘額。先依序確認帳號、購買紀錄、適用資格、活動條件與地區差異。',
@@ -1724,7 +1724,7 @@ const MANUAL_COMPARISON_ARTICLES = [
     "file": "tw/articles/google-play-credit-uses.html",
     "lang": "zh-TW",
     "title": "Google Play 抵用金怎麼用？餘額可以買什麼",
-    "description": "Google Play 抵用金與餘額可以買什麼？整理台灣遊戲、付費 App、電子書及適用訂閱的付款方式、使用限制與注意事項。",
+    "description": "換到的 Google Play 抵用金與餘額可以買什麼？完整整理台灣付費 App、手遊課金禮包、電子書、電影及適用訂閱的付款限制、剩餘餘額併用規則與使用期限。",
     "publishedAt": "2026-10-14",
     "modifiedAt": "2026-10-14",
     "manual": true

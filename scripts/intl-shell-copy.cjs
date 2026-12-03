@@ -42,7 +42,7 @@ const COPY = Object.freeze({
     authorCta: 'Katakata 소개', labCta: 'KatakataLab ↗', browseTitle: '가이드 찾아보기', reading: '읽는 중',
     searchTitle: '가이드 찾기', searchLabel: '가이드 검색', searchPlaceholder: '키워드 검색', searchButton: '검색', allGuides: '모든 가이드 보기', countUnit: '개', themeLabel: '테마 전환', brandCaption: '한국 가이드 & 공략', brandShortSub: '가이드·공략',
     libraryAria: '저장한 글·최근 읽은 글', libraryTitle: '저장·최근 읽은 글', libraryHint: '나중에 읽기·최근 본 글', libraryMenu: '저장한 글·최근 읽은 글',
-    footerLinks: Object.freeze({ calc: '계산기', guides: '가이드', about: '운영자 소개', privacy: '개인정보처리방침 (일본어)', terms: '이용약관 (일본어)' }),
+    footerLinks: Object.freeze({ calc: '계산기', guides: '가이드', about: '운영자 소개', privacy: '개인정보처리방침', terms: '이용약관' }),
     footerDisclaimer: 'PlayPoint는 비공식 Google Play Points 가이드·계산기 사이트입니다.',
     hub: Object.freeze({ kicker: 'Play Points 가이드', title: '가이드 확인 후 직접 계산', body: '먼저 필요한 주제를 확인한 뒤, 실제 계정에 표시된 조건으로 계산기를 사용하세요.', cta: '계산기 열기', target: 'calculator' }),
     role: Object.freeze({
@@ -67,8 +67,8 @@ const COPY = Object.freeze({
     authorCta: '關於 Katakata', labCta: 'KatakataLab ↗', browseTitle: '瀏覽指南', reading: '正在閱讀',
     searchTitle: '尋找指南', searchLabel: '搜尋指南', searchPlaceholder: '搜尋關鍵字', searchButton: '搜尋', allGuides: '查看所有指南', countUnit: '篇', themeLabel: '切換主題', brandCaption: '台灣指南與攻略', brandShortSub: '指南與攻略',
     libraryAria: '已儲存文章與閱讀紀錄', libraryTitle: '已儲存與閱讀紀錄', libraryHint: '稍後閱讀與最近瀏覽', libraryMenu: '已儲存文章與閱讀紀錄',
-    footerLinks: Object.freeze({ calc: '計算器', guides: '指南', about: '關於站長', privacy: '隱私權政策 (日文)', terms: '服務條款 (日文)' }),
-    footerDisclaimer: 'PlayPoint 為非官方 Google Play Points 指南與計算器網站。',
+    footerLinks: Object.freeze({ calc: '計算機', guides: '指南', about: '關於站長', privacy: '隱私權政策', terms: '服務條款' }),
+    footerDisclaimer: 'PlayPoint 為非官方 Google Play Points 指南與計算機網站。',
     hub: Object.freeze({ kicker: 'Play Points 指南', title: '先看指南，再用自己的條件計算', body: '先找到最接近問題的主題，再依實際帳號顯示的條件使用計算機。', cta: '開啟計算機', target: 'calculator' }),
     role: Object.freeze({
       calculator_bridge: Object.freeze({ kicker: '下一步', title: '換成自己的條件計算', body: '輸入尚缺點數與 Google Play 顯示的最終積點率，把文章資訊轉成個人估算。', cta: '開啟計算機', target: 'calculator' }),
