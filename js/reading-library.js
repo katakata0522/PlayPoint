@@ -216,6 +216,13 @@
       else if (mount) mount.before(panel);
       else (document.querySelector('main') || document.body).append(panel);
     }
+    const localeFromPath = (value) => {
+      let pathname = String(value || '');
+      try { pathname = new URL(pathname, root.location ? root.location.href : 'https://playpoint-sim.com').pathname; } catch {}
+      const match = pathname.match(/^\/(en|ko|tw)(?:\/|$)/);
+      return match ? match[1] : 'ja';
+    };
+    const itemsForLocale = (items) => (Array.isArray(items) ? items.filter(item => item && localeFromPath(item.path) === locale) : []);
     function render() {
       updateButton?.();
       const focused = controls.querySelector(':focus');
@@ -224,7 +231,7 @@
       // 再訪時の入口は既存の履歴を使う。記録停止・空リストでは表示しない。
       const resume = isHub && locale === 'ja' && document.querySelector('[data-reading-resume]');
       if (resume) {
-        const previous = state.historyEnabled && state.recent[0];
+        const previous = state.historyEnabled && itemsForLocale(state.recent)[0];
         resume.replaceChildren(); resume.hidden = !previous;
         if (previous) {
           const heading = element('p', '前回読んだ記事'), link = element('a', previous.title);
@@ -238,14 +245,15 @@
       label.append(checkbox, document.createTextNode(' ' + copy[9])); controls.append(label);
       ['saved', 'recent'].forEach((type, index) => {
         controls.append(element('h3', copy[3 + index])); const list = element('ul');
-        if (!state[type].length) controls.append(element('p', copy[7]));
-        for (const item of state[type]) {
+        const listItems = itemsForLocale(state[type]);
+        if (!listItems.length) controls.append(element('p', copy[7]));
+        for (const item of listItems) {
           const row = element('li'), link = element('a', item.title); link.href = item.path;
           const remove = element('button', '×'); remove.className = 'reading-library-remove'; remove.type = 'button'; remove.dataset.readingFocus = type + ':' + item.path; remove.setAttribute('aria-label', copy[5] + ': ' + item.title);
           remove.addEventListener('click', () => attempt(() => { store.remove(type, item.path); render(); })); row.append(link, remove); list.append(row);
         }
         controls.append(list);
-        if (state[type].length) { const clear = element('button', copy[6]); clear.type = 'button'; clear.dataset.readingFocus = 'clear:' + type; clear.addEventListener('click', () => { if (root.confirm(recoveryCopy[6])) attempt(() => { store.clear(type); render(); status.textContent = recoveryCopy[7]; }); }); controls.append(clear); }
+        if (listItems.length) { const clear = element('button', copy[6]); clear.type = 'button'; clear.dataset.readingFocus = 'clear:' + type; clear.addEventListener('click', () => { if (root.confirm(recoveryCopy[6])) attempt(() => { for (const item of listItems) store.remove(type, item.path); render(); status.textContent = recoveryCopy[7]; }); }); controls.append(clear); }
       });
       if (restoreKey) (Array.from(controls.querySelectorAll('[data-reading-focus]')).find(el => el.dataset.readingFocus === restoreKey) || controls.querySelector('input'))?.focus({ preventScroll: true });
       root.dispatchEvent(new root.CustomEvent('playpoint:reading-library-change'));

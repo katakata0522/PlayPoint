@@ -13,10 +13,12 @@
   try { storage = root.localStorage; readRaw = storage.getItem.bind(storage); } catch { /* 保存拒否でも表示は可能。 */ }
   function settings() { try { const value = JSON.parse(readRaw?.(KEY) || '{}'); return value && typeof value === 'object' && !Array.isArray(value) && !(value.version > 1) ? value : {}; } catch { return {}; } }
   function labels() {
+    const rawLocale = root.location.pathname.match(/^\/(en|ko|tw|hk|in)(?:\/|$)/)?.[1] || 'ja';
+    const locale = rawLocale === 'hk' ? 'tw' : rawLocale === 'in' ? 'en' : rawLocale;
     return ({ ja: ['ライトモードに切替', 'ダークモードに切替', 'テーマはこのページだけ変更しました。保存設定を確認してください。'],
       en: ['Switch to light mode', 'Switch to dark mode', 'Theme changed for this page only. Check storage settings.'],
       ko: ['라이트 모드로 전환', '다크 모드로 전환', '이 페이지에서만 테마가 변경되었습니다. 저장 설정을 확인해 주세요.'],
-      tw: ['切換為淺色模式', '切換為深色模式', '只變更此頁面的主題，請檢查儲存設定。'] })[root.location.pathname.match(/^\/(en|ko|tw)\//)?.[1] || 'ja'];
+      tw: ['切換為淺色模式', '切換為深色模式', '只變更此頁面的主題，請檢查儲存設定。'] })[locale];
   }
   const SUN_ICON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
   const MOON_ICON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
