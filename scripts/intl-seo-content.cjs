@@ -811,7 +811,7 @@ const ADDITIONAL_EN_ARTICLES = [
   {
     file: 'en/articles/google-play-points-promotion-not-applied.html',
     title: 'Google Play Points promotion not applied? Check your offer',
-    description: 'A step-by-step checklist for Google Play Points bonuses that did not apply, including activation, dates, app eligibility, caps, and comparison with base-rate points.',
+    description: 'Checklist for Google Play Points bonuses that did not apply: activation, offer dates, app eligibility, point caps, and base-rate checks.',
     h1: 'Google Play Points promotion not applied? Check the offer and your purchase',
     badge: 'Promotion check',
     lead: 'When a Play Points promotion does not appear, the problem is often the bonus condition rather than the whole purchase. Check activation, timing, eligibility, and caps before assuming the account is broken.',
@@ -1685,7 +1685,7 @@ const MANUAL_COMPARISON_ARTICLES = [
     "file": "en/articles/google-play-pass-guide.html",
     "lang": "en",
     "title": "Google Play Pass explained: games, weekly perks and cancellation",
-    "description": "What does Google Play Pass include in the US? Compare catalog games, weekly offers and Play Points perks, then check trial charges and what happens when you cancel.",
+    "description": "What does US Google Play Pass include? Compare catalog games, weekly offers, and Play Points perks, plus trial rules and what cancellation keeps.",
     "publishedAt": "2026-10-15",
     "modifiedAt": "2026-10-15",
     "manual": true
@@ -1730,7 +1730,7 @@ const MANUAL_COMPARISON_ARTICLES = [
     "file": "en/articles/google-play-points-install-offer-not-received.html",
     "lang": "en",
     "title": "Play Points app install reward not received? What to check",
-    "description": "Installed an app for Play Points but no reward arrived? Check first-install eligibility, two minutes of use within 24 hours, the seven-day wait and personalization.",
+    "description": "Installed an app for Play Points with no reward? Check first-install eligibility, 2-minute use within 24 hours, the 7-day wait, and personalization.",
     "publishedAt": "2026-10-13",
     "modifiedAt": "2026-10-14",
     "manual": true

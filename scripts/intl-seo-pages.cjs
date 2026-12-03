@@ -117,6 +117,16 @@ function renderParagraphs(body) {
   return paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('\n');
 }
 
+function renderSectionTable(table) {
+  if (!table || !Array.isArray(table.headers) || !Array.isArray(table.rows)) return '';
+  const head = table.headers.map(cell => `<th>${escapeHtml(cell)}</th>`).join('');
+  const body = table.rows
+    .map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
+    .join('');
+  const after = table.after ? `\n            <p>${escapeHtml(table.after)}</p>` : '';
+  return `<div class="table-wrap"><table class="comparison-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${after}`;
+}
+
 function articleSectionId(index) {
   return `section-${index + 1}`;
 }
@@ -413,9 +423,9 @@ ${jsonLd(faqSchema)}
 
         ${renderArticleToc(article)}
 
-        ${article.sections.map(([heading, body], index) => `<section class="section">
+        ${article.sections.map(([heading, body, table], index) => `<section class="section">
             <h2 id="${articleSectionId(index)}">${escapeHtml(heading)}</h2>
-            ${renderParagraphs(body)}
+            ${renderParagraphs(body)}${table ? '\n            ' + renderSectionTable(table) : ''}
         </section>`).join('\n        ')}
 
         <div class="cta-box">

@@ -373,11 +373,16 @@
   object-fit: cover;
 }
 
+.intl-guide-card__thumb--app-icon {
+  background: linear-gradient(145deg, #103b3e 0%, #19585c 100%);
+}
+
 .intl-guide-card__thumb--app-icon img {
-  width: 84px;
-  height: 84px;
-  border-radius: 18px;
-  object-fit: contain;
+  width: 78px;
+  height: 78px;
+  border-radius: 17px;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
 }
 
 .intl-guide-card__body {
@@ -579,9 +584,9 @@ html[lang="en"] .intl-guide-card__summary {
     margin: 10px 0 10px 10px;
   }
   .intl-guide-card__thumb--app-icon img {
-    width: 68px;
-    height: 68px;
-    border-radius: 15px;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
   }
   .intl-guide-card__body,
   html[lang="en"] .intl-guide-card__body {

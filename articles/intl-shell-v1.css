@@ -50,9 +50,13 @@ html[lang]:not([lang="ja"]) body .intl-global-nav .nav-sub { color: var(--readin
 .sidebar-widget--next .sidebar-widget-title { padding-bottom: 8px; }
 .sidebar-next-title { margin: 0 0 7px; color: var(--reading-text, #0f172a); font-size: 16px; font-weight: 850; line-height: 1.45; }
 .sidebar-next-copy { margin: 0; color: var(--reading-muted, #556274); font-size: 12.5px; line-height: 1.65; }
-.intl-article-sidebar .sidebar-widget--next .sidebar-next-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 13px; border: 1px solid var(--reading-action, #126458); border-radius: 8px; background: var(--reading-action, #126458); color: var(--reading-on-action, #ffffff) !important; font-size: 13.5px; font-weight: 700; line-height: 1.4; text-decoration: none !important; transition: opacity 0.15s ease; }
+html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-widget--next .sidebar-next-link,
+html[lang]:not([lang="ja"])[data-reading-theme] body .intl-article-sidebar .sidebar-widget--next .sidebar-next-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 13px; border: 1px solid var(--reading-action, #126458); border-radius: 8px; background: var(--reading-action, #126458); color: var(--reading-on-action, #ffffff) !important; font-size: 13.5px; font-weight: 700; line-height: 1.4; text-decoration: none !important; transition: opacity 0.15s ease; }
 .sidebar-next-link::after { content: "→"; flex: 0 0 auto; }
-.intl-article-sidebar .sidebar-widget--next .sidebar-next-link:hover, .intl-article-sidebar .sidebar-widget--next .sidebar-next-link:focus-visible { background: var(--reading-action, #126458); opacity: 0.92; }
+html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-widget--next .sidebar-next-link:hover,
+html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-widget--next .sidebar-next-link:focus-visible,
+html[lang]:not([lang="ja"])[data-reading-theme] body .intl-article-sidebar .sidebar-widget--next .sidebar-next-link:hover,
+html[lang]:not([lang="ja"])[data-reading-theme] body .intl-article-sidebar .sidebar-widget--next .sidebar-next-link:focus-visible { background: var(--reading-action, #126458); color: var(--reading-on-action, #ffffff) !important; opacity: 0.9; text-decoration: none !important; }
 .sidebar-widget-note { margin: 0 0 10px; color: var(--reading-muted, #526176); font-size: 12px; line-height: 1.5; }
 .sidebar-popular-list, .sidebar-related-list { list-style: none; margin: 0; padding: 0; }
 .sidebar-popular-item { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--reading-border, #cbd5e1); }
