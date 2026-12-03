@@ -137,8 +137,19 @@ function polishPage(html, file) {
   let tools = false;
   if (html.includes('intl-article-sidebar') && !html.includes('sidebar-discovery')) {
     const blocks = [];
-    html = html.replace(/<section\b[^>]*class="sidebar-widget sidebar-widget--(?:search|browse|popular)"[^>]*>[\s\S]*?<\/section>/g, block => { blocks.push(block); return ''; });
-    if (blocks.length) html = html.replace(/(<aside\b[^>]*class="[^"]*intl-article-sidebar[^"]*"[^>]*>[\s\S]*?)(<\/aside>)/, '$1' + `<details class="sidebar-discovery" open data-mobile-discovery><summary>${copy.browse}</summary>${blocks.join('\n')}</details>` + '$2');
+    const marker = '<!-- SIDEBAR_DISCOVERY_SLOT -->';
+    let slotInserted = false;
+    html = html.replace(/<section\b[^>]*class="sidebar-widget sidebar-widget--(?:search|browse|popular)"[^>]*>[\s\S]*?<\/section>/g, block => {
+      blocks.push(block);
+      if (!slotInserted) { slotInserted = true; return marker; }
+      return '';
+    });
+    if (blocks.length) {
+      const discovery = `<details class="sidebar-discovery" open data-mobile-discovery><summary>${copy.browse}</summary>${blocks.join('\n')}</details>`;
+      html = html.includes(marker)
+        ? html.replace(marker, () => discovery)
+        : html.replace(/(<aside\b[^>]*class="[^"]*intl-article-sidebar[^"]*"[^>]*>[\s\S]*?)(<\/aside>)/, '$1' + discovery + '$2');
+    }
     tools = true;
   }
   if (/^(?:en\/|ko\/|tw\/)?games\/index\.html$/.test(file)) {

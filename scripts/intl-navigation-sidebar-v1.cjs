@@ -11,9 +11,12 @@ const { classifyArticleRole } = require('./article-role-registry.cjs');
 const { getPopularGuides, POPULAR_GUIDES_SNAPSHOT, POPULAR_GUIDES_WINDOW_START, POPULAR_GUIDES_WINDOW_END } = require('./intl-popular-guides.cjs');
 const { COPY } = require('./intl-shell-copy.cjs');
 const { readPublicImageDimensions } = require('./seo-head-audit.cjs');
+const { loadBlogThumbMap, resolveCardThumbnail } = require('./intl-hub-discovery.cjs');
 
 const CHROME_START = '<!-- INTL_ARTICLE_CHROME_START -->';
 const CHROME_END = '<!-- INTL_ARTICLE_CHROME_END -->';
+const FOOTER_START = '<!-- INTL_SITE_FOOTER_START -->';
+const FOOTER_END = '<!-- INTL_SITE_FOOTER_END -->';
 const SHELL_STYLESHEET = '/articles/intl-shell-v1.css';
 const SECTION_ORDER = ['home', 'guides', 'troubleshooting', 'earn', 'levels', 'account'];
 const SECTION_ANCHORS = Object.freeze({ account: 'intl-hub-account', earn: 'intl-hub-earn', levels: 'intl-hub-levels', troubleshooting: 'intl-hub-trouble' });
@@ -190,7 +193,7 @@ function renderChrome(localeKey, title, section, variant, newline) {
     '<a class="skip-link" href="#main-content">' + escapeHtml(copy.skip) + '</a>',
     '<header class="site-header guide-header intl-article-site-header">',
     '  <div class="site-header-inner">',
-    '    <a class="site-logo" href="' + guidesHref + '"><span class="guide-brand-full"><span class="guide-wordmark">PlayPoint<span class="guide-brand-points" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="guide-brand-caption">' + escapeHtml(copy.brandCaption) + '</span></span><span class="guide-brand-short">PlayPoint<span>' + escapeHtml(locale.blog) + '</span></span></a>',
+    '    <a class="site-logo" href="' + guidesHref + '"><span class="guide-brand-full"><span class="guide-wordmark">Play Points<span class="guide-brand-points" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="guide-brand-caption">' + escapeHtml(copy.brandCaption) + '</span></span><span class="guide-brand-short">Play Points<span>' + escapeHtml(copy.brandShortSub || locale.blog) + '</span></span></a>',
     '    <div class="site-header-links site-header-tools">',
     '      <a class="site-about-link" href="' + policyHref + '">' + escapeHtml(copy.about) + '</a>',
     ...renderRegionSwitcher(localeKey, copy, variant),
@@ -226,7 +229,7 @@ function renderSearchWidget(localeKey, newline) {
     '    <h2 class="sidebar-widget-title">' + escapeHtml(copy.searchTitle) + '</h2>',
     '    <div class="sidebar-widget-body">',
     '      <form class="sidebar-search-form" action="/' + localeKey + '/articles/" method="get" role="search">',
-    '        <input class="sidebar-search-input" type="search" name="q" aria-label="' + escapeHtml(copy.searchLabel) + '">',
+    '        <input class="sidebar-search-input" type="search" name="q" placeholder="' + escapeHtml(copy.searchPlaceholder || '') + '" aria-label="' + escapeHtml(copy.searchLabel) + '">',
     '        <button class="sidebar-search-button" type="submit">' + escapeHtml(copy.searchButton) + '</button>',
     '      </form>',
     '      <div class="sidebar-search-footer"><a class="sidebar-browse-link" href="/' + localeKey + '/articles/">' + escapeHtml(copy.allGuides) + '</a></div>',
@@ -247,7 +250,8 @@ function renderNextWidget(localeKey, role, variant, newline, relativePath, rootD
     '  <section class="sidebar-widget sidebar-widget--next' + roleClass + '">',
     '    <h2 class="sidebar-widget-title">' + escapeHtml(config.kicker) + '</h2>',
     '    <div class="sidebar-widget-body">',
-      '      <a class="sidebar-next-link" href="' + escapeHtml(target) + '">' + escapeHtml(hasGameCalculator ? game.name + ' · ' + config.cta : config.cta) + '</a>',
+    ...(variant === 'hub' && config.body ? ['      <p class="sidebar-next-copy">' + escapeHtml(config.body) + '</p>'] : []),
+    '      <a class="sidebar-next-link" href="' + escapeHtml(target) + '">' + escapeHtml(hasGameCalculator ? game.name + ' · ' + config.cta : config.cta) + '</a>',
     '    </div>',
     '  </section>'
   ].join(newline);
@@ -267,16 +271,16 @@ function renderPopularWidget(localeKey, currentPath, catalog = [], rootDir = pat
     ...popular.map(item => {
       const rank = String(item.rank).padStart(2, '0');
       const meta = byHref.get(item.href);
-      const featured = item.rank === 1;
-      const thumbSrc = featured ? publicThumbnail(meta?.thumbnail, rootDir) : '';
+      const showThumb = item.rank <= 3;
+      const thumbSrc = showThumb ? publicThumbnail(meta?.thumbnail, rootDir) : '';
       const dim = thumbSrc ? readPublicImageDimensions(rootDir, thumbSrc, imageCache) : null;
       const square = thumbSrc && isSquareThumbnail(meta?.thumbnail);
       const isCurrentClass = item.isCurrent ? ' is-current' : '';
       const title = item.isCurrent
         ? '<span class="sidebar-popular-current-title">' + escapeHtml(item.label) + '</span><span class="sidebar-popular-reading">' + escapeHtml(copy.reading) + '</span>'
         : '<a class="sidebar-popular-link" href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + '</a>';
-      if (featured && thumbSrc) {
-        return '        <li class="sidebar-popular-item' + isCurrentClass + '"><span class="sidebar-popular-rank">' + rank + '</span><div class="sidebar-popular-thumb' + (square ? ' sidebar-popular-thumb--square' : '') + '"><img src="' + escapeHtml(thumbSrc) + '"' + (dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : '') + ' alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">' + title + '</div></li>';
+      if (thumbSrc) {
+        return '        <li class="sidebar-popular-item' + isCurrentClass + ' sidebar-popular-has-thumb"><span class="sidebar-popular-rank">' + rank + '</span><div class="sidebar-popular-thumb' + (square ? ' sidebar-popular-thumb--square' : '') + '"><img src="' + escapeHtml(thumbSrc) + '"' + (dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : '') + ' alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">' + title + '</div></li>';
       }
       return '        <li class="sidebar-popular-item' + isCurrentClass + '"><span class="sidebar-popular-rank">' + rank + '</span><div>' + title + '</div></li>';
     }),
@@ -354,17 +358,51 @@ function renderBrowseWidget(localeKey, section, catalog = [], newline = '\n', ro
 function renderSidebar(localeKey, relativePath, section, role, relatedArticles, variant, catalog = [], rootDir = path.resolve(__dirname, '..'), newline = '\n') {
   const copy = COPY[localeKey];
   const widgets = [];
+  widgets.push(renderSearchWidget(localeKey, newline));
+  widgets.push(renderPopularWidget(localeKey, '/' + String(relativePath).replace(/^\//, ''), catalog, rootDir, newline));
+  widgets.push(renderBrowseWidget(localeKey, section, catalog, newline, rootDir));
   if (variant === 'article') {
     const related = renderRelatedWidget(localeKey, relatedArticles, newline);
     if (related) widgets.push(related);
   }
   const next = renderNextWidget(localeKey, role, variant, newline, relativePath, rootDir);
   if (next) widgets.push(next);
-  widgets.push(renderSearchWidget(localeKey, newline));
-  widgets.push(renderBrowseWidget(localeKey, section, catalog, newline, rootDir));
-  widgets.push(renderPopularWidget(localeKey, '/' + String(relativePath).replace(/^\//, ''), catalog, rootDir, newline));
   if (variant !== 'policy') widgets.push(renderAuthorWidget(localeKey, newline));
   return ['<aside class="sidebar-column intl-article-sidebar" aria-label="' + escapeHtml(copy.sidebar) + '" data-article-role="' + (role || 'reference') + '" data-article-category="' + section + '">', ...widgets, '</aside>'].join(newline);
+}
+
+function renderSiteFooter(localeKey, newline) {
+  const locale = LOCALES[localeKey];
+  const copy = COPY[localeKey];
+  const links = [
+    ['/' + localeKey + '/', copy.footerLinks.calc],
+    ['/' + localeKey + '/articles/', copy.footerLinks.guides],
+    ['/' + localeKey + '/author/katakata.html', copy.footerLinks.about],
+    ['/privacy.html', copy.footerLinks.privacy],
+    ['/terms.html', copy.footerLinks.terms]
+  ].map(([href, label]) => '<a href="' + href + '">' + escapeHtml(label) + '</a>').join(' ');
+  return [
+    FOOTER_START,
+    '<footer class="site-footer intl-site-footer">',
+    '  <div class="site-footer-links">' + links + '</div>',
+    '  <p class="site-footer-disclaimer">' + escapeHtml(copy.footerDisclaimer) + '</p>',
+    '  <p class="site-footer-trademark">' + escapeHtml(locale.trademarkNotice) + '</p>',
+    '</footer>',
+    FOOTER_END
+  ].join(newline);
+}
+
+function upsertSiteFooter(html, rendered, newline) {
+  let next = String(html)
+    .replace(new RegExp(FOOTER_START + '[\\s\\S]*?' + FOOTER_END + '\\r?\\n?', 'g'), '')
+    .replace(/[ \t]*<footer class="article-footer">[\s\S]*?<\/footer>\r?\n?/gi, '');
+  if (next.includes('<!-- INTL_ARTICLE_LAYOUT_END -->')) {
+    return next.replace('<!-- INTL_ARTICLE_LAYOUT_END -->', () => '<!-- INTL_ARTICLE_LAYOUT_END -->' + newline + rendered);
+  }
+  if (/(<\/aside>\s*<\/div>)/i.test(next)) {
+    return next.replace(/(<\/aside>\s*<\/div>)/i, (_, closing) => closing + newline + rendered);
+  }
+  return next.replace(/<\/body>/i, rendered + newline + '</body>');
 }
 
 function ensureStylesheet(html, newline) {
@@ -422,6 +460,7 @@ function syncPage({ rootDir, localeKey, relativePath, section, role = null, rela
   after = replaceChrome(after, renderChrome(localeKey, title, section, variant, newline));
   after = upsertBreadcrumbSchema(after, localeKey, title, section, variant, relativePath, newline);
   after = replaceSidebar(after, renderSidebar(localeKey, relativePath, section, role, relatedArticles, variant, catalog, rootDir, newline));
+  after = upsertSiteFooter(after, renderSiteFooter(localeKey, newline), newline);
   after = ensureMainTarget(after);
   if (variant === 'article') after = enhanceAuthorBox(after, localeKey);
   if (after === before) return false;
@@ -429,33 +468,24 @@ function syncPage({ rootDir, localeKey, relativePath, section, role = null, rela
   return true;
 }
 
-function extractThumbnail(html) {
-  const match = String(html).match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i);
-  if (!match) return '';
-  const url = match[1];
-  try {
-    const parsed = new URL(url);
-    return parsed.pathname.replace(/^\//, '');
-  } catch {
-    return url.replace(/^\//, '');
-  }
-}
-
 function buildCatalog(rootDir, localeKey) {
   const articleDir = path.join(rootDir, localeKey, 'articles');
   if (!fs.existsSync(articleDir)) return [];
+  const blogThumbByFile = loadBlogThumbMap(rootDir);
   return fs.readdirSync(articleDir)
     .filter(file => file.endsWith('.html') && file !== 'index.html')
     .sort()
     .map(file => {
       const relativePath = path.posix.join(localeKey, 'articles', file);
       const html = fs.readFileSync(path.join(rootDir, relativePath), 'utf8');
+      const section = getIntlGuideCategory(relativePath) || 'guides';
+      const thumb = resolveCardThumbnail(rootDir, '/' + relativePath, section, html, blogThumbByFile);
       return {
         path: relativePath,
         href: '/' + relativePath,
         label: extractTitle(html, relativePath),
-        section: getIntlGuideCategory(relativePath) || 'guides',
-        thumbnail: extractThumbnail(html)
+        section,
+        thumbnail: thumb.src.replace(/^\//, '')
       };
     });
 }
