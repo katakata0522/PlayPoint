@@ -10,7 +10,7 @@ function createLocales() {
         inLanguage: 'en',
         modifiedAt: TOP_PAGE_CONTENT_DATES.en,
         title: 'Google Play Points Calculator | How much to reach the next level?',
-        description: 'Google Play Points calculator. Estimate spending to reach Silver, Gold, Platinum, or Diamond with base and promo earn rates, plus weekly reward notes.',
+        description: 'Google Play Points calculator. Estimate spending to reach Silver, Gold, Platinum, or Diamond with base and promo earn rates, plus weekly prize notes.',
         ogTitle: 'Google Play Points Calculator | How much to reach the next level?',
         ogDescription: 'Estimate Play Points level-up spending and reverse calculations using the higher of your base earn rate or the special earn rate shown in Google Play.',
         currency: 'USD',
@@ -37,7 +37,7 @@ function createLocales() {
             linkKatakata: '🧪 KatakataLab (Japanese)',
             tabMain: 'Spending for a goal',
             tabReverse: 'Points from spending',
-            tabDiary: 'Weekly Rewards Diary',
+            tabDiary: 'Weekly Prizes Diary',
             lastCalculationReuse: 'Use last values',
             firstStepTitle: 'Enter just 3 items first',
             firstStepCurrent: 'Current level',
@@ -61,7 +61,7 @@ function createLocales() {
             amountYenPlaceholder: 'e.g., 50',
             labelMultiplierReverse: 'Promotion special earn rate (e.g. 3 pt / $1)',
             reverseCalculateButton: 'Calculate points',
-            sectionTitleDiary: 'Weekly Rewards Diary',
+            sectionTitleDiary: 'Weekly Prizes Diary',
             currentYearLabel: 'Current year',
             initialMonthLabel: 'January',
             monthlySummaryTitle: 'Monthly Summary',
@@ -123,7 +123,7 @@ function createLocales() {
         },
         {
           "@type": "Question",
-          "name": "Is my weekly reward diary data saved?",
+          "name": "Is my weekly prize diary data saved?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Diary data is stored only in this browser's local storage. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed."
@@ -149,7 +149,7 @@ function createLocales() {
             <p>A. No. This site is an unofficial personal tool and is not operated by Google. Use the calculation result as an estimate, and check the official Google Play screen for the latest status conditions and benefits.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. Is my weekly reward diary data saved?</summary>
+            <summary>Q. Is my weekly prize diary data saved?</summary>
             <p>A. Diary data is stored only in this browser's local storage. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</p>
         </details>
     </section>
@@ -205,7 +205,7 @@ function createLocales() {
             linkKatakata: '🧪 KatakataLab (일본어)',
             tabMain: '필요 금액 계산',
             tabReverse: '금액으로 포인트',
-            tabDiary: '주간 리워드 일기',
+            tabDiary: '주간 혜택 일기',
             lastCalculationReuse: '지난번 조건 사용',
             sectionTitleStatus: '등급 입력',
             labelCurrentStatus: '현재 등급',
@@ -224,7 +224,7 @@ function createLocales() {
             amountYenPlaceholder: '예: 50000',
             labelMultiplierReverse: '프로모션 특별 적립률(예: 1,000원당 3pt)',
             reverseCalculateButton: '포인트 계산',
-            sectionTitleDiary: '주간 리워드 일기',
+            sectionTitleDiary: '주간 혜택 일기',
             currentYearLabel: '현재 연도',
             initialMonthLabel: '1월',
             monthlySummaryTitle: '월간 합계',
@@ -235,8 +235,8 @@ function createLocales() {
             averageLabel: '평균:',
             perWeekUnit: 'pt/주',
             guestNotice: '[!] 일지 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기·브라우저로 이동할 때는 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.',
-            reminderTitle: '금요 리워드 알림 (캘린더)',
-            reminderDesc: '일반 주간 리워드가 표시되는 대상 계정이라면 매주 금요일 확인 알림을 등록할 수 있습니다.',
+            reminderTitle: '금요 주간 혜택 알림 (캘린더)',
+            reminderDesc: '일반 주간 특별 혜택이 표시되는 대상 계정이라면 매주 금요일 확인 알림을 등록할 수 있습니다.',
             btnGoogleCal: 'Google 캘린더 등록',
             btnICal: '캘린더 앱 (iCal) 등록',
             backupTitle: '데이터 백업 및 복원',
@@ -286,7 +286,7 @@ function createLocales() {
         },
         {
           "@type": "Question",
-          "name": "주간 리워드 일지 데이터는 저장되나요?",
+          "name": "주간 혜택 일지 데이터는 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "일지 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요."
@@ -312,7 +312,7 @@ function createLocales() {
             <p>A. 아니요. 이 사이트는 Google이 운영하는 공식 페이지가 아니라 개인이 운영하는 비공식 계산 도구입니다. 계산 결과는 참고용으로만 사용하고, 최신 등급 조건과 혜택은 Google Play 공식 화면에서 확인해 주세요.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 주간 리워드 일지 데이터는 저장되나요?</summary>
+            <summary>Q. 주간 혜택 일지 데이터는 저장되나요?</summary>
             <p>A. 일지 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</p>
         </details>
     </section>
@@ -341,9 +341,9 @@ function createLocales() {
         inLanguage: 'zh-TW',
         modifiedAt: TOP_PAGE_CONTENT_DATES.tw,
         title: 'Google Play Points 計算器｜距離升級還差多少？',
-        description: 'Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本獲點率與 Google Play 顯示的活動特別獲點率並採用較高者，也可記錄每週獎勵。',
+        description: 'Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本積點率與 Google Play 顯示的活動特別積點率並採用較高者，也可記錄每週獎勵。',
         ogTitle: 'Google Play Points 計算器｜距離升級還差多少？',
-        ogDescription: '免費模擬 Google Play 點數升級需求與反推模式，會比較基本獲點率與 Google Play 顯示的活動特別獲點率。',
+        ogDescription: '免費模擬 Google Play 點數升級需求與反推模式，會比較基本積點率與 Google Play 顯示的活動特別積點率。',
         currency: 'TWD',
         appName: 'Google Play Points 計算器',
         alternateName: 'Google Play 點數計算器',
@@ -377,15 +377,15 @@ function createLocales() {
             neededPointsPlaceholder: '例如：125',
             sectionTitleRate: '回饋設定',
             labelBaseRate: '每 NT$30 回饋率（直接輸入）',
-            labelMultiplier: '活動特別獲點率（例：每 NT$30 3 點）',
-            warningRate: '計算器會比較 Google Play 顯示的活動特別獲點率與基本獲點率，採用較高者；不會把目前等級的基本獲點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。',
+            labelMultiplier: '活動特別積點率（例：每 NT$30 3 點）',
+            warningRate: '計算器會比較 Google Play 顯示的活動特別積點率與基本積點率，採用較高者；不會把目前等級的基本積點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。',
             calculateButton: '計算消費金額',
             copyButton: '複製',
             tweetButton: '分享至 X',
             sectionTitleReverse: '依金額反推點數',
             labelAmountYen: '消費金額 (NT$)',
             amountYenPlaceholder: '例如：1500',
-            labelMultiplierReverse: '活動特別獲點率（例：每 NT$30 3 點）',
+            labelMultiplierReverse: '活動特別積點率（例：每 NT$30 3 點）',
             reverseCalculateButton: '計算點數',
             sectionTitleDiary: '每週獎勵日記',
             currentYearLabel: '目前年份',
@@ -428,7 +428,7 @@ function createLocales() {
           "name": "升級目標的消費金額是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本獲點率與 Google Play 顯示的活動特別獲點率，採用較高者計算所需消費金額，不會把兩個獲點率相乘。"
+            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。"
           }
         },
         {
@@ -436,7 +436,7 @@ function createLocales() {
           "name": "「依金額反推點數」是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入預計消費金額後，系統會使用目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率中較高者，估算可獲得點數。"
+            "text": "輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。"
           }
         },
         {
@@ -464,11 +464,11 @@ function createLocales() {
         <h2>❓ 常見問題 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 升級目標的消費金額是如何計算的？</summary>
-            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本獲點率與 Google Play 顯示的活動特別獲點率，採用較高者計算所需消費金額，不會把兩個獲點率相乘。</p>
+            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 「依金額反推點數」是如何計算的？</summary>
-            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率中較高者，估算可獲得點數。</p>
+            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 這是官方內容嗎？</summary>
@@ -483,10 +483,10 @@ function createLocales() {
         descriptionSection: `    <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>Google Play 點數計算器可以做什麼？</h2>
-        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別獲點率後的預估結果</strong>。</p>
+        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別積點率後的預估結果</strong>。</p>
         <figure class="calculation-flow-figure">
             <img src="../images/calculation-flow-tw.svg" width="960" height="360" loading="lazy" decoding="async" alt="從所需點數與回饋條件到預估消費金額的三步驟計算流程">
-            <figcaption>所需點數 → 獲點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
+            <figcaption>所需點數 → 積點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
         </figure>
     </section>
     <!-- DESCRIPTION_SECTION_END -->`,

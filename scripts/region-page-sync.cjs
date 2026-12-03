@@ -119,11 +119,12 @@ function buildHongKongPage(source) {
   html = html.replace('每 NT$30 獲得點數（自動帶入，可修改）', '每 HK$7 獲得點數（自動帶入，可修改）');
   html = html.replace('每 NT$30 回饋率（直接輸入）', '每 HK$7 獲得點數（自動帶入，可修改）');
   html = html.replace(
-    /計算器會比較 Google Play 顯示的活動特別獲點率與基本獲點率，採用較高者；不會把目前等級的基本獲點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。/g,
+    /計算器會比較 Google Play 顯示的活動特別[獲積]點率與基本[獲積]點率，採用較高者；不會把目前等級的基本[獲積]點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。/g,
     '本頁使用香港的等級與基本獲點率。若 Google Play 顯示活動特別獲點率，系統會與基本獲點率比較並採用較高者；資格、上限及啟用條件請以 Google Play 為準。'
   );
   html = html.replace('placeholder="例如：1500" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder"', 'placeholder="例如：350" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder"');
-  html = html.replace(/活動特別獲點率（例：每 NT\$30 3 點）/g, '活動特別獲點率（例：每 HK$7 3 點）');
+  html = html.replace(/活動特別[獲積]點率（例：每 NT\$30 3 點）/g, '活動特別獲點率（例：每 HK$7 3 點）');
+  html = html.replace(/調整積點率與活動（選填）/g, '調整獲點率與活動（選填）');
   html = html.replace(/消費金額 \(NT\$\)/g, '消費金額（HK$）');
   html = mapOutsideForeignTerminology(html, chunk => chunk
     .replace(/黃金級/g, '金級')
@@ -174,6 +175,7 @@ function buildIndiaPage(source) {
   );
   html = html.replace('placeholder="e.g., 50" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder"', 'placeholder="e.g. 500" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder"');
   html = html.replace(/Promotion special earn rate \(e\.g\. 3 pt \/ \$1\)/g, 'Promotion special earn rate (e.g. 3 pt / ₹5)');
+  html = html.replace(/earn rate \(e\.g\., 2 pt \/ \$1 promo\)/g, 'earn rate (e.g., 2 pt / ₹5 promo)');
   html = html.replace(/Amount spent \(USD\)/g, 'Amount spent (INR)');
   html = html.replace(/Estimate the required spending to reach Platinum or Diamond status\./g, 'Estimate the required spending to reach Platinum status in India.');
   html = html.replace(/such as "just a little more to Platinum," "want to know if I can reach Diamond," or /g, 'such as "just a little more to Platinum" or ');

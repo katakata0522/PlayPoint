@@ -9,7 +9,7 @@ const GAME_CUES = {
   starrail: ['count only rewards received before the deadline', '종료 전 받을 보상만', '只算截止前拿得到的部分'],
   zzz: ['the currency available before its deadline', '마감 전 받을 수 있는 재화만', '只算截止前拿得到的內容'],
   umamusume: ['future daily rewards cannot fill today’s shortfall', '그 부족분만 별도 충전으로 계산', '之後的每日獎勵不能當成今天已經能用'],
-  proseka: ['both the paid/free Crystal split and the login rewards you will collect', '유료·무료 크리스탈, 이번 달 진행도, 실제로 받을 보상', '不能只用水晶數量評價'],
+  proseka: ['both the paid/free Crystal split and the login rewards you will collect', '유료·무료 크리스탈, 이번 달 진행도, 실제로 받을 보상', '不能只以抽卡水晶價值衡量'],
   pokepoke: ['those openings and the current premium missions', '이번 달 미션과 실제 이용 일수', '實際開包天數與月費一起比較'],
   pad: ['compare a direct pack first', '즉시 받는 마법석만 기준', '先算立即能拿到的數量'],
   arknights: ['keep the banner’s own exchange and guarantee rules separate', '한정 헤드헌팅의 교환·보장 규칙은 결제 상품과 별도로', '不把期限不同的資源湊成今天可用的總量'],
@@ -198,7 +198,7 @@ const CUES = {
   },
   'google-play-points-platinum-diamond-cost': {
     en: {mark: 'Diamond starts at 10,000'},
-    ko: {mark: '다이아몬드는 15,000점 이상'},
+    ko: {mark: '다이아몬드는 15,000포인트 이상'},
     tw: {mark: '鑽石從 15,000 點開始', link:['每筆四捨五入','google-play-points-rounding-tax']}
   },
   'google-play-points-play-credit-not-working': {

@@ -105,7 +105,7 @@ export function createExpansionConfigs(configs) {
             linkDiscount: { text: '💡 Discount Guide (English)', href: '../en/articles/2026-06-20-discount-gift-cards.html' },
             linkAuthor: { text: 'Operator & Policy (English)', href: '/en/author/katakata.html' },
             linkAttention: { text: 'Country rules', href: '../en/articles/google-play-points-country-differences.html' },
-            calDetails: 'Claim your Google Play Points Weekly Reward and log it!\nhttps://playpoint-sim.com/in/',
+            calDetails: 'Claim your Google Play Points Weekly Prize and log it!\nhttps://playpoint-sim.com/in/',
             icsFilename: 'google-play-reward-reminder-in.ics',
             copyResultTemplate: '▼Google Play Points Calculator Result▼\nTarget Status: {status}\nEstimated Spending: Approx. {symbol}{yen}\n\nSource: Google Play Points Calculator ( {url} )',
             tweetTextMain: '[Google Play Points Calculator]\nI need approx. {symbol}{yen} to reach my goal “{status}”! 💰',

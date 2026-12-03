@@ -8,7 +8,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <title>Google Play Points 計算器｜距離升級還差多少？</title>
-    <meta name="description" content="Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本獲點率與 Google Play 顯示的活動特別獲點率並採用較高者，也可記錄每週獎勵。">
+    <meta name="description" content="Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本積點率與 Google Play 顯示的活動特別積點率並採用較高者，也可記錄每週獎勵。">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="author" content="katakata">
     <meta name="last-modified" content="2026-10-13">
@@ -27,7 +27,7 @@
     <link rel="apple-touch-icon" href="../icon-192.png">
     <link rel="manifest" href="../manifest.json">
     <meta property="og:title" content="Google Play Points 計算器｜距離升級還差多少？">
-    <meta property="og:description" content="Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本獲點率與 Google Play 顯示的活動特別獲點率並採用較高者，也可記錄每週獎勵。">
+    <meta property="og:description" content="Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本積點率與 Google Play 顯示的活動特別積點率並採用較高者，也可記錄每週獎勵。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://playpoint-sim.com/tw/">
     <meta property="og:image" content="https://playpoint-sim.com/images/ogp/pages/tw-home.jpg">
@@ -45,12 +45,12 @@
     <meta property="og:site_name" content="Google Play Points 計算器">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Google Play Points 計算器｜距離升級還差多少？">
-    <meta name="twitter:description" content="Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本獲點率與 Google Play 顯示的活動特別獲點率並採用較高者，也可記錄每週獎勵。">
+    <meta name="twitter:description" content="Google Play Points 點數等級計算器。估算達到銀級、黃金級、白金級、鑽石級所需的消費金額，會比較基本積點率與 Google Play 顯示的活動特別積點率並採用較高者，也可記錄每週獎勵。">
     <meta name="twitter:image" content="https://playpoint-sim.com/images/ogp/pages/tw-home.jpg">
 
     <link rel="stylesheet" href="../style.css?v=d00a1bee1a">
     <link rel="stylesheet" href="../visitor-thanks.css?v=d8a0258873">
-    <link rel="modulepreload" href="../js/main.js?v=ae61a55ce4">
+    <link rel="modulepreload" href="../js/main.js?v=0d4b3670d0">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=ce22cbbb32">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=f69e1f1334">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -178,7 +178,7 @@
           "name": "升級目標的消費金額是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本獲點率與 Google Play 顯示的活動特別獲點率，採用較高者計算所需消費金額，不會把兩個獲點率相乘。"
+            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。"
           }
         },
         {
@@ -186,7 +186,7 @@
           "name": "「依金額反推點數」是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入預計消費金額後，系統會使用目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率中較高者，估算可獲得點數。"
+            "text": "輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。"
           }
         },
         {
@@ -309,7 +309,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <button id="calculateButton" data-lang-key="calculateButton">計算消費金額</button>
             <p class="rounding-assumption-note calculator-basis-note" id="main-points-basis" data-lang-key="pointsBasisNote">金額以不含稅的點數適用商品價格為準。輸入付款總額時僅為估算，購買前請確認 Google Play 顯示的預計點數。</p>
             <div id="calculator-advanced-settings" class="calculator-advanced-settings">
-    <button type="button" class="calculator-advanced-settings__toggle" aria-controls="calculator-advanced-settings-body" aria-expanded="false"><span data-simplified-calculator-copy="advancedSettingsLabel">調整獲點率與活動（選填）</span><span class="calculator-advanced-settings__chevron" aria-hidden="true">⌄</span></button>
+    <button type="button" class="calculator-advanced-settings__toggle" aria-controls="calculator-advanced-settings-body" aria-expanded="false"><span data-simplified-calculator-copy="advancedSettingsLabel">調整積點率與活動（選填）</span><span class="calculator-advanced-settings__chevron" aria-hidden="true">⌄</span></button>
     <div id="calculator-advanced-settings-body" class="calculator-advanced-settings__body" role="group">
 <label for="baseRate" class="label-with-tooltip">
                 <span id="baseRate-caption" data-simplified-calculator-copy="baseRateLabel">每 NT$30 獲得點數（自動帶入，可修改）</span>
@@ -320,14 +320,14 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <input type="number" id="baseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="multiplier" class="label-with-tooltip">
-                <span id="multiplier-caption" data-simplified-calculator-copy="multiplierLabel">活動特別獲點率（例：每 NT$30 3 點）</span>
+                <span id="multiplier-caption" data-simplified-calculator-copy="multiplierLabel">活動特別積點率（例：每 NT$30 3 點）</span>
                 <span class="info-btn" id="multiplier-help" aria-labelledby="multiplier-caption multiplier-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-multiplier" hidden></div>
             </label>
 
             <input type="number" id="multiplier" value="1" step="0.1" min="1" max="10" inputmode="decimal">
 
-            <div class="warning" data-lang-key="warningRate">計算器會比較 Google Play 顯示的活動特別獲點率與基本獲點率，採用較高者；不會把目前等級的基本獲點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。</div>
+            <div class="warning" data-lang-key="warningRate">計算器會比較 Google Play 顯示的活動特別積點率與基本積點率，採用較高者；不會把目前等級的基本積點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。</div>
     </div>
 </div>
         </div>
@@ -367,7 +367,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
 
             <button id="reverseCalculateButton" data-lang-key="reverseCalculateButton">計算點數</button>
             <details id="reverse-rate-settings" class="calculator-basis-settings">
-                <summary><span data-simplified-calculator-copy="advancedSettingsLabel">調整獲點率與活動（選填）</span></summary>
+                <summary><span data-simplified-calculator-copy="advancedSettingsLabel">調整積點率與活動（選填）</span></summary>
             <label for="reverseBaseRate" class="label-with-tooltip">
                 <span id="reverseBaseRate-caption" data-lang-key="labelBaseRate">每 NT$30 回饋率（直接輸入）</span>
                 <span class="info-btn" id="reverseBaseRate-help" aria-labelledby="reverseBaseRate-caption reverseBaseRate-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-base-rate">?</span>
@@ -376,13 +376,13 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <input type="number" id="reverseBaseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="reverseMultiplier" class="label-with-tooltip">
-                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">活動特別獲點率（例：每 NT$30 3 點）</span>
+                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">活動特別積點率（例：每 NT$30 3 點）</span>
                 <span class="info-btn" id="reverseMultiplier-help" aria-labelledby="reverseMultiplier-caption reverseMultiplier-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-reverse-multiplier" hidden></div>
             </label>
             <input type="number" id="reverseMultiplier" value="1" step="0.1" min="1" max="10" inputmode="decimal">
 
-            <div class="warning" data-lang-key="warningRate">計算器會比較 Google Play 顯示的活動特別獲點率與基本獲點率，採用較高者；不會把目前等級的基本獲點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。</div>
+            <div class="warning" data-lang-key="warningRate">計算器會比較 Google Play 顯示的活動特別積點率與基本積點率，採用較高者；不會把目前等級的基本積點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。</div>
             </details>
         </div>
          <div class="section">
@@ -455,10 +455,10 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>Google Play 點數計算器可以做什麼？</h2>
-        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別獲點率後的預估結果</strong>。</p>
+        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別積點率後的預估結果</strong>。</p>
         <figure class="calculation-flow-figure">
             <img src="../images/calculation-flow-tw.svg" width="960" height="360" loading="lazy" decoding="async" alt="計算範例：每NT$30累積2點，1,728點需要消費NT$25,920。">
-            <figcaption>所需點數 → 獲點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
+            <figcaption>所需點數 → 積點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
         </figure>
     </section>
     <!-- DESCRIPTION_SECTION_END -->
@@ -469,11 +469,11 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <h2>❓ 常見問題 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 升級目標的消費金額是如何計算的？</summary>
-            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本獲點率與 Google Play 顯示的活動特別獲點率，採用較高者計算所需消費金額，不會把兩個獲點率相乘。</p>
+            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 「依金額反推點數」是如何計算的？</summary>
-            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率中較高者，估算可獲得點數。</p>
+            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 這是官方內容嗎？</summary>
@@ -533,8 +533,8 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/intl-copy-overrides.js?v=5b9d8046e5"></script>
-<script type="module" src="../js/main.js?v=ae61a55ce4"></script>
+<script type="module" src="../js/intl-copy-overrides.js?v=cd3f54badf"></script>
+<script type="module" src="../js/main.js?v=0d4b3670d0"></script>
 <script src="../js/third-party.js?v=a36b6a3824" defer></script>
 
 </body>

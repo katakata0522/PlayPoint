@@ -34,7 +34,7 @@ const MODE_COPY = Object.freeze({
         backToTop: 'Back to top',
         descriptions: Object.freeze({
             reverse: 'Enter a spending amount to estimate the Play Points you can earn from your current level and earn rate.',
-            diary: 'Record each weekly reward and review how your points have built up across the year.'
+            diary: 'Record each weekly prize and review how your points have built up across the year.'
         }),
         reverse: Object.freeze({
             title: 'Check after a reverse calculation',
@@ -47,11 +47,11 @@ const MODE_COPY = Object.freeze({
             ])
         }),
         diary: Object.freeze({
-            title: 'Weekly reward guides',
-            intro: 'After recording this week, check eligibility, missing rewards, or Super Weekly details here.',
+            title: 'Weekly prize guides',
+            intro: 'After recording this week, check eligibility, missing prizes, or Super Weekly details here.',
             cards: Object.freeze([
-                ['Weekly', 'Weekly reward basics and reset timing', '/en/articles/google-play-points-weekly-reward.html'],
-                ['Missing', 'What to check when points or rewards do not appear', '/en/articles/google-play-points-not-showing.html'],
+                ['Weekly', 'Weekly prize basics and reset timing', '/en/articles/google-play-points-weekly-reward.html'],
+                ['Missing', 'What to check when points or prizes do not appear', '/en/articles/google-play-points-not-showing.html'],
                 ['Super Weekly', 'Super Weekly eligibility and prizes', '/en/articles/google-play-points-super-weekly-reward.html'],
                 ['Levels', 'Play Points levels and requirements', '/en/articles/google-play-points-levels.html']
             ])
@@ -67,19 +67,19 @@ const MODE_COPY = Object.freeze({
             title: '역산 후 함께 확인하기',
             intro: '예상치와 실제 적립 포인트가 다르거나 프로모션을 쓰기 전에 확인하면 좋은 내용입니다.',
             cards: Object.freeze([
-                ['가치', 'Play Points 100점의 가치', '/ko/articles/google-play-points-100-value.html'],
+                ['가치', 'Play Points 100포인트의 가치', '/ko/articles/google-play-points-100-value.html'],
                 ['프로모션', '프로모션 적립률 적용 방식', '/ko/articles/google-play-points-promotion-stacking.html'],
                 ['반올림', '세금·반올림으로 차이가 나는 이유', '/ko/articles/google-play-points-rounding-tax.html'],
                 ['사용', '포인트와 쿠폰 사용 방법', '/ko/articles/google-play-points-use-coupons.html']
             ])
         }),
         diary: Object.freeze({
-            title: '주간 리워드 가이드',
-            intro: '이번 주 기록 후 리워드가 보이지 않을 때나 Super Weekly 조건을 바로 확인할 수 있습니다.',
+            title: '주간 특별 혜택 가이드',
+            intro: '이번 주 기록 후 혜택이 보이지 않을 때나 Super Weekly Prize 조건을 바로 확인할 수 있습니다.',
             cards: Object.freeze([
-                ['주간', '주간 리워드 기본과 갱신 시점', '/ko/articles/google-play-points-weekly-reward.html'],
-                ['표시 안 됨', '포인트·리워드가 보이지 않을 때', '/ko/articles/google-play-points-not-showing.html'],
-                ['Super Weekly', 'Super Weekly 대상과 보상', '/ko/articles/google-play-points-super-weekly-reward.html'],
+                ['주간', '주간 특별 혜택 기본과 갱신 시점', '/ko/articles/google-play-points-weekly-reward.html'],
+                ['표시 안 됨', '포인트·혜택이 보이지 않을 때', '/ko/articles/google-play-points-not-showing.html'],
+                ['Super Weekly', 'Super Weekly Prize 대상과 보상', '/ko/articles/google-play-points-super-weekly-reward.html'],
                 ['등급', 'Play Points 등급과 조건', '/ko/articles/google-play-points-levels.html']
             ])
         })
@@ -87,15 +87,15 @@ const MODE_COPY = Object.freeze({
     TW: Object.freeze({
         backToTop: '回到頁首',
         descriptions: Object.freeze({
-            reverse: '輸入消費金額，依目前等級與獲點率估算可獲得的 Play Points。',
+            reverse: '輸入消費金額，依目前等級與積點率估算可獲得的 Play Points。',
             diary: '記錄每週獎勵，並用圖表查看每月與全年累積。'
         }),
         reverse: Object.freeze({
             title: '逆算後可以一起確認',
-            intro: '當預估與實際獲點不同，或使用活動獲點率前，可以先看這些內容。',
+            intro: '當預估與實際積點不同，或使用活動積點率前，可以先看這些內容。',
             cards: Object.freeze([
                 ['價值', '100 Play Points 有多少價值？', '/tw/articles/google-play-points-100-value.html'],
-                ['活動', '活動獲點率如何套用', '/tw/articles/google-play-points-promotion-stacking.html'],
+                ['活動', '活動積點率如何套用', '/tw/articles/google-play-points-promotion-stacking.html'],
                 ['計算差異', '稅金與四捨五入造成的差異', '/tw/articles/google-play-points-rounding-tax.html'],
                 ['使用', '點數與優惠券怎麼用', '/tw/articles/google-play-points-use-coupons.html']
             ])

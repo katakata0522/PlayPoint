@@ -25,7 +25,7 @@ const LOCALES = {
     estimateBody: 'Use the result to match planned purchases with the confirmed earning rate available to your account. Check eligible items and the offer period in Google Play, then recalculate the remaining progress after points are credited.',
     disclaimer: 'This page provides a planning estimate. Google Play Points terms, eligibility, promotions, and timing can differ by country or account, so check the Google Play app before purchasing.',
     officialSourceTitle: 'Official source to check',
-    officialSourceBody: 'Play Points availability, levels, rewards, and campaign terms can differ by country or account. Confirm the latest rule in Google Play Help and the Google Play app before purchasing.',
+    officialSourceBody: 'Play Points availability, levels, rewards, and promotion terms can differ by country or account. Confirm the latest rule in Google Play Help and the Google Play app before purchasing.',
     officialSourceLink: 'Google Play Points official help',
     articles: [
       ['/en/articles/google-play-points-not-showing.html', 'Google Play Points not showing up'],
@@ -51,15 +51,15 @@ const LOCALES = {
     termsLabel: '이용약관 (일본어)',
     estimateTitle: '예상치를 읽는 방법',
     estimateBody: '계산 결과는 예정된 결제를 계정에 확인된 적립률과 맞추는 기준입니다. Google Play 앱에서 대상 상품과 오퍼 기간을 확인하고, 포인트 반영 후 남은 진행도를 다시 계산하세요.',
-    disclaimer: '이 페이지는 계획용 예상치입니다. Google Play Points 조건, 대상 결제, 캠페인, 반영 시점은 국가와 계정에 따라 달라질 수 있으므로 결제 전 Google Play 앱에서 확인하세요.',
+    disclaimer: '이 페이지는 계획용 예상치입니다. Google Play Points 조건, 대상 결제, 프로모션, 반영 시점은 국가와 계정에 따라 달라질 수 있으므로 결제 전 Google Play 앱에서 확인하세요.',
     officialSourceTitle: '공식 정보 확인',
-    officialSourceBody: 'Play Points 제공 여부, 등급, 리워드, 캠페인 조건은 국가나 계정에 따라 달라질 수 있습니다. 결제 전 Google Play 공식 도움말과 앱 화면에서 최신 조건을 확인하세요.',
+    officialSourceBody: 'Play Points 제공 여부, 등급, 리워드, 프로모션 조건은 국가나 계정에 따라 달라질 수 있습니다. 결제 전 Google Play 공식 도움말과 앱 화면에서 최신 조건을 확인하세요.',
     officialSourceLink: 'Google Play Points 공식 도움말',
     articles: [
       ['/ko/articles/google-play-points-not-showing.html', 'Play Points가 표시되지 않을 때'],
       ['/ko/articles/google-play-points-levels.html', 'Play Points 등급 구조 이해'],
       ['/ko/articles/google-play-points-gift-cards.html', '기프트카드와 포인트 조건'],
-      ['/ko/articles/google-play-points-promotion-not-applied.html', '캠페인 보너스가 적용되지 않을 때']
+      ['/ko/articles/google-play-points-promotion-not-applied.html', '프로모션 보너스가 적용되지 않을 때']
     ]
   },
   tw: {
@@ -79,7 +79,7 @@ const LOCALES = {
     termsLabel: '服務條款 (日文)',
     estimateTitle: '如何閱讀這個估算',
     estimateBody: '計算結果可用來把原本規劃的購買與帳號確認適用的積點率相配合。請在 Google Play App 確認適用商品與活動期間，點數入帳後再計算剩餘進度。',
-    disclaimer: '本頁提供規劃用估算。Google Play Points 的適用付款、活動特別獲點率、回饋時間與條款可能因國家、地區或帳號而不同，購買前請先在 Google Play App 內確認。',
+    disclaimer: '本頁提供規劃用估算。Google Play Points 的適用付款、活動特別積點率、回饋時間與條款可能因國家、地區或帳號而不同，購買前請先在 Google Play App 內確認。',
     officialSourceTitle: '官方資訊確認',
     officialSourceBody: 'Play Points 的提供地區、等級、回饋與活動條件可能因國家、地區或帳號不同。購買前請先確認 Google Play 官方說明與 App 內顯示。',
     officialSourceLink: 'Google Play Points 官方說明',
@@ -116,20 +116,20 @@ const PAGE_TYPES = {
       ],
       faq: [
         ['Can this calculator confirm the official Diamond requirement?', 'No. It estimates spending from the values you enter. The official progress shown in Google Play is the source of truth.'],
-        ['Should I use a campaign special earn rate?', 'Start with your base rate, then enter the final special earn rate shown for an eligible purchase in Google Play.'],
+        ['Should I use a promotion special earn rate?', 'Start with your base rate, then enter the final special earn rate shown for an eligible purchase in Google Play.'],
         ['Is Diamond always worth reaching?', 'Not always. It depends on whether you use the rewards enough to justify the extra spending.']
       ]
     },
     ko: {
       title: 'Google Play Points 다이아몬드 필요 금액 계산',
-      description: 'Google Play Points 다이아몬드까지 남은 포인트와 필요 금액을 계산하고, 한국·일본·미국·대만의 캠페인 차이와 공식 확인 포인트를 함께 점검합니다.',
+      description: 'Google Play Points 다이아몬드까지 남은 포인트와 필요 금액을 계산하고, 한국·일본·미국·대만의 프로모션 차이와 공식 확인 포인트를 함께 점검합니다.',
       eyebrow: '다이아몬드 등급 계획',
       h1: 'Google Play Points 다이아몬드는 얼마가 필요할까요?',
-      lead: '다이아몬드를 목표로 할 때는 총 결제액보다 남은 포인트, 캠페인 특별 적립률, 국가별 조건을 먼저 확인하는 편이 안전합니다.',
+      lead: '다이아몬드를 목표로 할 때는 총 결제액보다 남은 포인트, 프로모션 특별 적립률, 국가별 조건을 먼저 확인하는 편이 안전합니다.',
       cta: '다이아몬드까지 계산하기',
       secondary: '한국 등급별 혜택 보기',
       secondaryHref: '/ko/articles/google-play-points-levels.html',
-      summary: ['초기 조건: 플래티넘에서 다이아몬드', '추천: 최고 등급이 가까운 사용자', '확인: 남은 포인트와 캠페인 조건'],
+      summary: ['초기 조건: 플래티넘에서 다이아몬드', '추천: 최고 등급이 가까운 사용자', '확인: 남은 포인트와 프로모션 조건'],
       sections: [
         ['먼저 확인할 것', 'Google Play 앱에 표시된 남은 포인트를 기준으로 입력하세요. 전체 누적 포인트를 넣으면 예상 금액이 어긋날 수 있습니다.'],
         ['국가별 차이', '한국, 일본, 미국, 대만은 프로모션과 리워드 표시가 다를 수 있습니다. 계산 후 앱의 조건을 다시 확인하세요.'],
@@ -137,7 +137,7 @@ const PAGE_TYPES = {
       ],
       faq: [
         ['공식 필요 금액을 보장하나요?', '아니요. 입력값을 바탕으로 한 예상치이며, 최종 기준은 Google Play 앱의 진행 상황입니다.'],
-        ['캠페인 특별 적립률을 넣어도 되나요?', '대상 결제가 맞을 때만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하세요. 먼저 현재 등급의 기본 적립률을 기준으로 보는 것이 안전합니다.'],
+        ['프로모션 특별 적립률을 넣어도 되나요?', '대상 결제가 맞을 때만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하세요. 먼저 현재 등급의 기본 적립률을 기준으로 보는 것이 안전합니다.'],
         ['다이아몬드는 항상 이득인가요?', '리워드를 실제로 사용할 수 있는지에 따라 달라집니다.']
       ]
     },
@@ -146,7 +146,7 @@ const PAGE_TYPES = {
       description: '估算 Google Play Points 鑽石等級所需點數與金額，並確認台灣、日本、美國、韓國的活動差異與官方條件確認重點。',
       eyebrow: '鑽石等級規劃',
       h1: 'Google Play Points 鑽石等級需要多少？',
-      lead: '想衝鑽石等級時，先確認還差多少點、是否有活動特別獲點率，以及所在地區的規則是否相同，會比直接估總金額更安全。',
+      lead: '想衝鑽石等級時，先確認還差多少點、是否有活動特別積點率，以及所在地區的規則是否相同，會比直接估總金額更安全。',
       cta: '計算鑽石等級進度',
       secondary: '查看台灣各等級權益',
       secondaryHref: '/tw/articles/google-play-points-levels.html',
@@ -154,11 +154,11 @@ const PAGE_TYPES = {
       sections: [
         ['先看剩餘點數', '請以 Google Play App 顯示的剩餘點數為準。若輸入累積總點數，估算金額可能會失真。'],
         ['地區差異', '台灣、日本、韓國、美國的活動顯示與回饋條件可能不同。計算後仍要回到 App 確認。'],
-        ['是否等待活動', '如果估算金額高於平常消費，請比較目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率，不要為了等級增加不必要支出。']
+        ['是否等待活動', '如果估算金額高於平常消費，請比較目前等級的基本積點率與 Google Play 顯示的活動特別積點率，不要為了等級增加不必要支出。']
       ],
       faq: [
         ['這能保證官方鑽石條件嗎？', '不能。這是依輸入值估算，官方進度仍以 Google Play App 顯示為準。'],
-        ['可以輸入活動特別獲點率嗎？', '可以，但請輸入 Google Play 顯示的最終特別獲點率，並且只用於實際符合活動資格的消費。'],
+        ['可以輸入活動特別積點率嗎？', '可以，但請輸入 Google Play 顯示的最終特別積點率，並且只用於實際符合活動資格的消費。'],
         ['鑽石等級一定值得嗎？', '不一定，取決於你是否真的會使用相關回饋。']
       ]
     }
@@ -182,12 +182,12 @@ const PAGE_TYPES = {
       sections: [
         ['Start from missing points', 'Use the remaining points shown in Google Play, not the total points you have earned so far. This keeps the estimate tied to the next status target.'],
         ['Use your local status rate', 'Google Play Points status benefits and point rates can differ by country or account. For US, Korea, Taiwan, and Japan users, the calculator should be treated as a planning aid until the Google Play app confirms the official progress.'],
-        ['Compare normal earning with campaigns', 'Start with your normal tier earn rate, then compare the final special earn rate shown in Google Play only when the purchase is actually eligible. A promotion that does not apply should not change the decision.'],
+        ['Compare normal earning with promotions', 'Start with your normal tier earn rate, then compare the final special earn rate shown in Google Play only when the purchase is actually eligible. A promotion that does not apply should not change the decision.'],
         ['Check whether Platinum is worth the extra spend', 'If the missing amount is close to a purchase you already planned, Platinum may be a reasonable goal. If it requires new spending only for status, compare the reward value before buying.']
       ],
       faq: [
         ['Is this a US Google Play Points Platinum calculator?', 'It is written for international users, including the US, but it does not replace the official Google Play progress shown in your account.'],
-        ['Can I use this for Korea or Taiwan?', 'Yes, as an estimate. Confirm the local status rate, campaign terms, and eligible purchase amount in the Google Play app.'],
+        ['Can I use this for Korea or Taiwan?', 'Yes, as an estimate. Confirm the local status rate, promotion terms, and eligible purchase amount in the Google Play app.'],
         ['Should I wait for a promotion before trying for Platinum?', 'If the purchase can wait and the promotion clearly applies, compare your normal tier earn rate with the final special earn rate shown in Google Play to see whether waiting changes the result.']
       ]
     },
@@ -196,21 +196,21 @@ const PAGE_TYPES = {
       description: 'Google Play Points 플래티넘까지 남은 포인트와 필요 금액을 계산하고 한국, 미국, 대만, 일본의 조건 차이를 확인합니다.',
       eyebrow: '플래티넘 등급 계획',
       h1: 'Google Play Points 플래티넘은 얼마가 필요할까요?',
-      lead: '플래티넘은 현실적인 목표로 검색되는 경우가 많습니다. 남은 포인트, 현재 등급 적립률, 캠페인 특별 적립률, 국가별 대상 조건을 함께 확인해야 과소비를 피할 수 있습니다.',
+      lead: '플래티넘은 현실적인 목표로 검색되는 경우가 많습니다. 남은 포인트, 현재 등급 적립률, 프로모션 특별 적립률, 국가별 대상 조건을 함께 확인해야 과소비를 피할 수 있습니다.',
       cta: '플래티넘까지 계산하기',
       secondary: '다이아몬드 계산 보기',
       secondaryHref: '/ko/status/diamond/',
       summary: ['초기 조건: 골드에서 플래티넘', '추천: 다음 등급을 계획하는 사용자', '확인: 남은 포인트, 특별 적립률, 지역 조건'],
       sections: [
         ['남은 포인트부터 입력', '누적 포인트가 아니라 Google Play 앱에 표시된 목표까지 남은 포인트를 기준으로 입력하세요.'],
-        ['한국 조건을 앱에서 확인', 'Google Play Points 적립률, 혜택, 캠페인은 국가나 계정에 따라 다를 수 있습니다. 계산기는 계획용으로 쓰고 최종 조건은 앱에서 확인하세요.'],
-        ['캠페인 특별 적립률 비교', '먼저 현재 등급의 기본 적립률을 기준으로 보고, 실제 대상 결제일 때만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하는 편이 안전합니다.'],
+        ['한국 조건을 앱에서 확인', 'Google Play Points 적립률, 혜택, 프로모션은 국가나 계정에 따라 다를 수 있습니다. 계산기는 계획용으로 쓰고 최종 조건은 앱에서 확인하세요.'],
+        ['프로모션 특별 적립률 비교', '먼저 현재 등급의 기본 적립률을 기준으로 보고, 실제 대상 결제일 때만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하는 편이 안전합니다.'],
         ['등급 가치 판단', '예정된 결제와 가까운 금액이면 플래티넘 목표가 의미 있을 수 있지만, 등급만을 위한 추가 결제라면 혜택 가치와 비교해야 합니다.']
       ],
       faq: [
         ['한국 Google Play Points 플래티넘 계산에 쓸 수 있나요?', '예상치로 사용할 수 있습니다. 단, 공식 진행 상황과 대상 조건은 Google Play 앱 기준입니다.'],
         ['미국이나 대만 조건도 같나요?', '국가와 계정에 따라 다를 수 있으므로 같은 숫자를 그대로 적용하지 말고 앱에서 확인하세요.'],
-        ['캠페인을 기다리는 것이 좋나요?', '예정된 결제가 있고 캠페인 대상이 확실하다면 현재 등급의 기본 적립률과 Google Play에 표시된 최종 특별 적립률을 비교해 볼 가치가 있습니다.']
+        ['프로모션을 기다리는 것이 좋나요?', '예정된 결제가 있고 프로모션 대상이 확실하다면 현재 등급의 기본 적립률과 Google Play에 표시된 최종 특별 적립률을 비교해 볼 가치가 있습니다.']
       ]
     },
     tw: {
@@ -218,21 +218,21 @@ const PAGE_TYPES = {
       description: '估算台灣 Google Play Points 白金等級所需點數與大約課金金額，並整理台灣、美國、韓國與日本的等級門檻及回饋差異。',
       eyebrow: '白金等級規劃',
       h1: 'Google Play Points 白金等級需要多少？',
-      lead: '白金是許多使用者會先規劃的等級。請先確認還差多少點，再比較目前等級回饋、活動特別獲點率與所在地區的適用條件。',
+      lead: '白金是許多使用者會先規劃的等級。請先確認還差多少點，再比較目前等級回饋、活動特別積點率與所在地區的適用條件。',
       cta: '計算白金等級進度',
       secondary: '比較鑽石等級',
       secondaryHref: '/tw/status/diamond/',
-      summary: ['預設: 黃金級到白金', '適合: 規劃下一個等級', '確認: 剩餘點數、特別獲點率、地區條件'],
+      summary: ['預設: 黃金級到白金', '適合: 規劃下一個等級', '確認: 剩餘點數、特別積點率、地區條件'],
       sections: [
         ['從剩餘點數開始', '請輸入 Google Play App 顯示的目標剩餘點數，而不是累積總點數。'],
         ['確認台灣適用條件', 'Google Play Points 的回饋率、優惠與活動可能因國家或帳號不同。計算結果應作為規劃參考，最終仍以 App 為準。'],
-        ['比較一般與活動特別獲點率', '先以目前等級基本獲點率建立基準，只有在該筆消費確定符合活動時，才輸入 Google Play 顯示的最終特別獲點率進行估算。'],
+        ['比較一般與活動特別積點率', '先以目前等級基本積點率建立基準，只有在該筆消費確定符合活動時，才輸入 Google Play 顯示的最終特別積點率進行估算。'],
         ['判斷白金是否值得', '如果金額接近原本計畫的消費，白金可能值得考慮；如果只是為了等級而新增支出，應先比較回饋價值。']
       ],
       faq: [
         ['這能用來估算台灣 Google Play Points 白金嗎？', '可以作為估算，但官方進度與適用條件仍以 Google Play App 顯示為準。'],
         ['美國或韓國也能參考嗎？', '可以參考計算方式，但國家與帳號條件可能不同，請不要直接套用同一數字。'],
-        ['應該等活動再衝白金嗎？', '如果原本就有計畫消費，且活動資格明確，比較目前等級基本獲點率與 Google Play 顯示的最終特別獲點率會更好判斷。']
+        ['應該等活動再衝白金嗎？', '如果原本就有計畫消費，且活動資格明確，比較目前等級基本積點率與 Google Play 顯示的最終特別積點率會更好判斷。']
       ]
     }
   },
@@ -254,8 +254,8 @@ const PAGE_TYPES = {
       summary: ['Preset: Silver to Gold', 'Best for: first realistic status goal', 'Check: missing points and local rules'],
       sections: [
         ['US Gold starts at 600 annual points', 'For a US account at exactly 150 annual points, another 450 points are needed. At the Silver rate of 1.1 points per $1, the fixed-rate estimate is 450 ÷ 1.1, or about $409.09 before tax. This is a planning estimate: Google rounds individual purchases. Use your actual remaining annual progress instead of your redeemable balance.'],
-        ['Compare before waiting for a campaign', 'Start with your normal tier earn rate, then compare the final special earn rate shown in Google Play only when the purchase is eligible and useful.'],
-        ['Use local Google Play conditions', 'Rewards, point rates, and campaign details may differ by country or account, so the Google Play app should decide the final rule.'],
+        ['Compare before waiting for a promotion', 'Start with your normal tier earn rate, then compare the final special earn rate shown in Google Play only when the purchase is eligible and useful.'],
+        ['Use local Google Play conditions', 'Rewards, point rates, and promotion details may differ by country or account, so the Google Play app should decide the final rule.'],
         ['Avoid making Gold a spending excuse', 'If the estimate is far above normal purchases, staying at the current level may be the better decision.']
       ],
       faq: [
@@ -266,45 +266,45 @@ const PAGE_TYPES = {
     },
     ko: {
       title: 'Google Play Points 골드 필요 금액 계산',
-      description: 'Google Play Points 골드까지 남은 포인트와 필요 금액을 계산하고, 캠페인 특별 적립률과 국가별 조건을 비교해 무리한 결제 없이 다음 등급을 판단합니다.',
+      description: 'Google Play Points 골드까지 남은 포인트와 필요 금액을 계산하고, 프로모션 특별 적립률과 국가별 조건을 비교해 무리한 결제 없이 다음 등급을 판단합니다.',
       eyebrow: '골드 등급 계획',
       h1: 'Google Play Points 골드는 얼마가 필요할까요?',
-      lead: '골드는 처음으로 현실적인 목표가 되기 쉬운 등급입니다. 남은 포인트와 일반 적립, 캠페인 특별 적립률, 지역 조건을 함께 확인하세요.',
+      lead: '골드는 처음으로 현실적인 목표가 되기 쉬운 등급입니다. 남은 포인트와 일반 적립, 프로모션 특별 적립률, 지역 조건을 함께 확인하세요.',
       cta: '골드까지 계산하기',
       secondary: '플래티넘 계산 보기',
       secondaryHref: '/ko/status/platinum/',
       summary: ['초기 조건: 실버에서 골드', '추천: 첫 등급 목표', '확인: 남은 포인트와 지역 조건'],
       sections: [
         ['한국 골드는 연간 600포인트부터', '연간 진행도가 정확히 150포인트인 실버라면 450포인트가 더 필요합니다. 실버 기본 적립률인 1,000원당 1.1포인트를 고정하면 450 ÷ 1.1 × 1,000, 즉 세금 제외 약 409,091원입니다. 구매별 반올림으로 실제 결과는 달라질 수 있습니다. 사용 가능한 잔액이 아니라 실제 남은 연간 포인트를 입력하세요.'],
-        ['캠페인 전후 비교', '먼저 현재 등급의 기본 적립률을 기준으로 보고, 실제 대상 결제일 때만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하세요.'],
-        ['한국 계정 조건 확인', '리워드, 적립률, 캠페인은 국가와 계정에 따라 달라질 수 있으므로 Google Play 앱을 최종 기준으로 보세요.'],
+        ['프로모션 전후 비교', '먼저 현재 등급의 기본 적립률을 기준으로 보고, 실제 대상 결제일 때만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하세요.'],
+        ['한국 계정 조건 확인', '리워드, 적립률, 프로모션은 국가와 계정에 따라 달라질 수 있으므로 Google Play 앱을 최종 기준으로 보세요.'],
         ['무리한 결제 방지', '평소 소비보다 필요한 금액이 크다면 현재 등급을 유지하는 선택도 합리적입니다.']
       ],
       faq: [
         ['골드는 첫 목표로 괜찮나요?', '대체로 판단하기 좋은 목표입니다. 플래티넘이나 다이아몬드보다 필요한 금액을 현실적으로 비교하기 쉽습니다.'],
-        ['캠페인 특별 적립률을 넣어도 되나요?', '해당 결제가 실제 캠페인 대상일 때만 넣어 비교하세요.'],
+        ['프로모션 특별 적립률을 넣어도 되나요?', '해당 결제가 실제 프로모션 대상일 때만 넣어 비교하세요.'],
         ['공식 진행 상황을 대신하나요?', '아니요. 공식 기준은 Google Play 앱의 진행 상황입니다.']
       ]
     },
     tw: {
       title: 'Google Play Points 黃金級需要多少？',
-      description: '估算 Google Play Points 黃金級所需點數與金額，並用目前等級、剩餘點數與活動特別獲點率比較是否值得升級。',
+      description: '估算 Google Play Points 黃金級所需點數與金額，並用目前等級、剩餘點數與活動特別積點率比較是否值得升級。',
       eyebrow: '黃金級規劃',
       h1: 'Google Play Points 黃金級需要多少？',
-      lead: '黃金級通常是第一個比較容易規劃的目標。請輸入還差多少點，再比較一般回饋、活動特別獲點率與地區條件。',
+      lead: '黃金級通常是第一個比較容易規劃的目標。請輸入還差多少點，再比較一般回饋、活動特別積點率與地區條件。',
       cta: '計算黃金級進度',
       secondary: '比較白金等級',
       secondaryHref: '/tw/status/platinum/',
       summary: ['預設: 銀級到黃金級', '適合: 第一個實際目標', '確認: 剩餘點數與地區條件'],
       sections: [
         ['台灣黃金級從年度 1,000 點開始', '年度進度剛好為 250 點的銀級帳號，還差 750 點。以銀級每 NT$30 得 1.25 點固定估算，750 ÷ 1.25 × 30 = 未稅 NT$18,000。這是規劃用估算，逐筆購買的四捨五入可能改變結果。請輸入實際尚缺的年度點數，不要使用可兌換餘額。'],
-        ['比較活動前後', '先以目前等級基本獲點率建立基準，只有在消費確定符合活動時，才輸入 Google Play 顯示的最終特別獲點率估算。'],
+        ['比較活動前後', '先以目前等級基本積點率建立基準，只有在消費確定符合活動時，才輸入 Google Play 顯示的最終特別積點率估算。'],
         ['以所在地區 App 為準', '回饋、活動與資格可能依地區或帳號不同，最終仍要確認 Google Play App。'],
         ['避免為等級硬買', '如果估算金額高於平常消費，維持目前等級可能更合理。']
       ],
       faq: [
         ['黃金級適合作為第一個目標嗎？', '通常適合，因為比白金或鑽石更容易用平常消費來比較。'],
-        ['可以輸入活動特別獲點率嗎？', '可以，但必須是實際符合活動資格的消費。'],
+        ['可以輸入活動特別積點率嗎？', '可以，但必須是實際符合活動資格的消費。'],
         ['這能取代官方進度嗎？', '不能。官方進度仍以 Google Play App 顯示為準。']
       ]
     }
@@ -364,7 +364,7 @@ const PAGE_TYPES = {
     tw: {
       query: 'status=1&target=silver&points=250&multiplier=1',
       title: '台灣 Google Play Points 銀級需要多少？',
-      description: '估算台灣 Google Play Points 銀級所需的 250 點與金額，並依 NT$30 累積單位、帳號特典與活動特別獲點率安排購買計畫。',
+      description: '估算台灣 Google Play Points 銀級所需的 250 點與金額，並依 NT$30 累積單位、帳號特典與活動特別積點率安排購買計畫。',
       eyebrow: '台灣銀級規劃',
       h1: '台灣 Google Play Points 銀級需要多少？',
       lead: '台灣銀級從年度 250 點開始。先確認還差多少點，再把原本規劃的購買安排到帳號顯示的最高適用積點率。',
@@ -381,7 +381,7 @@ const PAGE_TYPES = {
       faq: [
         ['台灣銀級需要幾點？', '年度 250 點。'],
         ['從 0 點的基本估算是多少？', '以銅級一般積點率計算，未稅約 NT$7,500。'],
-        ['可以把多個活動特別獲點率相乘嗎？', '不可以，套用最高的適用積點率。']
+        ['可以把多個活動特別積點率相乘嗎？', '不可以，套用最高的適用積點率。']
       ]
     }
   },
@@ -404,7 +404,7 @@ const PAGE_TYPES = {
       sections: [
         ['Compare your base rate with 2 pt / $1', 'Use your normal tier earn rate as the baseline, then enter 2 only when Google Play shows a final special earn rate of 2 points per $1 for the eligible purchase.'],
         ['Eligibility matters', 'Promotion labels can hide limits such as selected apps, maximum bonus points, or payment-method restrictions.'],
-        ['Avoid forced spending', 'Use campaigns to move planned purchases, not to create new purchases that exceed the value of the reward.']
+        ['Avoid forced spending', 'Use promotions to move planned purchases, not to create new purchases that exceed the value of the reward.']
       ],
       faq: [
         ['Does 2x make the cost exactly half?', 'Not necessarily. A 2-point special earn rate is compared with your tier base rate rather than multiplying that base rate by 2; caps and eligibility also matter.'],
@@ -413,19 +413,19 @@ const PAGE_TYPES = {
       ]
     },
     ko: {
-      title: 'Google Play Points 2배 캠페인 계산',
-      description: 'Google Play Points 2배 캠페인에서 필요한 결제 금액을 비교하고, 일반 적립과 캠페인 적용 시 차이를 한국어로 확인합니다.',
-      eyebrow: '2배 캠페인 예상',
-      h1: 'Google Play Points 2배 캠페인은 얼마나 도움이 될까요?',
-      lead: '2배 캠페인은 필요한 금액을 낮출 수 있지만, 대상 결제일 때만 의미가 있습니다. 이 기존 “2배” 페이지는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 2pt로 표시될 때 그 값을 사용하며, 등급 기본 적립률에 2를 곱하지 않습니다.',
+      title: 'Google Play Points 2배 프로모션 계산',
+      description: 'Google Play Points 2배 프로모션에서 필요한 결제 금액을 비교하고, 일반 적립과 프로모션 적용 시 차이를 한국어로 확인합니다.',
+      eyebrow: '2배 프로모션 예상',
+      h1: 'Google Play Points 2배 프로모션은 얼마나 도움이 될까요?',
+      lead: '2배 프로모션은 필요한 금액을 낮출 수 있지만, 대상 결제일 때만 의미가 있습니다. 이 기존 “2배” 페이지는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 2pt로 표시될 때 그 값을 사용하며, 등급 기본 적립률에 2를 곱하지 않습니다.',
       cta: '1,000원당 2pt로 계산하기',
-      secondary: '3배 캠페인 비교',
+      secondary: '3배 프로모션 비교',
       secondaryHref: '/ko/campaign/3x/',
       summary: ['초기 조건: 특별 적립률 1,000원당 2pt', '추천: 예정된 결제가 있는 경우', '확인: 대상 앱, 상한, 반영 시점'],
       sections: [
         ['기본 적립률과 1,000원당 2pt 비교', '현재 등급의 기본 적립률을 기준으로 보고, Google Play에 해당 결제의 최종 특별 적립률이 1,000원당 2pt로 표시될 때만 2를 입력해 비교하세요.'],
         ['대상 조건 확인', '일부 앱, 결제수단, 보너스 상한이 있을 수 있습니다.'],
-        ['불필요한 지출 방지', '캠페인은 예정된 결제를 옮기는 데 쓰고, 등급만을 위해 새 지출을 만들지 않는 편이 안전합니다.']
+        ['불필요한 지출 방지', '프로모션은 예정된 결제를 옮기는 데 쓰고, 등급만을 위해 새 지출을 만들지 않는 편이 안전합니다.']
       ],
       faq: [
         ['2배면 금액이 정확히 절반인가요?', '아닙니다. 1,000원당 2pt의 특별 적립률은 현재 등급 기본 적립률과 비교하는 값이며, 기본 적립률에 2를 곱하지 않습니다. 상한과 대상 조건도 확인해야 합니다.'],
@@ -438,18 +438,18 @@ const PAGE_TYPES = {
       description: '使用 Google Play Points 2 倍活動估算所需消費，並和一般 1 倍累積比較，判斷活動是否值得等待。',
       eyebrow: '2 倍活動估算',
       h1: 'Google Play Points 2 倍活動能省多少？',
-      lead: '2 倍活動可能降低達成目標所需金額，但前提是該筆消費符合資格。這個保留「2 倍」搜尋名稱的頁面，僅在 Google Play 對符合資格的消費顯示最終特別獲點率為每 NT$30 2 點時使用 2，不會把等級基本獲點率乘以 2。',
+      lead: '2 倍活動可能降低達成目標所需金額，但前提是該筆消費符合資格。這個保留「2 倍」搜尋名稱的頁面，僅在 Google Play 對符合資格的消費顯示最終特別積點率為每 NT$30 2 點時使用 2，不會把等級基本積點率乘以 2。',
       cta: '以每 NT$30 2 點計算',
       secondary: '比較 3 倍活動',
       secondaryHref: '/tw/campaign/3x/',
-      summary: ['預設：特別獲點率每 NT$30 2 點', '適合: 已計畫的消費', '確認: 適用 App、上限、回饋時間'],
+      summary: ['預設：特別積點率每 NT$30 2 點', '適合: 已計畫的消費', '確認: 適用 App、上限、回饋時間'],
       sections: [
-        ['比較基本獲點率與每 NT$30 2 點', '先以目前等級基本獲點率為基準，只有 Google Play 對該筆消費顯示最終特別獲點率為每 NT$30 2 點時，才輸入 2 進行比較。'],
+        ['比較基本積點率與每 NT$30 2 點', '先以目前等級基本積點率為基準，只有 Google Play 對該筆消費顯示最終特別積點率為每 NT$30 2 點時，才輸入 2 進行比較。'],
         ['資格條件很重要', '活動可能限制 App、付款方式或加碼點數上限。'],
         ['避免為活動硬買', '活動適合調整原本就要買的項目，不適合為了等級增加不必要支出。']
       ],
       faq: [
-        ['2 倍會讓成本剛好減半嗎？', '不會直接減半。每 NT$30 2 點的特別獲點率是與會員等級基本獲點率比較，不是把基本獲點率乘以 2；上限與適用條件也要確認。'],
+        ['2 倍會讓成本剛好減半嗎？', '不會直接減半。每 NT$30 2 點的特別積點率是與會員等級基本積點率比較，不是把基本積點率乘以 2；上限與適用條件也要確認。'],
         ['禮物卡也算嗎？', '可能與直覺不同，請確認所在地區的規則。'],
         ['2 倍足夠升白金或鑽石嗎？', '取決於剩餘點數，請搭配 Google Play App 的進度查看。']
       ]
@@ -468,14 +468,14 @@ const PAGE_TYPES = {
       h1: 'How much does a Google Play Points 3x promotion help?',
       lead: 'This legacy “3x” page models a final special earn rate of 3 points per $1 when Google Play shows that rate for an eligible purchase. It does not multiply your tier base rate by 3.',
       cta: 'Calculate with 3 pt / $1',
-      secondary: 'Should I wait for a campaign?',
+      secondary: 'Should I wait for a promotion?',
       secondaryHref: '/en/campaign/wait/',
       summary: ['Preset: special earn rate 3 pt / $1', 'Best for: larger planned purchases', 'Check: caps, activation, and eligible apps'],
       sections: [
         ['Use the 3 pt / $1 rate only when it is shown', 'Only enter 3 when Google Play shows a final special earn rate of 3 points per $1 for the purchase. Check the eligible app, item, period, activation, and cap.'],
         ['Compare against your base earn rate', 'Compare the confirmed special earn rate with your normal tier earn rate. Use the higher applicable rate rather than multiplying the two.'],
         ['Watch bonus caps', 'A maximum bonus can make the final result smaller than the headline suggests.'],
-        ['Do not chase status with new spending', 'If the purchase exists only because of the campaign, compare the reward value with the extra cost first.']
+        ['Do not chase status with new spending', 'If the purchase exists only because of the promotion, compare the reward value with the extra cost first.']
       ],
       faq: [
         ['Does 3x cut the cost to one third?', 'Not necessarily. A 3-point special rate is compared with your base tier rate; it does not multiply that tier rate. Caps and eligibility can also change the result.'],
@@ -484,25 +484,25 @@ const PAGE_TYPES = {
       ]
     },
     ko: {
-      title: 'Google Play Points 3배 캠페인 계산',
-      description: 'Google Play Points 3배 캠페인 기준으로 필요한 결제 금액을 비교하고, 보너스 조건과 일반 적립 기준의 차이를 한국어로 점검합니다.',
-      eyebrow: '3배 캠페인 예상',
-      h1: 'Google Play Points 3배 캠페인은 얼마나 도움이 될까요?',
+      title: 'Google Play Points 3배 프로모션 계산',
+      description: 'Google Play Points 3배 프로모션 기준으로 필요한 결제 금액을 비교하고, 보너스 조건과 일반 적립 기준의 차이를 한국어로 점검합니다.',
+      eyebrow: '3배 프로모션 예상',
+      h1: 'Google Play Points 3배 프로모션은 얼마나 도움이 될까요?',
       lead: '이 기존 “3배” 페이지는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 3pt로 표시될 때 그 값을 사용합니다. 현재 등급의 기본 적립률에 3을 곱하지 않습니다.',
       cta: '1,000원당 3pt로 계산하기',
-      secondary: '캠페인을 기다릴지 보기',
+      secondary: '프로모션을 기다릴지 보기',
       secondaryHref: '/ko/campaign/wait/',
       summary: ['초기 조건: 특별 적립률 1,000원당 3pt', '추천: 큰 예정 결제', '확인: 상한, 활성화, 대상 앱'],
       sections: [
         ['실제 대상일 때만 사용', 'Google Play에 해당 결제의 최종 특별 적립률이 1,000원당 3pt로 표시될 때만 3을 입력하세요. 대상 앱, 상품, 기간, 활성화, 상한을 함께 확인해야 합니다.'],
         ['기본 적립률과 비교', '확인된 특별 적립률과 현재 등급의 기본 적립률을 비교해 더 높은 적용률을 사용하며, 두 값을 곱하지 않습니다.'],
         ['보너스 상한 확인', '상한이 있으면 문구보다 실제 결과가 작을 수 있습니다.'],
-        ['등급만을 위한 새 지출 피하기', '캠페인 때문에 생긴 지출이라면 혜택 가치와 추가 비용을 먼저 비교하세요.']
+        ['등급만을 위한 새 지출 피하기', '프로모션 때문에 생긴 지출이라면 혜택 가치와 추가 비용을 먼저 비교하세요.']
       ],
       faq: [
         ['3배면 비용이 3분의 1인가요?', '항상 그렇지는 않습니다. 1,000원당 3pt의 특별 적립률은 등급 기본 적립률과 비교하는 값이며, 기본 적립률에 3을 곱하지 않습니다. 상한과 대상 조건도 확인해야 합니다.'],
         ['기프트카드 할인보다 낫나요?', '포인트 대상 여부와 비용 절감은 별도 문제로 비교해야 합니다.'],
-        ['3배 캠페인을 기다려야 하나요?', '결제를 기다릴 수 있고 조건이 확실할 때만 고려하세요.']
+        ['3배 프로모션을 기다려야 하나요?', '결제를 기다릴 수 있고 조건이 확실할 때만 고려하세요.']
       ]
     },
     tw: {
@@ -510,19 +510,19 @@ const PAGE_TYPES = {
       description: '使用 Google Play Points 3 倍活動估算所需消費，並檢查活動條件、剩餘點數與一般累積時的差異。',
       eyebrow: '3 倍活動估算',
       h1: 'Google Play Points 3 倍活動能省多少？',
-      lead: '這個保留「3 倍」搜尋名稱的頁面，僅在 Google Play 對符合資格的消費顯示最終特別獲點率為每 NT$30 3 點時使用 3；不會把會員等級的基本獲點率再乘以 3。',
+      lead: '這個保留「3 倍」搜尋名稱的頁面，僅在 Google Play 對符合資格的消費顯示最終特別積點率為每 NT$30 3 點時使用 3；不會把會員等級的基本積點率再乘以 3。',
       cta: '以每 NT$30 3 點計算',
       secondary: '判斷是否等待活動',
       secondaryHref: '/tw/campaign/wait/',
-      summary: ['預設：特別獲點率每 NT$30 3 點', '適合: 較大的計畫消費', '確認: 上限、啟用、適用 App'],
+      summary: ['預設：特別積點率每 NT$30 3 點', '適合: 較大的計畫消費', '確認: 上限、啟用、適用 App'],
       sections: [
-        ['只有符合資格才使用', '只有 Google Play 對該筆消費顯示最終特別獲點率為每 NT$30 3 點時才輸入 3，並確認適用 App、商品、期間、啟用方式與上限。'],
-        ['與基本獲點率比較', '請比較已確認的活動特別獲點率與會員等級基本獲點率，採用實際適用的較高者，不要把兩者相乘。'],
+        ['只有符合資格才使用', '只有 Google Play 對該筆消費顯示最終特別積點率為每 NT$30 3 點時才輸入 3，並確認適用 App、商品、期間、啟用方式與上限。'],
+        ['與基本積點率比較', '請比較已確認的活動特別積點率與會員等級基本積點率，採用實際適用的較高者，不要把兩者相乘。'],
         ['注意加碼上限', '若有上限，實際結果可能低於標題直覺。'],
         ['不要為等級新增消費', '如果這筆消費只是為了活動產生，請先比較回饋價值與額外成本。']
       ],
       faq: [
-        ['3 倍會讓成本變成三分之一嗎？', '不一定。每 NT$30 3 點的特別獲點率要與等級基本獲點率比較，不是把基本獲點率乘以 3；上限與資格也會影響結果。'],
+        ['3 倍會讓成本變成三分之一嗎？', '不一定。每 NT$30 3 點的特別積點率要與等級基本積點率比較，不是把基本積點率乘以 3；上限與資格也會影響結果。'],
         ['比禮物卡折扣更好嗎？', '點數資格與成本折扣要分開比較。'],
         ['應該等 3 倍活動嗎？', '只有在原本消費可以等待且資格明確時才值得考慮。']
       ]
@@ -547,57 +547,57 @@ const PAGE_TYPES = {
       sections: [
         ['Start with your normal tier earn rate', 'If the target is already reasonable at your normal tier earn rate, a promotion is a timing bonus rather than a requirement.'],
         ['Use a special earn rate only for eligible purchases', 'Enter only the final special earn rate shown in Google Play when the offer clearly applies to the planned purchase.'],
-        ['Waiting is useful when the purchase can move', 'If you already planned to buy soon and the campaign window is clear, waiting can improve the result without increasing spending.'],
-        ['Do not wait forever for a vague offer', 'If the campaign is uncertain or the purchase is not needed, waiting can turn into a spending trap.']
+        ['Waiting is useful when the purchase can move', 'If you already planned to buy soon and the promotion window is clear, waiting can improve the result without increasing spending.'],
+        ['Do not wait forever for a vague offer', 'If the promotion is uncertain or the purchase is not needed, waiting can turn into a spending trap.']
       ],
       faq: [
-        ['When is waiting worth it?', 'When the purchase is already planned, can wait, and the campaign terms clearly apply.'],
+        ['When is waiting worth it?', 'When the purchase is already planned, can wait, and the promotion terms clearly apply.'],
         ['Should I buy more during a promotion?', 'Not unless the purchase itself has value outside the status goal.'],
         ['What should I compare first?', 'Use the same missing-point target and compare your normal tier earn rate with the final special earn rate shown in Google Play.']
       ]
     },
     ko: {
-      title: 'Google Play Points 캠페인을 기다려야 할까요?',
-      description: 'Google Play Points 캠페인을 기다릴지 지금 결제할지, 현재 등급의 기본 적립률과 Google Play에 표시된 최종 특별 적립률, 남은 포인트를 기준으로 한국어로 비교합니다.',
-      eyebrow: '캠페인 대기 판단',
-      h1: 'Google Play Points 캠페인을 기다려야 할까요?',
-      lead: '예정된 결제가 있고 캠페인 대상이 확실하다면 기다리는 것이 도움이 될 수 있습니다. 하지만 불확실한 조건 때문에 새 지출을 만들면 위험합니다.',
-      cta: '캠페인 시점 비교',
+      title: 'Google Play Points 프로모션을 기다려야 할까요?',
+      description: 'Google Play Points 프로모션을 기다릴지 지금 결제할지, 현재 등급의 기본 적립률과 Google Play에 표시된 최종 특별 적립률, 남은 포인트를 기준으로 한국어로 비교합니다.',
+      eyebrow: '프로모션 대기 판단',
+      h1: 'Google Play Points 프로모션을 기다려야 할까요?',
+      lead: '예정된 결제가 있고 프로모션 대상이 확실하다면 기다리는 것이 도움이 될 수 있습니다. 하지만 불확실한 조건 때문에 새 지출을 만들면 위험합니다.',
+      cta: '프로모션 시점 비교',
       secondary: '3배 계산 보기',
       secondaryHref: '/ko/campaign/3x/',
-      summary: ['초기 조건: 캠페인 대기 비교', '추천: 예정된 결제', '확인: 기본 적립률, 최종 특별 적립률, 대상 조건'],
+      summary: ['초기 조건: 프로모션 대기 비교', '추천: 예정된 결제', '확인: 기본 적립률, 최종 특별 적립률, 대상 조건'],
       sections: [
-        ['현재 등급 기본 적립률부터 보기', '현재 등급의 기본 적립률에서도 목표가 현실적이라면 캠페인은 필수가 아니라 시점 조정입니다.'],
-        ['대상 결제일 때만 특별 적립률 사용', '캠페인 조건이 명확한 예정 결제에만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하세요.'],
+        ['현재 등급 기본 적립률부터 보기', '현재 등급의 기본 적립률에서도 목표가 현실적이라면 프로모션은 필수가 아니라 시점 조정입니다.'],
+        ['대상 결제일 때만 특별 적립률 사용', '프로모션 조건이 명확한 예정 결제에만 Google Play에 표시된 최종 특별 적립률을 입력해 비교하세요.'],
         ['결제를 미룰 수 있을 때 유용', '원래 살 예정이고 기간이 분명하다면 기다리는 것이 지출을 늘리지 않고 결과를 개선할 수 있습니다.'],
-        ['막연한 캠페인을 기다리지 않기', '조건이 불확실하거나 필요 없는 구매라면 기다림 자체가 과소비의 시작이 될 수 있습니다.']
+        ['막연한 프로모션을 기다리지 않기', '조건이 불확실하거나 필요 없는 구매라면 기다림 자체가 과소비의 시작이 될 수 있습니다.']
       ],
       faq: [
-        ['언제 기다릴 가치가 있나요?', '원래 예정된 결제가 있고, 기다릴 수 있으며, 캠페인 조건이 확실할 때입니다.'],
-        ['캠페인 때 더 사도 되나요?', '등급 외에도 그 구매 자체의 가치가 있을 때만 고려하세요.'],
+        ['언제 기다릴 가치가 있나요?', '원래 예정된 결제가 있고, 기다릴 수 있으며, 프로모션 조건이 확실할 때입니다.'],
+        ['프로모션 때 더 사도 되나요?', '등급 외에도 그 구매 자체의 가치가 있을 때만 고려하세요.'],
         ['무엇부터 비교하나요?', '같은 부족 포인트로 현재 등급의 기본 적립률과 Google Play에 표시된 최종 특별 적립률을 비교하세요.']
       ]
     },
     tw: {
       title: 'Google Play Points 活動值得等嗎？',
-      description: '比較目前等級基本獲點率與 Google Play 顯示的最終特別獲點率，判斷等待 Google Play Points 活動是否值得。',
+      description: '比較目前等級基本積點率與 Google Play 顯示的最終特別積點率，判斷等待 Google Play Points 活動是否值得。',
       eyebrow: '活動等待判斷',
       h1: 'Google Play Points 活動值得等嗎？',
       lead: '如果原本就有計畫消費，且活動資格明確，等待可能有幫助。但若只因不確定活動而新增消費，就需要保守。',
       cta: '比較活動時機',
       secondary: '以每 NT$30 3 點計算',
       secondaryHref: '/tw/campaign/3x/',
-      summary: ['預設: 活動等待比較', '適合: 已計畫的消費', '確認：基本獲點率、特別獲點率與資格'],
+      summary: ['預設: 活動等待比較', '適合: 已計畫的消費', '確認：基本積點率、特別積點率與資格'],
       sections: [
-        ['先看目前等級基本獲點率', '如果以目前等級基本獲點率估算時目標已經合理，活動只是時機優化，不是必要條件。'],
-        ['只有符合資格才輸入特別獲點率', '只有在該筆計畫消費明確符合活動時，才輸入 Google Play 顯示的最終特別獲點率比較。'],
+        ['先看目前等級基本積點率', '如果以目前等級基本積點率估算時目標已經合理，活動只是時機優化，不是必要條件。'],
+        ['只有符合資格才輸入特別積點率', '只有在該筆計畫消費明確符合活動時，才輸入 Google Play 顯示的最終特別積點率比較。'],
         ['能移動購買時間時才有用', '如果本來就要買且活動期間明確，等待可以在不增加支出的情況下改善結果。'],
         ['不要無限等待模糊活動', '若活動不確定或購買本身不需要，等待可能變成過度消費的入口。']
       ],
       faq: [
         ['什麼時候值得等？', '原本有計畫消費、可以等待，且活動條件明確時。'],
         ['活動期間應該多買嗎？', '只有該購買本身有價值，而不是單純為了等級時才考慮。'],
-        ['先比較什麼？', '用同一個剩餘點數目標，比較目前等級基本獲點率與 Google Play 顯示的最終特別獲點率。']
+        ['先比較什麼？', '用同一個剩餘點數目標，比較目前等級基本積點率與 Google Play 顯示的最終特別積點率。']
       ]
     }
   },
@@ -612,7 +612,7 @@ const PAGE_TYPES = {
       description: 'Estimate how many Google Play Points you may earn from a 10,000 yen purchase, with status and promotion special earn rate notes.',
       eyebrow: '10,000 yen reverse estimate',
       h1: 'How many Google Play Points do you get for 10,000 yen?',
-      lead: 'A fixed amount like 10,000 yen is useful for planning, but the points earned depend on status, campaign special earn rates, and whether the purchase is eligible in your country.',
+      lead: 'A fixed amount like 10,000 yen is useful for planning, but the points earned depend on status, promotion special earn rates, and whether the purchase is eligible in your country.',
       cta: 'Calculate points for 10,000 yen',
       secondary: 'Read gift-card notes',
       secondaryHref: '/en/articles/google-play-points-gift-cards.html',
@@ -630,12 +630,12 @@ const PAGE_TYPES = {
     },
     ko: {
       title: '10,000엔 결제로 Google Play Points는 몇 포인트?',
-      description: '10,000엔 결제 시 Google Play Points 예상치를 계산하고, 현재 등급과 캠페인 특별 적립률에 따라 받을 수 있는 포인트를 한국어로 비교합니다.',
+      description: '10,000엔 결제 시 Google Play Points 예상치를 계산하고, 현재 등급과 프로모션 특별 적립률에 따라 받을 수 있는 포인트를 한국어로 비교합니다.',
       eyebrow: '10,000엔 역산',
       h1: '10,000엔 결제하면 Google Play Points는 몇 포인트일까요?',
-      lead: '고정 금액은 계획에 편리하지만, 실제 포인트는 등급, 캠페인 특별 적립률, 국가별 대상 결제 조건에 따라 달라집니다.',
+      lead: '고정 금액은 계획에 편리하지만, 실제 포인트는 등급, 프로모션 특별 적립률, 국가별 대상 결제 조건에 따라 달라집니다.',
       cta: '10,000엔 포인트 계산',
-      secondary: '한국 기프트 카드 사용 안내',
+      secondary: '한국 기프트카드 사용 안내',
       secondaryHref: '/ko/articles/google-play-points-gift-cards.html',
       summary: ['초기 조건: 역산 모드', '추천: 금액에서 포인트를 보고 싶은 경우', '확인: 등급, 특별 적립률, 대상 금액'],
       sections: [
@@ -651,16 +651,16 @@ const PAGE_TYPES = {
     },
     tw: {
       title: '10,000 日圓可獲得多少 Google Play Points？',
-      description: '估算 10,000 日圓可獲得多少 Google Play Points，並依目前等級與活動特別獲點率比較可能獲得的點數。',
+      description: '估算 10,000 日圓可獲得多少 Google Play Points，並依目前等級與活動特別積點率比較可能獲得的點數。',
       eyebrow: '10,000 日圓反推',
       h1: '10,000 日圓可獲得多少 Google Play Points？',
-      lead: '固定金額方便規劃，但實際點數會受到等級、活動特別獲點率、所在地區的適用付款條件影響。',
+      lead: '固定金額方便規劃，但實際點數會受到等級、活動特別積點率、所在地區的適用付款條件影響。',
       cta: '計算 10,000 日圓點數',
       secondary: '查看台灣禮物卡使用指南',
       secondaryHref: '/tw/articles/google-play-points-gift-cards.html',
-      summary: ['預設: 反推模式', '適合: 從金額估點數', '確認: 等級、特別獲點率、適用金額'],
+      summary: ['預設: 反推模式', '適合: 從金額估點數', '確認: 等級、特別積點率、適用金額'],
       sections: [
-        ['使用反推模式', '這頁會以金額作為輸入，請依自己的等級與活動特別獲點率調整。'],
+        ['使用反推模式', '這頁會以金額作為輸入，請依自己的等級與活動特別積點率調整。'],
         ['貨幣與地區', '本頁以日圓為例。台灣使用者可參考計算邏輯，但實際幣別與資格請以 App 為準。'],
         ['下一步', '確認 10,000 日圓的點數後，再與白金或鑽石所需剩餘點數比較。']
       ],
@@ -682,36 +682,36 @@ const EN_ARTICLES = [
     description: 'A practical guide to Google Play Points reflection timing, pending points, and what to check before assuming points are missing.',
     h1: 'When do Google Play Points appear?',
     badge: 'Timing check',
-    lead: 'Most Play Points confusion starts with timing. A balance can look wrong simply because the purchase, campaign bonus, or account history has not settled in the way you expected.',
+    lead: 'Most Play Points confusion starts with timing. A balance can look wrong simply because the purchase, promotion bonus, or account history has not settled in the way you expected.',
     intro: 'If you paid in Google Play and the point balance did not move, it is easy to feel that something broke. In many cases, the calmer first step is to separate three things: the purchase record, the Play Points activity view, and the Google account that made the purchase. This guide keeps the decision practical so you can tell whether you should wait, check another screen, or prepare details for support.',
     sections: [
       ['Start with the purchase record', ['Open the Google Play purchase history first. Confirm that the order is completed, not pending, cancelled, refunded, or attached to a different Google account. This sounds basic, but it prevents the most frustrating mistake: looking at the right Play Points screen for the wrong purchase account.', 'If you use a work profile, family device, or more than one Gmail account, check the account icon before judging the balance. Play Points are account-based, so a purchase on one account will not quietly move to another one.']],
-      ['Check regular points and bonus points separately', ['Regular earning and campaign bonus points can feel like one result, but they may not be shown or processed in the same way. When a campaign is involved, compare the normal point estimate first, then review the campaign details for app eligibility, dates, payment method, and any cap.', 'This is also where the calculator helps. An estimate using your current tier’s normal earn rate gives you a calm baseline. If the 2x or 3x result is very different, you know that the missing part may be the bonus condition rather than the whole purchase.']],
+      ['Check regular points and bonus points separately', ['Regular earning and promotion bonus points can feel like one result, but they may not be shown or processed in the same way. When a promotion is involved, compare the normal point estimate first, then review the promotion details for app eligibility, dates, payment method, and any cap.', 'This is also where the calculator helps. An estimate using your current tier’s normal earn rate gives you a calm baseline. If the 2x or 3x result is very different, you know that the missing part may be the bonus condition rather than the whole purchase.']],
       ['Do not rush if the transaction is still changing', ['A pending payment, refund, subscription update, or store adjustment can change the point result later. If the order itself is not final, the point balance is not a reliable final answer yet.', 'Before contacting support, take a screenshot only if it hides private information such as email address, payment details, or order numbers. Keep those details for the official support form, not for public posts.']],
-      ['Country and account differences matter', ['Play Points availability, campaigns, rewards, and timing can differ by country or account. A guide written for Japan or a US-style English page can explain the checking method, but the local Google Play app should decide the final rule.', 'For that reason, this page avoids promising an exact waiting time. The practical goal is to help you narrow the cause without buying more, switching accounts repeatedly, or assuming a campaign applied when it did not.']],
-      ['When to move from waiting to action', ['If the purchase is completed, the account is correct, the campaign conditions clearly match, and the activity view still does not show the expected result after a reasonable wait, collect the order date, item name, account, and campaign name. That gives support a cleaner trail than a message that only says the points are missing.']]
+      ['Country and account differences matter', ['Play Points availability, promotions, rewards, and timing can differ by country or account. A guide written for Japan or a US-style English page can explain the checking method, but the local Google Play app should decide the final rule.', 'For that reason, this page avoids promising an exact waiting time. The practical goal is to help you narrow the cause without buying more, switching accounts repeatedly, or assuming a promotion applied when it did not.']],
+      ['When to move from waiting to action', ['If the purchase is completed, the account is correct, the promotion conditions clearly match, and the activity view still does not show the expected result after a reasonable wait, collect the order date, item name, account, and promotion name. That gives support a cleaner trail than a message that only says the points are missing.']]
     ],
     faq: [
-      ['Should I contact support immediately?', 'Wait until the normal purchase and campaign conditions are clear. If the account, purchase, and eligibility all match but points still do not appear, use Google Play support.'],
+      ['Should I contact support immediately?', 'Wait until the normal purchase and promotion conditions are clear. If the account, purchase, and eligibility all match but points still do not appear, use Google Play support.'],
       ['Can the calculator force points to appear?', 'No. The calculator only estimates points from your inputs. It cannot read or change your Google account.'],
-      ['Why does a friend see points faster than I do?', 'The purchase type, account, country, and campaign can differ. Compare your own purchase history rather than another person\'s timing.']
+      ['Why does a friend see points faster than I do?', 'The purchase type, account, country, and promotion can differ. Compare your own purchase history rather than another person\'s timing.']
     ]
   },
   {
     file: 'en/articles/google-play-points-not-showing.html',
     jaAlternate: '/articles/2026-03-10-play-points-reflection-timing.html',
     title: 'Google Play Points not showing up: what to check',
-    description: 'Checklist for Google Play Points not showing up, including account mismatch, eligible purchases, campaign rules, refunds, and regional differences.',
+    description: 'Checklist for Google Play Points not showing up, including account mismatch, eligible purchases, promotion rules, refunds, and regional differences.',
     h1: 'Google Play Points not showing up: what to check',
     badge: 'Troubleshooting',
     lead: 'If Play Points do not show up, avoid judging only from the final balance. Work through account, purchase, eligibility, timing, and region in that order.',
-    intro: 'When points seem missing, the problem is often not one big mystery. It is usually a small mismatch somewhere in the route from purchase to point history. This checklist keeps the order simple, so you do not spend time refreshing the same screen while the real issue is a second account, a campaign condition, or a purchase that was never eligible.',
+    intro: 'When points seem missing, the problem is often not one big mystery. It is usually a small mismatch somewhere in the route from purchase to point history. This checklist keeps the order simple, so you do not spend time refreshing the same screen while the real issue is a second account, a promotion condition, or a purchase that was never eligible.',
     sections: [
       ['1. Confirm the Google account', ['Open Google Play and check the account icon before anything else. Points are not pooled across accounts, so a family device, old phone, or secondary Gmail account can make the balance look wrong even when the purchase itself succeeded.', 'If the purchase receipt is in another account, do not keep changing calculator settings to make the number match. The right next step is to review that account\'s Play Points activity.']],
       ['2. Check whether the purchase was eligible', ['Not every payment pattern behaves the way users expect. Promotional credit, subscriptions, gift-card-funded purchases, trial conversions, refunds, and partial cancellations all deserve a closer look.', 'Read the purchase details and the local Play Points terms together. If the transaction is not eligible, a perfect estimate still will not create points.']],
-      ['3. Separate normal points from campaign points', ['A campaign headline such as 2x or 3x is only the front door. The actual rule can include selected apps, a date range, country availability, payment method restrictions, maximum bonus points, or a requirement to activate the offer first.', 'If normal points appear but the bonus does not, the issue may be the campaign condition rather than a full tracking failure. That distinction makes your next action much clearer.']],
+      ['3. Separate normal points from promotion points', ['A promotion headline such as 2x or 3x is only the front door. The actual rule can include selected apps, a date range, country availability, payment method restrictions, maximum bonus points, or a requirement to activate the offer first.', 'If normal points appear but the bonus does not, the issue may be the promotion condition rather than a full tracking failure. That distinction makes your next action much clearer.']],
       ['4. Compare with a simple estimate', ['Use the calculator with your current tier’s normal earn rate first, then run the same amount with the final special earn rate shown for that eligible purchase in Google Play. The gap between those two results helps you explain the situation without relying on memory.', 'The calculator is not an official account checker. Its job is to turn your assumptions into a number, then let you compare that number with Google Play\'s activity screen.']],
-      ['5. Prepare support details only after narrowing the cause', ['If everything still looks correct, collect the purchase date, order status, account, item name, and campaign name. Avoid posting order numbers or payment details publicly. A short, organized support message is more useful than a long explanation built from guesses.']]
+      ['5. Prepare support details only after narrowing the cause', ['If everything still looks correct, collect the purchase date, order status, account, item name, and promotion name. Avoid posting order numbers or payment details publicly. A short, organized support message is more useful than a long explanation built from guesses.']]
     ],
     faq: [
       ['Can points be transferred from another account?', 'No. Play Points are account-based.'],
@@ -728,11 +728,11 @@ const EN_ARTICLES = [
     lead: 'Google Play Points levels are useful only when the rewards match your real usage. Before aiming for Platinum or Diamond, compare the missing points, expected spending, and reward value.',
     intro: 'Status can make Play Points feel like a game, but the useful question is more ordinary: will the next level actually help the way you spend? This page explains the levels as a planning tool, not as a reason to force extra purchases. Keep your current balance, missing points, and normal spending pace in view while you compare.',
     sections: [
-      ['Levels are planning categories', ['Bronze, Silver, Gold, Platinum, and Diamond help frame earning rates and benefits. They are useful labels, but they are not the same as guaranteed value. Rewards, campaigns, and visibility can differ by country or account.', 'Think of each level as a planning category. It tells you what to compare next, not what you must buy today.']],
+      ['Levels are planning categories', ['Bronze, Silver, Gold, Platinum, and Diamond help frame earning rates and benefits. They are useful labels, but they are not the same as guaranteed value. Rewards, promotions, and visibility can differ by country or account.', 'Think of each level as a planning category. It tells you what to compare next, not what you must buy today.']],
       ['Use missing points, not lifetime points', ['For planning, the key number is how many points remain until the target level. Lifetime points, current balance, and points already spent can make the screen feel confusing if you copy the wrong number into a calculator.', 'The PlayPoint calculator is built around the missing-point approach. Enter the points you still need, then compare the amount using your current tier’s normal earn rate and, when applicable, the final special earn rate shown in Google Play.']],
       ['Check whether the next level fits your spending rhythm', ['A level can be attractive on paper and still be a poor target if the required spending is far above your normal pace. The monthly amount and overall remaining-time pace are helpful because they turn one large number into a more practical plan.', 'If the monthly amount feels uncomfortable, that is useful information. It may mean waiting for a planned purchase or accepting the current level is better than chasing a badge.']],
-      ['Campaigns can change the timing, not the principle', ['A 2x or 3x campaign can make a target easier, but only when the purchase is already useful and eligible. A campaign should move planned spending into a better window, not invent spending that you would not otherwise make.', 'Always start with your current tier’s normal earn rate. If the target makes no sense at the normal earn rate and only barely works under a narrow campaign, read the campaign details carefully before deciding.']],
-      ['International users should verify local rules', ['The site provides Japanese pages, English guidance, Korean pages, and Traditional Chinese pages, but the official Google Play app in your country remains the source of truth. Use this guide for structure and the app for the final rule.', 'That balance keeps the page useful overseas without pretending that every country has exactly the same rewards, campaigns, or status experience.']]
+      ['Promotions can change the timing, not the principle', ['A 2x or 3x promotion can make a target easier, but only when the purchase is already useful and eligible. A promotion should move planned spending into a better window, not invent spending that you would not otherwise make.', 'Always start with your current tier’s normal earn rate. If the target makes no sense at the normal earn rate and only barely works under a narrow promotion, read the promotion details carefully before deciding.']],
+      ['International users should verify local rules', ['The site provides Japanese pages, English guidance, Korean pages, and Traditional Chinese pages, but the official Google Play app in your country remains the source of truth. Use this guide for structure and the app for the final rule.', 'That balance keeps the page useful overseas without pretending that every country has exactly the same rewards, promotions, or status experience.']]
     ],
     faq: [
       ['Is Diamond better than Platinum?', 'It can be, but only if you actually use the added rewards and can maintain the level without forced spending.'],
@@ -748,13 +748,13 @@ const EN_ARTICLES = [
     h1: 'How much to reach Platinum or Diamond?',
     badge: 'Cost estimate',
     lead: 'The cost to reach Platinum or Diamond depends on current status, missing points, the applicable earn rate, and whether purchases are eligible. A single global number is usually misleading.',
-    intro: 'Platinum and Diamond sound like clear goals, but the cost changes quickly once you add status rate, remaining points, campaign special earn rates, and local rules. Instead of looking for one universal amount, build the estimate in layers. That makes it easier to see whether a promotion helps or whether the target is simply outside your normal spending.',
+    intro: 'Platinum and Diamond sound like clear goals, but the cost changes quickly once you add status rate, remaining points, promotion special earn rates, and local rules. Instead of looking for one universal amount, build the estimate in layers. That makes it easier to see whether a promotion helps or whether the target is simply outside your normal spending.',
     sections: [
-      ['Define one target at a time', ['Start with either Platinum or Diamond, not both. If you mix status progress, campaign bonuses, gift-card discounts, and reward value in one step, the decision becomes noisy before the estimate is even useful.', 'A clean target is simple: current status, missing points, normal earning rate, and any final special earn rate shown for an eligible purchase in Google Play.']],
-      ['Start with the normal earn rate before checking campaigns', ['An estimate using your current tier’s normal earn rate gives you the baseline cost. It may look higher than you hoped, but it is the number that tells you whether the goal is close in normal conditions.', 'After that, use the final special earn rate shown in Google Play only if a real 2x or 3x campaign applies to the purchase you already planned. This prevents the common mistake of treating a campaign headline as a universal discount.']],
+      ['Define one target at a time', ['Start with either Platinum or Diamond, not both. If you mix status progress, promotion bonuses, gift-card discounts, and reward value in one step, the decision becomes noisy before the estimate is even useful.', 'A clean target is simple: current status, missing points, normal earning rate, and any final special earn rate shown for an eligible purchase in Google Play.']],
+      ['Start with the normal earn rate before checking promotions', ['An estimate using your current tier’s normal earn rate gives you the baseline cost. It may look higher than you hoped, but it is the number that tells you whether the goal is close in normal conditions.', 'After that, use the final special earn rate shown in Google Play only if a real 2x or 3x promotion applies to the purchase you already planned. This prevents the common mistake of treating a promotion headline as a universal discount.']],
       ['Translate the result into a monthly or remaining-time pace', ['A total amount can feel abstract. Compare it with the remaining months or days in the status period and ask whether that pace matches your actual use of apps, games, subscriptions, or in-app purchases.', 'If the pace is much higher than usual, the level may not be worth forcing. Keeping money for purchases you genuinely want can be better than buying only to reach a status label.']],
-      ['Gift-card discounts and Play Points are separate checks', ['A discounted gift card can reduce your effective cost, but it does not automatically prove that points or campaign bonuses apply in the way you expect. Treat savings and point eligibility as two separate columns.', 'This is especially important for international users because gift-card rules, payment flows, and campaign terms can vary by country.']],
-      ['Use country-aware caution before deciding', ['The calculation pattern works globally, but official earning rates, reward availability, and promotion rules may differ by country or account. The calculator helps with planning; the Google Play app decides the final rule.', 'If the estimate only works under a narrow campaign or uncertain gift-card flow, wait until the official conditions are clear before spending.']]
+      ['Gift-card discounts and Play Points are separate checks', ['A discounted gift card can reduce your effective cost, but it does not automatically prove that points or promotion bonuses apply in the way you expect. Treat savings and point eligibility as two separate columns.', 'This is especially important for international users because gift-card rules, payment flows, and promotion terms can vary by country.']],
+      ['Use country-aware caution before deciding', ['The calculation pattern works globally, but official earning rates, reward availability, and promotion rules may differ by country or account. The calculator helps with planning; the Google Play app decides the final rule.', 'If the estimate only works under a narrow promotion or uncertain gift-card flow, wait until the official conditions are clear before spending.']]
     ],
     faq: [
       ['Should I aim for Platinum first?', 'Usually yes. Estimate the nearer level first, then decide whether Diamond still makes sense.'],
@@ -770,17 +770,17 @@ const EN_ARTICLES = [
     h1: 'Do gift cards earn Google Play Points?',
     badge: 'Gift-card planning',
     lead: 'Gift cards are often used to reduce the effective cost of app purchases, but Play Points eligibility can depend on how and when value is used. Treat gift-card savings and points earning as separate checks.',
-    intro: 'Gift cards are attractive because the saving is easy to understand: buy value at a discount, then use it later. Play Points are less simple. The point question depends on the local rule, the purchase flow, and whether a campaign treats that payment method as eligible. This guide keeps the two ideas separate so a cheap card does not turn into an unnecessary purchase.',
+    intro: 'Gift cards are attractive because the saving is easy to understand: buy value at a discount, then use it later. Play Points are less simple. The point question depends on the local rule, the purchase flow, and whether a promotion treats that payment method as eligible. This guide keeps the two ideas separate so a cheap card does not turn into an unnecessary purchase.',
     sections: [
       ['Separate discount from points', ['A discounted gift card can lower your real cost, but that does not automatically mean Play Points are earned when the card is purchased. The saving and the point earning are two different questions.', 'Keep a simple note: card discount on one side, Play Points estimate on the other. If either side is uncertain, do not combine them into one optimistic result.']],
       ['Check redemption and purchase flow', ['Some users expect points when buying the card. Others expect points when spending the balance inside Google Play. The local Google Play rule and the actual payment flow decide what happens.', 'Look at the activity screen after an eligible purchase rather than assuming the card itself created points. This is especially important if the card was bought outside Google Play.']],
-      ['Campaign combinations need care', ['A 2x or 3x campaign may include conditions that do not match every gift-card-funded purchase. It can depend on app, date, country, payment method, activation, or a bonus cap.', 'Before you treat a gift card as part of a status strategy, read the campaign details and compare the result using your current tier’s normal earn rate. If the plan only works because of a bonus that may not apply, the risk is too high.']],
-      ['Compare effective cost safely', ['Use the calculator for the Play Points side, then separately note the gift-card discount as a cost-saving side note. This keeps the math honest and makes it easier to explain later.', 'For example, a discounted card may still be useful even if it does not improve status progress. The reverse can also be true: a point campaign may be useful without making a gift card the best payment choice.']],
+      ['Promotion combinations need care', ['A 2x or 3x promotion may include conditions that do not match every gift-card-funded purchase. It can depend on app, date, country, payment method, activation, or a bonus cap.', 'Before you treat a gift card as part of a status strategy, read the promotion details and compare the result using your current tier’s normal earn rate. If the plan only works because of a bonus that may not apply, the risk is too high.']],
+      ['Compare effective cost safely', ['Use the calculator for the Play Points side, then separately note the gift-card discount as a cost-saving side note. This keeps the math honest and makes it easier to explain later.', 'For example, a discounted card may still be useful even if it does not improve status progress. The reverse can also be true: a point promotion may be useful without making a gift card the best payment choice.']],
       ['Avoid buying value you do not plan to use', ['The safest gift-card plan starts with a purchase you already wanted. If you buy a larger card only because it looks cheaper or might help a status goal, you may lock money into a balance that does not create enough value.', 'For international users, also check whether the card region, account region, and Google Play country settings match. Region mismatch can create practical problems that a calculator cannot solve.']]
     ],
     faq: [
       ['Are gift cards always better?', 'No. They are useful only when the discount, eligibility, and your planned purchase all align.'],
-      ['Can I use gift cards with promotions?', 'Sometimes, but campaign conditions vary. Check the local Google Play campaign page.'],
+      ['Can I use gift cards with promotions?', 'Sometimes, but promotion conditions vary. Check the local Google Play promotion page.'],
       ['Should I count gift-card savings as Play Points?', 'No. Treat the discount as cost savings and Play Points as a separate earning estimate.']
     ]
   }
@@ -796,16 +796,16 @@ const ADDITIONAL_EN_ARTICLES = [
     lead: 'Google Play Points can look similar across countries, but the details that affect a real purchase can change by region. Use this guide to compare the structure without assuming every country has the same offers.',
     intro: 'Many users search in English because they want a simple answer: are Play Points the same in Japan, the US, Korea, Taiwan, or another country? The safest answer is that the checking method can be shared, but the final rule should come from the local Google Play app. This page explains what can differ, what usually stays comparable, and how to use PlayPoint pages without turning a regional guide into a promise.',
     sections: [
-      ['What can differ by country', ['Availability, status names, reward catalogs, campaign timing, bonus caps, eligible payment methods, and display language can all differ by country or account. Even when two users see the same 2x or 3x headline, the small conditions below that headline may not match.', 'Do not treat a screenshot from another region as a rule for your own account. It can be useful for learning what to check, but the purchase decision should wait until your local app shows the offer clearly.']],
-      ['Use the local app screen as the final rule', ['The calculator can estimate a cost or point result, but it cannot read your account country or campaign eligibility. Before spending, open Google Play, check the Play Points page, and read the offer details from the account that will make the purchase.', 'This is especially important after moving countries, changing payment profiles, or using multiple accounts. A regional mismatch can make a normal purchase feel like a points problem when the real issue is account setup.']],
+      ['What can differ by country', ['Availability, status names, reward catalogs, promotion timing, bonus caps, eligible payment methods, and display language can all differ by country or account. Even when two users see the same 2x or 3x headline, the small conditions below that headline may not match.', 'Do not treat a screenshot from another region as a rule for your own account. It can be useful for learning what to check, but the purchase decision should wait until your local app shows the offer clearly.']],
+      ['Use the local app screen as the final rule', ['The calculator can estimate a cost or point result, but it cannot read your account country or promotion eligibility. Before spending, open Google Play, check the Play Points page, and read the offer details from the account that will make the purchase.', 'This is especially important after moving countries, changing payment profiles, or using multiple accounts. A regional mismatch can make a normal purchase feel like a points problem when the real issue is account setup.']],
       ['Compare estimates without assuming the same currency', ['A yen-based shortcut can still teach the calculation pattern, but it should not be copied as a local price. Currency, tax handling, exchange rates, and eligible amount rules can change the actual result.', 'When you use an international page, focus on the relationship between missing points, your current tier’s normal earn rate, and any final special earn rate shown in Google Play. Then translate the decision back to your local currency and official screen.']],
-      ['When another country guide is still useful', ['A guide from another country is useful when it explains the order of checks: account, purchase record, eligibility, campaign terms, and timing. That process is often more portable than the exact reward value.', 'Use overseas examples to avoid mistakes, not to force a specific outcome. If a reward is not shown in your country, the guide cannot make it available.']],
+      ['When another country guide is still useful', ['A guide from another country is useful when it explains the order of checks: account, purchase record, eligibility, promotion terms, and timing. That process is often more portable than the exact reward value.', 'Use overseas examples to avoid mistakes, not to force a specific outcome. If a reward is not shown in your country, the guide cannot make it available.']],
       ['How to use PlayPoint pages together', ['Start with the English overview if you want the broad structure, then use Korean or Traditional Chinese pages when they match your reading language. For numbers, open the calculator with the closest preset and adjust status and missing points, then enter the final special earn rate shown for an eligible purchase when applicable.', 'This keeps internal links helpful without overselling. The site should guide users toward a cleaner decision, not push them into extra spending because one region has an attractive-looking promotion.']]
     ],
     faq: [
       ['Are Play Points rules identical worldwide?', 'No. Availability, offers, rewards, and eligibility can differ by country and account.'],
       ['Can I use a Japanese yen estimate overseas?', 'Use it as a pattern reference only. Local currency and official eligibility should decide the final action.'],
-      ['Why do my rewards differ from another country?', 'Reward catalogs and campaigns are often regional. The Google Play app for your account is the source of truth.']
+      ['Why do my rewards differ from another country?', 'Reward catalogs and promotions are often regional. The Google Play app for your account is the source of truth.']
     ]
   },
   {
@@ -815,38 +815,38 @@ const ADDITIONAL_EN_ARTICLES = [
     h1: 'Google Play Points promotion not applied? Check the offer and your purchase',
     badge: 'Promotion check',
     lead: 'When a Play Points promotion does not appear, the problem is often the bonus condition rather than the whole purchase. Check activation, timing, eligibility, and caps before assuming the account is broken.',
-    intro: 'A 2x or 3x campaign looks simple in a banner, but the real rule can include small conditions that matter at checkout. This guide is written for the moment after purchase, when the normal balance or bonus result does not match your expectation. The goal is to separate a missing promotion from a missing purchase, so your next step is based on evidence instead of refreshes and guesswork.',
+    intro: 'A 2x or 3x promotion looks simple in a banner, but the real rule can include small conditions that matter at checkout. This guide is written for the moment after purchase, when the normal balance or bonus result does not match your expectation. The goal is to separate a missing promotion from a missing purchase, so your next step is based on evidence instead of refreshes and guesswork.',
     sections: [
-      ['Confirm whether the offer had to be activated', ['Some promotions are automatic, while others require tapping an activation button before the purchase. If the offer needed activation and the purchase happened first, the bonus may not apply even though the app and payment looked eligible.', 'Check the Play Points activity page and the campaign screen if it is still visible. If you are preparing a support request, mention whether you activated the offer and when the purchase was made.']],
-      ['Check dates, time zones, and purchase completion', ['Campaign windows can depend on local dates, store time zones, or the moment a transaction completes. A pending payment near the beginning or end of a campaign can be harder to judge from memory.', 'Use the purchase receipt time and campaign details together. If the order was later cancelled, refunded, or adjusted, the bonus may also change or disappear.']],
-      ['Review app, item, and payment eligibility', ['A campaign may apply only to selected apps, games, subscriptions, in-app items, or payment methods. It may also exclude trials, promotional credit, refunded purchases, or some gift-card flows.', 'Do not rely only on the banner headline. The smaller conditions are often where the answer is. If normal points appear but bonus points do not, eligibility is one of the strongest places to check.']],
-      ['Look for caps and partial bonuses', ['Some campaigns have maximum bonus points or only apply to part of the purchase. That can make the result look incomplete even when the promotion worked correctly.', 'Compare the expected normal points first, then estimate the bonus separately. A partial result is easier to understand when you know whether the base earning matched.']],
-      ['Compare your estimate before contacting support', ['Run the same amount at your current tier’s normal earn rate, then run it with the final special earn rate shown for the eligible purchase in Google Play. The gap gives you a simple way to explain what you expected and which part seems missing.', 'The calculator does not prove official eligibility, but it helps you avoid vague messages. A clear support note should include purchase date, account, campaign name, expected bonus, and what actually appeared.']]
+      ['Confirm whether the offer had to be activated', ['Some promotions are automatic, while others require tapping an activation button before the purchase. If the offer needed activation and the purchase happened first, the bonus may not apply even though the app and payment looked eligible.', 'Check the Play Points activity page and the promotion screen if it is still visible. If you are preparing a support request, mention whether you activated the offer and when the purchase was made.']],
+      ['Check dates, time zones, and purchase completion', ['Promotion windows can depend on local dates, store time zones, or the moment a transaction completes. A pending payment near the beginning or end of a promotion can be harder to judge from memory.', 'Use the purchase receipt time and promotion details together. If the order was later cancelled, refunded, or adjusted, the bonus may also change or disappear.']],
+      ['Review app, item, and payment eligibility', ['A promotion may apply only to selected apps, games, subscriptions, in-app items, or payment methods. It may also exclude trials, promotional credit, refunded purchases, or some gift-card flows.', 'Do not rely only on the banner headline. The smaller conditions are often where the answer is. If normal points appear but bonus points do not, eligibility is one of the strongest places to check.']],
+      ['Look for caps and partial bonuses', ['Some promotions have maximum bonus points or only apply to part of the purchase. That can make the result look incomplete even when the promotion worked correctly.', 'Compare the expected normal points first, then estimate the bonus separately. A partial result is easier to understand when you know whether the base earning matched.']],
+      ['Compare your estimate before contacting support', ['Run the same amount at your current tier’s normal earn rate, then run it with the final special earn rate shown for the eligible purchase in Google Play. The gap gives you a simple way to explain what you expected and which part seems missing.', 'The calculator does not prove official eligibility, but it helps you avoid vague messages. A clear support note should include purchase date, account, promotion name, expected bonus, and what actually appeared.']]
     ],
     faq: [
-      ['Does a campaign banner mean every purchase qualifies?', 'No. Check the offer details for eligible apps, payment methods, dates, and caps.'],
-      ['Can normal points appear while bonus points are missing?', 'Yes. The normal earning and campaign bonus can have different conditions or timing.'],
-      ['Should I make another purchase to test the promotion?', 'No. Confirm the existing purchase and campaign rule first. Do not create extra spending just to test a bonus.']
+      ['Does a promotion banner mean every purchase qualifies?', 'No. Check the offer details for eligible apps, payment methods, dates, and caps.'],
+      ['Can normal points appear while bonus points are missing?', 'Yes. The normal earning and promotion bonus can have different conditions or timing.'],
+      ['Should I make another purchase to test the promotion?', 'No. Confirm the existing purchase and promotion rule first. Do not create extra spending just to test a bonus.']
     ]
   },
   {
     file: 'en/articles/google-play-points-subscriptions.html',
     jaAlternate: '/articles/2025-12-25-subscription.html',
     title: 'Do subscriptions earn Google Play Points?',
-    description: 'Understand how Google Play Points can apply to subscriptions, renewals, trials, refunds, and campaigns before estimating recurring spend.',
+    description: 'Understand how Google Play Points can apply to subscriptions, renewals, trials, refunds, and promotions before estimating recurring spend.',
     h1: 'Do subscriptions earn Google Play Points?',
     badge: 'Subscription planning',
-    lead: 'Subscriptions can be part of Play Points planning, but renewals, trials, refunds, and campaign rules need separate checks. Estimate recurring spend only after confirming what your local account treats as eligible.',
+    lead: 'Subscriptions can be part of Play Points planning, but renewals, trials, refunds, and promotion rules need separate checks. Estimate recurring spend only after confirming what your local account treats as eligible.',
     intro: 'Subscription spending is different from a one-time app purchase because it repeats. That makes it useful for planning, but also risky if you assume every renewal will behave the same way forever. This guide explains the practical checks before you include subscriptions in a Platinum or Diamond plan, with a focus on avoiding extra spend and keeping the calculator honest.',
     sections: [
       ['Separate the first charge from renewals', ['A subscription may have an initial charge, trial conversion, introductory price, or recurring renewal. Each stage can feel like the same subscription to the user, but Google Play may show and process them differently.', 'When estimating Play Points, note which payment you are planning around. If you only care about the next month, use the next renewal amount instead of the annual total you have not committed to paying yet.']],
       ['Check trials, discounts, and cancellations', ['Free trials, discounted first months, cancellations, refunds, and grace periods can all change the point result. A subscription that looks active in the app may not mean a full eligible charge has settled.', 'Do not include points from a trial unless the local rule and activity screen support that assumption. The safer approach is to estimate only completed, eligible charges.']],
-      ['Campaigns may not cover every renewal', ['A 2x or 3x promotion can be tied to selected apps, new purchases, first payments, or limited dates. A renewal outside that window may earn differently from the first charge.', 'If a campaign is involved, calculate the subscription using your current tier’s normal earn rate first. Then compare the promotional result only for the charge that clearly falls inside the campaign conditions.']],
+      ['Promotions may not cover every renewal', ['A 2x or 3x promotion can be tied to selected apps, new purchases, first payments, or limited dates. A renewal outside that window may earn differently from the first charge.', 'If a promotion is involved, calculate the subscription using your current tier’s normal earn rate first. Then compare the promotional result only for the charge that clearly falls inside the promotion conditions.']],
       ['Use recurring spend as a pace check', ['Subscriptions can make a status target easier to understand because they are predictable. Add the monthly eligible amount and compare it with the missing points and remaining time in the status period.', 'If the required extra amount is still large after normal subscriptions, that is a signal not to chase status through unplanned purchases. The best estimate is the one that respects spending you already intended.']],
-      ['Keep official account screens in the loop', ['Subscription rules, reward availability, and campaign eligibility can differ by country or account. The calculator is a planning layer, not an account statement.', 'Before changing or adding a subscription for Play Points, check Google Play subscription details, Play Points activity, and campaign terms from the same account. That prevents a clean estimate from being attached to the wrong payment profile.']]
+      ['Keep official account screens in the loop', ['Subscription rules, reward availability, and promotion eligibility can differ by country or account. The calculator is a planning layer, not an account statement.', 'Before changing or adding a subscription for Play Points, check Google Play subscription details, Play Points activity, and promotion terms from the same account. That prevents a clean estimate from being attached to the wrong payment profile.']]
     ],
     faq: [
-      ['Do all subscription renewals earn Play Points?', 'Not necessarily. Eligibility depends on the local rule, account, purchase type, and any campaign terms.'],
+      ['Do all subscription renewals earn Play Points?', 'Not necessarily. Eligibility depends on the local rule, account, purchase type, and any promotion terms.'],
       ['Should I annualize a monthly subscription?', 'Only if you are truly planning that full spend. For near-term decisions, estimate the next renewal or remaining period.'],
       ['Can a trial earn points?', 'Do not assume so. Check whether there is an actual eligible charge and how your local Play Points activity records it.']
     ]
@@ -867,7 +867,7 @@ const ARTICLE_LABELS = {
     authorAria: 'Article author',
     authorLabel: 'Article author',
     authorNameSuffix: 'Google Play Points Calculator editor',
-    authorBody: 'This guide is written as a practical planning note. Google Play terms, rewards, campaigns, and eligibility can change by country or account, so official Google Play screens should decide the final action.',
+    authorBody: 'This guide is written as a practical planning note. Google Play terms, rewards, promotions, and eligibility can change by country or account, so official Google Play screens should decide the final action.',
     backToGuides: 'Back to guides',
     calculatorTop: 'Calculator top',
     footerNote: 'This page is a general guide and calculator entry point. Check Google Play official help and the Google Play app for exact current rules.'
@@ -885,7 +885,7 @@ const ARTICLE_LABELS = {
     authorAria: '글쓴이',
     authorLabel: '글쓴이',
     authorNameSuffix: 'Google Play Points 계산기 편집자',
-    authorBody: '이 글은 실제 결제 판단을 돕기 위한 실용 가이드입니다. Google Play 조건, 리워드, 캠페인, 대상 결제는 국가와 계정에 따라 달라질 수 있으므로 공식 화면을 최종 기준으로 보세요.',
+    authorBody: '이 글은 실제 결제 판단을 돕기 위한 실용 가이드입니다. Google Play 조건, 리워드, 프로모션, 대상 결제는 국가와 계정에 따라 달라질 수 있으므로 공식 화면을 최종 기준으로 보세요.',
     backToGuides: '가이드 목록',
     calculatorTop: '계산기 홈',
     footerNote: '이 페이지는 일반 가이드와 계산기 진입점입니다. 정확한 최신 조건은 Google Play 공식 도움말과 앱 화면을 확인하세요.'
@@ -927,27 +927,27 @@ const KO_ARTICLES = [
     nextLinks: [
       ['/ko/status/platinum/', '플래티넘 필요 금액 계산'],
       ['/ko/status/diamond/', '다이아몬드 필요 금액 계산'],
-      ['/ko/campaign/2x/', '2배 캠페인 계산'],
+      ['/ko/campaign/2x/', '2배 프로모션 계산'],
       ['/ko/articles/google-play-points-levels.html', 'Play Points 등급 구조 이해'],
       ['/author/katakata.html', '운영 및 검증 방침']
     ],
     title: 'Google Play Points가 안 보일 때: 계정부터 적립 내역까지 확인',
-    description: 'Google Play Points가 보이지 않을 때 계정, 결제 내역, 대상 결제, 캠페인, 환불, 국가별 조건을 순서대로 확인하는 한국어 체크리스트입니다.',
+    description: 'Google Play Points가 보이지 않을 때 계정, 결제 내역, 대상 결제, 프로모션, 환불, 국가별 조건을 순서대로 확인하는 한국어 체크리스트입니다.',
     h1: 'Google Play Points가 안 보일 때: 계정부터 적립 내역까지 확인',
     badge: '문제 확인',
-    lead: '포인트가 보이지 않을 때는 잔액만 보지 말고 계정, 구매 내역, 대상 조건, 캠페인, 국가별 차이를 차례대로 확인하는 편이 안전합니다.',
-    intro: 'Play Points가 안 보이면 바로 오류처럼 느껴지지만, 실제로는 작은 조건 하나가 어긋난 경우가 많습니다. 다른 Google 계정으로 결제했거나, 구매가 아직 완료되지 않았거나, 캠페인 보너스만 늦게 반영되는 식입니다. 이 글은 같은 화면을 계속 새로고침하기보다 무엇을 먼저 확인해야 하는지 정리한 한국어 가이드입니다.',
+    lead: '포인트가 보이지 않을 때는 잔액만 보지 말고 계정, 구매 내역, 대상 조건, 프로모션, 국가별 차이를 차례대로 확인하는 편이 안전합니다.',
+    intro: 'Play Points가 안 보이면 바로 오류처럼 느껴지지만, 실제로는 작은 조건 하나가 어긋난 경우가 많습니다. 다른 Google 계정으로 결제했거나, 구매가 아직 완료되지 않았거나, 프로모션 보너스만 늦게 반영되는 식입니다. 이 글은 같은 화면을 계속 새로고침하기보다 무엇을 먼저 확인해야 하는지 정리한 한국어 가이드입니다.',
     sections: [
       ['1. 결제한 Google 계정부터 확인하기', ['Google Play 앱 오른쪽 위의 계정 아이콘을 먼저 확인하세요. Play Points는 계정별로 관리되므로, 가족 기기나 예전 휴대폰에서 다른 Gmail 계정으로 결제했다면 현재 보는 잔액에는 나타나지 않습니다.', '영수증이 도착한 계정과 Play Points 화면의 계정이 같은지 확인하는 것만으로도 많은 혼란을 줄일 수 있습니다. 계산기 숫자를 계속 바꾸기 전에 계정 일치 여부를 먼저 정리하세요.']],
       ['2. 구매가 포인트 대상인지 보기', ['모든 결제가 사용자가 기대하는 방식으로 포인트 대상이 되는 것은 아닙니다. 체험 기간, 일부 구독 전환, 프로모션 크레딧, 기프트카드 사용, 환불, 부분 취소는 별도로 확인해야 합니다.', '구매 내역에서 주문 상태가 완료인지, 환불이나 취소가 없는지 확인하세요. 결제 자체가 대상이 아니라면 계산 결과가 맞아도 실제 포인트는 생기지 않습니다.']],
-      ['3. 일반 포인트와 캠페인 보너스를 나누기', ['2배나 3배 캠페인은 문구가 단순해 보여도 대상 앱, 결제수단, 기간, 활성화 여부, 보너스 상한이 붙을 수 있습니다. 일반 포인트는 보이는데 보너스만 안 보인다면 전체 누락이 아니라 캠페인 조건 문제일 수 있습니다.', '먼저 현재 등급의 일반 적립률로 예상치를 보고, Google Play에서 대상 결제에 표시된 최종 특별 적립률이 있다면 그 값을 따로 비교하세요. 두 숫자의 차이가 무엇이 부족한지 설명하는 데 도움이 됩니다.']],
+      ['3. 일반 포인트와 프로모션 보너스를 나누기', ['2배나 3배 프로모션은 문구가 단순해 보여도 대상 앱, 결제수단, 기간, 활성화 여부, 보너스 상한이 붙을 수 있습니다. 일반 포인트는 보이는데 보너스만 안 보인다면 전체 누락이 아니라 프로모션 조건 문제일 수 있습니다.', '먼저 현재 등급의 일반 적립률로 예상치를 보고, Google Play에서 대상 결제에 표시된 최종 특별 적립률이 있다면 그 값을 따로 비교하세요. 두 숫자의 차이가 무엇이 부족한지 설명하는 데 도움이 됩니다.']],
       ['4. 국가와 계정 조건을 최종 기준으로 보기', ['한국어로 검색하더라도 일부 정보는 일본, 미국, 대만 기준으로 작성되어 있을 수 있습니다. 확인 순서는 참고할 수 있지만 최종 조건은 본인 계정의 Google Play 앱에 표시된 내용을 기준으로 해야 합니다.', '국가 설정, 결제 프로필, 앱의 제공 국가가 다르면 같은 구매처럼 보여도 포인트 조건이 달라질 수 있습니다. 다른 지역의 스크린샷만 보고 판단하지 않는 것이 좋습니다.']],
-      ['5. 문의 전에 필요한 정보를 짧게 모으기', ['계정, 구매일, 주문 상태, 상품명, 캠페인 이름, 예상한 포인트와 실제 표시된 포인트를 정리하세요. 주문번호나 결제 정보는 공개 글에 올리지 말고 공식 문의에만 사용하세요.', '정리된 정보가 있으면 지원 문의도 짧아집니다. “포인트가 안 들어왔어요”보다 어떤 조건까지 확인했는지를 적는 편이 해결 가능성을 높입니다.']]
+      ['5. 문의 전에 필요한 정보를 짧게 모으기', ['계정, 구매일, 주문 상태, 상품명, 프로모션 이름, 예상한 포인트와 실제 표시된 포인트를 정리하세요. 주문번호나 결제 정보는 공개 글에 올리지 말고 공식 문의에만 사용하세요.', '정리된 정보가 있으면 지원 문의도 짧아집니다. “포인트가 안 들어왔어요”보다 어떤 조건까지 확인했는지를 적는 편이 해결 가능성을 높입니다.']]
     ],
     faq: [
       ['포인트를 다른 계정으로 옮길 수 있나요?', '일반적으로 Play Points는 계정 단위로 관리되므로 다른 계정으로 합치거나 옮긴다고 가정하면 안 됩니다.'],
-      ['일반 포인트는 있는데 보너스만 없을 수 있나요?', '가능합니다. 캠페인 보너스는 일반 적립과 조건이나 반영 시점이 다를 수 있습니다.'],
-      ['다시 결제해서 테스트해도 되나요?', '권하지 않습니다. 추가 결제 전에 기존 구매와 캠페인 조건을 먼저 확인하세요.']
+      ['일반 포인트는 있는데 보너스만 없을 수 있나요?', '가능합니다. 프로모션 보너스는 일반 적립과 조건이나 반영 시점이 다를 수 있습니다.'],
+      ['다시 결제해서 테스트해도 되나요?', '권하지 않습니다. 추가 결제 전에 기존 구매와 프로모션 조건을 먼저 확인하세요.']
     ]
   },
   {
@@ -967,18 +967,18 @@ const KO_ARTICLES = [
     description: 'Google Play Points 브론즈, 실버, 골드, 플래티넘, 다이아몬드 등급을 무리한 소비 없이 판단하는 한국어 가이드입니다.',
     h1: 'Google Play Points 등급 구조 이해',
     badge: '등급 계획',
-    lead: 'Play Points 등급은 리워드를 실제로 사용할 때 의미가 있습니다. 플래티넘이나 다이아몬드를 목표로 하기 전에 남은 포인트, 평소 결제액, 캠페인 조건을 함께 비교하세요.',
+    lead: 'Play Points 등급은 리워드를 실제로 사용할 때 의미가 있습니다. 플래티넘이나 다이아몬드를 목표로 하기 전에 남은 포인트, 평소 결제액, 프로모션 조건을 함께 비교하세요.',
     intro: '등급 이름은 게임처럼 보이지만 실제 판단은 단순해야 합니다. 다음 등급이 내 소비 습관과 맞는지, 필요한 금액이 평소 계획을 넘지 않는지, 리워드를 실제로 사용할 수 있는지가 더 중요합니다. 이 글은 등급을 쫓기 위한 글이 아니라 무리한 결제를 피하면서 숫자를 읽는 방법을 정리합니다.',
     sections: [
-      ['등급은 목표가 아니라 비교 기준입니다', ['브론즈, 실버, 골드, 플래티넘, 다이아몬드는 적립률과 혜택을 비교하기 위한 틀입니다. 하지만 등급이 높다고 항상 이득인 것은 아닙니다.', '국가와 계정에 따라 리워드, 캠페인, 표시 방식이 달라질 수 있으므로 등급명보다 실제로 받을 수 있는 혜택을 먼저 보세요.']],
+      ['등급은 목표가 아니라 비교 기준입니다', ['브론즈, 실버, 골드, 플래티넘, 다이아몬드는 적립률과 혜택을 비교하기 위한 틀입니다. 하지만 등급이 높다고 항상 이득인 것은 아닙니다.', '국가와 계정에 따라 리워드, 프로모션, 표시 방식이 달라질 수 있으므로 등급명보다 실제로 받을 수 있는 혜택을 먼저 보세요.']],
       ['누적 포인트보다 남은 포인트가 중요합니다', ['계획을 세울 때는 목표 등급까지 남은 포인트를 입력해야 합니다. 현재 보유 포인트, 이미 사용한 포인트, 누적 포인트를 섞으면 필요한 금액이 쉽게 틀어집니다.', '계산기는 남은 포인트를 기준으로 보는 도구입니다. 현재 등급과 목표까지 부족한 포인트를 입력하고, Google Play에서 대상 결제에 표시된 최종 특별 적립률이 있다면 그 값을 비교하세요.']],
       ['평소 결제 리듬과 맞는지 확인하기', ['한 번에 필요한 총액만 보면 판단이 흐려질 수 있습니다. 남은 기간의 월별 금액과 전체 페이스를 함께 보면 실제 생활에서 감당 가능한지 더 잘 보입니다.', '월별 금액이 평소보다 크다면 그것도 중요한 결과입니다. 등급을 올리는 것보다 현재 등급을 유지하거나 예정된 결제만 하는 편이 나을 수 있습니다.']],
-      ['캠페인은 기회를 줄 뿐 결정을 대신하지 않습니다', ['2배나 3배 캠페인은 도움이 될 수 있지만 대상 결제일 때만 의미가 있습니다. 캠페인은 이미 예정된 결제를 좋은 시점으로 옮기는 데 쓰는 것이 좋습니다.', '먼저 현재 등급의 일반 적립률을 보고, 캠페인 조건이 분명할 때만 Google Play에 표시된 최종 특별 적립률을 비교하세요. 캠페인 없이는 말이 안 되는 계획이라면 조건을 더 엄격하게 확인해야 합니다.']],
+      ['프로모션은 기회를 줄 뿐 결정을 대신하지 않습니다', ['2배나 3배 프로모션은 도움이 될 수 있지만 대상 결제일 때만 의미가 있습니다. 프로모션은 이미 예정된 결제를 좋은 시점으로 옮기는 데 쓰는 것이 좋습니다.', '먼저 현재 등급의 일반 적립률을 보고, 프로모션 조건이 분명할 때만 Google Play에 표시된 최종 특별 적립률을 비교하세요. 프로모션 없이는 말이 안 되는 계획이라면 조건을 더 엄격하게 확인해야 합니다.']],
       ['해외 정보는 구조만 참고하기', ['한국어 페이지라도 일본 엔 기준 계산이나 영어 가이드를 함께 볼 수 있습니다. 이런 페이지는 확인 순서를 배우는 데 유용하지만, 최종 조건은 한국 계정의 Google Play 앱에서 확인해야 합니다.', 'PlayPoint의 내부 링크는 관련 주제를 이어 보기 위한 장치입니다. 더 많이 쓰게 만들기보다, 숫자를 차분히 확인하고 불필요한 결제를 피하게 하는 것이 목적입니다.']]
     ],
     faq: [
       ['다이아몬드가 플래티넘보다 항상 좋은가요?', '항상 그렇지는 않습니다. 추가 혜택을 실제로 사용할 수 있고 무리 없이 유지할 수 있을 때만 의미가 있습니다.'],
-      ['한국과 일본의 조건이 같나요?', '같다고 가정하면 안 됩니다. 국가별 캠페인과 리워드는 달라질 수 있습니다.'],
+      ['한국과 일본의 조건이 같나요?', '같다고 가정하면 안 됩니다. 국가별 프로모션과 리워드는 달라질 수 있습니다.'],
       ['무엇부터 계산해야 하나요?', '가장 가까운 다음 등급부터 계산하세요. 그 금액이 이미 부담스럽다면 더 높은 등급은 현실적이지 않을 수 있습니다.']
     ]
   },
@@ -991,27 +991,27 @@ const KO_ARTICLES = [
     ctaHref: '/ko/',
     nextLinks: [
       ['/ko/amount/10000/', '10,000엔 포인트 계산'],
-      ['/ko/campaign/wait/', '캠페인 대기 판단'],
+      ['/ko/campaign/wait/', '프로모션 대기 판단'],
       ['/ko/articles/google-play-points-levels.html', 'Play Points 등급 구조 이해'],
-      ['/ko/articles/google-play-points-promotion-not-applied.html', '캠페인 보너스가 적용되지 않을 때'],
+      ['/ko/articles/google-play-points-promotion-not-applied.html', '프로모션 보너스가 적용되지 않을 때'],
       ['/author/katakata.html', '운영 및 검증 방침']
     ],
     title: 'Google Play Points 기프트카드 조건',
-    description: 'Google Play 기프트카드와 Google Play Points를 함께 볼 때 확인해야 할 구매 시점, 사용 시점, 캠페인 조건, 국가별 차이를 정리한 한국어 가이드입니다.',
+    description: 'Google Play 기프트카드와 Google Play Points를 함께 볼 때 확인해야 할 구매 시점, 사용 시점, 프로모션 조건, 국가별 차이를 정리한 한국어 가이드입니다.',
     h1: 'Google Play Points 기프트카드 조건',
     badge: '기프트카드 확인',
-    lead: '기프트카드는 실제 비용을 낮출 수 있지만, Play Points 적립 여부와 캠페인 적용 여부는 별도로 확인해야 합니다.',
-    intro: 'Google Play 기프트카드는 할인이나 포인트 환급을 노릴 때 자주 언급됩니다. 하지만 “기프트카드를 싸게 샀다”와 “Google Play Points가 적립된다”는 같은 이야기가 아닙니다. 이 글은 구매 시점, 충전 후 사용 시점, 캠페인 조건, 국가별 계정 조건을 나누어 확인하도록 정리한 한국어 가이드입니다.',
+    lead: '기프트카드는 실제 비용을 낮출 수 있지만, Play Points 적립 여부와 프로모션 적용 여부는 별도로 확인해야 합니다.',
+    intro: 'Google Play 기프트카드는 할인이나 포인트 환급을 노릴 때 자주 언급됩니다. 하지만 “기프트카드를 싸게 샀다”와 “Google Play Points가 적립된다”는 같은 이야기가 아닙니다. 이 글은 구매 시점, 충전 후 사용 시점, 프로모션 조건, 국가별 계정 조건을 나누어 확인하도록 정리한 한국어 가이드입니다.',
     sections: [
       ['할인과 Play Points를 분리해서 보기', ['기프트카드 할인은 실제 지출을 줄이는 효과이고, Play Points는 Google Play 안에서 대상 구매가 어떻게 처리되는지에 대한 문제입니다. 두 값을 한 번에 합치면 지나치게 낙관적인 계산이 되기 쉽습니다.', '먼저 기프트카드 할인율을 따로 적고, 그 다음 Google Play에서 실제로 결제될 구매가 포인트 대상인지 확인하세요. 계산기는 포인트 쪽 예상치를 보는 도구로 쓰는 편이 안전합니다.']],
       ['구매 시점과 사용 시점을 구분하기', ['사용자는 카드 자체를 구매할 때 포인트가 붙는다고 생각하기도 하고, 충전한 잔액을 앱이나 게임에 사용할 때 포인트가 붙는다고 생각하기도 합니다. 실제 조건은 국가와 결제 흐름에 따라 달라질 수 있습니다.', '특히 외부 쇼핑몰이나 편의점에서 산 카드라면, 카드 구매처의 혜택과 Google Play 안에서의 포인트 적립을 같은 혜택으로 보지 마세요.']],
-      ['캠페인과 함께 쓸 때 확인할 것', ['2배나 3배 캠페인은 대상 앱, 대상 결제, 기간, 활성화 조건, 보너스 상한을 가질 수 있습니다. 기프트카드 잔액을 사용했다는 이유만으로 모든 캠페인이 자동 적용된다고 가정하면 위험합니다.', '먼저 현재 등급의 일반 적립률로 필요한 포인트와 금액을 계산하고, 실제 캠페인 조건을 확인한 뒤 Google Play에 표시된 최종 특별 적립률만 비교하세요.']],
+      ['프로모션과 함께 쓸 때 확인할 것', ['2배나 3배 프로모션은 대상 앱, 대상 결제, 기간, 활성화 조건, 보너스 상한을 가질 수 있습니다. 기프트카드 잔액을 사용했다는 이유만으로 모든 프로모션이 자동 적용된다고 가정하면 위험합니다.', '먼저 현재 등급의 일반 적립률로 필요한 포인트와 금액을 계산하고, 실제 프로모션 조건을 확인한 뒤 Google Play에 표시된 최종 특별 적립률만 비교하세요.']],
       ['국가와 계정 지역을 맞춰 확인하기', ['Google Play 기프트카드는 지역과 통화 조건이 중요합니다. 계정 국가, 결제 프로필, 카드 지역이 어긋나면 사용 자체가 어렵거나 예상과 다른 방식으로 처리될 수 있습니다.', '한국 계정에서 확인할 때는 한국 Google Play 앱 화면을 기준으로 보세요. 일본 엔 기준 예시나 영어권 설명은 계산 구조를 이해하는 데만 활용하는 편이 좋습니다.']],
-      ['불필요한 충전을 피하는 기준', ['기프트카드는 할인율이 좋아 보여도, 실제로 쓸 예정이 없는 금액을 미리 묶어두면 절약이 아닐 수 있습니다. 등급을 올리기 위해 필요한 금액이 평소 소비보다 크다면 더 조심해야 합니다.', '예정된 구매가 있고, 카드 지역과 사용 조건이 명확하며, 캠페인 대상 여부도 확인될 때만 기프트카드를 계산에 넣는 것이 안전합니다.']]
+      ['불필요한 충전을 피하는 기준', ['기프트카드는 할인율이 좋아 보여도, 실제로 쓸 예정이 없는 금액을 미리 묶어두면 절약이 아닐 수 있습니다. 등급을 올리기 위해 필요한 금액이 평소 소비보다 크다면 더 조심해야 합니다.', '예정된 구매가 있고, 카드 지역과 사용 조건이 명확하며, 프로모션 대상 여부도 확인될 때만 기프트카드를 계산에 넣는 것이 안전합니다.']]
     ],
     faq: [
       ['기프트카드를 사면 바로 Play Points가 적립되나요?', '그렇게 단정하면 안 됩니다. 카드 구매 혜택과 Google Play 안의 포인트 적립은 별도로 확인해야 합니다.'],
-      ['기프트카드와 2배 캠페인을 같이 계산해도 되나요?', '대상 결제가 확실할 때만 비교하세요. 먼저 1배 기준을 확인하는 것이 안전합니다.'],
+      ['기프트카드와 2배 프로모션을 같이 계산해도 되나요?', '대상 결제가 확실할 때만 비교하세요. 먼저 1배 기준을 확인하는 것이 안전합니다.'],
       ['기프트카드 할인은 계산기에 어떻게 넣나요?', '계산기는 포인트 예상용으로 쓰고, 할인율은 실제 지출을 따로 메모해서 비교하는 방식이 좋습니다.']
     ]
   },
@@ -1028,8 +1028,8 @@ const KO_ARTICLES = [
     officialSourceLink: 'Google Play 프로모션 도움말 보기',
     officialProgramLink: 'Google Play Points 프로그램 공식 안내',
     nextLinks: [
-      ['/ko/campaign/2x/', '2배 캠페인 계산'],
-      ['/ko/campaign/3x/', '3배 캠페인 계산'],
+      ['/ko/campaign/2x/', '2배 프로모션 계산'],
+      ['/ko/campaign/3x/', '3배 프로모션 계산'],
       ['/ko/articles/google-play-points-not-showing.html', '포인트가 보이지 않을 때'],
       ['/ko/articles/google-play-points-gift-cards.html', '기프트카드와 포인트 조건'],
       ['/author/katakata.html', '운영 및 검증 방침']
@@ -1037,20 +1037,20 @@ const KO_ARTICLES = [
     title: 'Google Play Points 보너스가 안 들어올 때: 적용 조건과 확인 순서',
     description: 'Google Play Points 보너스가 예상보다 적거나 안 들어왔나요? 일반 적립과 보너스를 나누어 활성화·기간·대상 앱·상한·반영 시점을 확인하세요.',
     h1: 'Google Play Points 보너스가 안 들어올 때: 적용 조건과 확인 순서',
-    badge: '캠페인 확인',
-    lead: '캠페인 보너스가 들어오지 않아 당황스러울 때는 전체 포인트가 빠진 것인지, 일반 포인트만 먼저 들어오고 보너스 조건에서 걸린 것인지부터 차근차근 나누어 살펴볼 필요가 있습니다.',
+    badge: '프로모션 확인',
+    lead: '프로모션 보너스가 들어오지 않아 당황스러울 때는 전체 포인트가 빠진 것인지, 일반 포인트만 먼저 들어오고 보너스 조건에서 걸린 것인지부터 차근차근 나누어 살펴볼 필요가 있습니다.',
     intro: '기대했던 추가 포인트가 적게 보이거나 아직 들어오지 않았더라도 바로 오류로 단정하기보다 일반 적립과 보너스를 먼저 나누어 짚어보는 것이 좋습니다. 기본 포인트 적립 여부를 먼저 확인한 뒤 활성화 상태, 구매 시점, 대상 앱과 보너스 상한을 영수증 및 주문 내역과 대조해 보면 어디서 차이가 났는지 훨씬 수월하게 찾을 수 있습니다.',
     sections: [
-      ['일반 포인트와 보너스 적립을 나누어 보기', ['캠페인 보너스가 보이지 않을 때 가장 먼저 볼 부분은 기본 적립 포인트가 정상으로 들어왔는지입니다. 기본 포인트는 적립되었는데 추가 보너스만 빠져 있다면, 결제 자체가 누락되었다기보다 캠페인 적용 조건에서 어긋났을 가능성이 큽니다.', '계산기에서 원인을 가늠해 볼 때는 같은 결제 금액을 현재 등급의 일반 적립률과 Google Play 화면에 표시된 최종 특별 적립률로 각각 계산해 비교해 보면 편리합니다. 두 수치의 차이가 실제 포인트 내역과 어떻게 다른지 짚어 보면 부족한 보너스 규모를 파악하기 한결 쉬워집니다.']],
-      ['캠페인 활성화 여부와 결제 시점 확인하기', ['일부 프로모션은 배너가 보인다고 자동으로 적용되는 것이 아니라, 이벤트 화면에서 직접 참여 버튼이나 활성화 버튼을 눌러야 효력이 생깁니다. Play Points 적립 탭이나 캠페인 상세 화면에서 해당 혜택이 이미 활성화되어 있었는지부터 살펴볼 필요가 있습니다.', '특히 활성화 버튼을 누르기 전에 마친 결제는 나중에 캠페인을 켜더라도 소급 적용되지 않는 경우가 많습니다. Google Play 영수증에 찍힌 결제 완료 시각과 캠페인을 실제로 활성화한 시점이 엇갈리지 않았는지 순서대로 비교해 보면 의외로 여기서 원인이 갈리는 경우가 적지 않습니다.']],
-      ['이벤트 기간과 대상 앱, 결제 조건 대조하기', ['캠페인이 Google Play 전체 결제에 다 적용되는 것처럼 보여도 세부 안내를 열어 보면 특정 게임이나 지정 인앱 상품, 일정 금액 이상의 결제에만 제한되는 경우가 흔합니다. 또한 정기 결제(구독) 갱신, 무료 체험 후 첫 유료 전환, 프로모션 크레딧이나 기프트카드 잔액을 섞어 쓴 결제는 캠페인 조건에 따라 대상에서 제외되기도 합니다.', '특정 기기 환경에서만 적용되는 프로모션이나 앱별 제한 조건이 붙는 경우도 있으므로 캠페인 세부 안내를 함께 꼼꼼히 살펴보아야 합니다. 영수증의 구매 일시, 앱 이름, 상품명과 결제 수단을 안내된 조건과 하나씩 맞춰 보면 적용 제외 사유를 빠르게 가려낼 수 있습니다.']],
-      ['보너스 상한선과 반영 시점 확인하기', ['프로모션에는 1회당 혹은 캠페인 기간 전체를 기준으로 받을 수 있는 최대 보너스 포인트 상한이 정해져 있는 경우가 많습니다. 결제 금액에 비해 보너스가 적게 들어온 것처럼 보인다면 이미 상한치에 도달해 나머지 금액에는 추가 보너스가 붙지 않았을 수 있습니다.', '반영 시점의 차이도 놓치기 쉬운 부분입니다. 기본 포인트와 캠페인 보너스가 항상 같은 순간에 합산되어 표시되는 것은 아니며, 결제 처리가 대기 중이거나 콘텐츠와 기기 환경에 따라 내역 반영이 조금 늦어지는 일도 있습니다. 결제 직후의 총 잔액만 보고 단정하기보다 Play Points 포인트 내역 화면에서 개별 적립 기록을 함께 살펴보시는 것이 정확합니다.']],
-      ['고객센터 문의 전 확인 내용과 예상치 정리하기', ['모든 조건을 살펴봤는데도 보너스가 보이지 않는다면 문의하기 전에 확인 내용을 간단히 메모해 두면 도움이 됩니다. 결제 날짜, 캠페인 이름, 일반 적립률 예상치, 최종 특별 적립률 예상치, 그리고 실제로 포인트 내역에 찍힌 숫자를 나란히 정리해 두면 상황을 설명하기 훨씬 수월합니다. 다만 스크린샷이나 문의 글을 남길 때 주문번호나 개인 결제 정보가 외부에 노출되지 않도록 주의가 필요합니다.', '참고로 PlayPoint 계산기는 계정에 포인트를 직접 지급하거나 누락 여부를 조회하는 도구가 아니라, 예상 포인트를 가늠하고 문의 내용을 정리할 때 도움을 주는 보조 도구입니다. 위 조건들을 모두 충족했는데도 보너스가 들어오지 않았다면 정리한 내용을 바탕으로 Google Play 공식 고객지원에 문의를 남기시면 됩니다.']]
+      ['일반 포인트와 보너스 적립을 나누어 보기', ['프로모션 보너스가 보이지 않을 때 가장 먼저 볼 부분은 기본 적립 포인트가 정상으로 들어왔는지입니다. 기본 포인트는 적립되었는데 추가 보너스만 빠져 있다면, 결제 자체가 누락되었다기보다 프로모션 적용 조건에서 어긋났을 가능성이 큽니다.', '계산기에서 원인을 가늠해 볼 때는 같은 결제 금액을 현재 등급의 일반 적립률과 Google Play 화면에 표시된 최종 특별 적립률로 각각 계산해 비교해 보면 편리합니다. 두 수치의 차이가 실제 포인트 내역과 어떻게 다른지 짚어 보면 부족한 보너스 규모를 파악하기 한결 쉬워집니다.']],
+      ['프로모션 활성화 여부와 결제 시점 확인하기', ['일부 프로모션은 배너가 보인다고 자동으로 적용되는 것이 아니라, 이벤트 화면에서 직접 참여 버튼이나 활성화 버튼을 눌러야 효력이 생깁니다. Play Points 적립 탭이나 프로모션 상세 화면에서 해당 혜택이 이미 활성화되어 있었는지부터 살펴볼 필요가 있습니다.', '특히 활성화 버튼을 누르기 전에 마친 결제는 나중에 프로모션을 켜더라도 소급 적용되지 않는 경우가 많습니다. Google Play 영수증에 찍힌 결제 완료 시각과 프로모션을 실제로 활성화한 시점이 엇갈리지 않았는지 순서대로 비교해 보면 의외로 여기서 원인이 갈리는 경우가 적지 않습니다.']],
+      ['이벤트 기간과 대상 앱, 결제 조건 대조하기', ['프로모션이 Google Play 전체 결제에 다 적용되는 것처럼 보여도 세부 안내를 열어 보면 특정 게임이나 지정 인앱 상품, 일정 금액 이상의 결제에만 제한되는 경우가 흔합니다. 또한 정기 결제(구독) 갱신, 무료 체험 후 첫 유료 전환, 프로모션 크레딧이나 기프트카드 잔액을 섞어 쓴 결제는 프로모션 조건에 따라 대상에서 제외되기도 합니다.', '특정 기기 환경에서만 적용되는 프로모션이나 앱별 제한 조건이 붙는 경우도 있으므로 프로모션 세부 안내를 함께 꼼꼼히 살펴보아야 합니다. 영수증의 구매 일시, 앱 이름, 상품명과 결제 수단을 안내된 조건과 하나씩 맞춰 보면 적용 제외 사유를 빠르게 가려낼 수 있습니다.']],
+      ['보너스 상한선과 반영 시점 확인하기', ['프로모션에는 1회당 혹은 프로모션 기간 전체를 기준으로 받을 수 있는 최대 보너스 포인트 상한이 정해져 있는 경우가 많습니다. 결제 금액에 비해 보너스가 적게 들어온 것처럼 보인다면 이미 상한치에 도달해 나머지 금액에는 추가 보너스가 붙지 않았을 수 있습니다.', '반영 시점의 차이도 놓치기 쉬운 부분입니다. 기본 포인트와 프로모션 보너스가 항상 같은 순간에 합산되어 표시되는 것은 아니며, 결제 처리가 대기 중이거나 콘텐츠와 기기 환경에 따라 내역 반영이 조금 늦어지는 일도 있습니다. 결제 직후의 총 잔액만 보고 단정하기보다 Play Points 포인트 내역 화면에서 개별 적립 기록을 함께 살펴보시는 것이 정확합니다.']],
+      ['고객센터 문의 전 확인 내용과 예상치 정리하기', ['모든 조건을 살펴봤는데도 보너스가 보이지 않는다면 문의하기 전에 확인 내용을 간단히 메모해 두면 도움이 됩니다. 결제 날짜, 프로모션 이름, 일반 적립률 예상치, 최종 특별 적립률 예상치, 그리고 실제로 포인트 내역에 찍힌 숫자를 나란히 정리해 두면 상황을 설명하기 훨씬 수월합니다. 다만 스크린샷이나 문의 글을 남길 때 주문번호나 개인 결제 정보가 외부에 노출되지 않도록 주의가 필요합니다.', '참고로 PlayPoint 계산기는 계정에 포인트를 직접 지급하거나 누락 여부를 조회하는 도구가 아니라, 예상 포인트를 가늠하고 문의 내용을 정리할 때 도움을 주는 보조 도구입니다. 위 조건들을 모두 충족했는데도 보너스가 들어오지 않았다면 정리한 내용을 바탕으로 Google Play 공식 고객지원에 문의를 남기시면 됩니다.']]
     ],
     faq: [
-      ['2배 캠페인인데 정확히 두 배가 아닌 이유는 무엇인가요?', '보너스 상한에 걸렸거나 결제 금액 중 세금과 할인 등을 제외한 대상 금액만 계산되었을 수 있습니다. 또한 상품별 반올림 방식이나 캠페인 세부 조건에 따라 기본 적립과 보너스가 따로 계산되면서 체감상 딱 두 배와 조금 다르게 보이기도 합니다. 먼저 포인트 내역에서 기본 적립과 추가 보너스가 각각 얼마로 기록되었는지 나누어 확인해 보시면 차이를 이해하기 쉽습니다.'],
-      ['캠페인 버튼을 누르지 않았으면 적용되지 않나요?', '모든 캠페인이 같은 방식으로 작동하지는 않지만, Google Play의 많은 포인트 부스트는 결제 전에 직접 참여 또는 활성화 버튼을 눌러야 적용되기 시작합니다. 이미 결제를 마친 뒤에 버튼을 눌렀다면 해당 구매 건에는 보너스가 소급 적용되지 않을 수 있습니다. 본인이 본 혜택 화면에 별도의 활성화 버튼이 있었는지와 결제 시각의 선후 관계를 대조해 보면 정확히 알 수 있습니다.'],
-      ['보너스가 없으면 바로 환불해야 하나요?', '단순 반영 지연이거나 활성화 및 대상 조건을 놓친 경우일 수 있으므로 결제 직후에 성급하게 환불부터 신청하기보다 먼저 원인을 짚어 보는 것이 안전합니다. 환불이 처리되면 기존에 적립된 기본 포인트까지 회수되거나 캠페인 재참여 자격, 등급 진행도에 영향을 줄 수 있습니다. 먼저 포인트 내역과 영수증, 캠페인 약관을 차분히 대조해 보신 뒤 필요할 때 공식 고객지원에 문의를 진행해 보시길 권합니다.']
+      ['2배 프로모션인데 정확히 두 배가 아닌 이유는 무엇인가요?', '보너스 상한에 걸렸거나 결제 금액 중 세금과 할인 등을 제외한 대상 금액만 계산되었을 수 있습니다. 또한 상품별 반올림 방식이나 프로모션 세부 조건에 따라 기본 적립과 보너스가 따로 계산되면서 체감상 딱 두 배와 조금 다르게 보이기도 합니다. 먼저 포인트 내역에서 기본 적립과 추가 보너스가 각각 얼마로 기록되었는지 나누어 확인해 보시면 차이를 이해하기 쉽습니다.'],
+      ['프로모션 버튼을 누르지 않았으면 적용되지 않나요?', '모든 프로모션이 같은 방식으로 작동하지는 않지만, Google Play의 많은 포인트 부스트는 결제 전에 직접 참여 또는 활성화 버튼을 눌러야 적용되기 시작합니다. 이미 결제를 마친 뒤에 버튼을 눌렀다면 해당 구매 건에는 보너스가 소급 적용되지 않을 수 있습니다. 본인이 본 혜택 화면에 별도의 활성화 버튼이 있었는지와 결제 시각의 선후 관계를 대조해 보면 정확히 알 수 있습니다.'],
+      ['보너스가 없으면 바로 환불해야 하나요?', '단순 반영 지연이거나 활성화 및 대상 조건을 놓친 경우일 수 있으므로 결제 직후에 성급하게 환불부터 신청하기보다 먼저 원인을 짚어 보는 것이 안전합니다. 환불이 처리되면 기존에 적립된 기본 포인트까지 회수되거나 프로모션 재참여 자격, 등급 진행도에 영향을 줄 수 있습니다. 먼저 포인트 내역과 영수증, 프로모션 약관을 차분히 대조해 보신 뒤 필요할 때 공식 고객지원에 문의를 진행해 보시길 권합니다.']
     ]
   },
   {
@@ -1106,9 +1106,9 @@ const KO_ARTICLES = [
     officialProgramLink: 'Google Play Points 프로그램 공식 안내',
     nextLinks: [
       ['/ko/articles/google-play-points-country-differences.html', '국가 변경 시 포인트와 구독'],
-      ['/ko/articles/google-play-points-promotion-not-applied.html', '캠페인 보너스가 적용되지 않을 때'],
+      ['/ko/articles/google-play-points-promotion-not-applied.html', '프로모션 보너스가 적용되지 않을 때'],
       ['/ko/articles/google-play-points-not-showing.html', '포인트가 보이지 않을 때'],
-      ['/ko/campaign/2x/', '2배 캠페인 계산'],
+      ['/ko/campaign/2x/', '2배 프로모션 계산'],
       ['/author/katakata.html', '운영 및 검증 방침']
     ],
     title: 'Google Play 정기 결제도 Play Points가 적립될까?',
@@ -1162,7 +1162,7 @@ const TW_ARTICLES = [
     sections: [
       ['1. 先確認付款使用的 Google 帳號', ['打開 Google Play 後，先看右上角帳號圖示。Play Points 是依帳號管理，如果購買發生在另一個 Gmail 帳號，目前帳號的點數餘額就不會變動。', '家人共用裝置、舊手機、工作設定檔都可能造成帳號混淆。請先比對收據帳號與 Play Points 畫面，再判斷是否真的少了點數。']],
       ['2. 查看購買是否符合點數資格', ['不是每一種付款流程都會照直覺累積點數。試用期、訂閱轉換、促銷餘額、禮物卡付款、退款或部分取消，都需要分開確認。', '先看訂單狀態是否完成。如果購買本身不符合資格，計算機估算再漂亮，也不會讓實際點數出現。']],
-      ['3. 把一般點數和活動加碼分開看', ['2 倍或 3 倍活動可能有限定 App、付款方式、期間、啟用步驟或加碼上限。一般點數有出現但加碼沒有出現時，問題可能是活動條件，而不是整筆購買沒有被追蹤。', '可以先用目前等級的一般獲點率估算，再用 Google Play 對符合資格購買顯示的最終活動特別獲點率比較。兩個結果之間的差距，能幫你更清楚說明少的是哪一部分。']],
+      ['3. 把一般點數和活動加碼分開看', ['2 倍或 3 倍活動可能有限定 App、付款方式、期間、啟用步驟或加碼上限。一般點數有出現但加碼沒有出現時，問題可能是活動條件，而不是整筆購買沒有被追蹤。', '可以先用目前等級的一般積點率估算，再用 Google Play 對符合資格購買顯示的最終活動特別積點率比較。兩個結果之間的差距，能幫你更清楚說明少的是哪一部分。']],
       ['4. 地區與帳號規則要以官方畫面為準', ['繁體中文使用者可能會看到日本、韓國或英文頁面的資訊。這些內容可以參考檢查方法，但最終條件仍要以自己帳號所在的 Google Play App 顯示為準。', '付款地區、Google Play 國家設定、活動提供地區不同，都可能讓同樣的購買看起來有不同結果。不要只靠其他地區的截圖做決定。']],
       ['5. 聯絡客服前，整理需要的資料', ['如果帳號、訂單、活動條件都確認過，仍然沒有看到預期點數，再整理購買日期、商品名稱、活動名稱、預期點數與實際顯示結果。', '訂單編號和付款資訊不要放在公開貼文中。把資訊保留給官方支援，並用簡短清楚的方式說明你已經確認過哪些項目。']]
     ],
@@ -1193,9 +1193,9 @@ const TW_ARTICLES = [
     intro: '等級名稱看起來像目標，但真正需要判斷的是下一級是否值得。你是否真的會用到回饋？需要的金額是否高於原本消費？活動條件是否確定適用？這篇文章把等級當作規劃工具，而不是鼓勵為了徽章硬買。',
     sections: [
       ['等級是比較框架，不是必買目標', ['銅、銀、金、白金、鑽石可以幫你理解回饋率與福利，但等級越高不代表一定更划算。實際價值取決於你是否會使用那些回饋。', '不同國家、地區或帳號看到的活動與獎勵可能不同。請把等級當作下一步比較的標籤，而不是今天一定要達成的目標。']],
-      ['規劃時看剩餘點數，而不是累積總數', ['想估算升級成本時，最重要的是距離目標還差多少點。若把目前餘額、已使用點數或累積總數混在一起，估算很容易偏離。', '使用計算機時，請輸入還需要的點數，再調整目前等級與活動特別獲點率。這樣比較接近實際決策。']],
+      ['規劃時看剩餘點數，而不是累積總數', ['想估算升級成本時，最重要的是距離目標還差多少點。若把目前餘額、已使用點數或累積總數混在一起，估算很容易偏離。', '使用計算機時，請輸入還需要的點數，再調整目前等級與活動特別積點率。這樣比較接近實際決策。']],
       ['把總金額換成每月或剩餘期間的節奏', ['一個很大的總額會讓人判斷失真。把它和剩餘月份或天數對照後，就能看出是否符合平常的 App、遊戲、訂閱或書籍消費。', '如果每月需要增加的金額明顯高於平常，這本身就是答案。維持目前等級或等待原本就要買的項目，可能比追等級更合理。']],
-      ['活動特別獲點率可以改變時機，但不能替你決定', ['2 倍或 3 倍活動可能很有幫助，但只有符合資格的購買才適合拿來估算。活動適合調整原本就要買的時間，不適合創造新的不必要消費。', '先看目前等級的一般獲點率，再看 Google Play 顯示的最終活動特別獲點率。如果計畫只有在狹窄活動條件下才勉強成立，購買前就要更保守。']],
+      ['活動特別積點率可以改變時機，但不能替你決定', ['2 倍或 3 倍活動可能很有幫助，但只有符合資格的購買才適合拿來估算。活動適合調整原本就要買的時間，不適合創造新的不必要消費。', '先看目前等級的一般積點率，再看 Google Play 顯示的最終活動特別積點率。如果計畫只有在狹窄活動條件下才勉強成立，購買前就要更保守。']],
       ['海外資料只拿來參考結構', ['PlayPoint 有日文、英文、韓文與繁體中文頁面，但官方條件仍由你所在地區的 Google Play App 決定。跨語言內容可以幫你理解檢查順序，不能取代官方畫面。', '內部連結的目的，是讓你從等級、活動、缺點數問題之間順著查下去，而不是讓頁面變成強烈推銷。最好的結果是少一點衝動，多一點確定性。']]
     ],
     faq: [
@@ -1232,7 +1232,7 @@ const TW_ARTICLES = [
     sections: [
       ['先把折扣和點數分成兩欄', ['禮物卡折扣是降低實際成本，Play Points 則取決於 Google Play 內的消費是否符合條件。若把兩者直接加總，容易得到過度樂觀的結果。', '建議先記錄禮物卡折扣，再用計算機估算該筆 Google Play 消費可能獲得的點數。這樣可以知道哪一部分是省錢，哪一部分是等級進度。']],
       ['購買禮物卡和使用餘額不是同一時點', ['有些人以為買禮物卡時就會拿到 Play Points，也有人以為使用餘額時才會累積。實際規則可能依地區、帳號與付款流程而不同。', '如果禮物卡是在 Google Play 以外的商店購買，請更小心區分商店給的回饋與 Google Play App 內的點數紀錄。']],
-      ['搭配活動特別獲點率時要看細則', ['2 倍或 3 倍活動可能限定特定 App、日期、付款方式、啟用步驟或加碼上限。使用禮物卡餘額不代表所有活動都會自動套用。', '請先用目前等級的一般獲點率估算，再確認活動是否明確適用該筆購買。只有條件確定時，才用活動特別獲點率比較。']],
+      ['搭配活動特別積點率時要看細則', ['2 倍或 3 倍活動可能限定特定 App、日期、付款方式、啟用步驟或加碼上限。使用禮物卡餘額不代表所有活動都會自動套用。', '請先用目前等級的一般積點率估算，再確認活動是否明確適用該筆購買。只有條件確定時，才用活動特別積點率比較。']],
       ['台灣帳戶先確認官方提供狀態', ['Google 官方清單目前未將台灣列為 Google Play 禮物卡提供國家。其他國家購買的序號受發行國家與幣別限制，帳戶國家也必須相符。', '日文或英文頁面可以幫助理解限制，但不能證明外國序號可用於台灣帳戶。請以官方清單和自己帳戶的 Google Play App 顯示為準。']],
       ['不要為了折扣買超過需要的金額', ['禮物卡折扣看起來划算，但如果買了短期內用不到的餘額，資金被鎖住就不一定是好事。為了等級而多買，也可能讓實際回饋不如預期。', '最安全的做法是從原本就打算購買的 App、遊戲或訂閱開始，再檢查禮物卡與活動是否剛好適用。']]
     ],
@@ -1268,11 +1268,11 @@ const TW_ARTICLES = [
     lead: '發現活動加碼沒有如期入帳時先別急著重新消費，建議先釐清是整筆點數都沒進來，還是只有一般點數入帳、加碼部分受限於活動規則。',
     intro: '活動加碼比預期少，或購買後遲遲沒看到額外點數入帳嗎？這時候先別急著再買一單測試，建議先分清一般點數與活動加碼，再依序核對活動啟用狀態、購買日期、適用 App、付款方式與加碼上限。直接把這幾項對照原本的訂單紀錄，往往能更快找出落差出在哪裡。',
     sections: [
-      ['先看一般點數是否已入帳', ['如果帳號裡已經看得到這筆消費的一般點數，只是少了活動加碼，通常代表交易本身有成功被系統記錄，問題多半出在活動套用條件或兩者的入帳時間差，而不一定是整筆購買失敗。', '想算出實際少了多少點數時，可以先打開計算機，用同一筆消費金額分別依目前等級的一般獲點率與 Google Play 顯示的最終活動特別獲點率估算一次。把兩邊算出來的差額拿去對照點數記錄明細，就能清楚鎖定缺少的加碼部分。']],
+      ['先看一般點數是否已入帳', ['如果帳號裡已經看得到這筆消費的一般點數，只是少了活動加碼，通常代表交易本身有成功被系統記錄，問題多半出在活動套用條件或兩者的入帳時間差，而不一定是整筆購買失敗。', '想算出實際少了多少點數時，可以先打開計算機，用同一筆消費金額分別依目前等級的一般積點率與 Google Play 顯示的最終活動特別積點率估算一次。把兩邊算出來的差額拿去對照點數記錄明細，就能清楚鎖定缺少的加碼部分。']],
       ['確認活動是否需要事前啟用', ['Google Play 的加碼活動並不全都是看到頁面就會自動套用，有不少優惠必須先點擊參加或按下啟用按鈕才算生效。這時不妨回到 Google Play App 內的點數與優惠頁面，檢查該活動目前是不是已經處於啟用狀態。', '還要特別留意時間先後順序：如果在點擊啟用之前就已經完成結帳，事後才按下啟用按鈕，這筆訂單通常不會被溯及既往補發加碼點數。把電子收據上的結帳時間和實際啟用活動的時間分開比對，經常就能解開為什麼沒有加碼的疑問。']],
       ['檢查期間、App 與付款條件', ['活動可能只適用特定 App、遊戲、商品、期間或付款方式。訂閱續約、試用轉付費、促銷餘額或禮物卡餘額，也可能需要特別確認。', '把收據上的購買日期、商品名稱和活動條件對照，可以更快排除不適用的原因。', '也要核對實際購買時使用的裝置。「電腦點數倍增」只適用於電腦購買，手機消費不適用；即使已啟用這項加碼，手機訂單也不會因此改用電腦限定的積點率。', '手機與電腦皆適用的點數倍增不會特別標示「電腦」。適用範圍可能是單一遊戲，也可能是 Google Play 消費；仍需查看自己優惠中的遊戲範圍、啟用要求與到期日。這項裝置規則不代表每個台灣帳號目前都有同一個活動。']],
       ['留意加碼上限與點數入帳時間差', ['許多加碼優惠會設定每個帳號的單次或活動期間最高點數上限，一旦累積到的額外點數已達上限，超過部分的消費就不會再繼續給予加碼。若入帳點數比預期少了一截，可以先回頭看看條款裡有沒有註明加碼上限。', '此外，一般點數與活動加碼不見得會同時出現在總餘額上，有時還會因請款或內容處理進度而稍微延後顯示。只盯著剛結帳完那一瞬間的餘額變化容易太早下結論，打開 Google Play 的「點數記錄」查看逐筆明細會更準確。']],
-      ['聯絡支援前先整理訂單紀錄與估算明細', ['如果上面所有積點條件都核對過確定符合，點數記錄裡卻還是找不到加碼點數，在聯繫官方支援前可以先把手邊資料整理成一份清單，包含實際購買日期與時間、活動名稱、依一般獲點率估算的結果、依最終活動特別獲點率估算的結果，以及畫面上實際顯示的點數。', '記得切勿把完整的訂單編號或付款資訊公開張貼在社群或討論區。PlayPoint 計算機無法直接查詢帳號或替你補發點數，但把這些數字先整理清楚，就能在向 Google Play 支援團隊說明狀況時省下不少來回溝通的時間。']]
+      ['聯絡支援前先整理訂單紀錄與估算明細', ['如果上面所有積點條件都核對過確定符合，點數記錄裡卻還是找不到加碼點數，在聯繫官方支援前可以先把手邊資料整理成一份清單，包含實際購買日期與時間、活動名稱、依一般積點率估算的結果、依最終活動特別積點率估算的結果，以及畫面上實際顯示的點數。', '記得切勿把完整的訂單編號或付款資訊公開張貼在社群或討論區。PlayPoint 計算機無法直接查詢帳號或替你補發點數，但把這些數字先整理清楚，就能在向 Google Play 支援團隊說明狀況時省下不少來回溝通的時間。']]
     ],
     faq: [
       ['為什麼 2 倍活動不是剛好兩倍？', '實際入帳點數不一定是表面數字的剛好兩倍，常見原因包括觸及單次或活動總加碼上限，或是消費金額中有部分項目不在適用範圍內。此外，Google Play 會依商品逐項處理稅額與四捨五入，一般點數和活動加碼有時也會分開顯示在點數記錄裡。先比對明細中的一般點數與加碼項目，通常就能看出差額是怎麼來的。'],
@@ -1346,7 +1346,7 @@ const TW_ARTICLES = [
     intro: '訂閱會遇到自動續訂、試用轉付費、首次加入加碼與國家/地區變更，因此不能只用「訂閱都是幾倍」來估算。請分開檢查付款帳號、Google Play 訂單與活動條件。',
     sections: [
       ['結論：符合資格的訂閱可按一般回饋率累積', ['Google 官方說明提到，透過 App 進行的訂閱可依一般等級回饋率取得點數。前提是付款由 Google Play 處理，而且該地區與帳號符合累積資格。', '如果是在服務商網站或其他付款平台訂閱，可能不會成為 Google Play 訂單。請比對電子收據與 Play 購買紀錄。']],
-      ['首次加碼與每月積點要分開算', ['畫面若顯示首次訂閱額外點數，可能僅限首次訂閱。把這項加碼套用到每個月，會讓預估結果明顯偏高。', '請把一般回饋與首次加碼分成兩列。計算時先看目前等級的一般獲點率，只有官方畫面明確顯示最終活動特別獲點率時才加入比較。']],
+      ['首次加碼與每月積點要分開算', ['畫面若顯示首次訂閱額外點數，可能僅限首次訂閱。把這項加碼套用到每個月，會讓預估結果明顯偏高。', '請把一般回饋與首次加碼分成兩列。計算時先看目前等級的一般積點率，只有官方畫面明確顯示最終活動特別積點率時才加入比較。']],
       ['確認試用結束與實際扣款時間', ['免費試用開始日不一定是點數產生的日期。檢查時應以 Google Play 訂單實際完成的付費日期為準。', '續訂若處於保留、付款失敗、取消或退款狀態，點數也可能受到影響。不要只看總餘額，請一起查看 Play Points 活動與訂單狀態。']],
       ['帳號與國家/地區變更會讓流程更複雜', ['點數要在實際付款的 Google 帳號查看。使用多個帳號時，請確認訂閱管理、收據與 Play Points 畫面都是同一個帳號。', '變更 Play 國家/地區後，舊訂閱可能繼續使用原付款資料。重新加入前，先查看舊訂閱與下次扣款日，避免重複付款。']],
       ['先決定月支出，再考慮點數', ['訂閱會自動重複扣款。為了升級而新增用不到的服務，可能讓小額支出長期累積，遠高於獲得的點數價值。', 'Play Points 應是附加回饋。計算器適合整理原本就需要的訂閱，不適合用來合理化不會使用的月費。']]
@@ -1497,7 +1497,7 @@ const POINT_VALUE_100_ARTICLES = [
       ],
       [
         "/ko/campaign/2x/",
-        "2배 캠페인 비교"
+        "2배 프로모션 비교"
       ],
       [
         "/articles/2026-07-24-play-points-100-value.html",
@@ -1537,9 +1537,9 @@ const POINT_VALUE_100_ARTICLES = [
         ]
       ],
       [
-        "2배·3배 캠페인일 때",
+        "2배·3배 프로모션일 때",
         [
-          "브론즈에서 대상 2배 적립이면 약 50,000원, 3배라면 약 33,334원이 단순 기준입니다. 캠페인은 대상 앱, 기간, 참여 버튼, 상한을 가질 수 있습니다.",
+          "브론즈에서 대상 2배 적립이면 약 50,000원, 3배라면 약 33,334원이 단순 기준입니다. 프로모션은 대상 앱, 기간, 참여 버튼, 상한을 가질 수 있습니다.",
           "먼저 현재 등급의 일반 적립률로 계산하고, 내 계정에 표시된 최종 특별 적립률이 있다면 그 값을 비교하세요. 예정에 없던 결제는 권하지 않습니다."
         ]
       ],
@@ -1630,7 +1630,7 @@ const POINT_VALUE_100_ARTICLES = [
         "如何確認兌換價值",
         [
           "開啟 Google Play，依序進入個人資料、Play Points、使用，查看目前可以兌換什麼。",
-          "折價券要確認適用 App、最低消費與期限；不同帳號的兌換目錄可能不同。"
+          "優惠券要確認適用 App、最低消費與期限；不同帳號的兌換目錄可能不同。"
         ]
       ],
       [
@@ -1913,7 +1913,7 @@ const ARTICLE_HUB_CONTENT = {
     extraModifiedAt: '2026-09-22',
     extraArticles: [
       ['/ko/articles/2026-06-20-discount-gift-cards.html', 'Google Play 기프트카드 할인 구매 전 확인'],
-      ['/ko/articles/google-play-points-weekly-reward.html', '주간 Play Points 리워드'],
+      ['/ko/articles/google-play-points-weekly-reward.html', '주간 Play Points 특별 혜택'],
       ['/ko/articles/google-play-points-multiple-accounts.html', '여러 Google 계정에서 Play Points 확인'],
       ['/ko/articles/google-play-points-use-coupons.html', '포인트와 쿠폰 사용 방법'],
       ['/ko/articles/google-play-points-join-eligibility.html', '가입 조건과 가입 버튼이 없을 때'],
@@ -1926,9 +1926,9 @@ const ARTICLE_HUB_CONTENT = {
       ['/ko/status/diamond/', '한국 다이아몬드까지 필요한 금액'],
       ['/ko/amount/10000/', '한국 50,000원 구매 시 예상 포인트'],
       ['/ko/points-cost/', '목표 포인트별 필요 금액 비교'],
-      ['/ko/campaign/2x/', '2배 적립 캠페인 계산기'],
-      ['/ko/campaign/3x/', '3배 적립 캠페인 계산기'],
-      ['/ko/campaign/wait/', '캠페인을 기다려야 할까?'],
+      ['/ko/campaign/2x/', '2배 적립 프로모션 계산기'],
+      ['/ko/campaign/3x/', '3배 적립 프로모션 계산기'],
+      ['/ko/campaign/wait/', '프로모션을 기다려야 할까?'],
       ['/ko/maintenance/platinum/', '플래티넘 유지 계산기'],
       ['/ko/maintenance/diamond/', '다이아몬드 유지 계산기']
     ]
@@ -1950,9 +1950,9 @@ const ARTICLE_HUB_CONTENT = {
       ['/tw/articles/2026-06-20-discount-gift-cards.html', 'Google Play 禮物卡折扣購買前檢查'],
       ['/tw/articles/google-play-points-weekly-reward.html', '每週 Play Points 獎勵'],
       ['/tw/articles/google-play-points-multiple-accounts.html', '多個 Google 帳號的 Play Points'],
-      ['/tw/articles/google-play-points-use-coupons.html', '點數與折價券使用方法'],
+      ['/tw/articles/google-play-points-use-coupons.html', '點數與優惠券使用方法'],
       ['/tw/articles/google-play-points-join-eligibility.html', '加入資格與找不到加入按鈕'],
-      ['/tw/articles/google-play-points-coupon-not-applied.html', '折價券沒有自動套用時'],
+      ['/tw/articles/google-play-points-coupon-not-applied.html', '優惠券沒有自動套用時'],
       ['/tw/articles/google-play-points-play-credit-not-working.html', 'Play 抵用金無法兌換或使用時'],
       ['/tw/articles/google-play-points-level-maintenance-reset.html', '等級維持與年初重新判定'],
       ['/tw/status/silver/', '台灣銀級尚需消費多少'],

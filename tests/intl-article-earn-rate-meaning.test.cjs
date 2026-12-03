@@ -76,7 +76,7 @@ test('international article source does not teach multiplier-as-input semantics'
   }
   assert.match(canonicalInternationalContent, /final special earn rate shown/);
   assert.match(canonicalInternationalContent, /최종 특별 적립률/);
-  assert.match(canonicalInternationalContent, /最終.*特別獲點率/);
+  assert.match(canonicalInternationalContent, /最終.*特別積點率/);
   assert.match(canonicalInternationalContent, /multiplier=1/); // legacy URL compatibility remains intentionally supported.
 });
 

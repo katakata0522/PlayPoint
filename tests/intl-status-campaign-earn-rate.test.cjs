@@ -40,8 +40,8 @@ test('international status pages describe final special earn rates instead of mu
   assert.doesNotMatch(platinumKo, /확인: 남은 포인트, 배율, 지역 조건/);
 
   const platinumTw = read('tw/status/platinum/index.html');
-  assert.match(platinumTw, /目前等級基本獲點率/);
-  assert.match(platinumTw, /Google Play 顯示的最終特別獲點率/);
+  assert.match(platinumTw, /目前等級基本積點率/);
+  assert.match(platinumTw, /Google Play 顯示的最終特別積點率/);
   assert.doesNotMatch(platinumTw, /確認: 剩餘點數、倍率、地區條件/);
 
   const goldEn = read('en/status/gold/index.html');
@@ -54,8 +54,8 @@ test('international status pages describe final special earn rates instead of mu
   assert.match(goldKo, /최종 특별 적립률/);
 
   const goldTw = read('tw/status/gold/index.html');
-  assert.match(goldTw, /目前等級基本獲點率/);
-  assert.match(goldTw, /最終特別獲點率/);
+  assert.match(goldTw, /目前等級基本積點率/);
+  assert.match(goldTw, /最終特別積點率/);
 });
 
 test('campaign wait pages compare confirmed rates without treating 2x or 3x as a multiplier input', () => {
@@ -71,8 +71,8 @@ test('campaign wait pages compare confirmed rates without treating 2x or 3x as a
   assert.doesNotMatch(ko, /대상 결제일 때만 배율 사용/);
 
   const tw = read('tw/campaign/wait/index.html');
-  assert.match(tw, /目前等級基本獲點率/);
-  assert.match(tw, /Google Play 顯示的最終特別獲點率/);
+  assert.match(tw, /目前等級基本積點率/);
+  assert.match(tw, /Google Play 顯示的最終特別積點率/);
   assert.doesNotMatch(tw, /只有符合資格才輸入倍率/);
 });
 

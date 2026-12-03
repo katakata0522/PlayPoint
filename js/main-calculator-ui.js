@@ -14,12 +14,12 @@ export const SIMPLIFIED_CALCULATOR_COPY = Object.freeze({
     KR: {
         neededPointsHint: 'Google Play에 표시된 다음 등급까지 남은 포인트를 입력하세요. 교환 가능한 잔액과는 다릅니다. 이미 달성했다면 0을 입력할 수 있습니다.',
         baseRateLabel: '₩1,000당 적립률 (자동 입력·수정 가능)',
-        multiplierLabel: '캠페인 특별 적립률 (예: 1,000원당 3pt)'
+        multiplierLabel: '프로모션 특별 적립률 (예: 1,000원당 3pt)'
     },
     TW: {
         neededPointsHint: '輸入 Google Play 顯示的距離目標等級尚需點數，不是可兌換的點數餘額。已達標時可輸入 0。',
         baseRateLabel: '每 NT$30 獲得點數（自動帶入，可修改）',
-        multiplierLabel: '活動特別獲點率（例：每 NT$30 3 點）'
+        multiplierLabel: '活動特別積點率（例：每 NT$30 3 點）'
     },
     HK: {
         neededPointsHint: '輸入 Google Play 顯示的距離目標等級尚需點數，不是可兌換的點數餘額。已達標時可輸入 0。',

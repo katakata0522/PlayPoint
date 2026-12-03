@@ -54,7 +54,7 @@ const TW_CONTEXTUAL_PROMPT_COPY = Object.freeze({
     aria: '問題排解後估算原定消費可獲得的點數',
     label: '問題排解完成後的下一步',
     heading: '原本預計消費，可以累積多少點？',
-    body: '先完成折價券條件檢查；如果仍要進行原本的購買，再用實際預計消費金額與 Google Play 顯示的最終積點率估算可獲得點數。',
+    body: '先完成優惠券條件檢查；如果仍要進行原本的購買，再用實際預計消費金額與 Google Play 顯示的最終積點率估算可獲得點數。',
     cta: '用預計消費金額計算點數',
     href: '/tw/?mode=reverse'
   }),
@@ -62,7 +62,7 @@ const TW_CONTEXTUAL_PROMPT_COPY = Object.freeze({
     aria: '估算距離白金或鑽石的剩餘所需金額',
     label: '把官方門檻換成自己的剩餘進度',
     heading: '距離白金／鑽石，我還需要多少？',
-    body: '用實際付款帳號目前還差的點數、目前等級，以及 Google Play 顯示的最終獲點率估算，不要直接把全部不足點數套用目標等級的獲點率。',
+    body: '用實際付款帳號目前還差的點數、目前等級，以及 Google Play 顯示的最終積點率估算，不要直接把全部不足點數套用目標等級的積點率。',
     cta: '用我的不足點數估算',
     href: '/tw/'
   })
@@ -74,7 +74,7 @@ const CASH_CONVERSION_H1_PATTERNS = Object.freeze({
 });
 
 const TW_CONTEXTUAL_H1_PATTERNS = Object.freeze({
-  couponNotApplied: /<h1\b[^>]*>\s*Google Play Points 折價券沒有自動套用時\s*<\/h1>/i,
+  couponNotApplied: /<h1\b[^>]*>\s*Google Play Points (?:折價券|優惠券)沒有自動套用時\s*<\/h1>/i,
   platinumDiamond: /<h1\b[^>]*>\s*(?:台灣 Play Points：白金 4,000 點，鑽石 15,000 點起|台灣 Google Play Points 白金與鑽石：升級金額、積點率和福利比較)\s*<\/h1>/i
 });
 

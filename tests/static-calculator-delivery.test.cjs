@@ -29,13 +29,13 @@ const expectedLabels = Object.freeze({
   ],
   'ko/index.html': [
     '₩1,000당 적립률 (자동 입력·수정 가능)',
-    '캠페인 특별 적립률 (예: 1,000원당 3pt)',
+    '프로모션 특별 적립률 (예: 1,000원당 3pt)',
     '적립률·프로모션 조정 (선택)'
   ],
   'tw/index.html': [
     '每 NT$30 獲得點數（自動帶入，可修改）',
-    '活動特別獲點率（例：每 NT$30 3 點）',
-    '調整獲點率與活動（選填）'
+    '活動特別積點率（例：每 NT$30 3 點）',
+    '調整積點率與活動（選填）'
   ]
 });
 const indexPaths = ['index.html', 'en/index.html', 'ko/index.html', 'tw/index.html', 'hk/index.html', 'in/index.html'];

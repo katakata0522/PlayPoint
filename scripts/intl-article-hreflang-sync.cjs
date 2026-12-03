@@ -28,7 +28,11 @@ const ARTICLE_JA_ALTERNATES = Object.freeze({
   'google-play-points-balance-history-progress.html': '/articles/2025-12-25-check-balance.html',
   'google-play-points-device-change.html': '/articles/2026-08-03-play-points-device-change.html',
   'google-play-points-earn-free.html': '/articles/2026-07-24-earn-play-points-free.html',
-  'google-play-balance-combine-payment.html': '/articles/2026-11-19-google-play-balance-combine-payment.html'
+  'google-play-balance-combine-payment.html': '/articles/2026-11-19-google-play-balance-combine-payment.html',
+  'google-play-points-levels.html': '/articles/2026-08-05-play-points-levels-guide.html',
+  'google-play-points-country-change.html': '/articles/2026-08-05-play-country-change-points.html',
+  'google-play-points-promotion-stacking.html': '/articles/2026-08-05-play-points-multiplier-stacking.html',
+  'google-play-points-fastest-silver.html': '/articles/2026-08-05-fastest-silver.html'
 });
 const ARTICLE_JA_PARTIAL_ALTERNATES = Object.freeze({
   'google-play-pass-after-cancellation.html': { jaPath: '/articles/2026-11-27-google-play-pass-after-cancellation.html', locales: ['ko', 'tw'] },

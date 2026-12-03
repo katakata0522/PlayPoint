@@ -69,7 +69,7 @@ const topics = [
     slug: "google-play-points-earn-free.html",
     phrases: {
       en: ["weekly prizes", "featured install", "Play Pass"],
-      ko: ["주간 리워드", "추천 무료 앱", "Play Pass"],
+      ko: ["주간 특별 혜택", "추천 무료 앱", "Play Pass"],
       tw: ["每週獎勵", "指定免費 App", "Play Pass"]
     },
     officialIds: ["15776969", "16507543"]

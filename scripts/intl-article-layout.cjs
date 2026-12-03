@@ -517,7 +517,7 @@ const INTL_SIDEBAR = Object.freeze({
     quickLinks: [
       ['/en/articles/google-play-points-levels.html', 'Levels', 'How the level system works'],
       ['/en/articles/google-play-points-platinum-diamond-cost.html', 'Platinum / Diamond', 'Plan the remaining cost'],
-      ['/en/articles/google-play-points-weekly-reward.html', 'Weekly rewards', 'Eligibility and timing'],
+      ['/en/articles/google-play-points-weekly-reward.html', 'Weekly prizes', 'Eligibility and timing'],
       ['/en/articles/google-play-points-balance-history-progress.html', 'Progress', 'Balance and history']
     ],
     checkTitle: 'Before you buy',
@@ -539,7 +539,7 @@ const INTL_SIDEBAR = Object.freeze({
     quickLinks: [
       ['/ko/articles/google-play-points-levels.html', '등급', '등급 구조 확인'],
       ['/ko/articles/google-play-points-platinum-diamond-cost.html', '플래티넘·다이아', '남은 필요 금액 계획'],
-      ['/ko/articles/google-play-points-weekly-reward.html', '주간 리워드', '대상과 시점 확인'],
+      ['/ko/articles/google-play-points-weekly-reward.html', '주간 특별 혜택', '대상과 시점 확인'],
       ['/ko/articles/google-play-points-balance-history-progress.html', '진행도', '잔액과 내역 확인']
     ],
     checkTitle: '결제 전 확인',

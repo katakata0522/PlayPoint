@@ -11,7 +11,7 @@ let homeExperienceScrollBound = false;
 
 function loadHomeExperience() {
     if (!homeExperiencePromise) {
-        homeExperiencePromise = import('/js/home-experience.js?v=4cc6fbf7ad').catch((error) => {
+        homeExperiencePromise = import('/js/home-experience.js?v=7c5eeff1c6').catch((error) => {
             homeExperiencePromise = null;
             throw error;
         });

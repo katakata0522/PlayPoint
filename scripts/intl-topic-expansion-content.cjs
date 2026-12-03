@@ -28,7 +28,7 @@ const TOPICS = [
       intro: '어차피 결제하려던 게임 상품이나 앱이 있다면, 포인트 혜택까지 함께 챙기는 편이 훨씬 기분 좋죠. Google Play Points는 대상 결제로 포인트를 모아 쿠폰이나 게임 아이템, Play 크레딧으로 바꿔 쓰는 프로그램입니다. 가입, 사용, 등급 세 갈래로 나눠 보면 처음 접해도 금방 감이 잡힙니다.',
       sections: [
         ['결제할 계정으로 먼저 가입하세요', ['Play 스토어 오른쪽 위 프로필에서 Play Points를 선택하면 바로 시작할 수 있습니다. 다만 가입하기 전에 결제한 내역은 소급 적립되지 않으니, 첫 결제 전에 가입부터 마쳐 두는 게 좋습니다.', '휴대폰에 Google 계정이 여러 개 로그인되어 있다면, 실제로 결제를 진행할 계정이 맞는지 한 번만 살펴보고 가입하세요.']],
-        ['한국 브론즈 기준 10,000원 예시', ['한국 브론즈 기본 적립률은 1,000원당 1포인트입니다. 대상 상품 10,000원을 결제하면 기본적으로 약 10포인트가 쌓이는 셈이죠.', '진행 중인 캠페인이 있다면 화면에 표시된 최종 특별 적립률을 기준으로 계산하면 됩니다. 포인트를 채우려고 굳이 필요 없는 결제를 늘리기보다는, 원래 예정된 구매에 보너스를 더한다는 느낌으로 접근하는 편이 알뜰합니다.']],
+        ['한국 브론즈 기준 10,000원 예시', ['한국 브론즈 기본 적립률은 1,000원당 1포인트입니다. 대상 상품 10,000원을 결제하면 기본적으로 약 10포인트가 쌓이는 셈이죠.', '진행 중인 프로모션이 있다면 화면에 표시된 최종 특별 적립률을 기준으로 계산하면 됩니다. 포인트를 채우려고 굳이 필요 없는 결제를 늘리기보다는, 원래 예정된 구매에 보너스를 더한다는 느낌으로 접근하는 편이 알뜰합니다.']],
         ['자주 쓰는 곳에 맞춰 교환하기', ['사용 탭을 열면 앱 전용 쿠폰, 게임 내 아이템, Google Play 크레딧 등 계정에 맞는 교환 목록이 보입니다.', '포인트 수만 보고 낯선 아이템을 고르기보다, 평소 즐겨 하는 게임의 할인 쿠폰이나 필요한 크레딧처럼 바로 쓸 수 있는 혜택과 비교해 보세요.']],
         ['포인트와 Play 크레딧 잔액은 별개입니다', ['Play Points는 모아 두는 리워드 점수이고, Google Play 크레딧은 실제 결제에 쓸 수 있는 잔액입니다. 포인트가 쌓였다고 해서 다음 결제 금액이 자동으로 깎이지는 않습니다.', '결제 금액에 보태고 싶다면 먼저 사용 탭에서 크레딧으로 교환한 뒤, 결제 수단 화면에 해당 잔액이 적용되었는지 보고 결제하면 됩니다.']],
         ['포인트를 써도 등급 진행도는 깎이지 않습니다', ['교환에 쓰는 사용 가능 잔액과 회원 등급을 매기는 연간 등급 진행도는 서로 따로 움직입니다. 쿠폰이나 크레딧으로 포인트를 사용해 잔액이 줄어들어도, 올해 쌓은 등급 실적은 그대로 유지됩니다.', '한국 등급별 기준은 등급 가이드에서, 다음 등급까지 남은 예상 금액은 계산기에서 바로 가늠해 볼 수 있습니다.']],
@@ -45,7 +45,7 @@ const TOPICS = [
       intro: '本來就有打算購買的遊戲禮包或訂閱，如果還能順便多拿一份回饋，感覺會更划算。Google Play Points 讓你透過符合資格的消費累積點數，再換成優惠券、遊戲道具或抵用金。只要先把加入順序、兌換方式和等級計算分清楚，操作起來其實很單純。',
       sections: [
         ['先用買單的帳號加入，再開始消費', ['打開 Play 商店右上角的個人資料，點進 Play Points 就能加入。因為加入之前的歷史消費不會追溯補發點數，建議在下一筆付款前先完成啟用。', '如果手機裡登入了好幾個 Google 帳號，記得挑實際要付款的那一個帳號加入，點數才不會散在不同地方。']],
-        ['台灣銅級的小例子：消費 NT$300 大約拿幾點？', ['台灣銅級的基本積點率是每 NT$30 獲得 1 點。舉例來說，一筆 NT$300 的符合資格未稅消費，在銅級基本情況下大約能拿到 10 點。', '如果有參加加碼活動，結帳或活動頁面會顯示最終獲點率，到時候就以實際顯示為準。把點數當成原本計畫內消費的額外獎勵就好，不必為了湊點數而多買不需要的東西。']],
+        ['台灣銅級的小例子：消費 NT$300 大約拿幾點？', ['台灣銅級的基本積點率是每 NT$30 獲得 1 點。舉例來說，一筆 NT$300 的符合資格未稅消費，在銅級基本情況下大約能拿到 10 點。', '如果有參加加碼活動，結帳或活動頁面會顯示最終積點率，到時候就以實際顯示為準。把點數當成原本計畫內消費的額外獎勵就好，不必為了湊點數而多買不需要的東西。']],
         ['選自己真的會用到的回饋最划算', ['在「使用」分頁裡，可以看到各類 App 專用優惠券、遊戲虛寶或 Google Play 抵用金。', '與其只看哪個道具折算起來點數少，不如優先挑選自己常玩遊戲的優惠券或通用抵用金。換之前先想一下最近會買什麼，點數才不會換了卻放到過期。']],
         ['點數和 Play 餘額是兩本不同的帳', ['Play Points 是還放在點數帳戶裡的積分，Google Play 抵用金則是換完後能拿來折抵消費的付款餘額。帳號裡有點數，並不會在結帳時自動幫你扣錢。', '如果想拿來折抵消費，要先在「使用」分頁把它換成抵用金，結帳時再選用這筆 Google Play 餘額即可。']],
         ['把點數換掉了，會影響年度等級嗎？', ['可兌換的點數餘額跟決定會員等級的年度進度，是各自獨立的兩個數字。你把點數拿去換優惠券或抵用金，只會扣掉手上的餘額，不會倒扣今年已經累計的升級進度。', '想了解台灣各等級門檻可以參考等級指南，想知道離下一個等級還差多少消費額，也能直接用計算機抓個大概。']],
@@ -61,7 +61,7 @@ const TOPICS = [
     slug: 'google-play-credit-subscriptions', jaAlternate: '/articles/2026-10-14-play-credit-subscription.html', source: '6080850', category: 'earn',
     en: {
       title: 'Paying for subscriptions with Google Play credit: first bill and renewals',
-      seoTitle: 'Use Play Credit for Subscriptions: First Pay & Renewal',
+      seoTitle: 'Use Play credit for Subscriptions: First Pay & Renewal',
       description: 'Can Play Points exchanged for Google Play credit cover a subscription? See how billing store, matching currency, partial balances and auto-renewals work.',
       intro: 'Redeeming Play Points for Google Play credit is a smart way to trim down a recurring subscription bill. The real catch is making sure the plan is actually billed through Google Play—and knowing what happens not just today, but when next month’s renewal hits.',
       sections: [
@@ -147,7 +147,7 @@ const TOPICS = [
             ['5 × $3 purchases', '$15', 'No (under $5 each)', '0 of 3']
           ]
         }],
-        ['Where to find stamp cards (phone only)', ['Open the mobile Play Store app, tap your profile icon, go to Play Points, and look under Earn. Google notes that quests and stamp cards are not available on Google Play Games on PC or on the Google Play website.', 'Promotions vary by account and region, so not seeing a card on your screen simply means that campaign is not active on your account right now.']],
+        ['Where to find stamp cards (phone only)', ['Open the mobile Play Store app, tap your profile icon, go to Play Points, and look under Earn. Google notes that quests and stamp cards are not available on Google Play Games on PC or on the Google Play website.', 'Promotions vary by account and region, so not seeing a card on your screen simply means that promotion is not active on your account right now.']],
         ['Read the fine print before your first qualifying order', ['Before making the first purchase toward a card, check which apps or items qualify, whether you have to tap a Start or Activate button first, and when both the purchase window and the reward claim deadline end.', 'Orders must also be paid in the promotion’s currency, and the card’s terms decide whether discounts or coupons reduce an item below the minimum spend.']],
         ['Weigh the extra spend before chasing the last stamp', 'If finishing a card means buying something you would otherwise skip, add up that extra out-of-pocket cost before deciding. When your regular planned purchases already clear the bar, a stamp card turns into a straightforward bonus without inventing a new shopping list.']
       ],
@@ -159,7 +159,7 @@ const TOPICS = [
     ko: {
       title: 'Google Play Points 스탬프 카드: 구매 횟수와 건별 최소 금액 읽는 법',
       description: '한 번만 더 사면 보상을 받는 스탬프 카드, 어떻게 채워질까요? 5,000원 예시로 보는 금액과 횟수 조건, 부스트나 퀘스트와의 차이, 모바일 전용 규칙을 정리했습니다.',
-      intro: '적립 화면에 “한 번만 더 구매하면 완료” 같은 카드가 떠 있으면 은근히 신경 쓰이죠. Play Points 스탬프 카드는 정해진 횟수만큼 대상 구매를 채우면 리워드를 주는 캠페인입니다. 원래 살 계획이 있던 상품으로 자연스럽게 채워진다면 더할 나위 없는 보너스가 됩니다.',
+      intro: '적립 화면에 “한 번만 더 구매하면 완료” 같은 카드가 떠 있으면 은근히 신경 쓰이죠. Play Points 스탬프 카드는 정해진 횟수만큼 대상 구매를 채우면 리워드를 주는 프로모션입니다. 원래 살 계획이 있던 상품으로 자연스럽게 채워진다면 더할 나위 없는 보너스가 됩니다.',
       sections: [
         ['스탬프는 배율이 아니라 구매 횟수 조건입니다', ['Play Points의 프로모션은 이름과 다르게 움직입니다. 스탬프 카드는 조건을 채운 구매 건수를 세고, 부스트는 적립률을 올려 주며, 퀘스트는 정해진 미션 수행을 요구합니다.', '따라서 포인트가 몇 배로 붙는 이벤트와 혼동하지 말고, 카드 안에 적힌 건별 최소 결제 금액과 필요한 총 횟수부터 읽어 두는 것이 좋습니다.']],
         ['총결제액이 같아도 결과는 달라집니다', ['예를 들어 5,000원 이상 구매를 세 번 요구하는 카드가 있다고 가정해 봅시다. 15,000원을 한 번에 결제하면 총액은 같아도 스탬프는 1칸만 채워지지만, 5,000원짜리 대상 상품을 세 번 나누어 사면 금액과 횟수 조건을 모두 넘깁니다.', '반면 3,000원 결제를 다섯 번 하면 합계는 15,000원이어도 매 건마다 5,000원 기준에 못 미쳐 스탬프가 찍히지 않습니다. 이 숫자들은 원리를 보여 주기 위한 가상 예시일 뿐 현재 진행 중인 오퍼를 뜻하지는 않습니다.'], {
@@ -170,7 +170,7 @@ const TOPICS = [
             ['3,000원 × 5회', '15,000원', '미충족 (건별 5,000원 미만)', '3칸 중 0칸']
           ]
         }],
-        ['스탬프 카드는 스마트폰에서만 찾을 수 있습니다', ['모바일 Play 스토어 앱에서 프로필을 누른 뒤 Play Points의 적립 탭으로 들어가면 내 계정에 열린 카드를 볼 수 있습니다. PC용 Google Play Games나 Google Play 웹사이트에서는 퀘스트와 스탬프 카드를 이용할 수 없습니다.', '계정과 시기별로 열리는 캠페인이 다르므로, 내 화면에 카드가 보이지 않는다고 해서 오류가 난 것은 아닙니다.']],
+        ['스탬프 카드는 스마트폰에서만 찾을 수 있습니다', ['모바일 Play 스토어 앱에서 프로필을 누른 뒤 Play Points의 적립 탭으로 들어가면 내 계정에 열린 카드를 볼 수 있습니다. PC용 Google Play Games나 Google Play 웹사이트에서는 퀘스트와 스탬프 카드를 이용할 수 없습니다.', '계정과 시기별로 열리는 프로모션이 다르므로, 내 화면에 카드가 보이지 않는다고 해서 오류가 난 것은 아닙니다.']],
         ['첫 구매 전에 훑어볼 네 가지', ['카드를 채우기 시작하기 전에 대상 앱과 상품 범위, 참여 시작 버튼이 따로 있는지, 구매 기간과 리워드 수령 마감일이 언제인지 미리 살펴보세요.', '결제 통화 역시 프로모션 통화와 같아야 하며, 할인이나 쿠폰을 썼을 때 할인 후 금액이 최소 기준을 넘는지도 카드 약관에 따라 판정됩니다.']],
         ['마지막 한 칸 때문에 무리할 필요는 없습니다', '보상이 탐나서 굳이 필요 없는 상품을 담아야 한다면, 그 추가 지출이 보상 가치보다 큰지 먼저 따져 보는 편이 현명합니다. 이미 살 계획이 있던 결제만으로 조건이 채워질 때가 가장 기분 좋게 혜택을 챙길 수 있는 순간입니다.']
       ],
@@ -184,7 +184,7 @@ const TOPICS = [
       description: '看到集章卡只差一格好心動？用單筆 NT$150 消費範例看懂集點卡次數條件、為什麼跟點數加倍或任務不同，以及手機 App 限定規則、幣別與到期領獎限制。',
       intro: '滑進賺取頁面看到「再買 1 次就領獎」，任誰都會想順手把那張集章卡填滿。Google Play Points 的集點卡只要完成指定次數的合格購買就能拿獎勵，如果原本就有計畫買的東西剛好符合門檻，就能輕鬆多賺一份驚喜。',
       sections: [
-        ['集章卡比的是「合格次數」，不是點數倍率', ['雖然都在活動區出現，但三種活動的玩法不一樣：集章卡計算符合條件的購買筆數，加倍活動看的是獲點率，任務則要求完成指定動作。', '所以看到這類集點卡時，先看清楚單筆最低消費金額和需要購買幾次，才不會把它誤會成所有消費都能點數翻倍的活動。']],
+        ['集章卡比的是「合格次數」，不是點數倍率', ['雖然都在活動區出現，但三種活動的玩法不一樣：集章卡計算符合條件的購買筆數，加倍活動看的是積點率，任務則要求完成指定動作。', '所以看到這類集點卡時，先看清楚單筆最低消費金額和需要購買幾次，才不會把它誤會成所有消費都能點數翻倍的活動。']],
         ['花一樣的總金額，結果卻可能差很多', ['假設某張活動卡要求「買滿 3 次、每次至少 NT$150」。如果一次直接買 NT$450，總額雖然一樣，系統只會算成 1 筆；分 3 次買符合資格的 NT$150 商品，才會同時滿足金額與次數。', '至於買 5 筆 NT$90 的小額商品，因為每一筆都低於 NT$150 門檻，一格都不會累積。以上純粹是為了示範規則的假設數字，不代表目前正在進行的活動。'], {
           headers: ['假設消費方式（單筆 NT$150 門檻）', '消費總額', '符合單筆門檻？', '集章進度（需 3 格）'],
           rows: [
