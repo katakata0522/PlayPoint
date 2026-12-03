@@ -111,7 +111,7 @@ ${content.offers.length ? `<section class="section" id="official-source-scope"><
 ${chapters}
 <section class="section" id="decision-guide"><h2>${escape(c.compare)}</h2><p>${escape(c.budget)}</p>${comparisonTable}<p id="before-paying">${escape(c.price)}</p></section>
 <section class="section" id="play-points"><h2>${escape(c.points)}</h2><p>${escape(c.rule)}</p>${checklistMarkup}</section>
-<section class="section"><h2>${escape(locale.faq)}</h2><h3>${escape(content.faqQ)}</h3><p>${escape(content.faqA)}</p></section>
+<section class="section"><h2>${escape(locale.faq)}</h2>${(content.faqs || [[content.faqQ, content.faqA]]).map(([q, a]) => `<h3>${escape(q)}</h3><p>${escape(a)}</p>`).join('')}</section>
 <details class="article-source-details"><summary>${escape(c.sources)}</summary><ul>${[...sources].map(([url, title]) => `<li>${sourceAnchor(url, title)}</li>`).join('')}</ul><p>${escape(c.scope)}</p><p>${escape(locale.verified)}: ${escape(guide.verifiedAt)}</p></details>
 <section class="section related-links-section"><h2>${escape(locale.related)}</h2><ul><li><a href="/${localeKey}/articles/google-play-points-promotion-stacking.html">${escape({en:'Play Points boosts: which rate applies?',ko:'Play Points 배율 중복 적용 규칙',tw:'Play Points 加倍活動的疊加規則'}[localeKey])}</a></li><li><a href="${parent}">${escape(c.calculate)}</a></li></ul></section>`;
 }

@@ -226,7 +226,14 @@ function renderJsonLd(localeKey, guide, content, description) {
   const url = SITE_ORIGIN + hrefFor(localeKey, guide.slug);
   return JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: content.title, description, url, inLanguage: LOCALES[localeKey].lang, datePublished: PUBLISHED_AT, dateModified: guide.modifiedAt?.[localeKey] || MODIFIED_AT, author: { '@type': 'Person', name: 'Katakata', url: `${SITE_ORIGIN}/${localeKey}/author/katakata.html` }, publisher: { '@type': 'Organization', name: LOCALES[localeKey].siteName, url: SITE_ORIGIN } }).replace(/</g, '\\u003c');
 }
-function renderFaqJsonLd(content) { return JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: content.faqQ, acceptedAnswer: { '@type': 'Answer', text: content.faqA } }] }).replace(/</g, '\\u003c'); }
+function renderFaqJsonLd(content) {
+  const faqs = content.faqs || [[content.faqQ, content.faqA]];
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  }).replace(/</g, '\\u003c');
+}
 const SEO_TITLE_OVERRIDES = Object.freeze({
   'en:fgo-guaranteed-summon-play-points': 'FGO 330-Summon Guarantee: Cost & Play Points (2026)',
   'en:genshin-welkin-moon-play-points': 'Genshin Welkin Moon Value & Google Play Points',

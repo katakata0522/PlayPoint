@@ -30,7 +30,7 @@ const EDITORIAL = {
       ['免費試用期為 14 天，每個 Apple 或 Google 帳號僅限領取一次。如果試用結束後不打算續訂，務必至少提前 24 小時取消自動續訂；取消後，當期剩餘的天數依然可以繼續使用護照功能。', '在 Android 上取消訂閱的路徑為：Google Play 個人資料 → 付款與訂閱 → 訂閱 → Pokémon TCG Pocket。單純把 App 刪掉並不會停止扣款，換新手機時也請記得保留原本訂閱的 Google 帳號。']))]
   },
   pad: {
-    descriptions: t("Compare P&D Pass daily dungeons and the US 7-day trial against Magic Stone packs, and estimate Google Play Points on eligible Android purchases.", "퍼드패스 전용 던전과 마법석 충전을 이번 달 플레이 일정에 맞춰 비교하고, 한국 Google Play 결제 기준의 포인트 적립도 함께 살펴봅니다.", "比較《龍族拼圖》通行證與魔法石儲值的差異，先確認版本、關卡與領取時間，再依實際台幣消費估算 Google Play Points 回饋。"),
+    descriptions: t("Compare P&D Pass daily dungeons and the US 7-day trial against Magic Stone packs, and estimate Google Play Points on eligible Android purchases.", "퍼드패스 전용 던전과 마법석 충전을 이번 달 플레이 일정에 맞춰 비교하고, 한국 Google Play 결제 기준의 포인트 적립도 함께 살펴봅니다.", "比較《龍族拼圖》通行證與魔法石儲值的差異，先確認版本、專用關卡、領取時間與免費試用條件，再依 Google Play 結帳實付金額與積點率估算 Play Points 回饋。"),
     titles: t('P&D Pass: daily dungeons, the free trial, and when it is worth keeping', '퍼드패스: 전용 던전과 마법석 충전, 어떤 쪽이 맞을까?', 'Puzzle & Dragons：通行證資訊與魔法石儲值怎麼比較？'),
     intros: t('P&D Pass buys a month of recurring perks, while a Magic Stone pack tops up your balance on the spot. The pass pulls ahead when you plan to clear its dungeons throughout the month.', '퍼드패스는 전용 던전 등 한 달의 혜택을 이용하는 상품이고, 마법석 충전은 지금 당장 필요한 재화를 채우는 선택입니다. 이번 달에 주로 무엇을 플레이할지부터 떠올려 보면 구분이 쉬워집니다.', '通行證買的是一段期間的遊玩特典，魔法石禮包則是補齊眼前需要的數量。先想想你玩的遊戲版本與這個月會打的內容，再比較兩種方案會更有頭緒。'),
     answers: t('Consider P&D Pass if you expect to clear its scheduled dungeons and take advantage of the monthly perks. If you just need Magic Stones for a banner today, compare a direct pack first. Eligible US accounts can test the waters with the one-week free trial before deciding whether a paid monthly renewal makes sense.', '전용 던전을 꾸준히 도는 편이라면 퍼드패스부터 살펴보는 편이 좋습니다. 반대로 오늘 끝나는 가챠에 마법석이 당장 필요하다면, 즉시 받는 마법석만 기준으로 일반 충전을 비교하는 쪽이 현실적입니다. 북미판의 1주 체험이나 달러 가격을 한국판 조건에 그대로 대입하지 않는 것도 중요합니다.', '會固定打通行證專用關卡，就先把它和單次魔法石儲值放在一起比較；如果只是為了今天的卡池補石頭，就先算立即能拿到的數量。需要注意的是，香港／台灣服務的條件不能直接拿美版的一週試用或美元月費來套用。'),
@@ -51,7 +51,7 @@ const EDITORIAL = {
       ['登入領滿 10 天是 900 每日原石，領滿 30 天則是 2,700；這裡計算的只是每日領取部分，購買當下拿到的創世結晶要另外分開列。照自己平常的上線習慣估算天數，會比直接假設 30 天全勤更準確。', '如果目標卡池十天後就要結束，這次預算就只放進這十天內拿得到的原石，之後才領到的份則留給下一個想抽的角色池。']))]
   },
   starrail: {
-    descriptions: t("Compare Honkai: Star Rail’s Express Supply Pass 30-day Stellar Jade against your banner deadline, and estimate US Google Play Points at checkout.", "붕괴: 스타레일 열차 보급 허가증과 즉시 충전을 비교하고, 한국 Google Play Points 적립 기준까지 한눈에 정리합니다.", "《崩壞：星穹鐵道》列車補給憑證與立即儲值怎麼比？依實際登入天數和卡池截止日估算星瓊，同時試算 Google Play Points 回饋。"),
+    descriptions: t("Compare Honkai: Star Rail’s Express Supply Pass 30-day Stellar Jade against your banner deadline, and estimate US Google Play Points at checkout.", "붕괴: 스타레일 열차 보급 허가증과 즉시 충전을 비교하고, 한국 Google Play Points 적립 기준까지 한눈에 정리합니다.", "《崩壞：星穹鐵道》列車補給憑證與立即儲值怎麼比？依實際登入天數、300 古老夢華與卡池截止日估算星瓊收益，並試算 Google Play 付款可得的點數。"),
     answers: t('Start with the Express Supply Pass if you log in regularly and are building up Stellar Jade over time. It gives 300 Oneiric Shards on purchase day plus 90 Stellar Jades each day you log in for 30 days. When a banner is ending soon, count only rewards received before the deadline and cover any remaining gap with a separate top-up.', '꾸준히 로그인하며 성옥을 모아 두는 편이라면 열차 보급 허가증부터 살펴보는 것이 좋습니다. 구매할 때 오래된 꿈 300개를 받고, 30일 동안 로그인한 날마다 성옥 90개씩을 추가로 얻습니다. 곧 끝나는 워프가 목표라면 종료 전 받을 보상만 예산에 넣고, 모자라는 수량만 별도 충전으로 채우는 편이 정확합니다.', '如果平常會固定登入、慢慢存星瓊，可以先從列車補給憑證開始比較。購買當下會先拿到 300 古老夢華，接著 30 天內每天登入可領取 90 星瓊。要是想抽的卡池快結束了，只算截止前拿得到的部分，剩下的缺口再另看立即儲值就好。'),
     chapters: [chapter(t('Keep the purchase-day Shards separate from daily Jade', '즉시 받는 재화와 일일 성옥을 나누어 보기', '立即拿到的夢華與每日星瓊分開算'), t(
       ['Fifteen claimed days add up to 1,350 daily Stellar Jades, while all thirty reach 2,700—and missed days are not refunded. Keep the 300 Oneiric Shards on their own line rather than counting the whole pass as instant Jade delivered on day one.', 'A pass can be great long-term value without closing a gap you need to fill today. Only compare a direct top-up against the currency you will still be short on before your target banner wraps up.'],
@@ -89,7 +89,7 @@ const EDITORIAL = {
       ['先釐清自己要買一般石英包還是月費方案，兩邊的付款管道才比得公平。如果尊爵方案多出來的項目平時根本不會用到，就不必只為了比較高級的方案名稱而拉高預算。', '台灣、香港、澳門可用的官方 WEBSHOP 有獨立的商品清單與 WEB SHOP 點數機制。比較時建議直接以當期活動頁面的實付金額、石英數量與自家回饋為準；同時也要留意並非所有月費方案都能在網頁商店購買，不要把石英包的優惠直接套到所有商品上。']))]
   },
   phantomparade: {
-    descriptions: t("Compare Jujutsu Kaisen Phantom Parade’s global Monthly and Weekly passes, and estimate US Google Play Points for your banner budget.", "주술회전 팬텀 퍼레이드 글로벌판 월간·주간 상품을 비교하고, 일본 웹샵과의 차이 및 Google Play Points 적립 기준을 정리합니다.", "《咒術迴戰 幻影夜行》全球版儲值前，先用繁中客戶端商品分清今天可用的資源與後續獎勵，並估算台灣 Google Play 結帳可累積的點數。"),
+    descriptions: t("Compare Jujutsu Kaisen Phantom Parade’s global Monthly and Weekly passes, and estimate US Google Play Points for your banner budget.", "주술회전 팬텀 퍼레이드 글로벌판 월간·주간 상품을 비교하고, 일본 웹샵과의 차이 및 Google Play Points 적립 기준을 정리합니다.", "《咒術迴戰 幻影夜行》全球繁中版儲值前，先分清即時可用資源、月卡與週卡累計獎勵以及日版商店差異，再依台灣 Google Play 實付金額試算可累積的點數。"),
     titles: t('Jujutsu Kaisen Phantom Parade passes: Monthly or Weekly?', '주술회전 팬텀 퍼레이드: 글로벌판 결제와 가챠 예산', '咒術迴戰幻影夜行全球版：儲值前先算抽卡需要的資源'),
     intros: t('The global release lists Monthly and Weekly passes right beside regular currency packs. Compare what each one delivers before another top-up, and keep the Japanese Web Shop out of the mix.', '팬텀 퍼레이드의 글로벌판 예산은 글로벌 전용 상품에서 출발하는 것이 맞습니다. 일본판 웹샵과 섞어 보지 않고 지금 당장 필요한 재화와 이후 보상을 나누면 선택이 한결 쉬워집니다.', '《幻影夜行》全球版的預算應該從全球版商品開始算。分清楚今天抽卡需要的資源與之後才拿得到的獎勵，再把日版網頁商店放進另一套比較裡，才不會算混。'),
     answers: t('Before picking up another currency pack, compare the global Monthly Pass and Weekly Pass right in your client. Judge each one by the rewards you will actually collect during the stretch you play—if a banner is nearly over, count only rewards available before it ends instead of the full future payout.', '현재 이용 중인 한국어 글로벌 클라이언트에서 바로 구매할 수 있는 상품부터 살펴보는 것이 출발점입니다. 오늘 가챠에 쓸 재화와 앞으로 들어올 보상을 나누어 보면 예산이 한결 잡기 쉬워집니다. 일본 공식 WEB SHOP의 패스나 마일은 별도 서비스이므로 글로벌판 구매 혜택으로 합치지 않습니다.', '比較時請以全球繁中版客戶端目前販售的商品為主，先把今天抽卡就能派上用場的資源，和之後才會陸續領取的獎勵分開算。至於日本官方 WEB SHOP 的通行證、廻珠與マイルpt 屬於不同服務體系，不當成全球版的付款優惠。'),
@@ -107,7 +107,7 @@ const EDITORIAL = {
       ['先算清楚距離確定召喚還差幾抽，再扣掉目前手上的聖晶石與呼符。確定自己願意負擔剩下的補石預算再繼續抽；確定召喚機制的意義在於畫出最壞情況的上限，並不代表花到上限就一定划算。', '如果遇到需要付費聖晶石的限定活動，記得把帳號內的「付費」與「免費」餘額分開看。一般卡池的確定召喚與福袋等付費限定召喚雖然都帶有保證字眼，實際規則卻完全不同，不能混在一起計算。']))]
   },
   monst: {
-    descriptions: t("Compare Japan-version Monster Strike Orbs between the app and official Web Shop, and see which account rules govern Google Play Points.", "일본판 몬스터 스트라이크의 인앱 결제와 웹샵 오브 수량을 비교하고, 결제 계정에 따른 Google Play Points 적립 기준을 정리합니다.", "《怪物彈珠》會員與網路商店寶珠包怎麼挑？比較本地會員特典、同一預算實拿寶珠，並分清怪彈點數與 Google Play Points。"),
+    descriptions: t("Compare Japan-version Monster Strike Orbs between the app and official Web Shop, and see which account rules govern Google Play Points.", "일본판 몬스터 스트라이크의 인앱 결제와 웹샵 오브 수량을 비교하고, 결제 계정에 따른 Google Play Points 적립 기준을 정리합니다.", "《怪物彈珠》會員、豪華版與網路商店寶珠包怎麼挑？比較台灣會員本地特典、同預算實拿寶珠數量，並分清怪彈點數與 Google Play Points 積點規則。"),
     titles: t('Monster Strike JP Version: Orbs, Web Shop & Play Points', '몬스터 스트라이크 일본판: 오브 구매와 웹샵 비교', '怪物彈珠：先看會員，再比較 Google Play 與網路商店'),
     intros: t('If you play the Japanese edition of Monster Strike, the real question is how to get the most out of your Orb budget—without confusing Japan’s lineup with Taiwan’s active Web Shop.', '일본판 몬스터 스트라이크를 이용하는 플레이어를 위한 구매 가이드입니다. 원하는 오브나 특전을 먼저 정한 뒤, 대만 서비스의 상점 조건과 섞이지 않도록 일본판 기준으로만 비교해 봅니다.', '玩《怪物彈珠》不一定要急著買一般寶珠包。平時固定遊玩的話可以先看本地會員特典，臨時缺寶珠再來比較 App 內購與官方網路商店哪邊給得多。'),
     answers: t('This is a Japan-version reference, not a US Orb catalog. If you play the Japanese release, compare how many Orbs your budget buys in-app versus through its official Web Shop. Keep in mind that Google Play Points always follow the Play country of the paying Google account—reading an English guide will not make a purchase eligible for US terms.', '이 글은 한국 서비스 가격표가 아니라 일본판 구매 참고 자료입니다. 일본판을 플레이하고 있다면 같은 예산으로 인앱 결제와 공식 웹샵에서 각각 오브를 몇 개 받는지부터 견주어 보는 편이 좋습니다. 아울러 적립 규칙은 글의 언어가 아니라 실제로 결제하는 Google 계정의 Play 국가를 따라갑니다.', '常玩的話，可以先比較怪彈會員與怪彈會員豪華版的本地特典，選好想買的商品再看結帳管道；如果今天單純只缺寶珠，就用相同預算比較 App 內購與網路商店實拿的寶珠數，並記得怪彈點數與 Play Points 各自計算。'),
@@ -135,7 +135,7 @@ const EDITORIAL = {
       ['比較各個方案時，先把實付金額、立即入帳的龍石與後續領取的內容分開記下來。首購加倍或特惠加量只在自己帳號還有資格時才列入，並且一定要看清楚活動與領取期限。', '官方 Web Store 屬於另一條獨立的付款管道。拿商店給的加量龍石與 Google Play Points 比較時，先看重眼前實拿的龍石差額，再依自己平時會不會用到點數來估算價值，不要直接把全部點數等同於現金折扣。']))]
   },
   honkai3rd: {
-    descriptions: t("Compare Honkai Impact 3rd Crystals across Google Play and the official Top-Up Center by server and reward timing, plus US Google Play Points.", "붕괴3rd 수정 충전과 월정액을 같은 서버 기준으로 비교하고, Google Play와 공식 충전 센터의 Play Points 적용 차이를 정리합니다.", "《崩壞3rd》水晶儲值怎麼比？先對齊伺服器與月卡或立即商品，再分開比較官方儲值中心回饋與 Google Play Points。"),
+    descriptions: t("Compare Honkai Impact 3rd Crystals across Google Play and the official Top-Up Center by server and reward timing, plus US Google Play Points.", "붕괴3rd 수정 충전과 월정액을 같은 서버 기준으로 비교하고, Google Play와 공식 충전 센터의 Play Points 적용 차이를 정리합니다.", "《崩壞3rd》水晶儲值與月卡怎麼比？先確認伺服器、帳號、月卡每日進度與立即水晶包需求，再分開比較官方儲值中心優惠與 Google Play Points 回饋。"),
     answers: t('Let your timeline drive the choice: a Monthly Card fits steady saving over weeks, while an immediate Crystal pack handles today’s shortfall. Before comparing the official Top-Up Center against Android checkout, make sure the account, server, and pack actually match—and remember that web checkout does not earn Google Play Points.', '수정이 필요한 시점에 따라 선택이 달라집니다. 기간 보상을 주는 월정액은 장기 예산에 어울리고, 즉시 충전은 오늘 부족한 수량을 채울 때 맞습니다. 계정·서버·상품 조건이 같은지부터 맞춘 뒤 공식 충전 센터와 Android 결제를 비교해야 하며, 웹 결제에는 Google Play 포인트를 넣지 않습니다.', '先看自己什麼時候需要用到水晶：每日累積的期間商品放進長期預算，立即儲值則拿來補今天的缺口。對齊帳號、伺服器與商品規格之後，再來比較官方儲值中心與 Android 結帳；另外要注意，網頁付款不列 Google Play 點數。'),
     chapters: [chapter(t('Line up the server and product before weighing bonuses', '보너스보다 서버와 상품 조건을 먼저 맞춥니다', '先對齊伺服器，再比較兩邊的優惠'), t(
       ['Make sure both checkouts deliver to the exact same server and receiving account—a generous bonus does you no good if it lands on a different region’s service. Also keep immediate Crystal packs in a separate bucket from time-distributed Monthly Cards.', 'Look up the Monthly Card payout schedule directly inside the global client you actually play. The linked Japanese HoYoLAB notice explains the Japanese service’s rules, so always rely on your own version’s numbers when comparing against an instant Crystal pack.'],
@@ -190,12 +190,256 @@ const FAQ = {
   hbr: t(['Should I pick Premium just because it includes more?', 'Only if you will actually use those extra perks. Compare the live Light and Premium offers against your real play schedule and budget.'], ['혜택 수가 많으니 무조건 프리미엄 패스가 더 유리할까요?', '그렇지 않습니다. 추가되는 혜택을 실제로 써먹을 때 비로소 가치가 생기므로, 내 플레이 일정과 예산에 비추어 라이트 패스와 차분히 비교해 보는 편이 좋습니다.'], ['在 WEBSHOP 累積的點數會同時變成 Play Points 嗎？', '不會。官方 WEBSHOP 與 Google Play 分開結帳，各自走不同的回饋制度，點數不會同時累積。'])
 };
 
+const EXTRA_FAQ = {
+  fgo: t(
+    [
+      ['Do Google Play Points apply when using free or paid Saint Quartz I already own?', 'No. Play Points are earned on eligible real-money Google Play purchases at checkout—spending Saint Quartz already in your account does not generate additional points.'],
+      ['How should I estimate Play Points for FGO bundles?', 'Enter the pre-tax checkout price in US dollars and the live earn rate shown on your paying Google Account into the FGO Play Points calculator before buying.']
+    ],
+    [
+      ['이미 보유한 성정석이나 호부를 사용할 때도 Play Points가 적립되나요?', '아니요. Play Points는 Google Play에서 실제로 적격 결제를 할 때만 적립되며, 게임 안에 이미 보유한 성정석이나 호부를 소모해도 추가 포인트는 쌓이지 않습니다.'],
+      ['FGO 결제 전 적립 포인트는 어떻게 계산하는 게 좋나요?', '결제할 Google 계정의 한국 Play 적립률(기본 1,000원 기준)과 세전 원화 결제 금액을 기준으로 FGO 계산기에서 미리 확인해 보세요.']
+    ],
+    [
+      ['花掉帳號裡原有的聖晶石或呼符時，還會累積 Play Points 嗎？', '不會。Play Points 只計算通過 Google Play 完成的適用現金消費，使用遊戲內既有的聖晶石或呼符不會額外產生點數。'],
+      ['課金前該如何試算 FGO 可獲得的 Play Points？', '先確認結帳 Google 帳號的台灣 Play 積點率（基準為每 NT$30，不含稅）與當下實付金額，再放入 FGO 計算機試算最準確。']
+    ]
+  ),
+  genshin: t(
+    [
+      ['Are missed Welkin Moon daily Primogems refunded on a later day?', 'No. Once you miss a login day during the active 30-day window, that day’s 90 daily Primogems cannot be claimed retroactively.'],
+      ['How do I check Google Play Points before buying Genesis Crystals or Welkin?', 'Verify that Google Play processes your checkout directly and check the live point rate shown on the Android confirmation dialog before paying.']
+    ],
+    [
+      ['공월 축복 기간 중 접속하지 못한 날의 원석 90개는 나중에 받을 수 있나요?', '아니요. 공월 축복의 일일 원석 90개는 해당 날짜에 로그인해 수령하지 않으면 소멸되며 다음 날 소급 지급되지 않습니다.'],
+      ['결제 전 Google Play Points 적립 조건은 어디서 확인하나요?', 'Android 기기 내 Google Play 결제 확인 화면에 표시되는 최종 적립률과 결제할 Google 계정의 국가 설정을 확인하면 됩니다.']
+    ],
+    [
+      ['空月祝福漏領那一天的 90 原石之後可以補領嗎？', '不行。只要在生效的 30 天內有哪一天沒有登入領取，當天的 90 原石就不會補發，規劃預算時建議按實際登入天數計算。'],
+      ['購買創世結晶或空月祝福前，怎麼確認這次有幾倍 Play Points？', '實際點擊購買並停在 Android Google Play 結帳確認視窗時，畫面會顯示這筆訂單採用的最終積點率與實付金額。']
+    ]
+  ),
+  monst: t(
+    [
+      ['Does spending Orbs already in my box earn Play Points?', 'No. Play Points depend on eligible cash checkouts through Google Play, not on spending in-game Orbs or tickets you already own.'],
+      ['Can an English-language account get US Google Play Points rates on the JP Monster Strike app?', 'Your Google Play Points earn rate always depends on the Play country of the paying Google Account, not on the language of a guide or game menu.']
+    ],
+    [
+      ['몬스터 스트라이크 앱에서 이미 보유한 오브를 쓰면 포인트가 쌓이나요?', '아니요. 이미 계정 안에 있는 오브를 소모하는 것은 신규 현금 결제가 아니므로 Google Play Points가 적립되지 않습니다.'],
+      ['한국 계정이 아니라 일본 Google 계정으로 결제하면 어떻게 되나요?', 'Play Points 적립 기준과 등급 조건은 실제로 결제하는 Google 계정의 Play 국가 설정(예: 일본 엔화 vs 한국 원화)을 그대로 따릅니다.']
+    ],
+    [
+      ['在《怪物彈珠》花掉原本持有的寶珠或使用 APK 版會累積 Play Points 嗎？', '不會。使用既有的寶珠不是新的消費，且透過官方網站 APK 或外部商店購買的項目也不經由 Google Play 計點，只有台灣 Google Play 適用內購才會產生點數。'],
+      ['《怪物彈珠》會員跟網路商店寶珠包怎麼一起規劃預算？', '先比較會員本地特典是否符合每週遊玩頻率，再拿剩餘預算比對同金額下 App 內購與官方網路商店的實拿寶珠數量與各自點數。']
+    ]
+  ),
+  starrail: t(
+    [
+      ['Does buying Express Supply Pass via Google Play earn Points on the same rules as Oneiric Shards?', 'Yes. When billed directly through your eligible Google Play Account on Android, both the pass and direct shard packs follow that account’s live earn rate on the pre-tax USD checkout total.'],
+      ['Do missed daily Stellar Jades carry over if I skip a day?', 'No. You receive the 300 Oneiric Shards upfront, while each daily 90 Stellar Jades is forfeited on any day you do not log in during the 30-day term.']
+    ],
+    [
+      ['열차 보급 허가증도 오래된 꿈 트럭 결제처럼 Play Points가 적립되나요?', '네. Android에서 한국 Google Play 결제로 직접 승인되는 적격 상품이라면, 동일한 계정의 등급·적립률 기준(세전 원화 기준)으로 적립됩니다.'],
+      ['로그인하지 못한 날의 일일 성옥 90개는 누적되나요?', '아니요. 구매 당일 받는 오래된 꿈 300개 외에 매일 주어지는 성옥 90개는 미접속 시 복구되지 않으므로 실제 플레이 일수로 계산해야 합니다.']
+    ],
+    [
+      ['買列車補給憑證也能跟單筆儲值古老夢華一樣拿 Play Points 嗎？', '可以。只要透過台灣 Android 的 Google Play 結帳付款，兩者都依同一支 Google 帳號的等級與最終積點率計算（以未稅實付金額為準）。'],
+      ['如果中途有幾天沒登入，補給憑證的每日 90 星瓊會累積保留嗎？', '不會。購買當下先給 300 古老夢華，其餘每日 90 星瓊漏領即作廢，建議依這 30 天實際能上線的天數估算。']
+    ]
+  ),
+  zzz: t(
+    [
+      ['Are missed Polychromes from Inter-Knot Membership compensated on the next login?', 'No. Daily 90-Polychrome rewards are granted only on days you log in while the 30-day membership is active.'],
+      ['Can I split Inter-Knot Membership renewal with my existing Google Play balance?', 'Only if your Android Google Play subscription checkout offers Google Play balance as a supported payment method for your account and region.']
+    ],
+    [
+      ['로프넷 회원 기간 중 하루 접속을 빼먹으면 폴리크롬 90개가 밀려서 지급되나요?', '아니요. 구매 시 지급되는 모노크롬 300개를 제외한 일일 폴리크롬 90개는 접속한 날에만 받을 수 있으며 미접속분은 소급되지 않습니다.'],
+      ['로프넷 회원 결제 시 Google Play 적립 포인트는 어디서 확인하나요?', 'Android의 Google Play 결제창에서 실제 청구 원화 금액과 최종 적립률을 확인한 뒤, 젠레스 존 제로 계산기에 넣어 보면 정확합니다.']
+    ],
+    [
+      ['絕區零繩網會員少領幾天的 90 菲林之後會補發嗎？', '不會。30 天效期內的每日 90 菲林僅於當日登入時發放，沒上線就不會補發；購買當下的 300 菲林底片則不受登入天數影響。'],
+      ['用遊戲內計算機估算繩網會員或直接儲值時該輸入哪個數字？', '請輸入 Google Play 結帳確認頁顯示的實際 NT$ 金額，以及該筆交易適用的最終積點率，不要把跨平台或官網商店收據算入。']
+    ]
+  ),
+  umamusume: t(
+    [
+      ['Can I earn Google Play Points on the PC or external web shop versions of Umamusume?', 'No. Play Points accrue strictly on eligible Google Play checkouts; purchases processed on PC storefronts or third-party billing portals follow their own rules.'],
+      ['How can I factor the Daily Carat Pack into my Google Play Points budget?', 'Add the exact US dollar checkout price on Android Google Play and check your active point multiplier before confirming the pack.']
+    ],
+    [
+      ['PC 클라이언트나 외부 결제 경로에서 구매해도 Play Points가 적립되나요?', '아니요. Google Play Points는 Android Google Play 결제 시스템을 통해 승인된 적격 구매에만 적립됩니다.'],
+      ['먼슬리 우마와 일반 쥬얼 팩을 함께 비교할 때 기준은 무엇인가요?', '목표 가챠 종료 전까지 손에 들어오는 유료·무료 쥬얼 합계를 먼저 맞추고, Google Play 결제창의 원화 가격과 적립률로 최종 체감 비용을 비교하세요.']
+    ],
+    [
+      ['透過官方儲值渠道或非 Google Play 平台買《賽馬娘》商品也有 Play Points 嗎？', '沒有。只有透過 Android 上的 Google Play 完成結帳的適用消費才會產生 Play Points，外部付款管道不列入計算。'],
+      ['怎麼拿每日寶石包與單次寶石包來比較卡池預算？', '先把目標卡池截止前一定領得到的寶石算進來，再用結帳畫面的新台幣金額搭配 Play Points 試算實際還差多少抽數與點數。']
+    ]
+  ),
+  proseka: t(
+    [
+      ['Does buying Colorful+ or MYSEKAI passes via an external web store earn Play Points?', 'No. Only eligible transactions billed directly by Google Play qualify for Google Play Points.'],
+      ['What should I check before a Colorful+ first-month discount renews?', 'Review your Google Play Subscriptions screen at least 24 hours before renewal because second-month billing switches to standard non-promotional pricing.']
+    ],
+    [
+      ['웹 상점이나 외부 결제 수단으로 결제해도 Play Points가 쌓이나요?', '아니요. Google Play 결제 시스템을 거치지 않는 외부 스토어 결제는 Play Points 적립 대상이 아닙니다.'],
+      ['컬러풀 패스 해지나 첫 달 할인 종료는 어디서 관리하나요?', 'Google Play 스토어의 프로필 → 결제 및 정기 결제 → 정기 결제에서 갱신일과 해지 시점을 미리 확인하고 24시간 전까지 변경할 수 있습니다.']
+    ],
+    [
+      ['從遊戲官方網頁商店或其他平台購買《世界計畫》商品會有 Play Points 嗎？', '沒有。必須透過 Android 上的 Google Play 進行結帳，才會計入你的 Google Play Points 餘額與年度等級進度。'],
+      ['比較世界通行證與純水晶商品前，該先看哪一項資訊？', '先在遊戲內看清楚當期任務剩餘天數與自己實際拿得到的獎勵，不要把英語版或日版的限時方案內容直接套進繁中版。']
+    ]
+  ),
+  pokepoke: t(
+    [
+      ['Do Premium Pass monthly renewals via Google Play earn Play Points?', 'Yes, eligible paid renewals billed through Google Play on Android count toward your Play Points balance and tier progress, while the free trial charge of $0 does not.'],
+      ['Will uninstalling Pokémon TCG Pocket cancel my Premium Pass?', 'No. You must cancel inside Google Play → Payments & subscriptions → Subscriptions at least 24 hours before the trial or billing cycle ends.']
+    ],
+    [
+      ['프리미엄 패스 14일 무료 체험 중에도 Play Points가 적립되나요?', '무료 체험 기간은 실제 결제 금액이 0원이므로 포인트가 쌓이지 않으며, 유료 정기 결제가 Google Play에서 정상 청구된 이후부터 적립 기준에 반영됩니다.'],
+      ['앱을 삭제하면 프리미엄 패스 정기 결제도 자동으로 해지되나요?', '아니요. 앱 삭제만으로는 해지되지 않으므로 Google Play의 정기 결제 관리 메뉴에서 갱신 24시간 전까지 직접 구독 취소를 완료해야 합니다.']
+    ],
+    [
+      ['《Pokémon TCG Pocket》特級護照 14 天免費試用期會累積 Play Points 嗎？', '不會。免費試用期間實付金額為 0，待到期後實際透過 Google Play 扣款續訂月費時，該筆實付金額才會依積點率計算點數。'],
+      ['把遊戲 App 刪掉就能取消特級護照續訂嗎？', '不行。請務必於扣款前至少 24 小時，到 Google Play 商店「付款與訂閱」→「訂閱」中操作取消訂閱，取消後當期天數仍可使用。']
+    ]
+  ),
+  pad: t(
+    [
+      ['Does Google Play billing cover P&D Pass renewals in the US?', 'Yes. Paid renewals processed through Google Play on Android count toward your US Play Points earn rate, while spending in-game Magic Stones already held does not.'],
+      ['Does canceling P&D Pass remove rewards I already claimed?', 'No. Canceling stops the next renewal charge while letting you keep your active pass perks until the end of the current billing cycle.']
+    ],
+    [
+      ['유료 퍼드패스 결제와 이미 가진 마법석 사용 중 어느 쪽이 포인트 대상인가요?', 'Google Play에서 현금·적격 수단으로 결제하는 유료 퍼드패스와 마법석 팩만 적립 대상이며, 보유 중인 마법석을 소비하는 행동은 적립되지 않습니다.'],
+      ['퍼드패스를 해지하면 이미 받은 보상이나 전용 던전 기록이 사라지나요?', '아니요. 다음 자동 갱신만 중단되며 이미 수령한 보상과 현재 결제 기간 만료 전까지의 혜택은 그대로 유지됩니다.']
+    ],
+    [
+      ['比較《龍族拼圖》魔法石或通行證方案時，消耗手上的魔法石會集點嗎？', '不會。只有透過 Google Play 實際結帳的消費才會累積 Play Points；花用帳號裡原有的魔法石或免費送的石頭不會產生點數。'],
+      ['試算魔法石課金時需要注意哪個價格基準？', '請以自己 Android 裝置於 Google Play 結帳視窗實際顯示的 NT$ 金額與當期積點率為準，不要拿日版 ¥980 或美版美元定價換算。']
+    ]
+  ),
+  arknights: t(
+    [
+      ['Can I use Play Points when paying for Arknights through an external portal?', 'No. Google Play Points only accumulate on eligible purchases billed inside Google Play checkout, not third-party portals.'],
+      ['Why separate Monthly Card daily payouts from Originite Prime packs before a Limited banner?', 'Monthly Card rewards spread across 30 days, so late login rewards arriving after a Limited Headhunting banner ends cannot cover pulls needed before it closes.']
+    ],
+    [
+      ['공식 외부 결제나 다른 플랫폼에서 사도 Google Play Points가 쌓이나요?', '아니요. Android의 Google Play 결제창을 통해 처리된 적격 구매에만 Play Points가 적용됩니다.'],
+      ['한정 헤드헌팅 직전에는 왜 월정액과 오리지늄 팩을 따로 계산해야 하나요?', '월정액은 매일 나누어 지급되므로, 한정 배너 종료일 이후에 들어오는 후반부 보상은 이번 배너 천장 계산에 넣을 수 없기 때문입니다.']
+    ],
+    [
+      ['《明日方舟》繁中版月卡跟單買源石在 Play Points 上計算方式相同嗎？', '只要兩者都是在台灣 Google Play 內購畫面完成結帳，就會依照同一支 Google 帳號的當前積點率與實付金額計算。'],
+      ['限定尋訪快結束時，為什麼建議只算截止前拿得到的月卡資源？', '因為月卡採每日領取，卡池結束後才領得到的合成玉趕不上這一次尋訪，將「當下可得」與「未來存量」分開才不會誤算補石成本。']
+    ]
+  ),
+  dokkan: t(
+    [
+      ['Are first-purchase or sale bonuses guaranteed on every account?', 'No. Check the live checkout screen inside Dokkan Battle and the official Web Store because step-up or limited sale packs track per-account purchase limits individually.'],
+      ['How do I factor Play Points cleanly against a Web Store discount?', 'Calculate your net cash price and total Stones at each store first, then add estimated Play Points value only to the Google Play option if you actively redeem them.']
+    ],
+    [
+      ['세일 팩이나 초회 보너스는 모든 계정에 똑같이 적용되나요?', '아니요. 계정별 구매 횟수 제한과 기간 조건이 있으므로 실제 결제 직전 상점 화면에서 본인 계정 잔여 한도를 확인해야 합니다.'],
+      ['웹 스토어 추가 용석과 Google Play Points 중 무엇이 더 유리한지 어떻게 비교하나요?', '먼저 같은 예산으로 즉시 받는 총 용석 수량을 비교하고, Google Play 쪽에만 자신의 실제 포인트 활용도를 더해서 판단하는 것이 가장 정확합니다.']
+    ],
+    [
+      ['特惠或限量龍石包每次活動都會重置購買次數嗎？', '不一定。每個活動與帳號的限購次數不同，比價前請先確認自己遊戲內或 Web Store 結帳畫面的當下可購數量與實付金額。'],
+      ['拿 Web Store 加量龍石跟 Google Play Points 比較時該注意什麼？', '建議先把兩邊同樣金額下實拿的「總龍石數」比出來，只在自己平常真的會換抵用金或折價券時，才將 Play Points 的估算價值加進 Google Play 這一側。']
+    ]
+  ),
+  hbr: t(
+    [
+      ['Does buying Quartz in the Taiwan/HK/Macau WEBSHOP count toward US Google Play Points?', 'No. The regional WEBSHOP is both regionally restricted (Taiwan, Hong Kong, Macau) and billed outside Google Play, so neither its items nor its points earn Google Play Points.'],
+      ['Can I use the 3-month pass bundle to cover a banner ending this week?', 'Only include immediate Quartz and daily passes collectable before the banner ends—later days belong to future banners, not this week’s pull target.']
+    ],
+    [
+      ['대만·홍콩·마카오 공식 WEBSHOP 혜택을 한국 Google Play 결제에 적용할 수 있나요?', '아니요. 공식 WEBSHOP은 대상 지역이 대만·홍콩·마카오로 제한되며 Google Play 외부 결제이므로 한국 계정의 구매 대안이나 Play Points 적립 대상이 되지 않습니다.'],
+      ['헤븐 번즈 레드 3개월 패스를 사면 3개월 치 쿼츠가 첫날 한 번에 들어오나요?', '아니요. 월정액·패스는 기간에 걸쳐 단계적으로 지급되는 구성이므로 당장 급한 픽업에는 즉시 지급 몫만 예산에 반영해야 합니다.']
+    ],
+    [
+      ['官方 WEBSHOP 支援台灣以外的所有地區或所有月費方案嗎？', '依官方說明，繁中官方 WEBSHOP 限台灣、香港、澳門地區使用，且並非所有遊戲內月費商品皆於網頁商店販售，選購前請以當期上架品項為準。'],
+      ['在台灣透過 Android Google Play 課《緋染天空》時怎麼估算回饋？', '直接把 Google Play 結帳確認頁顯示的新台幣金額與最終積點率代入本站計算機即可；WEBSHOP 消費則單獨依網頁商店自身點數規則計算。']
+    ]
+  ),
+  honkai3rd: t(
+    [
+      ['What happens if I top up on the wrong server or regional storefront?', 'Top-Ups are bound to a specific server and receiving UID; double-check server alignment before paying because cross-region web store offers do not transfer across servers.'],
+      ['Do Google Play Points apply when renewing an Android Honkai Impact 3rd Monthly Card?', 'Yes, provided the payment runs through Google Play checkout on an eligible Android account with Play Points enrolled.']
+    ],
+    [
+      ['공식 충전 센터 이용 시 서버나 계정을 다르게 선택하면 어떻게 되나요?', '충전 재화는 지정한 서버·UID로 귀속되므로 결제 전 내 한국판 계정과 동일한 서버인지 반드시 먼저 확인해야 합니다.'],
+      ['Android 앱에서 구매하는 월정액·수정도 Play Points 적립 대상인가요?', '네. Play Points에 가입된 Google 계정으로 Android Google Play 결제를 완료하면 해당 계정의 적립률에 따라 포인트가 적립됩니다.']
+    ],
+    [
+      ['《崩壞3rd》不同地區（例如日版與繁中版）的商品與月卡規則一樣嗎？', '不盡相同。請以你實際遊玩的繁中版遊戲內商店與當期公告為準，不要直接拿日本 HoYoLAB 文章內的日版規格當成台灣帳戶條件。'],
+      ['走官方儲值中心與走 Android Google Play 結帳，哪邊才會有 Play Points？', '只有經過 Google Play 結帳完成付款的那一筆消費會計入 Play Points；官方儲值中心網頁付款屬於獨立交易，不會產生 Google Play 點數。']
+    ]
+  ),
+  phantomparade: t(
+    [
+      ['Do Japanese Web Shop miles carry over to the global Bilibili client?', 'No. The Japanese release and global release run on separate publishers and billing accounts, so Japanese Web Shop passes or miles never apply to global accounts.'],
+      ['Are Google Play Points earned on global Monthly or Weekly passes bought on Android?', 'Yes, eligible purchases processed through Android Google Play checkout follow your paying account’s active earn rate.']
+    ],
+    [
+      ['일본 공식 WEB SHOP의 마일리지나 패스를 글로벌 한국어판 계정으로 보낼 수 있나요?', '아니요. 일본판과 Bilibili 글로벌판은 서비스·계정 체계가 분리되어 있어 일본 웹샵 상품이나 마일리지는 글로벌 계정에 적용되지 않습니다.'],
+      ['글로벌판 Android 인앱 구매 시 Play Points 적립은 어떻게 계산하나요?', '결제창에 뜨는 한국 원화 금액(세전 기준)과 Google Play 등급별 최종 적립률을 계산기에 넣으면 예상 포인트를 바로 볼 수 있습니다.']
+    ],
+    [
+      ['日版《咒術迴戰 幻影夜行》WEB SHOP 送的里程（マイルpt）可以用在台灣玩的全球繁中版嗎？', '不行。台灣遊玩的全球版由 Bilibili 營運，與日版官方 WEB SHOP 屬於各自獨立的伺服器與帳號系統，商品內容與里程無法互通。'],
+      ['在全球繁中版透過 Android Google Play 買月卡或週卡怎麼計算 Play Points？', '只要在 Android Play 商店完成結帳，即可依結帳畫面實付的新台幣金額（未稅基準）與你的帳號當前積點率試算點數。']
+    ]
+  ),
+  'prospi-a': t(
+    [
+      ['Does buying Energy on the KONAMI Games Store earn Google Play Points?', 'No. KONAMI Games Store transactions are external web receipts billed outside Google Play checkout, so they do not qualify for Google Play Points.'],
+      ['What determines which country’s Play Points rate applies if I buy in-app on Android?', 'Play Points follow the Google Play country and currency of the Google Account making the payment—reading an English guide does not apply US rates to a Japanese account.']
+    ],
+    [
+      ['KONAMI Games Store에서 산 에너지 결제도 Google Play Points 적립이 되나요?', '아니요. KONAMI Games Store는 Google Play 외부 결제 경로이므로 Google Play Points가 적립되지 않습니다.'],
+      ['인앱 결제로 일본판 프로스피A를 결제하면 어느 국가 Play Points 규칙을 따르나요?', '실제로 결제하는 Google 계정의 Play 국가·통화 설정을 따릅니다. 한국 안내 문서를 읽더라도 결제 계정이 일본 계정이면 일본 기준이 적용됩니다.']
+    ],
+    [
+      ['透過 KONAMI Games Store 買日版 Prospi A 的 Energy 可以集 Google Play 點數嗎？', '不行。KONAMI 官方網路商店走外部付款流程，不經過 Google Play 結帳，因此不會累積任何 Google Play Points。'],
+      ['如果在 Android App 內課日版 Prospi A，是照台灣的 Play Points 規則算嗎？', '不是。Play Points 的計算基準永遠跟著「實際付款的 Google 帳號設定的 Play 國家／地區」走，不會因為用繁體中文閱讀攻略就套用台灣條件。']
+    ]
+  ),
+  'pokemon-go': t(
+    [
+      ['Do both the in-game shop and Pokémon GO Web Store advance Reward Road?', 'Yes, eligible real-money purchases in both the in-game shop and official Web Store advance Reward Road, whereas Google Play Points apply strictly to eligible Google Play purchases.'],
+      ['Is GO Pass Deluxe a recurring monthly subscription?', 'No. Google’s/Niantic’s October GO Pass Deluxe is treated as an optional time-limited pass upgrade rather than an auto-renewing monthly subscription.']
+    ],
+    [
+      ['리워드 로드(Reward Road)는 Web Store에서만 오르나요?', '아니요. 앱 내 상점과 공식 Web Store의 대상 현금 결제 모두 리워드 로드 진행도에 반영되지만, Google Play Points만 대상 Google Play 구매에 별도로 적립됩니다.'],
+      ['GO 패스 디럭스는 매달 자동 결제되는 정기 구독 상품인가요?', '아니요. 기간 한정 이벤트 패스의 선택형 유료 업그레이드이므로 매달 자동 청구되는 구독과 구분해 단발성 구매로 비교해야 합니다.']
+    ],
+    [
+      ['獎勵之路（Reward Road）是只有 Pokémon GO Web Store 才能累積嗎？', '不是。App 內商店與官方 Web Store 符合條件的現金購買都能累積獎勵之路進度；兩邊真正的差別之一是 Google Play Points 只會計在 Google Play 適用結帳上。'],
+      ['GO Pass 豪華版（GO Pass Deluxe）屬於每月自動續訂的月費嗎？', '不是。它是限時通行證的單次選擇性升級項目，不會每月自動扣款，評估預算時與純寶可幣包分開比較最清楚。']
+    ]
+  ),
+  efootball: t(
+    [
+      ['Do my eFootball Points expire on the same schedule as Google Play Points?', 'No. Claimed KONAMI eFootball Points expire at the end of the month six months after claiming, while Google Play Points expire 12 months after your last earn or spend activity.'],
+      ['Do spending eFootball Coins I already own earn more Google Play Points?', 'No. Only eligible cash purchases through Google Play generate new Play Points—using existing Coins in your balance does not count as a new purchase.']
+    ],
+    [
+      ['eFootball™ 포인트와 Google Play Points의 유효기간 규정이 같은가요?', '아니요. 수령한 eFootball™ 포인트는 수령 6개월 후 해당 월 말에 만료되지만, Google Play Points는 마지막 적립·사용일로부터 1년 뒤 만료됩니다.'],
+      ['이미 보유한 eFootball™ 코인을 쓸 때도 Play Points가 적립되나요?', '아니요. 새로운 현금·적격 결제 시에만 Google Play Points가 쌓이며, 보유 코인을 게임 내에서 소모할 때는 적립되지 않습니다.']
+    ],
+    [
+      ['eFootball™ 點數跟 Google Play Points 的過期時間一樣嗎？', '不一樣。已領取的 KONAMI eFootball™ 點數會在領取六個月後的該月底到期；而 Google Play Points 則是在最後一次獲得或使用點數後一年到期。'],
+      ['花掉帳號裡本來就有的 eFootball™ 金幣，也能拿 Play Points 嗎？', '不會。只有透過 Google Play 完成新的適用付款購買金幣包時才會累積 Play Points，消耗既有金幣不計點。']
+    ]
+  )
+};
+
 function enrichGuide(guide) {
   const editorial = EDITORIAL[guide.gameId];
   if (!editorial) throw new Error('地域別記事の編集情報がありません: ' + guide.gameId);
   const game = GAME_EVIDENCE[guide.gameId];
   const content = Object.fromEntries(['en', 'ko', 'tw'].map(locale => {
     const base = guide.content[locale];
+    const faqQ = FAQ[guide.gameId]?.[locale][0] || base.faqQ;
+    const faqA = FAQ[guide.gameId]?.[locale][1] || base.faqA;
+    const faqs = [[faqQ, faqA], ...(EXTRA_FAQ[guide.gameId]?.[locale] || [])];
     return [locale, { ...base, title: editorial.titles?.[locale] || base.title,
       market: editorial.intros?.[locale] || base.market,
       description: editorial.descriptions?.[locale],
@@ -203,8 +447,9 @@ function enrichGuide(guide) {
       chapters: editorial.chapters.map(item => ({ title: item.headings[locale], paragraphs: item.paragraphs[locale] })),
       offers: game.offers[locale],
       edition: game.editions[locale],
-      faqQ: FAQ[guide.gameId]?.[locale][0] || base.faqQ,
-      faqA: FAQ[guide.gameId]?.[locale][1] || base.faqA,
+      faqQ,
+      faqA,
+      faqs,
       reference: (game.referenceLocales || []).includes(locale)
     }];
   }));

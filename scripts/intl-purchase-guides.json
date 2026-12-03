@@ -30,6 +30,10 @@
       [
         "Does January 5 change credit I already redeemed?",
         "The announcement changes the point cost of certain future exchanges. Credit you already received has its own expiry date. Look in your payment methods for your current balance."
+      ],
+      [
+        "When can I compare the new credit rate against an in-game coupon?",
+        "Open your Play Store profile → Play Points → Use tab. Compare 300 points = $2 of affected credit against the coupon discount, minimum spend, and one-year credit expiration."
       ]
     ],
     "officialSourceHref": "https://play.google.com/store/apps/editorial?id=mc_games_play_credit_auto_offer_gtm_nov_2026_fcp&hl=en&gl=US",
@@ -119,6 +123,10 @@
       [
         "보유 중인 크레딧도 1월 5일에 다시 계산하나요?",
         "공지의 적용 대상은 일부 크레딧을 교환할 때 드는 포인트입니다. 이미 교환해 받은 금액은 결제 수단에서 잔액과 만료일을 확인할 수 있습니다."
+      ],
+      [
+        "교환한 Play 크레딧의 유효기간은 언제까지인가요?",
+        "포인트로 교환한 Play 크레딧은 교환일로부터 1년간 사용할 수 있습니다. 교환 시 보유 포인트는 차감되지만 올해 이미 쌓인 등급 산정 실적은 줄어들지 않습니다."
       ]
     ],
     "officialSourceHref": "https://play.google.com/store/apps/editorial?id=mc_games_play_credit_auto_offer_gtm_nov_2026_fcp&hl=ko&gl=KR",
@@ -151,7 +159,7 @@
   {
     "file": "tw/articles/play-credit-rate-change-2027.html",
     "title": "2027 年 1 月 5 日起，台灣部分 Play 抵用金改為 150 點換 NT$30",
-    "description": "用 300 點試算台灣 Play 抵用金的新兌換率，並比較遊戲優待券、結帳折抵與兌換後的效期。",
+    "description": "用 300 點試算台灣 Play 抵用金 150 點換 NT$30 的新兌換率，並依商品項目、最低消費與一年使用期限比較遊戲優待券、結帳直接折抵與保留點數。",
     "intro": "如果本來就要買遊戲商品或電子書，現在可以先看看自己的兌換頁。Google 公告，台灣部分 Play 抵用金自 2027 年 1 月 5 日起改為每 150 點兌換 NT$30。這次變動的是換抵用金所需的點數，平常消費能累積多少點另有規則。",
     "badge": "抵用金兌換",
     "sections": [
@@ -208,6 +216,10 @@
       [
         "所有面額都會改成同一個比率嗎？",
         "公告指定的是部分 Play 抵用金。請以「使用」頁面列出的獎勵、面額與所需點數為準。"
+      ],
+      [
+        "把點數換成 Play 抵用金後會影響年度等級進度嗎？",
+        "不會。兌換只會扣除可用的點數餘額，今年已經累積進來的等級進度會保留；另外請記得換到的 Play 抵用金自兌換日起一年後到期。"
       ]
     ],
     "officialSourceHref": "https://play.google.com/store/apps/editorial?id=mc_games_play_credit_auto_offer_gtm_nov_2026_fcp&hl=zh_TW&gl=TW",
@@ -290,6 +302,10 @@
       [
         "Where can I look up the purchase if I have two Google accounts?",
         "The receipt goes to the Google Account used at checkout. Switch to that account to view its Play order history. You can also look up individual transactions in the Google payments center."
+      ],
+      [
+        "What if Google Play charged me but the in-game item never arrived?",
+        "First check your Play order history to see whether the order is Complete or still Pending. If complete, restart the game on the same account; if still missing, contact the developer with the order ID."
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/2651410?co=GENIE.CountryCode%3DUS&hl=en",
@@ -322,7 +338,7 @@
   {
     "file": "ko/articles/google-play-payment-failed.html",
     "title": "구글 플레이 결제 실패 시 주문 내역부터 확인하세요",
-    "description": "카드 승인 거절, 카카오페이·토스·네이버페이 결제 문제, 결제 후 게임 아이템 미지급을 각각 어디서 확인하는지 안내합니다.",
+    "description": "카드 승인 거절, 카카오페이·토스·네이버페이 결제 수단 오류, 결제 완료 후 게임 아이템 미지급 시 Google Play 주문 내역과 결제 수단 확인 순서를 안내합니다.",
     "intro": "결제 버튼을 다시 누르기 전에 Play 스토어에서 결제한 계정의 주문부터 찾아보세요. 프로필 사진을 누르고 결제 및 정기 결제 메뉴에서 예산 및 내역을 엽니다. 결제가 거절됐는지, 아직 처리 중인지, 결제는 끝났는데 아이템만 안 들어왔는지에 따라 문의할 곳이 달라집니다.",
     "badge": "결제 문제",
     "sections": [
@@ -372,6 +388,10 @@
       [
         "계정 두 개를 쓰는데 주문이 안 보이면요?",
         "Play 구매 확인 메일을 받은 Google 계정으로 바꿔 주문 내역을 여세요. 결제 실패 안내와 구매 완료 메일을 구분하면 같은 상품을 두 번 결제하는 일을 피할 수 있습니다."
+      ],
+      [
+        "결제는 완료됐는데 게임 아이템이 바로 안 들어오면 어떻게 하나요?",
+        "Play 주문 내역에서 상태가 완료인지 먼저 확인하고 게임을 재실행하세요. 그래도 지급되지 않으면 영수증의 주문 번호와 상품명을 게임사 고객센터에 전달하면 확인이 빠릅니다."
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/2651410?co=GENIE.CountryCode%3DKR&hl=ko",
@@ -404,7 +424,7 @@
   {
     "file": "tw/articles/google-play-payment-failed.html",
     "title": "Google Play 付款失敗怎麼辦？先查訂單，再查超商代碼或信用卡",
-    "description": "整理台灣 Google Play 刷卡失敗、玉山超商繳費編號無法產生，以及已付款卻沒收到遊戲商品的查詢方式。",
+    "description": "整理台灣 Google Play 刷卡失敗、玉山電子支付超商或 ATM 繳費編號無法產生與期限規定，以及已扣款卻沒收到遊戲商品的訂單查詢步驟。",
     "intro": "看到付款失敗，先別急著再買一次。在 Play 商店點選個人資料圖示，進入「付款與訂閱」的交易記錄，用結帳時的 Google 帳戶找這筆訂單。下一步取決於你是在刷卡、等繳費編號，還是已經付完款。",
     "badge": "付款問題",
     "sections": [
@@ -459,6 +479,10 @@
       [
         "Play 抵用金有餘額，為什麼結帳時沒出現？",
         "先看購買畫面是不是由 Google Play 請款、用的是哪個 Google 帳戶，以及商品是否接受餘額。已換到抵用金但付不出去，可接著看台灣的抵用金問題排解。"
+      ],
+      [
+        "超商或 ATM 繳費付款後，為什麼道具還沒入帳或拿不到編號？",
+        "繳費代碼有時間限制，逾期就無法再使用；若選不到代碼或剛繳費完成，請先檢查玉山電子支付連結狀態與 Google Play 訂單記錄裡的交易狀態，切勿在未確認前重複下單。"
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/2651410?co=GENIE.CountryCode%3DTW&hl=zh-Hant",
@@ -558,6 +582,10 @@
       [
         "What if the balance is there but checkout refuses it?",
         "Once the amount appears in your account, the code was redeemed. Check whether the item is billed by Google Play and accepts balance. Use the payment guide if the order itself is failing."
+      ],
+      [
+        "Do purchased US Google Play gift cards expire?",
+        "Google states that ordinary purchased US Google Play gift card funds do not expire, unlike promotional Play credit or credit exchanged from Play Points which carries a stated expiration date."
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/11564359?hl=en",
@@ -590,7 +618,7 @@
   {
     "file": "ko/articles/google-play-gift-card-not-working.html",
     "title": "구글 플레이 기프트 카드 등록 오류, 어디에 문의하나요?",
-    "description": "한국 기프트 카드의 판매처 활성화, 이미 등록된 코드, 국가 오류와 50만 원 잔액 한도를 오류별로 확인하세요.",
+    "description": "한국 Google Play 기프트 카드 등록 오류 시 판매처 활성화 여부, 이미 사용된 코드, 국가 불일치와 50만 원 잔액 상한 제한을 오류 메시지별로 확인하세요.",
     "intro": "편의점에서 산 Google Play 기프트 카드가 등록되지 않으면 영수증을 보관하고 오류 문구부터 확인하세요. 판매점에서 활성화 상태를 봐야 하는 경우도 있고, 이미 등록한 Google 계정의 잔액을 찾으면 되는 경우도 있습니다.",
     "badge": "기프트 카드",
     "sections": [
@@ -649,6 +677,10 @@
       [
         "등록은 됐는데 게임에서만 결제가 안 됩니다.",
         "금액이 Play 잔액에 들어왔으면 코드 등록은 끝났습니다. 이제 게임 결제창에 표시되는 Google 계정과 결제 수단을 확인하고 주문 내역에서 실제 결제 상태를 살펴보세요."
+      ],
+      [
+        "한국 기프트 카드를 등록하려는데 잔액 한도 오류가 뜨면 어떻게 하나요?",
+        "한국 Google Play 계정은 보유 가능 잔액 한도(50만 원)가 적용됩니다. 기존 잔액을 대상 결제에 먼저 사용한 뒤 새 코드를 다시 등록하거나 분할해 사용하는 것이 좋습니다."
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/11564359?hl=ko",
@@ -743,6 +775,10 @@
       [
         "Does buying from the website on an Android phone earn Play Points?",
         "The billing system determines eligibility. The official game website uses its own checkout. Check the receipt and the final price before confirming."
+      ],
+      [
+        "How should I compare Hunter Passes vs one-off Gem packs?",
+        "Focus on the Bonus Gems credited immediately on purchase day if your upgrade target needs Gems right away, rather than counting total rewards spread across the pass period."
       ]
     ],
     "officialSourceHref": "https://scopelyexplore.helpshift.com/hc/en/15-monster-hunter-now/faq/2381-how-to-get-gems/",
@@ -775,7 +811,7 @@
   {
     "file": "ko/articles/monster-hunter-now-web-store-vs-google-play.html",
     "title": "몬스터 헌터 나우 보석, 웹스토어와 구글 플레이 어디서 살까?",
-    "description": "한국 공식 표의 16,600원 보석 팩과 헌터 패스 보너스를 비교하고, 첫 구매와 재구매 때 달라지는 조건을 살펴봅니다.",
+    "description": "한국 공식 표의 16,600원 보석 팩과 헌터 패스 보너스를 비교하고, 첫 구매와 재구매 때 달라지는 보너스 수량과 Google Play Points 적립을 살펴봅니다.",
     "intro": "처음 보석을 살 때와 같은 팩을 다시 살 때는 계산이 달라집니다. 한국 공식 안내의 16,600원 팩은 첫 구매 기준으로 웹스토어 2,470개, 게임 내 상점 2,250개입니다. 같은 금액에 웹에서 보석 220개를 더 받는 경우입니다.",
     "badge": "몬스터 헌터 나우",
     "sections": [
@@ -830,6 +866,10 @@
       [
         "공식 표의 220개 차이를 매번 받을 수 있나요?",
         "16,600원 팩의 220개 차이는 공식 표가 제시한 첫 구매 예시입니다. 반복 구매와 한정 상품은 그때 각 상점에 표시되는 구성과 금액을 따릅니다."
+      ],
+      [
+        "몬스터 헌터 나우 공식 웹스토어에서 사도 Google Play Points가 쌓이나요?",
+        "아니요. 공식 웹스토어는 게임사 자체 결제 시스템을 사용하므로 Google Play Points 적립 대상이 아닙니다. Play 스토어 인앱 결제와 보너스 수량을 나란히 비교해 보세요."
       ]
     ],
     "officialSourceHref": "https://scopelyexplore.helpshift.com/hc/ko/15-monster-hunter-now/faq/2381-how-to-get-gems/",
@@ -862,7 +902,7 @@
   {
     "file": "tw/articles/monster-hunter-now-web-store-vs-google-play.html",
     "title": "《Monster Hunter Now》寶石怎麼買？台灣 Web Store 與 Google Play 比較",
-    "description": "比較首購寶石、通行證獎勵與 Play Points。用自己結帳頁的新台幣價格，算出這一次購買每元能拿多少寶石。",
+    "description": "比較《Monster Hunter Now》首購寶石、獵人通行證獎勵與 Google Play Points，用自己結帳頁的新台幣實付價格算出這一次買每元拿幾顆寶石。",
     "intro": "同一款商品，首購寶石包和獵人通行證的加贈方式並不相同。比價前先登入同一個遊戲帳號，分別打開官方 Web Store 和遊戲內商店，留下這一次付款實際能拿到的寶石數量。",
     "badge": "Monster Hunter Now",
     "sections": [
@@ -916,6 +956,10 @@
       [
         "用 Android 手機開 Web Store，也能拿 Play 點數嗎？",
         "要看最後由誰請款。透過遊戲官方網店自己的付款流程購買，這筆交易無法獲得 Google Play Points。"
+      ],
+      [
+        "高級或極限獵人通行證在比較時該看哪一個數字？",
+        "請以購買當下立即入帳的寶石數量與自己的實付新台幣價格為主；如果你有台灣 Google Play 的遊戲優待券或當期回饋，再與 Android 結帳並排比較。"
       ]
     ],
     "officialSourceHref": "https://scopelyexplore.helpshift.com/hc/zh-hant/15-monster-hunter-now/faq/2381-how-to-get-gems/",
@@ -948,7 +992,7 @@
   {
     "file": "ko/articles/google-play-pass-after-cancellation.html",
     "title": "구글 플레이 패스 해지 후 게임과 저장 데이터는 어떻게 될까?",
-    "description": "해지 신청일과 이용 종료일, 기기에 남는 저장 데이터, 유료 앱 재구매와 가족 이용 종료 시점을 확인하세요.",
+    "description": "Google Play Pass 해지 신청일과 실제 이용 종료일의 차이, 기기에 남는 저장 데이터, 유료 앱 재구매 필요 여부와 가족 구성원 공유 종료 시점을 확인하세요.",
     "intro": "Play Pass를 해지해도 설치한 게임과 그 데이터는 현재 기기에 남습니다. 다만 기기에 게임이 남는 것과 유료 게임을 계속 실행할 수 있는지는 별개입니다. 먼저 Play 스토어의 정기 결제 화면에서 이용 종료일을 확인하세요.",
     "badge": "Play Pass",
     "sections": [
@@ -1002,6 +1046,10 @@
       [
         "해지한 날부터 광고가 바로 나오나요?",
         "일반적인 유료 구독은 현재 이용 기간이 끝날 때까지 계속됩니다. 그 이후 카탈로그 게임의 광고나 유료 아이템이 다시 표시될 수 있습니다."
+      ],
+      [
+        "해지 후 다른 기기로 옮기려면 저장 데이터는 어떻게 지켜야 하나요?",
+        "Google 안내상 설치된 앱과 로컬 데이터는 현재 기기에 남습니다. 기기 변경이나 삭제 예정이라면 이용 기간이 끝나기 전에 게임 내 계정 연동이나 클라우드 저장을 먼저 완료하세요."
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/9473027?hl=ko",
@@ -1030,7 +1078,7 @@
   {
     "file": "tw/articles/google-play-pass-after-cancellation.html",
     "title": "取消 Google Play Pass 後，遊戲和存檔還在嗎？",
-    "description": "看懂取消 Play Pass 當天和訂閱到期後的差別，以及付費遊戲、廣告、內購內容和家人共享會怎麼變。",
+    "description": "說明取消 Google Play Pass 當天與訂閱期滿後的差異，包含已付費遊戲權限、廣告恢復、內購道具、換機存檔備份與家庭群組共享何時停止。",
     "intro": "取消 Google Play Pass 後，從 Play Pass 安裝的遊戲和資料會留在原本的裝置上。最重要的日子是訂閱頁顯示的到期日。在目前的訂閱期間內，你還可以繼續使用已取得的遊戲和應用程式。",
     "badge": "Play Pass",
     "sections": [
@@ -1084,6 +1132,10 @@
       [
         "取消當天要立刻把遊戲買下來嗎？",
         "一般已付費的訂閱期間內仍可使用。先看自己的到期日，等遊戲實際顯示購買選項時，再決定要單買這款還是繼續訂閱。"
+      ],
+      [
+        "家庭群組裡的成員也會同時失去 Play Pass 共享嗎？",
+        "是的。若由家庭群組管理員取消訂閱，所有共用該權益的家庭成員會在目前帳單週期結束時一同停止使用權限，建議提前各自確認遊戲內的雲端存檔設定。"
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/9473027?hl=zh-Hant",
@@ -1132,11 +1184,27 @@
         "Play credit, gift-card funds and Google Store credit",
         "Credit exchanged from Play Points lasts one year from the exchange. Ordinary purchased US Play gift cards have no expiration date under the US card terms. A promotional offer can set its own deadline. If the purchase is a Pixel phone or another device from the Google Store, the relevant benefit is Google Store credit. Google Play balance covers eligible digital purchases and cannot pay for the hardware.",
         {
-          "headers": ["Credit or balance type", "Where it works", "Typical expiration rule"],
+          "headers": [
+            "Credit or balance type",
+            "Where it works",
+            "Typical expiration rule"
+          ],
           "rows": [
-            ["Play credit exchanged from Play Points", "Eligible Google Play digital purchases (apps, games, books, movies, supported subscriptions)", "Expires 1 year from exchange"],
-            ["Purchased US Google Play gift card balance", "Eligible Google Play digital purchases", "No expiration date under US card terms"],
-            ["Google Store credit", "Hardware and devices on store.google.com (such as Pixel)", "Separate from Google Play balance; check offer terms"]
+            [
+              "Play credit exchanged from Play Points",
+              "Eligible Google Play digital purchases (apps, games, books, movies, supported subscriptions)",
+              "Expires 1 year from exchange"
+            ],
+            [
+              "Purchased US Google Play gift card balance",
+              "Eligible Google Play digital purchases",
+              "No expiration date under US card terms"
+            ],
+            [
+              "Google Store credit",
+              "Hardware and devices on store.google.com (such as Pixel)",
+              "Separate from Google Play balance; check offer terms"
+            ]
           ]
         }
       ]
@@ -1145,6 +1213,10 @@
       [
         "Where is the balance on my Android phone?",
         "In the Play Store, open your profile, then Payments & subscriptions and Payment methods. Use the same Google Account at checkout that holds the balance."
+      ],
+      [
+        "Can I split a purchase using a small Google Play balance?",
+        "Yes, on eligible one-time purchases where Google Play checkout offers split payment, you can apply your remaining Play balance first and cover the difference with a saved payment method."
       ]
     ],
     "officialSourceHref": "https://support.google.com/googleplay/answer/6080850?hl=en",

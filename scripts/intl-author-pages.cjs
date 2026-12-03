@@ -204,7 +204,7 @@ ${chrome}
   </article>
   <footer class="article-footer">
     <p><a href="/${localeKey}/articles/">${escapeHtml(content.back)}</a></p>
-    <p><a href="${localeKey === 'en' ? '/en/privacy.html' : '/privacy.html'}">${escapeHtml(localeKey === 'en' ? 'Privacy Policy' : locale.privacyLabel)}</a> · <a href="${localeKey === 'en' ? '/en/terms.html' : '/terms.html'}">${escapeHtml(localeKey === 'en' ? 'Terms of Service' : locale.termsLabel)}</a></p>
+    <p><a href="/${localeKey}/privacy.html">${escapeHtml(({ en: 'Privacy Policy', ko: '개인정보처리방침', tw: '隱私權政策' })[localeKey])}</a> · <a href="/${localeKey}/terms.html">${escapeHtml(({ en: 'Terms of Service', ko: '이용약관', tw: '服務條款' })[localeKey])}</a></p>
     <p class="site-footer-trademark">${escapeHtml(locale.trademarkNotice)}</p>
   </footer>
 </main>
