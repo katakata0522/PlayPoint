@@ -100,7 +100,7 @@ const GAME_EVIDENCE = {
     offers: {
       en: [offer(text('Daily Carat Pack'), text('Daily Carat Pack is the product to look for in the English version. Its rewards and price belong to that version; Japanese Umasuku and Umaplan have separate benefits.'), S.umaUS)],
       ko: [offer(text(null, '먼슬리 우마'), text(null, '구매·갱신 시 유료 쥬얼 500개, 매일 무료 쥬얼 50개와 데일리 레이스 티켓 추가 보충 등을 제공합니다. 못 받은 일일 무료 쥬얼은 다음 로그인에 모아서 지급됩니다.'), S.umaKR, true)],
-      tw: [offer(text(null, null, '每日寶石包'), text(null, null, '繁體中文版的發行商商品列表列有每日寶石包。不要直接套用日本版月費方案（Umasuku／Uma Plan）的特典或日圓價格。'), S.umaTW)]
+      tw: [offer(text(null, null, '賽馬娘訂閱'), text(null, null, '取代 2025 年 12 月停售的舊版「每日寶石包」，改為自動續訂方案，購買後立即獲得 500 付費寶石並於期間內每日領取 50 免費寶石。與日本版 Umasuku／Uma Plan 為不同地區服務。'), S.umaTW, true)]
     }
   },
   fgo: {
@@ -152,7 +152,7 @@ const GAME_EVIDENCE = {
     offers: {
       en: [offer(text('Colorful+ Basic / Standard / Deluxe'), text('Each tier has paid and free Crystals, items and a 14-day login bonus. First-month discounts change the Crystal quantities; compare tiers before choosing.'), S.colorUS, true), offer(text('World Pass / MYSEKAI Mission Pass'), text('The English version’s 5.0 update introduced these MYSEKAI-related products. They are distinct from Colorful+ and its Crystal subscription.'), S.sekaiUS)],
       ko: [offer(text(null, '컬러풀 패스 / 프리미엄 미션 패스'), text(null, '한국판 업데이트에는 컬러풀 패스 연속 구매와 프리미엄 미션 패스가 안내되어 있습니다. 영어판 Colorful+의 보상 수량을 한국판에 그대로 적용하지 않습니다.'), S.sekaiKR)],
-      tw: [offer(text(null, null, '世界通行證／我的「世界」任務通行證'), text(null, null, '繁體中文版更新說明列有世界通行證及每月任務通行證。我的「世界」家具與工具等獎勵，和水晶訂閱商品要分開比較。'), S.sekaiTW)]
+      tw: [offer(text(null, null, '七彩通行證／高階任務通行證／世界通行證'), text(null, null, '繁體中文版依用途區分為「七彩通行證（BASIC／PRECIOUS）」、「高階任務通行證」，以及「世界通行證／我的『世界』任務通行證」。計算水晶或家具收益前請先分開核對。'), S.sekaiTW)]
     }
   },
   hbr: {
