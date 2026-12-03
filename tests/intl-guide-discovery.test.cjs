@@ -116,31 +116,31 @@ test('international hubs render their curated starts plus searchable category ca
     assert.match(html, /\/articles\/intl-hub\.css\?v=[a-z0-9_-]+/i);
     assert.match(html, /\/js\/intl-guide-hub\.js\?v=[a-z0-9_-]+/i);
     assert.match(content, /data-guide-search/);
-    assert.match(content, /data-guide-filter="all"/);
+    assert.match(content, /data-guide-category/);
+    assert.match(content, /<option value="all"/);
+    assert.match(content, /data-guide-sort/);
+    for (const sortValue of ['relevance', 'newest', 'oldest', 'updated']) {
+      assert.match(content, new RegExp(`<option value="${sortValue}"`), `${locale}: missing sort option ${sortValue}`);
+    }
+    assert.doesNotMatch(content, /class="intl-hub-start"|data-guide-start|class="intl-guide-start-grid"/, `${locale}: Featured guides wall must be removed so articles start in first view`);
     assert.doesNotMatch(content, /class="section related-links-section"/);
 
-    const startMatch = content.match(/<div class="intl-guide-start-grid">([\s\S]*?)<\/div>\s*<\/section>/);
-    assert.ok(startMatch, `${locale}: curated start grid is missing`);
-    const featuredHrefs = [...startMatch[1].matchAll(/<a class="intl-guide-card intl-guide-card--featured" href="([^"]+)"/g)]
-      .map(match => match[1]);
-    assert.deepEqual(featuredHrefs, getStartHereHrefs(locale), `${locale}: featured guides must match locale curation`);
-
     const allCards = [...content.matchAll(/data-guide-card data-category="([^"]+)"/g)].map(match => match[1]);
-    assert.ok(allCards.length > featuredHrefs.length, `${locale}: searchable catalog must extend beyond curated starts`);
+    assert.ok(allCards.length > 20, `${locale}: searchable catalog must cover all guides`);
     for (const category of allCards) assert.ok(CATEGORY_KEYS.includes(category), `${locale}: unknown category ${category}`);
     for (const category of CATEGORY_KEYS) {
       assert.ok(allCards.includes(category), `${locale}: catalog has no ${category} guide`);
-      assert.match(content, new RegExp(`data-guide-filter="${category}"`), `${locale}: missing ${category} filter`);
+      assert.match(content, new RegExp(`<select[^>]*data-guide-category[^>]*>[\\s\\S]*?<option value="${category}"`), `${locale}: missing ${category} select option`);
     }
   }
 });
 
 test('hub anchors and article active navigation share the taxonomy categories', () => {
   const enHub = read('en/articles/index.html');
-  assert.match(enHub, /id="intl-hub-account"[^>]*data-guide-filter="account"/);
-  assert.match(enHub, /id="intl-hub-earn"[^>]*data-guide-filter="earn"/);
-  assert.match(enHub, /id="intl-hub-levels"[^>]*data-guide-filter="levels"/);
-  assert.match(enHub, /id="intl-hub-trouble"[^>]*data-guide-filter="troubleshooting"/);
+  assert.match(enHub, /id="intl-hub-account"/);
+  assert.match(enHub, /id="intl-hub-earn"/);
+  assert.match(enHub, /id="intl-hub-levels"/);
+  assert.match(enHub, /id="intl-hub-trouble"/);
 
   const coupons = read('en/articles/google-play-points-use-coupons.html');
   assert.match(coupons, /class="nav-item active" href="\/en\/articles\/#intl-hub-earn"/);
@@ -201,7 +201,11 @@ test('international hubs keep media-card layout, language-neutral thumbnails, pa
     const html = read(`${locale}/articles/index.html`);
     const purposeCount = (html.match(/class="intl-hub-purpose-card"/g) || []).length;
     assert.equal(purposeCount, 4, `${locale}: expected 4 purpose cards`);
-    assert.match(html, /<section class="intl-hub-start" data-guide-start\b/, `${locale}: missing curated start section`);
+    assert.doesNotMatch(html, /class="intl-hub-purpose-card__desc"/, `${locale}: purpose strip should be slim single-row like JP /blog/`);
+    assert.doesNotMatch(html, /<section class="intl-hub-start"/, `${locale}: curated start section must not push articles below the fold`);
+    assert.match(html, /class="header-library-btn" data-open-reading-library/, `${locale}: missing header reading library trigger`);
+    assert.match(html, /class="sidebar-library-btn" data-open-reading-library/, `${locale}: missing sidebar reading library trigger`);
+    assert.ok(!html.includes('dokkan.webp'), `${locale}: Japanese-text Dokkan icon must not appear on intl hub`);
     assert.match(html, /data-page-size="12"/, `${locale}: missing 12-per-page pagination size`);
     assert.match(html, /data-guide-pagination/, `${locale}: missing pagination container`);
 

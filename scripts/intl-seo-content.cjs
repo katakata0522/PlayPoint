@@ -1763,7 +1763,7 @@ const MANUAL_COMPARISON_ARTICLES = [
   {
     file: 'tw/articles/google-play-points-platinum-diamond-cost.html',
     lang: 'zh-TW',
-    title: 'Google Play Points 白金與鑽石比較｜點數、維持金額與福利',
+    title: 'Google Play Points 白金與鑽石比較：點數、維持金額與福利',
     publishedAt: '2026-07-25',
     modifiedAt: '2026-08-21',
     manual: true

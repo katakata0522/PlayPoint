@@ -200,10 +200,11 @@ function renderChrome(localeKey, title, section, variant, newline) {
     '      <details class="intl-mobile-menu"><summary>' + ({ en: 'Menu', ko: '메뉴', tw: '選單' })[localeKey] + '</summary><nav aria-label="' + escapeHtml(copy.primary) + '">',
     ...SECTION_ORDER.map(key => '        <a href="' + navLinks[key][0] + '">' + escapeHtml(navLinks[key][1]) + '</a>'),
     '        <a href="#reader-popular" data-reader-popular>' + escapeHtml(copy.popularTitle) + '</a>',
-    '        <a href="' + guidesHref + '#reading-library" data-reading-library-menu>' + ({ en: 'Saved articles & reading history', ko: '저장한 글·최근 읽은 글', tw: '已儲存文章與閱讀紀錄' })[localeKey] + '</a>',
+    '        <a href="' + guidesHref + '#reading-library" data-reading-library-menu data-open-reading-library>' + escapeHtml(copy.libraryMenu) + '</a>',
     '        <a href="' + policyHref + '">' + escapeHtml(copy.about) + '</a>',
     '      </nav></details>',
-    '      <button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="' + escapeHtml(copy.themeLabel) + '">☀️</button>',
+    '      <button type="button" class="header-library-btn" data-open-reading-library aria-label="' + escapeHtml(copy.libraryAria) + '" title="' + escapeHtml(copy.libraryAria) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span class="saved-badge header-saved-badge" data-saved-count hidden>0</span></button>',
+    '      <button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="' + escapeHtml(copy.themeLabel) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>',
     '    </div>',
     '  </div>',
     '</header>',
@@ -232,6 +233,7 @@ function renderSearchWidget(localeKey, newline) {
     '        <input class="sidebar-search-input" type="search" name="q" placeholder="' + escapeHtml(copy.searchPlaceholder || '') + '" aria-label="' + escapeHtml(copy.searchLabel) + '">',
     '        <button class="sidebar-search-button" type="submit">' + escapeHtml(copy.searchButton) + '</button>',
     '      </form>',
+    '      <button type="button" class="sidebar-library-btn" data-open-reading-library><span class="sidebar-library-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span class="sidebar-library-copy"><strong>' + escapeHtml(copy.libraryTitle) + '</strong><span data-library-hint>' + escapeHtml(copy.libraryHint) + '</span></span></span><span class="sidebar-library-right"><span class="saved-badge" data-saved-count hidden>0</span><svg class="sidebar-library-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>',
     '      <div class="sidebar-search-footer"><a class="sidebar-browse-link" href="/' + localeKey + '/articles/">' + escapeHtml(copy.allGuides) + '</a></div>',
     '    </div>',
     '  </section>'
@@ -280,9 +282,9 @@ function renderPopularWidget(localeKey, currentPath, catalog = [], rootDir = pat
         ? '<span class="sidebar-popular-current-title">' + escapeHtml(item.label) + '</span><span class="sidebar-popular-reading">' + escapeHtml(copy.reading) + '</span>'
         : '<a class="sidebar-popular-link" href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + '</a>';
       if (thumbSrc) {
-        return '        <li class="sidebar-popular-item' + isCurrentClass + ' sidebar-popular-has-thumb"><span class="sidebar-popular-rank">' + rank + '</span><div class="sidebar-popular-thumb' + (square ? ' sidebar-popular-thumb--square' : '') + '"><img src="' + escapeHtml(thumbSrc) + '"' + (dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : '') + ' alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">' + title + '</div></li>';
+        return '        <li class="sidebar-popular-item' + isCurrentClass + ' sidebar-popular-has-thumb" data-rank="' + item.rank + '"><span class="sidebar-popular-rank">' + rank + '</span><div class="sidebar-popular-thumb' + (square ? ' sidebar-popular-thumb--square' : '') + '"><img src="' + escapeHtml(thumbSrc) + '"' + (dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : '') + ' alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">' + title + '</div></li>';
       }
-      return '        <li class="sidebar-popular-item' + isCurrentClass + '"><span class="sidebar-popular-rank">' + rank + '</span><div>' + title + '</div></li>';
+      return '        <li class="sidebar-popular-item' + isCurrentClass + '" data-rank="' + item.rank + '"><span class="sidebar-popular-rank">' + rank + '</span><div>' + title + '</div></li>';
     }),
     '      </ol>',
     '    </div>',

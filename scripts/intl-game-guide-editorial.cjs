@@ -18,7 +18,7 @@ const EDITORIAL = {
       ['先把「購買當下拿到的寶石」「之後每天領取的數量」和「其他附帶特典」分開列出來，再對照原本打算買的單次寶石包。如果主要是為了眼前這期卡池補抽數，就只把截止前領得到的寶石算進這次預算，剩下的再留給下一池。', '繁中版遊戲內的商品詳情會寫明每日寶石包目前的售價與獎勵內容，直接拿這些數字套進自己的抽卡時程最準確。至於日本版的月費方案（Umasuku）和對應的育成特典屬於不同地區的服務，不會併進繁中版的比較裡。']))]
   },
   pokepoke: {
-    titles: t('Pokémon TCG Pocket Premium Pass: benefits, trial, and cancellation', '포켓몬 카드 게임 Pocket 프리미엄 패스: 혜택·체험·해지 정리', 'Pokémon TCG Pocket 特級護照：獎勵、試用與取消方式'),
+    titles: t('Pokémon TCG Pocket Premium Pass: Perks, Trial & Cancel Guide', '포켓몬 카드 게임 Pocket 프리미엄 패스: 혜택·체험·해지 정리', 'Pokémon TCG Pocket 特級護照：獎勵、試用與取消方式'),
     intros: t('The Premium Pass is worth considering when you want extra pack openings and plan to finish its missions. Because it is a monthly subscription, the real test is how much of it you will actually collect this month.', '추가 팩 개봉과 프리미엄 미션을 꾸준히 챙기고 싶다면 프리미엄 패스를 먼저 살펴볼 만합니다. 월간 구독 상품인 만큼, 이번 한 달 동안 실제로 얼마나 혜택을 받아 갈지가 판단 기준이 됩니다.', '想增加每天開包的機會，而且平常也會解特級任務的話，可以先了解特級護照。因為它屬於月費訂閱，重點在於這個月實際會用到多少獎勵。'),
     answers: t('Give the pass a look when its extra pack stamina and premium missions match how you play. If you are mainly after one promo card or accessory, check the mission or ticket exchange requirements first, because subscribing alone does not grant those items. The 14-day trial gives you room to see whether a paid renewal fits your routine.', '추가 팩 파워와 프리미엄 미션을 꾸준히 활용한다면 패스를 비교해 볼 만합니다. 다만 특정 프로모 카드나 액세서리가 목적이라면 가입만으로 자동 지급되지는 않으므로 미션과 티켓 교환 조건을 먼저 보는 편이 좋습니다. 14일 무료 체험으로 직접 써 본 뒤 유료 결제를 이어 갈지 결정할 수 있습니다.', '平常會用到額外開包力並解完特級任務，就很適合比較特級護照；如果只為了某張特典卡或周邊飾品而考慮，記得先看清楚任務與券的兌換條件，因為訂閱本身並不會直接送出那些道具。善用 14 天免費試用期，再決定下個月要不要繼續付費續訂。'),
     chapters: [chapter(t('What you get, and what you still need to claim', '가입 후 직접 챙겨야 하는 보상', '哪些獎勵還需要自己完成或兌換？'), t(
@@ -108,7 +108,7 @@ const EDITORIAL = {
   },
   monst: {
     descriptions: t("Compare Japan-version Monster Strike Orbs between the app and official Web Shop, and see which account rules govern Google Play Points.", "일본판 몬스터 스트라이크의 인앱 결제와 웹샵 오브 수량을 비교하고, 결제 계정에 따른 Google Play Points 적립 기준을 정리합니다.", "《怪物彈珠》會員與網路商店寶珠包怎麼挑？比較本地會員特典、同一預算實拿寶珠，並分清怪彈點數與 Google Play Points。"),
-    titles: t('Monster Strike Japan-version purchases: Orbs, Web Shop, and points', '몬스터 스트라이크 일본판: 오브 구매와 웹샵 비교', '怪物彈珠：先看會員，再比較 Google Play 與網路商店'),
+    titles: t('Monster Strike JP Version: Orbs, Web Shop & Play Points', '몬스터 스트라이크 일본판: 오브 구매와 웹샵 비교', '怪物彈珠：先看會員，再比較 Google Play 與網路商店'),
     intros: t('If you play the Japanese edition of Monster Strike, the real question is how to get the most out of your Orb budget—without confusing Japan’s lineup with Taiwan’s active Web Shop.', '일본판 몬스터 스트라이크를 이용하는 플레이어를 위한 구매 가이드입니다. 원하는 오브나 특전을 먼저 정한 뒤, 대만 서비스의 상점 조건과 섞이지 않도록 일본판 기준으로만 비교해 봅니다.', '玩《怪物彈珠》不一定要急著買一般寶珠包。平時固定遊玩的話可以先看本地會員特典，臨時缺寶珠再來比較 App 內購與官方網路商店哪邊給得多。'),
     answers: t('This is a Japan-version reference, not a US Orb catalog. If you play the Japanese release, compare how many Orbs your budget buys in-app versus through its official Web Shop. Keep in mind that Google Play Points always follow the Play country of the paying Google account—reading an English guide will not make a purchase eligible for US terms.', '이 글은 한국 서비스 가격표가 아니라 일본판 구매 참고 자료입니다. 일본판을 플레이하고 있다면 같은 예산으로 인앱 결제와 공식 웹샵에서 각각 오브를 몇 개 받는지부터 견주어 보는 편이 좋습니다. 아울러 적립 규칙은 글의 언어가 아니라 실제로 결제하는 Google 계정의 Play 국가를 따라갑니다.', '常玩的話，可以先比較怪彈會員與怪彈會員豪華版的本地特典，選好想買的商品再看結帳管道；如果今天單純只缺寶珠，就用相同預算比較 App 內購與網路商店實拿的寶珠數，並記得怪彈點數與 Play Points 各自計算。'),
     chapters: [chapter(t('Pick the right product before comparing store perks', '오브 수량과 포인트를 따로 떼어 비교합니다', '會員、寶珠包與怪彈點數的用途各自不同'), t(

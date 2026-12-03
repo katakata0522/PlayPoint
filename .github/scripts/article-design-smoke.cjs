@@ -373,25 +373,33 @@ async function inspectIntlReading(browser, baseUrl) {
       if (headingFrame.inAnswer) assert(headingFrame.border === 0 && headingFrame.padding === 0 && headingFrame.radius === 0, item.locale + ': answer heading must not add a second frame');
       await save.click();
       assert(await save.getAttribute('aria-pressed') === 'true', item.locale + ': saving failed');
+      const headerSavedCount = page.locator('.header-saved-badge');
+      await page.waitForFunction(() => document.querySelector('.header-saved-badge')?.textContent.trim() === '1');
+      assert(await headerSavedCount.isVisible(), item.locale + ': saved badge should become visible');
       if (item.width <= 760) {
         const menu = page.locator('.intl-mobile-menu');
         await menu.locator(':scope > summary').click();
         await menu.locator('[data-reading-library-menu]').click();
         assert(!await menu.evaluate(el => el.open), item.locale + ': 履歴へ移動した後はメニューを閉じる');
-      } else await page.locator('.reading-tools a').click();
+      } else await page.locator('.reading-tools [data-reading-library-link]').click();
+      const libraryDialog = page.locator('#intl-library-dialog');
+      await libraryDialog.waitFor({ state: 'visible' });
+      assert(await libraryDialog.evaluate(el => el.open), item.locale + ': reading library should open in an in-page dialog');
       const library = page.locator('#reading-library');
       await library.waitFor({ state: 'visible' });
-      assert(await library.evaluate(el => {
-        const grid = document.querySelector('[data-guide-grid]');
-        return !!el.closest('[data-intl-reading-library-slot]') && !!(grid.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
-      }), item.locale + ': saved library must follow the guide results');
       const savedArticle = library.locator('a[href="/' + item.locale + '/articles/google-play-quests.html"]');
-      // 静的な一覧枠の表示と、遷移後の保存データ描画完了を別に待つ。
       await savedArticle.first().waitFor({ state: 'visible', timeout: 15000 });
       assert(await savedArticle.count() >= 1, item.locale + ': saved article missing from library');
+      await page.keyboard.press('Escape');
+      assert(!await libraryDialog.evaluate(el => el.open), item.locale + ': Escape should close reading library dialog');
       await page.goto(new URL('/' + item.locale + '/articles/', baseUrl).href, { waitUntil: 'load' });
       const search = page.locator('[data-guide-search]');
+      const categorySelect = page.locator('[data-guide-category]');
+      const sortSelect = page.locator('[data-guide-sort]');
       await search.waitFor({ state: 'visible' });
+      await categorySelect.waitFor({ state: 'visible' });
+      await sortSelect.waitFor({ state: 'visible' });
+      assert(await page.locator('[data-guide-start]').count() === 0, item.locale + ': Featured guides wall must be removed');
       if (item.width <= 760) {
         const menu = page.locator('.intl-mobile-menu');
         await menu.locator(':scope > summary').click();
@@ -405,10 +413,10 @@ async function inspectIntlReading(browser, baseUrl) {
         assert(await rankingHeading.evaluate(el => el === document.activeElement), item.locale + ': 人気記事の見出しへフォーカスを移す');
         await menu.locator(':scope > summary').click();
         await menu.locator('a[href="/' + item.locale + '/articles/#intl-hub-earn"]').click();
-        await page.waitForFunction(() => document.querySelector('[data-guide-filter="earn"]')?.getAttribute('aria-pressed') === 'true');
+        await page.waitForFunction(() => document.querySelector('[data-guide-category]')?.value === 'earn');
         assert(!await menu.evaluate(el => el.open), item.locale + ': 分類へ移動した後はメニューを閉じる');
         assert(await page.locator('[data-guide-grid] [data-guide-card]:visible').evaluateAll(cards => cards.length > 0 && cards.every(card => card.dataset.category === 'earn')), item.locale + ': メニューから選んだ分類を表示する');
-        await page.locator('[data-guide-filter="all"]').click();
+        await categorySelect.selectOption('all');
         const regions = page.locator('.site-region-switcher');
         await regions.locator(':scope > summary').click();
         assert(await regions.locator('.site-region-menu a:visible').count() === 5, item.locale + ': region destinations must be visible');
@@ -418,8 +426,10 @@ async function inspectIntlReading(browser, baseUrl) {
       }
       const bounds = await search.boundingBox();
       assert(bounds && bounds.y + bounds.height < 900, item.locale + ': guide search must be reachable in the first viewport');
-      const start = page.locator('[data-guide-start]');
-      assert(await start.isVisible(), item.locale + ': curated entrances missing before search');
+      if (item.width > 760) {
+        const firstCardBox = await page.locator('[data-guide-grid] [data-guide-card]:visible').first().boundingBox();
+        assert(firstCardBox && firstCardBox.y < 900, item.locale + ': first article card must start in the first viewport without Featured guides wall');
+      }
       const more = page.locator('[data-guide-more]');
       const defaultFilters = await more.locator(':scope > summary').innerText();
       await more.locator(':scope > summary').click();
@@ -437,7 +447,7 @@ async function inspectIntlReading(browser, baseUrl) {
       await page.waitForFunction(target => document.querySelector('[data-guide-grid] [data-guide-card]:not([hidden])')?.getAttribute('href') === target, nativeTarget);
       assert(await page.locator('[data-guide-grid] [data-guide-card]:visible').count() === 1, item.locale + ': 一覧も同じ現地名で同じ記事を表示する');
       await search.fill(item.query);
-      await page.waitForFunction(() => document.querySelector('[data-guide-start]')?.hidden && document.querySelectorAll('[data-guide-grid] [data-guide-card]:not([hidden])').length > 0);
+      await page.waitForFunction(() => document.querySelectorAll('[data-guide-grid] [data-guide-card]:not([hidden])').length > 0);
       await page.waitForFunction(() => document.querySelector('[data-guide-result]')?.getAttribute('aria-busy') === 'false');
       const polluted = await page.locator('[data-guide-grid] [data-guide-card]:visible').evaluateAll(cards => cards.some(card => {
         const excerpt = card.querySelector('.intl-guide-card__excerpt')?.textContent.trim() || '';
@@ -448,13 +458,15 @@ async function inspectIntlReading(browser, baseUrl) {
       await page.locator('[data-guide-empty]').waitFor({ state: 'visible' });
       assert(await page.locator('.search-recovery button').count() >= 1, item.locale + ': empty search has no recovery');
       await search.fill('');
-      await start.waitFor({ state: 'visible' });
-      await page.locator('[data-guide-filter="levels"]').click();
-      assert(await page.locator('[data-guide-filter="levels"]').getAttribute('aria-pressed') === 'true', item.locale + ': selected category state missing');
-      assert(!await start.isVisible(), item.locale + ': curated entrances obscure filtered results');
+      await page.locator('[data-guide-grid] [data-guide-card]:visible').first().waitFor({ state: 'visible' });
+      await categorySelect.selectOption('levels');
+      assert(await categorySelect.inputValue() === 'levels', item.locale + ': selected category state missing');
       const categories = await page.locator('[data-guide-grid] [data-guide-card]:visible').evaluateAll(cards => cards.map(card => card.dataset.category));
       assert(categories.length && categories.every(category => category === 'levels'), item.locale + ': category filter returned unrelated guides');
-      await page.locator('[data-guide-filter="all"]').click();
+      await sortSelect.selectOption('oldest');
+      assert(await sortSelect.inputValue() === 'oldest', item.locale + ': sort selection failed');
+      await sortSelect.selectOption('newest');
+      await categorySelect.selectOption('all');
       for (const theme of ['light', 'dark']) {
         if (theme === 'dark') await page.locator('.reading-theme-toggle').click();
         const state = await page.evaluate(() => ({ theme: document.documentElement.dataset.readingTheme, overflow: document.documentElement.scrollWidth - innerWidth }));
