@@ -17,7 +17,7 @@ const COPY = Object.freeze({
     authorCta: 'About Katakata', labCta: 'KatakataLab ↗', browseTitle: 'Browse guides', reading: 'Reading now',
     searchTitle: 'Find a guide', searchLabel: 'Search guides', searchPlaceholder: 'Search guides...', searchButton: 'Search', allGuides: 'See all guides', countUnit: 'guides', themeLabel: 'Switch theme', brandCaption: 'US Guides & News', brandShortSub: 'Guides & News',
     libraryAria: 'Saved articles & reading history', libraryTitle: 'Saved & history', libraryHint: 'Read later & recently viewed', libraryMenu: 'Saved articles & reading history',
-    footerLinks: Object.freeze({ calc: 'Calculator', guides: 'Guides', about: 'About Katakata', privacy: 'Privacy Policy (Japanese)', terms: 'Terms of Service (Japanese)' }),
+    footerLinks: Object.freeze({ calc: 'Calculator', guides: 'Guides', about: 'About Katakata', privacy: 'Privacy Policy', terms: 'Terms of Service' }),
     footerDisclaimer: 'PlayPoint is an unofficial Google Play Points guide & calculator.',
     hub: Object.freeze({ kicker: 'Play Points guide', title: 'Use the guide, then calculate', body: 'Browse the topic you need first, then use the calculator with the conditions shown for your own account.', cta: 'Open calculator', target: 'calculator' }),
     role: Object.freeze({

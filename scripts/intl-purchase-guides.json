@@ -1130,7 +1130,15 @@
       ],
       [
         "Play credit, gift-card funds and Google Store credit",
-        "Credit exchanged from Play Points lasts one year from the exchange. Ordinary purchased US Play gift cards have no expiration date under the US card terms. A promotional offer can set its own deadline. If the purchase is a Pixel phone or another device from the Google Store, the relevant benefit is Google Store credit. Google Play balance covers eligible digital purchases and cannot pay for the hardware."
+        "Credit exchanged from Play Points lasts one year from the exchange. Ordinary purchased US Play gift cards have no expiration date under the US card terms. A promotional offer can set its own deadline. If the purchase is a Pixel phone or another device from the Google Store, the relevant benefit is Google Store credit. Google Play balance covers eligible digital purchases and cannot pay for the hardware.",
+        {
+          "headers": ["Credit or balance type", "Where it works", "Typical expiration rule"],
+          "rows": [
+            ["Play credit exchanged from Play Points", "Eligible Google Play digital purchases (apps, games, books, movies, supported subscriptions)", "Expires 1 year from exchange"],
+            ["Purchased US Google Play gift card balance", "Eligible Google Play digital purchases", "No expiration date under US card terms"],
+            ["Google Store credit", "Hardware and devices on store.google.com (such as Pixel)", "Separate from Google Play balance; check offer terms"]
+          ]
+        }
       ]
     ],
     "faq": [

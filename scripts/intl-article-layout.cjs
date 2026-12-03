@@ -285,6 +285,7 @@ background: var(--reading-surface, #ffffff);
 .table-wrap {
 max-width: 100%;
 overflow-x: auto;
+scrollbar-gutter: auto !important;
 -webkit-overflow-scrolling: touch;
 margin: 24px 0;
 border: 1px solid var(--reading-border, #dce4e0);

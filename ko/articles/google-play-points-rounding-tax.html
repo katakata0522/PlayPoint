@@ -17,8 +17,8 @@
   <link rel="alternate" hreflang="x-default" href="https://playpoint-sim.com/en/articles/google-play-points-rounding-tax.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/articles/article-shared.css?v=473b48f413">
-  <link rel="stylesheet" href="/articles/intl-article.css?v=c949391a58">
-<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=0dbe80846c">
+  <link rel="stylesheet" href="/articles/intl-article.css?v=1dd732a9ec">
+<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=a97a7e53fe">
 <meta property="og:type" content="article">
   <meta property="og:site_name" content="Google Play Points 계산기">
   <meta property="og:title" content="Google Play Points 계산법: 세금과 구매별 반올림을 예시로 이해하기">
@@ -215,6 +215,17 @@
       <h2 id="article-section-3">예시: 5.5포인트가 6포인트로 반올림되는 과정</h2>
       <p>실버 등급(₩1,000당 1.1포인트)인 유저가 세금 제외 상품 가격 ₩5,000짜리 아이템을 산다고 해 볼게요. 반올림 전 계산은 5.5포인트가 나오고, 여기에 가장 가까운 정수 규칙을 적용하면 6포인트가 적립돼요. 이 수치는 반올림 원리를 쉽게 풀어 본 예시이므로, 실제 결제에서는 상품의 적립 대상 여부나 세금 포함 여부에 따라 결과가 달라질 수 있어요.</p>
       <p>상점 화면에 세금이 이미 녹아 있는 가격을 보고 총액 그대로 적립률을 곱해 두면 실제와 어긋나기 쉬워요. 결제 직전 확인 창에 예상 적립 포인트가 뜬다면 그 숫자를 우선해서 보시면 돼요.</p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="예시: 5.5포인트가 6포인트로 반올림되는 과정: 비교표 (왼쪽 및 오른쪽 화살표 키로 스크롤)">
+          <table class="comparison-table reading-responsive-table" role="table">
+            <thead><tr role="row"><th role="columnheader">예시 조건 (한국 실버 ₩1,000당 1.1P)</th><th role="columnheader">반올림 전 계산</th><th role="columnheader">최종 적립 포인트 (가장 가까운 정수)</th></tr></thead>
+            <tbody>
+              <tr role="row"><td role="cell" data-column-label="예시 조건 (한국 실버 ₩1,000당 1.1P)">세금 제외 상품 가격 ₩5,000</td><td role="cell" data-column-label="반올림 전 계산">5 × 1.1 = 5.5 포인트 (세금 제외)</td><td role="cell" data-column-label="최종 적립 포인트 (가장 가까운 정수)">6 포인트 (0.5 반올림)</td></tr>
+          <tr role="row"><td role="cell" data-column-label="예시 조건 (한국 실버 ₩1,000당 1.1P)">각 0.6 포인트 소액 상품 2건 개별 결제</td><td role="cell" data-column-label="반올림 전 계산">0.6 → 1P + 0.6 → 1P</td><td role="cell" data-column-label="최종 적립 포인트 (가장 가까운 정수)">총 2 포인트 (건별 반올림)</td></tr>
+          <tr role="row"><td role="cell" data-column-label="예시 조건 (한국 실버 ₩1,000당 1.1P)">동일 금액 합산 1.2 포인트 1회 계산</td><td role="cell" data-column-label="반올림 전 계산">1.2 → 1P (1회 반올림)</td><td role="cell" data-column-label="최종 적립 포인트 (가장 가까운 정수)">총 1 포인트</td></tr>
+            </tbody>
+          </table>
+        </div>
     </section>
     <section class="section">
       <h2 id="article-section-4">결제를 나누어 할 때 포인트가 달라지는 이유</h2>

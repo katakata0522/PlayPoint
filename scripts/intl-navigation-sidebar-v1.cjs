@@ -380,8 +380,8 @@ function renderSiteFooter(localeKey, newline) {
     ['/' + localeKey + '/', copy.footerLinks.calc],
     ['/' + localeKey + '/articles/', copy.footerLinks.guides],
     ['/' + localeKey + '/author/katakata.html', copy.footerLinks.about],
-    ['/privacy.html', copy.footerLinks.privacy],
-    ['/terms.html', copy.footerLinks.terms]
+    [localeKey === 'en' ? '/en/privacy.html' : '/privacy.html', copy.footerLinks.privacy],
+    [localeKey === 'en' ? '/en/terms.html' : '/terms.html', copy.footerLinks.terms]
   ].map(([href, label]) => '<a href="' + href + '">' + escapeHtml(label) + '</a>').join(' ');
   return [
     FOOTER_START,

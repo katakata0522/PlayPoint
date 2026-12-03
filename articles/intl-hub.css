@@ -8,6 +8,10 @@ html[lang] body .intl-layout-container .main-card.intl-article-hub {
   box-shadow: none;
 }
 
+html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .content {
+  max-width: none;
+}
+
 .intl-article-hub .visually-hidden {
   position: absolute;
   width: 1px;
@@ -589,6 +593,11 @@ html[lang="en"] .intl-guide-card__summary {
   }
   .intl-hub-purpose-card {
     white-space: normal;
+    padding: 9px 10px;
+    gap: 4px;
+  }
+  .intl-hub-purpose-card__title {
+    font-size: 12px;
   }
   .intl-hub-search-row,
   .intl-game-discovery {
