@@ -68,7 +68,14 @@ const TOPICS = [
         ['Make sure Google Play is the store billing you', ['In the US, Google Play balance can cover supported subscriptions, as long as the subscription is billed through Google Play itself. If you originally subscribed on a publisher’s website or through Apple, that payment runs through a different billing system.', 'Open your Play Store Subscriptions list on that Google account to see if the plan shows up there before redeeming points for credit.']],
         ['Using Play credit for your first payment', ['If Google Play credit is offered in your Use tab, exchange your points first, then start the subscription checkout and choose your Play balance as the payment method.', 'Your credit needs to sit on the exact Google account making the purchase and match the store’s currency—otherwise the balance option simply will not appear at checkout.']],
         ['Keep an eye on upcoming renewals too', ['Auto-renewing plans normally keep charging whichever payment method you selected. Before the next billing cycle arrives, take a quick look at the subscription’s payment settings to see the renewal date and whether enough usable balance is left.', 'Whether a plan lets you fall back to a backup card or split a renewal with another method depends on the specific subscription and what checkout supports.']],
-        ['When your balance covers only part of the bill', ['Suppose an example bill is $6 and you have $4 in usable Play credit, leaving a $2 difference. Having credit on your account does not guarantee the remaining $2 will be handled the same way on every subscription.', 'Look closely at the checkout breakdown to see if a secondary payment method can cover that $2 gap, and treat these numbers as a quick illustration rather than an actual plan price.']],
+        ['When your balance covers only part of the bill', ['Suppose an example bill is $6 and you have $4 in usable Play credit, leaving a $2 difference. Having credit on your account does not guarantee the remaining $2 will be handled the same way on every subscription.', 'Look closely at the checkout breakdown to see if a secondary payment method can cover that $2 gap, and treat these numbers as a quick illustration rather than an actual plan price.'], {
+          headers: ['Illustrative scenario', 'Example bill', 'Usable Play credit', 'Remaining gap'],
+          rows: [
+            ['Full coverage example', '$6.00', '$6.00 or more', '$0.00 (verify renewal fallback)'],
+            ['Partial balance example', '$6.00', '$4.00', '$2.00 (depends on split support)'],
+            ['Store or account mismatch', '$6.00', 'Not shown at checkout', 'Check billing store and Google account']
+          ]
+        }],
         ['If Play credit does not show up at checkout', ['Before exchanging any more points, walk through five quick details: the signed-in Google account, Play country, currency, any credit expiration date, and which store bills the plan.', 'If a balance is sitting right there in your account but still refuses to appear as a payment option, our Play credit troubleshooting guide walks through each mismatch step by step.']]
       ],
       faq: [
@@ -84,7 +91,14 @@ const TOPICS = [
         ['어느 스토어에서 청구하는지부터 보세요', ['한국 계정의 Google Play 잔액은 Google Play가 직접 청구하는 지원 구독에 사용할 수 있습니다. 반대로 게임사나 서비스 공식 웹사이트, 혹은 Apple을 통해 시작한 구독은 결제 경로 자체가 다릅니다.', '포인트를 크레딧으로 바꾸기 전에, 내 Google 계정의 Play 스토어 정기 결제 목록에 해당 구독이 올라와 있는지 먼저 살펴보면 헛걸음을 줄일 수 있습니다.']],
         ['첫 결제 화면에서 크레딧 고르기', ['사용 탭에 Google Play 크레딧 교환 항목이 있다면 먼저 포인트를 크레딧으로 전환한 뒤, 구독 결제 창에서 결제 수단을 열어 보세요.', '잔액을 보유한 Google 계정과 결제하려는 계정이 같아야 하고 통화도 일치해야 합니다. 계정이 어긋나면 잔액이 있어도 결제 수단 목록에 크레딧이 보이지 않습니다.']],
         ['다음 갱신 일정도 같이 챙겨 두기', ['정기 구독은 보통 처음에 골라 둔 결제 수단으로 다음 회차도 자동 청구됩니다. 갱신일이 다가오기 전에 구독 설정에서 다음 결제 날짜와 현재 남은 잔액을 미리 봐 두는 편이 마음 편합니다.', '잔액이 모자랄 때 등록해 둔 보조 결제 수단으로 넘어갈지, 다른 수단과 나눠서 결제될지는 구독 상품과 결제 화면의 지원 여부에 따라 달라집니다.']],
-        ['잔액이 있어도 일부만 덮일 수 있습니다', ['예를 들어 청구 금액이 6,000원이고 쓸 수 있는 잔액이 4,000원이라면 2,000원의 차액이 남습니다. 이때 결제 화면이 나머지 2,000원을 다른 수단과 합쳐 낼 수 있게 해 주는지, 실제 청구 내역이 어떻게 잡히는지 살펴보세요.', '이 6,000원과 4,000원은 이해를 돕기 위한 가상 예시일 뿐 특정 구독 상품의 실제 가격을 뜻하지는 않으며, 모든 갱신에서 자동으로 분할 결제가 된다고 볼 수도 없습니다.']],
+        ['잔액이 있어도 일부만 덮일 수 있습니다', ['예를 들어 청구 금액이 6,000원이고 쓸 수 있는 잔액이 4,000원이라면 2,000원의 차액이 남습니다. 이때 결제 화면이 나머지 2,000원을 다른 수단과 합쳐 낼 수 있게 해 주는지, 실제 청구 내역이 어떻게 잡히는지 살펴보세요.', '이 6,000원과 4,000원은 이해를 돕기 위한 가상 예시일 뿐 특정 구독 상품의 실제 가격을 뜻하지는 않으며, 모든 갱신에서 자동으로 분할 결제가 된다고 볼 수도 없습니다.'], {
+          headers: ['가상 비교 예시', '예시 청구액', '사용 가능 크레딧', '남은 차액'],
+          rows: [
+            ['전액 충당 예시', '6,000원', '6,000원 이상', '0원 (다음 갱신 수단도 확인)'],
+            ['일부 부족 예시', '6,000원', '4,000원', '2,000원 (분할 결제 지원 여부 확인)'],
+            ['스토어·계정 불일치', '6,000원', '결제 수단에 미표시', '청구 스토어와 로그인 계정 대조']
+          ]
+        }],
         ['결제 수단에 크레딧이 안 보일 때', ['원인을 찾지 못한 채 포인트를 추가로 크레딧으로 바꾸기보다는, 로그인된 Google 계정, Play 국가, 통화, 잔액 유효기간, 그리고 실제 청구 스토어를 차례로 대조해 보세요.', '분명 잔액이 있는데도 선택지에 뜨지 않는다면, 아래 연결된 Play 크레딧 문제 해결 가이드에서 원인별 점검 순서를 따라가 보실 수 있습니다.']]
       ],
       faq: [
@@ -101,7 +115,14 @@ const TOPICS = [
         ['先認明實際請款的商店是誰', ['台灣 Google Play 餘額可以用在 Google Play 支援的訂閱項目上；如果你當初是在網站上刷卡，或是從 Apple 訂閱的，那就屬於完全不同的收款管道。', '在把點數換成抵用金之前，先到同一個 Google 帳號的 Play 商店訂閱清單裡看一眼，有看到該方案才算走 Google Play 管道。']],
         ['第一次付款時選用抵用金', ['如果帳號的「使用」分頁有提供抵用金兌換項目，先完成點數兌換，接著打開訂閱結帳頁面，把付款方式切換成 Google Play 餘額。', '要特別留意的是，存著餘額的 Google 帳號必須跟訂閱帳號一致，而且交易幣別也要相同，否則結帳畫面上不會出現這個選項。']],
         ['別忘了替下一次續訂留個底', ['自動續訂通常會繼續沿用你當初選好的付款方式。在下次扣款日到來前，不妨先點進訂閱設定看一眼日期與手頭上剩餘的可用餘額。', '萬一餘額不夠時能不能改扣備用付款方式或拆分付款，會依不同訂閱方案和當下的結帳畫面支援度而定。']],
-        ['就算有餘額，也可能只夠付一部分', ['舉例來說，假設訂閱帳單是 NT$180，但可用餘額只有 NT$120，中間就會少 NT$60。這時就要看結帳畫面有沒有提供其他方式補上這 NT$60，以及最後的金額分配怎麼顯示。', '這裡的 NT$180 與 NT$120 只是方便計算的舉例，不代表某個方案的實際售價，也不表示每次自動續訂都能自動幫你合併扣款。']],
+        ['就算有餘額，也可能只夠付一部分', ['舉例來說，假設訂閱帳單是 NT$180，但可用餘額只有 NT$120，中間就會少 NT$60。這時就要看結帳畫面有沒有提供其他方式補上這 NT$60，以及最後的金額分配怎麼顯示。', '這裡的 NT$180 與 NT$120 只是方便計算的舉例，不代表某個方案的實際售價，也不表示每次自動續訂都能自動幫你合併扣款。'], {
+          headers: ['模擬情境', '範例帳單', '可用抵用金', '剩餘差額'],
+          rows: [
+            ['全額折抵範例', 'NT$180', 'NT$180 以上', 'NT$0（仍需留意後續續訂方式）'],
+            ['部分不足範例', 'NT$180', 'NT$120', 'NT$60（視結帳頁是否支援補差額）'],
+            ['平台或帳號不符', 'NT$180', '結帳頁不顯示選項', '先確認是否由 Google Play 請款']
+          ]
+        }],
         ['結帳時找不到抵用金怎麼辦？', ['在還沒搞清楚原因之前，先別急著又換更多點數。建議順著帳號、Play 地區、幣別、餘額使用期限以及請款平台這幾個項目逐一比對。', '如果確定餘額就在帳號裡卻還是用不了，可以接著看下方的 Play 抵用金問題排解指南，會更快找出卡關的地方。']]
       ],
       faq: [
@@ -118,7 +139,14 @@ const TOPICS = [
       intro: 'Seeing “one more purchase to unlock your reward” can make any stamp card hard to ignore. A Play Points stamp card rewards a set number of qualifying purchases, which feels like a great bonus when your usual plans already fit—as long as you know that total spend alone is not what fills the card.',
       sections: [
         ['Stamp cards count transactions, not multipliers', ['In Play Points, each promo type plays by different rules: a stamp card counts individual qualifying purchases, a boost raises your earn rate, and a quest asks for a specific set of actions.', 'Before assuming a card works like a points multiplier, look at two lines first: the minimum spend required per purchase and the number of purchases needed.']],
-        ['Why the same $15 total can give three different outcomes', ['Imagine an example card requiring three purchases of at least $5 each. One $15 purchase hits the total dollar amount, yet only stamps one slot; three separate $5 purchases satisfy both the count and the minimum.', 'By contrast, five $3 purchases spend $15 overall without earning a single stamp because each order sits under the $5 threshold. Treat these as invented comparison numbers rather than an active promotion.']],
+        ['Why the same $15 total can give three different outcomes', ['Imagine an example card requiring three purchases of at least $5 each. One $15 purchase hits the total dollar amount, yet only stamps one slot; three separate $5 purchases satisfy both the count and the minimum.', 'By contrast, five $3 purchases spend $15 overall without earning a single stamp because each order sits under the $5 threshold. Treat these as invented comparison numbers rather than an active promotion.'], {
+          headers: ['Example purchase pattern ($5 minimum)', 'Total spend', 'Meets per-order minimum?', 'Stamps earned (3 needed)'],
+          rows: [
+            ['1 × $15 purchase', '$15', 'Yes', '1 of 3'],
+            ['3 × $5 purchases', '$15', 'Yes (all 3 orders)', '3 of 3 (complete)'],
+            ['5 × $3 purchases', '$15', 'No (under $5 each)', '0 of 3']
+          ]
+        }],
         ['Where to find stamp cards (phone only)', ['Open the mobile Play Store app, tap your profile icon, go to Play Points, and look under Earn. Google notes that quests and stamp cards are not available on Google Play Games on PC or on the Google Play website.', 'Promotions vary by account and region, so not seeing a card on your screen simply means that campaign is not active on your account right now.']],
         ['Read the fine print before your first qualifying order', ['Before making the first purchase toward a card, check which apps or items qualify, whether you have to tap a Start or Activate button first, and when both the purchase window and the reward claim deadline end.', 'Orders must also be paid in the promotion’s currency, and the card’s terms decide whether discounts or coupons reduce an item below the minimum spend.']],
         ['Weigh the extra spend before chasing the last stamp', 'If finishing a card means buying something you would otherwise skip, add up that extra out-of-pocket cost before deciding. When your regular planned purchases already clear the bar, a stamp card turns into a straightforward bonus without inventing a new shopping list.']
@@ -134,7 +162,14 @@ const TOPICS = [
       intro: '적립 화면에 “한 번만 더 구매하면 완료” 같은 카드가 떠 있으면 은근히 신경 쓰이죠. Play Points 스탬프 카드는 정해진 횟수만큼 대상 구매를 채우면 리워드를 주는 캠페인입니다. 원래 살 계획이 있던 상품으로 자연스럽게 채워진다면 더할 나위 없는 보너스가 됩니다.',
       sections: [
         ['스탬프는 배율이 아니라 구매 횟수 조건입니다', ['Play Points의 프로모션은 이름과 다르게 움직입니다. 스탬프 카드는 조건을 채운 구매 건수를 세고, 부스트는 적립률을 올려 주며, 퀘스트는 정해진 미션 수행을 요구합니다.', '따라서 포인트가 몇 배로 붙는 이벤트와 혼동하지 말고, 카드 안에 적힌 건별 최소 결제 금액과 필요한 총 횟수부터 읽어 두는 것이 좋습니다.']],
-        ['총결제액이 같아도 결과는 달라집니다', ['예를 들어 5,000원 이상 구매를 세 번 요구하는 카드가 있다고 가정해 봅시다. 15,000원을 한 번에 결제하면 총액은 같아도 스탬프는 1칸만 채워지지만, 5,000원짜리 대상 상품을 세 번 나누어 사면 금액과 횟수 조건을 모두 넘깁니다.', '반면 3,000원 결제를 다섯 번 하면 합계는 15,000원이어도 매 건마다 5,000원 기준에 못 미쳐 스탬프가 찍히지 않습니다. 이 숫자들은 원리를 보여 주기 위한 가상 예시일 뿐 현재 진행 중인 오퍼를 뜻하지는 않습니다.']],
+        ['총결제액이 같아도 결과는 달라집니다', ['예를 들어 5,000원 이상 구매를 세 번 요구하는 카드가 있다고 가정해 봅시다. 15,000원을 한 번에 결제하면 총액은 같아도 스탬프는 1칸만 채워지지만, 5,000원짜리 대상 상품을 세 번 나누어 사면 금액과 횟수 조건을 모두 넘깁니다.', '반면 3,000원 결제를 다섯 번 하면 합계는 15,000원이어도 매 건마다 5,000원 기준에 못 미쳐 스탬프가 찍히지 않습니다. 이 숫자들은 원리를 보여 주기 위한 가상 예시일 뿐 현재 진행 중인 오퍼를 뜻하지는 않습니다.'], {
+          headers: ['가상 결제 패턴 (건별 5,000원 기준)', '총 결제액', '건별 최소 금액 충족', '적립 스탬프 (3칸 목표)'],
+          rows: [
+            ['15,000원 × 1회', '15,000원', '충족', '3칸 중 1칸'],
+            ['5,000원 × 3회', '15,000원', '3건 모두 충족', '3칸 중 3칸 (완료)'],
+            ['3,000원 × 5회', '15,000원', '미충족 (건별 5,000원 미만)', '3칸 중 0칸']
+          ]
+        }],
         ['스탬프 카드는 스마트폰에서만 찾을 수 있습니다', ['모바일 Play 스토어 앱에서 프로필을 누른 뒤 Play Points의 적립 탭으로 들어가면 내 계정에 열린 카드를 볼 수 있습니다. PC용 Google Play Games나 Google Play 웹사이트에서는 퀘스트와 스탬프 카드를 이용할 수 없습니다.', '계정과 시기별로 열리는 캠페인이 다르므로, 내 화면에 카드가 보이지 않는다고 해서 오류가 난 것은 아닙니다.']],
         ['첫 구매 전에 훑어볼 네 가지', ['카드를 채우기 시작하기 전에 대상 앱과 상품 범위, 참여 시작 버튼이 따로 있는지, 구매 기간과 리워드 수령 마감일이 언제인지 미리 살펴보세요.', '결제 통화 역시 프로모션 통화와 같아야 하며, 할인이나 쿠폰을 썼을 때 할인 후 금액이 최소 기준을 넘는지도 카드 약관에 따라 판정됩니다.']],
         ['마지막 한 칸 때문에 무리할 필요는 없습니다', '보상이 탐나서 굳이 필요 없는 상품을 담아야 한다면, 그 추가 지출이 보상 가치보다 큰지 먼저 따져 보는 편이 현명합니다. 이미 살 계획이 있던 결제만으로 조건이 채워질 때가 가장 기분 좋게 혜택을 챙길 수 있는 순간입니다.']
@@ -150,7 +185,14 @@ const TOPICS = [
       intro: '滑進賺取頁面看到「再買 1 次就領獎」，任誰都會想順手把那張集章卡填滿。Google Play Points 的集點卡只要完成指定次數的合格購買就能拿獎勵，如果原本就有計畫買的東西剛好符合門檻，就能輕鬆多賺一份驚喜。',
       sections: [
         ['集章卡比的是「合格次數」，不是點數倍率', ['雖然都在活動區出現，但三種活動的玩法不一樣：集章卡計算符合條件的購買筆數，加倍活動看的是獲點率，任務則要求完成指定動作。', '所以看到這類集點卡時，先看清楚單筆最低消費金額和需要購買幾次，才不會把它誤會成所有消費都能點數翻倍的活動。']],
-        ['花一樣的總金額，結果卻可能差很多', ['假設某張活動卡要求「買滿 3 次、每次至少 NT$150」。如果一次直接買 NT$450，總額雖然一樣，系統只會算成 1 筆；分 3 次買符合資格的 NT$150 商品，才會同時滿足金額與次數。', '至於買 5 筆 NT$90 的小額商品，因為每一筆都低於 NT$150 門檻，一格都不會累積。以上純粹是為了示範規則的假設數字，不代表目前正在進行的活動。']],
+        ['花一樣的總金額，結果卻可能差很多', ['假設某張活動卡要求「買滿 3 次、每次至少 NT$150」。如果一次直接買 NT$450，總額雖然一樣，系統只會算成 1 筆；分 3 次買符合資格的 NT$150 商品，才會同時滿足金額與次數。', '至於買 5 筆 NT$90 的小額商品，因為每一筆都低於 NT$150 門檻，一格都不會累積。以上純粹是為了示範規則的假設數字，不代表目前正在進行的活動。'], {
+          headers: ['假設消費方式（單筆 NT$150 門檻）', '消費總額', '符合單筆門檻？', '集章進度（需 3 格）'],
+          rows: [
+            ['NT$450 × 1 筆', 'NT$450', '符合', '累積 1 / 3 格'],
+            ['NT$150 × 3 筆', 'NT$450', '3 筆皆符合', '累積 3 / 3 格（達成）'],
+            ['NT$90 × 5 筆', 'NT$450', '不符（單筆未滿 NT$150）', '累積 0 / 3 格']
+          ]
+        }],
         ['想找集章卡，請打開手機版 Play 商店', ['開啟手機的 Play 商店個人資料，點進 Play Points 後切到「賺取」分頁就能看到目前可用的活動。Google Play Games 電腦版和 Play 網頁版都不支援任務和集章卡。', '另外，每張卡會依照帳號與地區發送，沒看到卡片只是代表帳號當下沒有收到同一檔活動，不一定是故障。']],
         ['第一筆結帳前，先留意這幾個細節', ['在買第一筆之前，先瞄一眼適用的 App 或商品範圍、有沒有要先按「開始」或「啟用」、活動起訖時間，以及最後領獎截止日。', '消費幣別必須與活動一致；如果有搭配優惠券或折扣，扣除折扣後的實付金額算不算跨過門檻，也要以活動條款為準。']],
         ['先算多花的錢，再決定要不要湊最後一格', '如果為了把集章卡填滿而多買原本不需要的東西，不妨先算一下多出來的花費划不划算。當原本就打算買的品項剛好能過關時，才是不用多花冤枉錢、最安心拿回饋的時候。']

@@ -17,8 +17,8 @@
   <link rel="alternate" hreflang="x-default" href="https://playpoint-sim.com/en/articles/google-play-points-rounding-tax.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/articles/article-shared.css?v=473b48f413">
-  <link rel="stylesheet" href="/articles/intl-article.css?v=c949391a58">
-<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=0dbe80846c">
+  <link rel="stylesheet" href="/articles/intl-article.css?v=1dd732a9ec">
+<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=a97a7e53fe">
 <meta property="og:type" content="article">
   <meta property="og:site_name" content="Google Play Points Calculator">
   <meta property="og:title" content="Google Play Points Tax, Rounding and Split Purchases Explained">
@@ -215,6 +215,17 @@
       <h2 id="article-section-3">Example: why half a point rounds up</h2>
       <p>Suppose you&#x27;re at US Silver (1.1 points per $1) and pick up an eligible $5.00 in-game bundle. Multiplying 5 by 1.1 gives 5.5 points, which rounds up to 6 whole points under Google&#x27;s nearest-whole-point rule.</p>
       <p>If your local sales tax bumps that $5.00 bundle to $5.40 at checkout, skip the $5.40 figure when doing mental math—the extra $0.40 in tax isn&#x27;t part of the calculation. The checkout confirmation screen shows your estimated point award right before you tap Buy.</p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Example: why half a point rounds up: Comparison table (scroll with the left and right arrow keys)">
+          <table class="comparison-table reading-responsive-table" role="table">
+            <thead><tr role="row"><th role="columnheader">Illustrative example (US Silver 1.1 pts/$1)</th><th role="columnheader">Raw math</th><th role="columnheader">Points credited (nearest whole point)</th></tr></thead>
+            <tbody>
+              <tr role="row"><td role="cell" data-column-label="Illustrative example (US Silver 1.1 pts/$1)">$5.00 pre-tax bundle ($5.40 after tax)</td><td role="cell" data-column-label="Raw math">$5.00 × 1.1 = 5.5 pts (tax excluded)</td><td role="cell" data-column-label="Points credited (nearest whole point)">6 points (0.5 rounds up)</td></tr>
+          <tr role="row"><td role="cell" data-column-label="Illustrative example (US Silver 1.1 pts/$1)">Two separate small buys calculated at 0.6 pt each</td><td role="cell" data-column-label="Raw math">0.6 pt → 1 pt; 0.6 pt → 1 pt</td><td role="cell" data-column-label="Points credited (nearest whole point)">2 points total (rounded per item)</td></tr>
+          <tr role="row"><td role="cell" data-column-label="Illustrative example (US Silver 1.1 pts/$1)">Two items combined in one 1.2 pt calculation</td><td role="cell" data-column-label="Raw math">1.2 pts rounded once</td><td role="cell" data-column-label="Points credited (nearest whole point)">1 point total</td></tr>
+            </tbody>
+          </table>
+        </div>
     </section>
     <section class="section">
       <h2 id="article-section-4">Why two small buys can differ from one combined estimate</h2>
@@ -326,7 +337,7 @@
 <!-- INTL_ARTICLE_LAYOUT_END -->
 <!-- INTL_SITE_FOOTER_START -->
 <footer class="site-footer intl-site-footer">
-  <div class="site-footer-links"><a href="/en/">Calculator</a> <a href="/en/articles/">Guides</a> <a href="/en/author/katakata.html">About Katakata</a> <a href="/privacy.html">Privacy Policy (Japanese)</a> <a href="/terms.html">Terms of Service (Japanese)</a></div>
+  <div class="site-footer-links"><a href="/en/">Calculator</a> <a href="/en/articles/">Guides</a> <a href="/en/author/katakata.html">About Katakata</a> <a href="/en/privacy.html">Privacy Policy</a> <a href="/en/terms.html">Terms of Service</a></div>
   <p class="site-footer-disclaimer">PlayPoint is an unofficial Google Play Points guide &amp; calculator.</p>
   <p class="site-footer-trademark">Google Play, the Google Play logo, and Android are trademarks of Google LLC. This independent calculator is not affiliated with or endorsed by Google LLC or the game publishers mentioned on this site.</p>
 </footer>

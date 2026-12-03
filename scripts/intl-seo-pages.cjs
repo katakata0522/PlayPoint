@@ -417,8 +417,9 @@ ${jsonLd(faqSchema)}
     </div>
 
     <article class="content">
-        <div class="intro">
-            ${escapeHtml(article.intro || article.lead)}
+        <div class="answer-box">
+            <h2>${escapeHtml(labels.quickAnswer || 'Quick answer')}</h2>
+            <p>${escapeHtml(article.intro || article.lead)}</p>
         </div>
 
         ${renderArticleToc(article)}

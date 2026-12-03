@@ -856,6 +856,7 @@ const ADDITIONAL_EN_ARTICLES = [
 const ARTICLE_LABELS = {
   en: {
     toc: 'Table of contents',
+    quickAnswer: 'Quick answer',
     updatedPrefix: 'Updated',
     guideSuffix: 'Play Points guide',
     ctaTitle: 'Check the numbers without forcing a purchase',
@@ -873,6 +874,7 @@ const ARTICLE_LABELS = {
   },
   ko: {
     toc: '목차',
+    quickAnswer: '핵심 요약',
     updatedPrefix: '업데이트',
     guideSuffix: 'Play Points 가이드',
     ctaTitle: '무리한 결제 없이 숫자부터 확인하기',
@@ -890,6 +892,7 @@ const ARTICLE_LABELS = {
   },
   tw: {
     toc: '目錄',
+    quickAnswer: '重點結論',
     updatedPrefix: '更新',
     guideSuffix: 'Play Points 指南',
     ctaTitle: '先確認數字，不為點數硬買',
