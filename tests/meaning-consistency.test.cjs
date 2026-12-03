@@ -12,7 +12,7 @@ test('generated international top pages carry the corrected earn-rate meaning', 
   const checks = [
     ['en/index.html', 'special earn rate shown in Google Play', ['campaign multipliers', 'campaign multiplier effects', 'active multiplier campaigns']],
     ['ko/index.html', 'Google Play에 표시된 특별 적립률', ['이벤트 배율', '보너스 이벤트 배율']],
-    ['tw/index.html', 'Google Play 顯示的活動特別獲點率', ['加倍活動倍率', '活動加倍倍率']]
+    ['tw/index.html', 'Google Play 顯示的活動特別積點率', ['加倍活動倍率', '活動加倍倍率']]
   ];
 
   for (const [relativePath, expected, legacyTerms] of checks) {

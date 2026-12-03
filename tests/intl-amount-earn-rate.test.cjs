@@ -28,7 +28,7 @@ test('dormant international Amount fallback copy uses special earn-rate terminol
   const expectations = {
     en: { required: /special earn rate/i, stale: /\bmultiplier\b/i },
     ko: { required: /특별 적립률/, stale: /배율/ },
-    tw: { required: /特別獲點率/, stale: /倍率/ }
+    tw: { required: /特別積點率/, stale: /倍率/ }
   };
 
   for (const [locale, { required, stale }] of Object.entries(expectations)) {
@@ -58,7 +58,7 @@ test('published international Amount overrides keep earn-rate wording and legacy
   assert.match(en, /Check: level, promotion rate, eligible pre-tax amount/);
   assert.match(en, /Change the amount, level, or special earn rate to match the purchase you are planning/);
   assert.match(ko, /확인: 등급, 특별 적립률, 대상 금액/);
-  assert.match(tw, /確認: 等級、特別獲點率、適用金額/);
+  assert.match(tw, /確認: 等級、特別積點率、適用金額/);
 
   for (const html of [en, ko, tw]) {
     assert.match(html, /multiplier=1/);

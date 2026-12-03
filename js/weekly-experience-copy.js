@@ -30,7 +30,7 @@ export const WEEKLY_EXPERIENCE_COPY = Object.freeze({
         unsaved: 'Unsaved changes',
         saveChanges: 'Save changes',
         yearBest: 'Year best ✨',
-        nextReward: 'Next weekly reward',
+        nextReward: 'Next weekly prize',
         calendarCta: 'Add to Google Calendar'
     }),
     IN: Object.freeze({
@@ -46,7 +46,7 @@ export const WEEKLY_EXPERIENCE_COPY = Object.freeze({
         unsaved: 'Unsaved changes',
         saveChanges: 'Save changes',
         yearBest: 'Year best ✨',
-        nextReward: 'Next weekly reward',
+        nextReward: 'Next weekly prize',
         calendarCta: 'Add to Google Calendar'
     }),
     KR: Object.freeze({
@@ -62,7 +62,7 @@ export const WEEKLY_EXPERIENCE_COPY = Object.freeze({
         unsaved: '저장되지 않은 변경',
         saveChanges: '변경 저장',
         yearBest: '올해 최고✨',
-        nextReward: '다음 주간 리워드',
+        nextReward: '다음 주간 특별 혜택',
         calendarCta: 'Google 캘린더에 등록'
     }),
     TW: Object.freeze({

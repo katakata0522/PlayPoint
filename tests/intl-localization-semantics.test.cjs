@@ -39,7 +39,7 @@ test('2x・3xページは倍率ではなく最終特別獲得率を比較する�
   const expectations = {
     en: /Final earn rate/,
     ko: /최종 적립률/,
-    tw: /最終獲點率/
+    tw: /最終積點率/
   };
   for (const slug of ['campaign/2x', 'campaign/3x']) {
     for (const [localeKey, pattern] of Object.entries(expectations)) {
@@ -80,7 +80,7 @@ test('韓国トップと台湾トップは自然な地域表現を静的HTMLと�
   const runtime = read('js/intl-copy-overrides.js');
   assert.match(runtime, /다음 등급까지 얼마가 필요할까\?/);
   assert.match(runtime, /依金額反推點數/);
-  assert.match(runtime, /Weekly Rewards Diary/);
+  assert.match(runtime, /Weekly Prizes Diary/);
 });
 
 test('台湾公開HTMLでは問題解決カテゴリを「問題排解」に統一する', () => {

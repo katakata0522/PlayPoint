@@ -96,7 +96,7 @@ test('Korean cash-conversionは意思決定後の文脈CTAとして例外的に�
 });
 
 test('Taiwan coupon troubleshootingは問題排解完了後だけreverse modeへ進める', () => {
-  const input = '<main class="main-card"><div class="hero"><h1>Google Play Points 折價券沒有自動套用時</h1></div><article class="content"><aside class="article-calculator-prompt cta-box" data-generated-intl-article-prompt="true"><h2>old</h2></aside><div class="intro">先確認折價券條件。</div><section class="section"><h2 id="section-1">第一步</h2></section><section class="section"><h2 id="section-5">條件都符合仍未套用</h2><p>完成問題排解。</p></section><div class="cta-box"><h3>再次購買前先確認條件</h3><p>duplicate</p><a href="/tw/">開啟計算器</a></div><aside class="official-source-note"></aside></article></main>';
+  const input = '<main class="main-card"><div class="hero"><h1>Google Play Points 優惠券沒有自動套用時</h1></div><article class="content"><aside class="article-calculator-prompt cta-box" data-generated-intl-article-prompt="true"><h2>old</h2></aside><div class="intro">先確認優惠券條件。</div><section class="section"><h2 id="section-1">第一步</h2></section><section class="section"><h2 id="section-5">條件都符合仍未套用</h2><p>完成問題排解。</p></section><div class="cta-box"><h3>再次購買前先確認條件</h3><p>duplicate</p><a href="/tw/">開啟計算器</a></div><aside class="official-source-note"></aside></article></main>';
   const output = insertIntlArticlePrompt(input, 'tw', { relativePath: 'tw/articles/google-play-points-coupon-not-applied.html' });
   const resolutionEnd = output.indexOf('</section>', output.indexOf('id="section-5"')) + '</section>'.length;
   const promptIndex = output.indexOf('data-generated-intl-article-prompt="true"');

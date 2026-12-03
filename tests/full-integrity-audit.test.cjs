@@ -100,7 +100,7 @@ test('国際3x LPはundefinedを出さず最終特別獲得率として説明す
   const cases = [
     ['en/campaign/3x/index.html', /special earn rate of 3 points per \$1/i, /does not multiply|rather than multiplying/i],
     ['ko/campaign/3x/index.html', /1,000원당 3pt.*특별 적립률/, /기본 적립률에 3을 곱하지/],
-    ['tw/campaign/3x/index.html', /每 NT\$30 3 點.*特別獲點率/, /不會把.*基本獲點率乘以 3/]
+    ['tw/campaign/3x/index.html', /每 NT\$30 3 點.*特別積點率/, /不會把.*基本積點率乘以 3/]
   ];
   for (const [file, ratePattern, noMultiplyPattern] of cases) {
     const html = read(file);
@@ -147,7 +147,7 @@ test('国際2xページも最終特別獲得率として説明する', () => {
   const cases = [
     ['en/campaign/2x/index.html', /special earn rate of 2 points per \$1/i, /does not multiply|rather than multiplying/i, '/en/campaign/3x/'],
     ['ko/campaign/2x/index.html', /1,000원당 2pt.*특별 적립률/, /기본 적립률에 2를 곱하지/, '/ko/campaign/3x/'],
-    ['tw/campaign/2x/index.html', /每 NT\$30 2 點.*特別獲點率/, /不會把.*基本獲點率乘以 2/, '/tw/campaign/3x/']
+    ['tw/campaign/2x/index.html', /每 NT\$30 2 點.*特別積點率/, /不會把.*基本積點率乘以 2/, '/tw/campaign/3x/']
   ];
   for (const [file, ratePattern, noMultiplyPattern, nextHref] of cases) {
     const html = read(file);

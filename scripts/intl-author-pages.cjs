@@ -13,7 +13,7 @@ const AUTHOR_CONTENT = Object.freeze({
     seoTitle: 'About Katakata & Editorial Policy | Google Play Points Calculator',
     description: 'Editorial standards and calculator verification notes by Katakata: checking first-party Google Play Help docs and country rules before publishing.',
     eyebrow: 'Operator profile',
-    lead: 'Katakata builds and runs the Google Play Points Calculator and edits guides on Play Points math, redemptions, regional differences, and troubleshooting. Reaching Diamond tier in September 2026 myself (nobody was more surprised than me!), I maintain these tools and weekly reward logs while actually using Play Points across mobile games and everyday apps.',
+    lead: 'Katakata builds and runs the Google Play Points Calculator and edits guides on Play Points math, redemptions, regional differences, and troubleshooting. Reaching Diamond tier in September 2026 myself (nobody was more surprised than me!), I maintain these tools and weekly prize logs while actually using Play Points across mobile games and everyday apps.',
     purposeTitle: 'Make the purchase decision easier', purposeBody: 'PlayPoint brings the product, its timing, and the points calculation into one flow. A monthly pack can work well for rewards you will collect over time; a top-up may fit a deadline today. The guides help you compare those choices before you enter a spending amount.', verificationTitle: 'How guides are verified',
     verification: [
       'Google Play Help and other first-party sources are checked first.',
@@ -44,7 +44,7 @@ const AUTHOR_CONTENT = Object.freeze({
     title: '운영자 Katakata와 기사 검증 기준',
     description: 'Google Play Points 계산기와 지역별 가이드의 검증 원칙을 안내합니다. 공식 도움말 대조, 계산 재현, 수정 기준을 확인하세요.',
     eyebrow: '운영자 프로필',
-    lead: 'Katakata는 Google Play Points 계산기를 직접 개발·운영하며 적립 계산, 포인트 사용법, 국가별 차이, 문제 해결 가이드를 편집합니다. 2026년 9월 직접 다이아몬드 등급에 도달한 경험을 바탕으로(제 자신이 가장 놀랐습니다!), 실제 모바일 게임 결제와 주간 리워드 기록에 활용하면서 누구나 쉽게 다음 등급까지 필요한 금액을 가늠할 수 있도록 도구를 가꾸고 있습니다.',
+    lead: 'Katakata는 Google Play Points 계산기를 직접 개발·운영하며 적립 계산, 포인트 사용법, 국가별 차이, 문제 해결 가이드를 편집합니다. 2026년 9월 직접 다이아몬드 등급에 도달한 경험을 바탕으로(제 자신이 가장 놀랐습니다!), 실제 모바일 게임 결제와 주간 특별 혜택 기록에 활용하면서 누구나 쉽게 다음 등급까지 필요한 금액을 가늠할 수 있도록 도구를 가꾸고 있습니다.',
     purposeTitle: '구매 결정을 더 쉽게', purposeBody: 'PlayPoint는 상품 내용, 보상 시점, 포인트 계산을 한 흐름으로 연결합니다. 앞으로 받을 보상에는 월간 상품이 맞을 수 있고 오늘 마감하는 목표에는 즉시 충전이 맞을 수 있습니다. 결제 금액을 입력하기 전에 이 차이를 비교할 수 있도록 안내합니다.', verificationTitle: '기사 검증 원칙',
     verification: [
       'Google Play 공식 도움말 등 1차 정보를 우선 확인합니다.',

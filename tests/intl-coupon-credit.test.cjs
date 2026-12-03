@@ -23,7 +23,7 @@ const topics = [
       ja: ['クーポン額以上', '1つです', 'アカウントが同じか'],
       en: ['equal to or greater than', 'one credit or promotion', 'same account'],
       ko: ['쿠폰 금액 이상', '하나의 크레딧이나 프로모션', '같은 계정'],
-      tw: ['不低於折價券金額', '一項抵用金或促銷活動', '同一個帳號']
+      tw: ['不低於優惠券金額', '一項抵用金或促銷活動', '同一個帳號']
     },
     peer: 'google-play-points-play-credit-not-working.html'
   },

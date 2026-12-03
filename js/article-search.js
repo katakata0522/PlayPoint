@@ -21,7 +21,7 @@
   groups.tw.push(['Puzzle & Dragons', 'Puzzle and Dragons', '龍族拼圖', 'P&D']);
   groups.tw.push(['Pokémon GO', 'Pokemon GO', '寶可夢GO', '寶可夢 GO']);
   groups.tw.push(['禮物卡', '禮品卡', '儲值卡', '點數卡']);
-  groups.tw.push(['折價券', '優惠券', '抵用券']);
+  groups.tw.push(['折價券', '優惠券', '優待券', '抵用券']);
   groups.tw.push(['計算機', '計算器']);
   groups.tw.push(['無法使用', '不能用', '不能使用']);
   groups.tw.push(['儲值', '課金', '購買']);

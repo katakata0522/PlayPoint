@@ -22,6 +22,6 @@ test('ゲームページは旧倍率表現ではなく特別獲得率として�
   const tw = fs.readFileSync(path.join(root, 'tw/games/genshin/index.html'), 'utf8');
   assert.match(ko, /프로모션 특별 적립률/);
   assert.doesNotMatch(ko, /포인트 배율/);
-  assert.match(tw, /活動特別獲點率/);
+  assert.match(tw, /活動特別積點率/);
   assert.doesNotMatch(tw, /點數加碼倍率/);
 });

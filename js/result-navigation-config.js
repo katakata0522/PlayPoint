@@ -73,12 +73,12 @@ const KR = {
     relatedArticleGroups: {
         platinum: [{ href: 'articles/google-play-points-levels.html', title: 'Google Play Points 등급 안내' }, { href: 'articles/google-play-points-gift-cards.html', title: '기프트카드 조건 확인' }],
         diamond: [{ href: 'articles/google-play-points-levels.html', title: 'Google Play Points 등급 안내' }, { href: 'articles/google-play-points-gift-cards.html', title: '기프트카드 조건 확인' }],
-        campaign: [{ href: 'articles/google-play-points-promotion-not-applied.html', title: '캠페인 미적용 확인' }, { href: 'articles/google-play-points-gift-cards.html', title: '기프트카드 조건 확인' }],
+        campaign: [{ href: 'articles/google-play-points-promotion-not-applied.html', title: '프로모션 미적용 확인' }, { href: 'articles/google-play-points-gift-cards.html', title: '기프트카드 조건 확인' }],
         default: [{ href: 'articles/google-play-points-levels.html', title: 'Google Play Points 등급 안내' }]
     },
     decisionTitle: '다음으로 확인할 사항',
-    highSpend: { href: 'campaign/3x/', title: '3배 캠페인과 비교', note: '구매 전 차이를 확인하세요' },
-    campaign: { href: 'articles/google-play-points-promotion-not-applied.html', title: '캠페인 조건 확인', note: '이번 구매에 적용되는지 확인하세요' },
+    highSpend: { href: 'campaign/3x/', title: '3배 프로모션과 비교', note: '구매 전 차이를 확인하세요' },
+    campaign: { href: 'articles/google-play-points-promotion-not-applied.html', title: '프로모션 조건 확인', note: '이번 구매에 적용되는지 확인하세요' },
     diamond: { href: 'status/diamond/', title: '다이아몬드 목표 확인', note: '필요 포인트와 예상 금액을 확인하세요' },
     platinum: { href: 'status/platinum/', title: '플래티넘 목표 확인', note: '필요 포인트와 예상 금액을 확인하세요' },
     nearYearEnd: { href: 'articles/google-play-points-not-showing.html', title: '포인트 반영 상태 확인', note: '연말 전 반영 상태를 확인하세요' },

@@ -50,7 +50,7 @@
 
     <link rel="stylesheet" href="../style.css?v=d00a1bee1a">
     <link rel="stylesheet" href="../visitor-thanks.css?v=d8a0258873">
-    <link rel="modulepreload" href="../js/main.js?v=ae61a55ce4">
+    <link rel="modulepreload" href="../js/main.js?v=0d4b3670d0">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=ce22cbbb32">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=f69e1f1334">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -178,7 +178,7 @@
           "name": "升級目標的消費金額是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本獲點率與 Google Play 顯示的活動特別獲點率，採用較高者計算所需消費金額，不會把兩個獲點率相乘。"
+            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。"
           }
         },
         {
@@ -186,7 +186,7 @@
           "name": "「依金額反推點數」是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入預計消費金額後，系統會使用目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率中較高者，估算可獲得點數。"
+            "text": "輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。"
           }
         },
         {
@@ -455,10 +455,10 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>Google Play 點數計算器可以做什麼？</h2>
-        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別獲點率後的預估結果</strong>。</p>
+        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別積點率後的預估結果</strong>。</p>
         <figure class="calculation-flow-figure">
             <img src="../images/calculation-flow-hk.svg" width="960" height="360" loading="lazy" decoding="async" alt="計算例子：每HK$7累積2點，1,728點需要消費HK$6,048。">
-            <figcaption>所需點數 → 獲點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
+            <figcaption>所需點數 → 積點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
         </figure>
     </section>
     <!-- DESCRIPTION_SECTION_END -->
@@ -469,11 +469,11 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <h2>❓ 常見問題 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 升級目標的消費金額是如何計算的？</summary>
-            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本獲點率與 Google Play 顯示的活動特別獲點率，採用較高者計算所需消費金額，不會把兩個獲點率相乘。</p>
+            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 「依金額反推點數」是如何計算的？</summary>
-            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本獲點率與 Google Play 顯示的活動特別獲點率中較高者，估算可獲得點數。</p>
+            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 這是官方內容嗎？</summary>
@@ -528,7 +528,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/main.js?v=ae61a55ce4"></script>
+<script type="module" src="../js/main.js?v=0d4b3670d0"></script>
 <script src="../js/third-party.js?v=a36b6a3824" defer></script>
 
 </body>

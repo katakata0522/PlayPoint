@@ -45,12 +45,12 @@ const CAMPAIGN_COPY = Object.freeze({
       description: 'Compare your normal Google Play Points tier rate with a final eligible 2 pt / $1 special earn rate shown in Google Play. This does not multiply the tier rate by 2.'
     }),
     ko: Object.freeze({
-      title: 'Google Play Points 2배 캠페인 계산 | 최종 적립률 기준',
+      title: 'Google Play Points 2배 프로모션 계산 | 최종 적립률 기준',
       description: 'Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 2pt로 표시될 때 현재 등급 기본 적립률과 비교합니다. 기본 적립률에 2를 곱하지 않습니다.'
     }),
     tw: Object.freeze({
-      title: 'Google Play Points 2 倍活動計算｜最終獲點率比較',
-      description: '只有 Google Play 對符合資格的消費顯示最終特別獲點率為每 NT$30 2 點時才進行比較，不會把目前等級基本獲點率乘以 2。'
+      title: 'Google Play Points 2 倍活動計算｜最終積點率比較',
+      description: '只有 Google Play 對符合資格的消費顯示最終特別積點率為每 NT$30 2 點時才進行比較，不會把目前等級基本積點率乘以 2。'
     })
   }),
   campaign3x: Object.freeze({
@@ -59,12 +59,12 @@ const CAMPAIGN_COPY = Object.freeze({
       description: 'Compare your normal Google Play Points tier rate with a final eligible 3 pt / $1 special earn rate shown in Google Play. This does not multiply the tier rate by 3.'
     }),
     ko: Object.freeze({
-      title: 'Google Play Points 3배 캠페인 계산 | 최종 적립률 기준',
+      title: 'Google Play Points 3배 프로모션 계산 | 최종 적립률 기준',
       description: 'Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 3pt로 표시될 때 현재 등급 기본 적립률과 비교합니다. 기본 적립률에 3을 곱하지 않습니다.'
     }),
     tw: Object.freeze({
-      title: 'Google Play Points 3 倍活動計算｜最終獲點率比較',
-      description: '只有 Google Play 對符合資格的消費顯示最終特別獲點率為每 NT$30 3 點時才進行比較，不會把目前等級基本獲點率乘以 3。'
+      title: 'Google Play Points 3 倍活動計算｜最終積點率比較',
+      description: '只有 Google Play 對符合資格的消費顯示最終特別積點率為每 NT$30 3 點時才進行比較，不會把目前等級基本積點率乘以 3。'
     })
   })
 });

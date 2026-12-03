@@ -33,8 +33,8 @@ test('calculator top pages keep localized region aria and Japanese-only destinat
 test('localized top-page source copy is natural before post-generation normalization', () => {
   const locales = createLocales();
 
-  assert.equal(locales.en.staticText.tabDiary, 'Weekly Rewards Diary');
-  assert.equal(locales.en.staticText.sectionTitleDiary, 'Weekly Rewards Diary');
+  assert.equal(locales.en.staticText.tabDiary, 'Weekly Prizes Diary');
+  assert.equal(locales.en.staticText.sectionTitleDiary, 'Weekly Prizes Diary');
   assert.ok(!read('en/index.html').includes('Weekly Awards Diary'));
 
   assert.equal(locales.ko.title, 'Google Play Points 계산기 | 다음 등급까지 얼마가 필요할까?');

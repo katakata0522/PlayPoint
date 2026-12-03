@@ -195,11 +195,11 @@ const LOCALES = {
     rewardTagDirect: 'Direct Item',
     rewardDirectName: 'In-Game Items & Gems',
     rewardDirectRate: 'Contents and points vary by shown offer',
-    rewardDirectDesc: 'When eligible in-game items appear directly in your Use tab, redeeming for them can be quicker than converting to Play Credit (offers vary by region, timing, and account).',
+    rewardDirectDesc: 'When eligible in-game items appear directly in your Use tab, redeeming for them can be quicker than converting to Play credit (offers vary by region, timing, and account).',
     rewardTagCredit: 'Play Balance',
-    rewardCreditName: 'Google Play Credit',
+    rewardCreditName: 'Google Play credit',
     rewardCreditRate: 'Points and credit amount: check Play Points',
-    rewardCreditDesc: 'Google Play Credit is the most flexible option when no game coupon is available or when you want to spend across any app or game (Play Credit earned from points expires after 1 year).',
+    rewardCreditDesc: 'Google Play credit is the most flexible option when no game coupon is available or when you want to spend across any app or game (Play credit earned from points expires after 1 year).',
     faqHeading: 'Frequently Asked Questions (FAQ)',
     otherGamesHeading: 'Other Popular Game Points Calculators',
     ctaTitle: 'Reverse Mode & Target Status Calculator',
@@ -344,7 +344,7 @@ const LOCALES = {
     pointValueSuffix: ' 等值',
     unitSpend: 30,
     rateText: 'NT$30=1pt',
-    verifiedDate: 'Play Points 獲點率確認：2026年8月（遊戲價格／保底為參考值）',
+    verifiedDate: 'Play Points 積點率確認：2026年8月（遊戲價格／保底為參考值）',
     badgeText: '熱門手遊點數試算工具',
     portalBadge: '🎮 手遊課金專區',
     portalTitleTag: '手遊課金 Google Play Points 計算器總覽',
@@ -358,14 +358,14 @@ const LOCALES = {
     packSelectLabel: '選擇課金禮包：',
     packCountLabel: '購買次數：',
     customOption: '自由輸入（自訂金額）',
-    multiplierLabel: '活動特別獲點率：',
+    multiplierLabel: '活動特別積點率：',
     multiplierOptions: [
       { val: '1', label: '基本參考：每 NT$30 1點' },
-      { val: '2', label: '特別獲點率：每 NT$30 2點' },
-      { val: '3', label: '特別獲點率：每 NT$30 3點' },
-      { val: '4', label: '特別獲點率：每 NT$30 4點' },
-      { val: '5', label: '特別獲點率：每 NT$30 5點' },
-      { val: '7', label: '特別獲點率：每 NT$30 7點' }
+      { val: '2', label: '特別積點率：每 NT$30 2點' },
+      { val: '3', label: '特別積點率：每 NT$30 3點' },
+      { val: '4', label: '特別積點率：每 NT$30 4點' },
+      { val: '5', label: '特別積點率：每 NT$30 5點' },
+      { val: '7', label: '特別積點率：每 NT$30 7點' }
     ],
     statusLabel: '目前會員等級：',
     statusOptions: [
@@ -391,13 +391,13 @@ const LOCALES = {
     tableTitle: '課金禮包 Play Points 回饋速查表',
     tableThPack: '禮包 / 道具名稱',
     tableThPrice: '售價 (TWD)',
-    tableThNormal: '基本獲點率（每 NT$30 1點）',
-    tableThCp: '特別獲點率（每 NT$30 5點）',
+    tableThNormal: '基本積點率（每 NT$30 1點）',
+    tableThCp: '特別積點率（每 NT$30 5點）',
     rewardCompareTitle: '請在 Play Points「使用」頁面確認兌換選項',
-    rewardTagCoupon: '折價券',
-    rewardCouponName: '遊戲專屬折價券',
+    rewardTagCoupon: '優惠券',
+    rewardCouponName: '遊戲專屬優惠券',
     rewardCouponRate: '所需點數與折扣額依顯示優惠為準',
-    rewardCouponDesc: 'Play Points 可能會顯示特定遊戲折價券。所需點數、折扣額、最低消費與期限，請以你帳戶「使用」頁面顯示的條件為準。',
+    rewardCouponDesc: 'Play Points 可能會顯示特定遊戲優惠券。所需點數、折扣額、最低消費與期限，請以你帳戶「使用」頁面顯示的條件為準。',
     rewardTagDirect: '直接兌換',
     rewardDirectName: '遊戲內道具與內容',
     rewardDirectRate: '內容與所需點數依顯示優惠為準',
@@ -2194,7 +2194,7 @@ ${amountOnly ? '' : `                      <div class="input-field">
                           </select>
                       </div>
                   </div>
-                  <details class="game-rate-settings"><summary>${({ja:'獲得率・対象額を調整（任意）',en:'Adjust rate & eligible amount (optional)',ko:'적립률·대상 금액 조정 (선택)',tw:'調整獲點率與適用金額（選填）'})[localeKey]}</summary>
+                  <details class="game-rate-settings"><summary>${({ja:'獲得率・対象額を調整（任意）',en:'Adjust rate & eligible amount (optional)',ko:'적립률·대상 금액 조정 (선택)',tw:'調整積點率與適用金額（選填）'})[localeKey]}</summary>
                     <div class="input-grid">
                       <div class="input-field">
                           <label for="sim-multiplier">${loc.multiplierLabel}</label>
