@@ -12,26 +12,58 @@
   const gameFilter = document.querySelector('[data-guide-game]');
   const topicFilter = document.querySelector('[data-guide-topic]');
   const categoryFilter = document.querySelector('[data-guide-category]');
+  const sortSelect = document.querySelector('[data-guide-sort]');
   const moreFilters = document.querySelector('[data-guide-more]');
   const filterSummary = moreFilters?.querySelector('summary');
   const defaultFilterLabel = filterSummary?.textContent;
-  if (!grid || !search || !buttons.length || !result || !empty) return;
+  if (!grid || !search || !result || !empty) return;
   const PAGE_SIZE = Math.max(1, Number(grid.dataset.pageSize || 12));
   const locale = location.pathname.split('/')[1];
+  const SETTINGS_KEY = 'katakata_blog_settings';
   const copy = {
-    en: ['Search all categories', 'Reset search and filters', 'Related to some of your keywords', 'Start with these guides', 'Full-text search is unavailable. You can still search titles.'],
+    en: ['Search all categories', 'Reset search and filters', 'Related to some of your keywords', 'Popular starting points', 'Full-text search is unavailable. You can still search titles.'],
     ko: ['모든 분류에서 검색', '검색·분류 초기화', '입력한 일부 키워드와 관련된 글', '먼저 볼 가이드', '본문 검색을 불러오지 못했습니다. 제목으로 검색할 수 있습니다.'],
     tw: ['搜尋所有分類', '清除搜尋與篩選', '與部分關鍵字相關的文章', '可以先看這些指南', '無法載入全文搜尋，目前仍可搜尋標題。']
   }[locale];
   const cards = Array.from(grid.querySelectorAll('[data-guide-card]'));
+  const originalIndex = new Map(cards.map((card, i) => [card, i]));
   const originalHrefs = new Map(cards.map(card => [card, card.getAttribute('href')]));
   let articles = cards.map(card => ({ path: new URL(card.href).pathname, title: card.querySelector('.intl-guide-card__title')?.textContent || '', description: '', sections: [] }));
   let activeCategory = 'all';
+  let sortMode = 'newest';
+  let sortIsExplicit = false;
   let currentPage = 1;
   let searchTimer;
   let bodySearchStatus = 'idle';
   const loadingCopy = { en: 'Searching article text…', ko: '본문 검색 중…', tw: '正在搜尋內文…' }[locale];
-  const categories = new Set(buttons.map(button => button.dataset.guideFilter));
+  const categories = categoryFilter
+    ? new Set(Array.from(categoryFilter.options).map(option => option.value))
+    : new Set(buttons.length ? buttons.map(button => button.dataset.guideFilter) : ['all', 'account', 'earn', 'levels', 'troubleshooting']);
+  function readStoredSort() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      return ['newest', 'oldest', 'updated'].includes(parsed?.sortMode) ? parsed.sortMode : 'newest';
+    } catch { return 'newest'; }
+  }
+  function saveStoredSort(mode) {
+    if (!['newest', 'oldest', 'updated'].includes(mode)) return;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      const next = (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && !(parsed.version > 1)) ? parsed : {};
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...next, sortMode: mode }));
+    } catch {}
+  }
+  function updateSortControl() {
+    if (!sortSelect) return;
+    const hasSearch = Boolean(search.value.trim());
+    const relOpt = sortSelect.querySelector('option[value="relevance"]');
+    if (relOpt) {
+      relOpt.hidden = !hasSearch;
+      relOpt.disabled = !hasSearch;
+    }
+    if (!hasSearch && sortMode === 'relevance') sortMode = readStoredSort();
+    sortSelect.value = sortMode;
+  }
   function readUrl() {
     const params = new URLSearchParams(location.search);
     search.value = params.get('pp_q') ?? params.get('q') ?? '';
@@ -39,6 +71,15 @@
       if (select) select.value = [...select.options].some(option => option.value === params.get(key)) ? params.get(key) : 'all';
     }
     activeCategory = categories.has(params.get('category')) ? params.get('category') : 'all';
+    const urlSort = params.get('sort');
+    if (['newest', 'oldest', 'updated', 'relevance'].includes(urlSort)) {
+      sortMode = urlSort;
+      sortIsExplicit = true;
+    } else {
+      sortIsExplicit = false;
+      sortMode = search.value.trim() ? 'relevance' : readStoredSort();
+    }
+    updateSortControl();
     const parsedPage = Number.parseInt(params.get('page') || '1', 10);
     currentPage = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
   }
@@ -47,6 +88,11 @@
     url.searchParams.delete('q');
     for (const [key, value] of [['pp_q', search.value.trim()], ['game', gameFilter?.value], ['topic', topicFilter?.value], ['category', activeCategory]]) {
       if (value && value !== 'all') url.searchParams.set(key, value); else url.searchParams.delete(key);
+    }
+    if (sortIsExplicit && sortMode !== 'newest' && !(search.value.trim() && sortMode === 'relevance')) {
+      url.searchParams.set('sort', sortMode);
+    } else {
+      url.searchParams.delete('sort');
     }
     if (currentPage > 1) url.searchParams.set('page', String(currentPage));
     else url.searchParams.delete('page');
@@ -60,8 +106,6 @@
   function updateResult(count) {
     const loading = Boolean(search.value.trim()) && bodySearchStatus === 'loading';
     result.setAttribute('aria-busy', String(loading));
-    // 全件数は分類欄にあるため、絞り込み前だけ重複表示を省く。
-    result.classList.toggle('is-default', !search.value.trim() && activeCategory === 'all' && (!gameFilter || gameFilter.value === 'all') && (!topicFilter || topicFilter.value === 'all'));
     const template = count === 1 && grid.dataset.resultTemplateSingle || grid.dataset.resultTemplate || '{count}';
     result.textContent = loading ? loadingCopy : template.replace('{count}', String(count));
     empty.hidden = loading || count !== 0; recovery.hidden = loading || count !== 0;
@@ -70,9 +114,9 @@
   function recover() {
     recovery.replaceChildren();
     const selectedGame = gameFilter && !['all', 'games'].includes(gameFilter.value) ? gameFilter.value : null;
-    if (selectedGame && (topicFilter?.value !== 'all' || search.value.trim())) addButton({ en: 'Show other guides for this game', ko: '이 게임의 다른 가이드 보기', tw: '查看此遊戲的其他指南' }[locale], () => { search.value = ''; topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); });
+    if (selectedGame && (topicFilter?.value !== 'all' || search.value.trim())) addButton({ en: 'Show other guides for this game', ko: '이 게임의 다른 가이드 보기', tw: '查看此遊戲的其他指南' }[locale], () => { search.value = ''; updateSortControl(); topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); });
     if (activeCategory !== 'all') addButton(copy[0], () => { selectCategory('all'); writeUrl(true); trackFilter(); });
-    addButton(copy[1], () => { search.value = ''; if (gameFilter) gameFilter.value = 'all'; if (topicFilter) topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); search.focus(); });
+    addButton(copy[1], () => { search.value = ''; updateSortControl(); if (gameFilter) gameFilter.value = 'all'; if (topicFilter) topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); search.focus(); });
     const candidates = selectedGame ? articles.filter(article => cards.some(card => new URL(card.href).pathname === article.path && card.querySelector('[data-game]')?.dataset.game === selectedGame)) : articles;
     const suggestions = window.PlayPointSearch?.suggest(candidates, search.value, locale) || [];
     const heading = document.createElement('p'); heading.textContent = copy[suggestions.length ? 2 : 3]; recovery.append(heading);
@@ -172,7 +216,30 @@
       const searchable = { ...article, description: (article.description || '') + ' ' + card.dataset.search };
       return { card, article, searchable, score: query && engine ? engine.score(searchable, query, locale) : 0 };
     });
-    if (query && engine) ordered.sort((a, b) => b.score - a.score);
+    const effectiveSort = (query && (!sortIsExplicit || sortMode === 'relevance')) ? 'relevance' : (sortMode === 'relevance' ? 'newest' : sortMode);
+    if (effectiveSort === 'relevance' && query && engine) {
+      ordered.sort((a, b) => (b.score - a.score) || (originalIndex.get(a.card) - originalIndex.get(b.card)));
+    } else if (effectiveSort === 'oldest') {
+      ordered.sort((a, b) => {
+        const da = a.card.dataset.published || '';
+        const db = b.card.dataset.published || '';
+        if (!da && !db) return originalIndex.get(a.card) - originalIndex.get(b.card);
+        if (!da) return 1;
+        if (!db) return -1;
+        return da.localeCompare(db) || (originalIndex.get(a.card) - originalIndex.get(b.card));
+      });
+    } else if (effectiveSort === 'updated') {
+      ordered.sort((a, b) => {
+        const da = a.card.dataset.modified || a.card.dataset.published || '';
+        const db = b.card.dataset.modified || b.card.dataset.published || '';
+        if (!da && !db) return originalIndex.get(a.card) - originalIndex.get(b.card);
+        if (!da) return 1;
+        if (!db) return -1;
+        return db.localeCompare(da) || (originalIndex.get(a.card) - originalIndex.get(b.card));
+      });
+    } else {
+      ordered.sort((a, b) => originalIndex.get(a.card) - originalIndex.get(b.card));
+    }
     const matched = [];
     for (const item of ordered) {
       const { card } = item;
@@ -230,9 +297,28 @@
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   categoryFilter?.addEventListener('change', () => { selectCategory(categoryFilter.value); writeUrl(true); trackFilter(); });
+  sortSelect?.addEventListener('change', () => {
+    sortMode = sortSelect.value;
+    sortIsExplicit = true;
+    saveStoredSort(sortMode);
+    currentPage = 1;
+    applyFilters();
+    writeUrl(true);
+  });
   [gameFilter, topicFilter].filter(Boolean).forEach(select => select.addEventListener('change', () => { currentPage = 1; applyFilters(); writeUrl(true); trackFilter(); }));
   search.addEventListener('focus', loadBodySearch, { once: true });
-  search.addEventListener('input', () => { currentPage = 1; applyFilters(); writeUrl(); if (search.value.trim()) loadBodySearch(); clearTimeout(searchTimer); searchTimer = setTimeout(() => window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length }), 400); });
+  search.addEventListener('input', () => {
+    currentPage = 1;
+    const hasQuery = Boolean(search.value.trim());
+    if (hasQuery && !sortIsExplicit) sortMode = 'relevance';
+    else if (!hasQuery && sortMode === 'relevance') { sortIsExplicit = false; sortMode = readStoredSort(); }
+    updateSortControl();
+    applyFilters();
+    writeUrl();
+    if (hasQuery) loadBodySearch();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length }), 400);
+  });
   function applyHash() {
     const map = { '#intl-hub-account': 'account', '#intl-hub-earn': 'earn', '#intl-hub-levels': 'levels', '#intl-hub-trouble': 'troubleshooting' };
     if (map[location.hash]) selectCategory(map[location.hash]);

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const doc = document;
-  if (doc.documentElement.lang !== 'ja') return;
+  if (!['ja', 'en', 'ko', 'zh-TW'].includes(doc.documentElement.lang)) return;
   // Google公式: https://support.google.com/adsense/answer/17016693
   const protectLinks = node => {
     if (node.nodeType !== 1) return;
@@ -127,9 +127,12 @@
       heading.id = id + '-title'; close.type = 'button'; close.autofocus = true; close.setAttribute('aria-label', intl ? closeText : title + 'を閉じる');
       close.innerHTML = `<span>${closeText}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
       top.append(heading, close); dialog.append(top); doc.body.append(dialog);
-      const finish = () => { trigger.setAttribute('aria-expanded', String(dialog.open)); if (!doc.querySelector('.guide-dialog[open]')) doc.documentElement.classList.remove('guide-dialog-open'); };
-      const open = () => { if (dialog.open) return; dialog.showModal(); dialog.scrollTop = 0; trigger.setAttribute('aria-expanded', 'true'); doc.documentElement.classList.add('guide-dialog-open'); };
-      trigger.addEventListener('click', open); close.addEventListener('click', () => dialog.close()); dialog.addEventListener('close', finish);
+      const finish = () => {
+        trigger?.setAttribute('aria-expanded', String(dialog.open));
+        if (!doc.querySelector('.guide-dialog[open]')) doc.documentElement.classList.remove('guide-dialog-open');
+      };
+      const open = () => { if (dialog.open) return; dialog.showModal(); dialog.scrollTop = 0; trigger?.setAttribute('aria-expanded', 'true'); doc.documentElement.classList.add('guide-dialog-open'); };
+      trigger?.addEventListener('click', open); close.addEventListener('click', () => dialog.close()); dialog.addEventListener('close', finish);
       const outside = event => { const r = dialog.getBoundingClientRect(); return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom; };
       let pressedOutside = false;
       dialog.addEventListener('pointerdown', event => { pressedOutside = event.target === dialog && outside(event); });
@@ -138,6 +141,78 @@
       return { dialog, open };
     };
     if (intl) {
+      const libraryTitle = { en: 'Saved & history', ko: '저장·최근 읽은 글', tw: '已儲存與閱讀紀錄' }[locale];
+      const defaultHint = { en: 'Read later & recently viewed', ko: '나중에 읽기·최근 본 글', tw: '稍後閱讀與最近瀏覽' }[locale];
+      const libraryDialog = makeDialog('intl-library-dialog', libraryTitle, null);
+      const libraryBody = el('div', 'intl-library-dialog-body');
+      libraryBody.id = 'intl-library-dialog-body';
+      libraryDialog.dialog.append(libraryBody);
+      let lastLibraryTrigger = null;
+      const adoptLibraryPanel = () => {
+        const panel = doc.getElementById('reading-library');
+        if (panel && panel.parentElement !== libraryBody) libraryBody.append(panel);
+        return panel;
+      };
+      adoptLibraryPanel();
+      const syncIntlLibraryBadges = () => {
+        let saved = 0, recent = 0;
+        try {
+          const parsed = JSON.parse(localStorage.getItem('playpoint_reading_library_v1') || '{}');
+          saved = Array.isArray(parsed.saved) ? parsed.saved.length : 0;
+          recent = Array.isArray(parsed.recent) ? parsed.recent.length : 0;
+        } catch {}
+        doc.querySelectorAll('[data-saved-count]').forEach(badge => {
+          badge.hidden = saved === 0;
+          badge.textContent = String(saved);
+        });
+        const hintText = (saved || recent) ? {
+          en: `${saved} saved · ${recent} recent`,
+          ko: `저장 ${saved} · 최근 ${recent}`,
+          tw: `已儲存 ${saved} · 紀錄 ${recent}`
+        }[locale] : defaultHint;
+        doc.querySelectorAll('[data-library-hint]').forEach(hint => {
+          hint.textContent = hintText;
+        });
+      };
+      const openLibraryDialog = (triggerEl = null) => {
+        for (const panel of header.querySelectorAll('details[open]')) panel.open = false;
+        const panel = adoptLibraryPanel();
+        if (panel) panel.open = true;
+        lastLibraryTrigger = triggerEl || doc.activeElement;
+        libraryDialog.open();
+      };
+      libraryDialog.dialog.addEventListener('close', () => {
+        syncIntlLibraryBadges();
+        if (lastLibraryTrigger && lastLibraryTrigger.isConnected && lastLibraryTrigger.getClientRects?.().length) {
+          lastLibraryTrigger.focus({ preventScroll: true });
+        }
+        lastLibraryTrigger = null;
+      });
+      syncIntlLibraryBadges();
+      window.addEventListener('playpoint:reading-library-change', syncIntlLibraryBadges);
+      window.addEventListener('storage', syncIntlLibraryBadges);
+      doc.addEventListener('click', event => {
+        if (event.target.closest('.reading-tools button')) setTimeout(syncIntlLibraryBadges, 0);
+        const triggerEl = event.target.closest('[data-open-reading-library], [data-reading-library-menu], [data-reading-library-link]');
+        if (triggerEl) {
+          event.preventDefault();
+          openLibraryDialog(triggerEl);
+          return;
+        }
+        const hashLink = event.target.closest('a[href]');
+        if (!hashLink) return;
+        try {
+          const url = new URL(hashLink.href, location.href);
+          if (url.origin === location.origin && url.pathname === location.pathname && url.hash === '#reading-library') {
+            event.preventDefault();
+            openLibraryDialog(hashLink);
+          }
+        } catch {}
+      });
+      if (location.hash === '#reading-library') openLibraryDialog();
+      window.addEventListener('hashchange', () => { if (location.hash === '#reading-library') openLibraryDialog(); });
+      window.addEventListener('pagehide', () => libraryDialog.dialog.close());
+
       if (!/^\/(?:en|ko|tw)\/articles\/[^/]+\.html$/.test(location.pathname)) return;
       const search = articleSearch(inner.querySelector('.site-header-tools'), button, makeDialog, null, el, locale);
       const trigger = header.querySelector('[aria-controls="guide-search"]'); trigger.classList.add('intl-search-trigger');

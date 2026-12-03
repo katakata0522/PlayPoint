@@ -18,8 +18,8 @@
     <link rel="alternate" type="application/atom+xml" title="Google Play Points Guides &amp; Updates Atom" href="https://playpoint-sim.com/en/atom.xml">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/articles/article-shared.css?v=473b48f413">
-    <link rel="stylesheet" href="/articles/intl-article.css?v=d91be0c568">
-<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=e87121df23">
+    <link rel="stylesheet" href="/articles/intl-article.css?v=c949391a58">
+<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=0dbe80846c">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Google Play Points Calculator">
     <meta property="og:title" content="Google Play Points Guides &amp; Updates | US Levels, Promos &amp; Game Billing">
@@ -52,8 +52,8 @@
   "inLanguage": "en"
 }
     </script>
-    <link rel="stylesheet" href="/articles/intl-hub.css?v=f78ea79700" data-intl-hub-discovery-style>
-<script src="/js/guide-navigation.js?v=7e596d6ab7" defer></script>
+    <link rel="stylesheet" href="/articles/intl-hub.css?v=9971d0a3dd" data-intl-hub-discovery-style>
+<script src="/js/guide-navigation.js?v=5b9d18626c" defer></script>
 <link rel="stylesheet" href="/articles/japanese-shell.css?v=6cc44e063a">
 <script type="application/ld+json" data-intl-breadcrumbs>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculator","item":"https://playpoint-sim.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://playpoint-sim.com/en/articles/"}]}</script>
 <meta name="playpoint:anchor-ads" content="collapsed-bottom">
@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="/articles/article-discovery.css?v=c4ff7564bf">
 <link rel="stylesheet" href="/articles/reading-theme.css?v=3ae6001cfa">
 <script defer src="/js/article-search.js?v=1d1de72781"></script>
-<script defer src="/js/reading-library.js?v=c8a1a2ac24"></script>
+<script defer src="/js/reading-library.js?v=fa933a540e"></script>
 <!-- discovery-assets:end -->
 </head>
 <body>
@@ -94,10 +94,11 @@
         <a href="/en/articles/#intl-hub-levels">Levels &amp; rewards</a>
         <a href="/en/articles/#intl-hub-account">Account &amp; basics</a>
         <a href="#reader-popular" data-reader-popular>Popular guides</a>
-        <a href="/en/articles/#reading-library" data-reading-library-menu>Saved articles & reading history</a>
+        <a href="/en/articles/#reading-library" data-reading-library-menu data-open-reading-library>Saved articles &amp; reading history</a>
         <a href="/en/author/katakata.html">About Katakata</a>
       </nav></details>
-      <button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="Switch theme">☀️</button>
+      <button type="button" class="header-library-btn" data-open-reading-library aria-label="Saved articles &amp; reading history" title="Saved articles &amp; reading history"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span class="saved-badge header-saved-badge" data-saved-count hidden>0</span></button>
+      <button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
     </div>
   </div>
 </header>
@@ -133,87 +134,70 @@
           <svg class="intl-hub-purpose-icon intl-hub-purpose-icon--compass" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
           <span class="intl-hub-purpose-card__title">New to Play Points</span>
         </span>
-        <span class="intl-hub-purpose-card__desc">How points &amp; levels work</span>
+        <svg class="intl-hub-purpose-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
       <a class="intl-hub-purpose-card" href="#intl-hub-levels" data-purpose-filter="levels">
         <span class="intl-hub-purpose-card__head">
           <svg class="intl-hub-purpose-icon intl-hub-purpose-icon--star" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
           <span class="intl-hub-purpose-card__title">Levels &amp; perks</span>
         </span>
-        <span class="intl-hub-purpose-card__desc">Silver to Diamond tiers</span>
+        <svg class="intl-hub-purpose-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
       <a class="intl-hub-purpose-card" href="#intl-hub-earn" data-purpose-filter="earn">
         <span class="intl-hub-purpose-card__head">
           <svg class="intl-hub-purpose-icon intl-hub-purpose-icon--tag" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
           <span class="intl-hub-purpose-card__title">Earn &amp; spend</span>
         </span>
-        <span class="intl-hub-purpose-card__desc">Promos, cards &amp; games</span>
+        <svg class="intl-hub-purpose-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
       <a class="intl-hub-purpose-card" href="#intl-hub-trouble" data-purpose-filter="troubleshooting">
         <span class="intl-hub-purpose-card__head">
           <svg class="intl-hub-purpose-icon intl-hub-purpose-icon--help" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span class="intl-hub-purpose-card__title">Troubleshooting</span>
         </span>
-        <span class="intl-hub-purpose-card__desc">Missing points &amp; errors</span>
+        <svg class="intl-hub-purpose-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
     </nav>
     <div class="intl-guide-controls" data-intl-guide-controls>
-      <label for="intl-guide-search">Search guides</label>
-      <input id="intl-guide-search" type="search" autocomplete="off" placeholder="Search guides by topic, game, or keyword" data-guide-search>
-      <div class="intl-guide-filters" role="group" aria-label="Latest guides &amp; articles">
-        <button type="button" class="intl-guide-filter is-active" data-guide-filter="all" aria-pressed="true">All <span>78</span></button>
-        <button id="intl-hub-account" type="button" class="intl-guide-filter" data-guide-filter="account" aria-pressed="false">Account &amp; basics <span>10</span></button>
-        <button id="intl-hub-earn" type="button" class="intl-guide-filter" data-guide-filter="earn" aria-pressed="false">Earning &amp; spending <span>48</span></button>
-        <button id="intl-hub-levels" type="button" class="intl-guide-filter" data-guide-filter="levels" aria-pressed="false">Levels &amp; rewards <span>12</span></button>
-        <button id="intl-hub-trouble" type="button" class="intl-guide-filter" data-guide-filter="troubleshooting" aria-pressed="false">Troubleshooting <span>8</span></button>
+      <div class="intl-hub-anchors" aria-hidden="true"><span id="intl-hub-account"></span><span id="intl-hub-earn"></span><span id="intl-hub-levels"></span><span id="intl-hub-trouble"></span></div>
+      <div class="intl-hub-search-row">
+        <div class="intl-hub-search-field">
+          <label class="visually-hidden" for="intl-guide-search">Search guides</label>
+          <svg class="intl-hub-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <input id="intl-guide-search" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search guides by topic, game, or keyword" data-guide-search>
+        </div>
+        <div class="intl-hub-category-field">
+          <label class="visually-hidden" for="intl-guide-category">Category</label>
+          <select id="intl-guide-category" class="intl-category-select" data-guide-category aria-label="Category"><option value="all">All guides (78)</option><option value="account">Account &amp; basics (10)</option><option value="earn">Earning &amp; spending (48)</option><option value="levels">Levels &amp; rewards (12)</option><option value="troubleshooting">Troubleshooting (8)</option></select>
+        </div>
       </div>
       <div class="intl-guide-shortcuts">
-      <details class="intl-guide-more" data-guide-more><summary>Game & purchase filters</summary>
+      <details class="intl-guide-more" data-guide-more><summary>Game &amp; purchase filters</summary>
       <div class="intl-game-discovery" id="intl-hub-games"><div><label for="intl-guide-game">Find your game</label><select id="intl-guide-game" data-guide-game><option value="all">All topics and games</option><option value="games">All game guides</option><option value="monster-hunter-now">Monster Hunter Now</option><option value="fgo">Fate/Grand Order</option><option value="genshin">Genshin Impact</option><option value="monst">Monster Strike</option><option value="starrail">Honkai: Star Rail</option><option value="zzz">Zenless Zone Zero</option><option value="umamusume">Umamusume</option><option value="proseka">COLORFUL STAGE!</option><option value="pokepoke">Pokémon TCG Pocket</option><option value="pad">Puzzle &amp; Dragons</option><option value="arknights">Arknights</option><option value="dokkan">Dokkan Battle</option><option value="hbr">Heaven Burns Red</option><option value="honkai3rd">Honkai Impact 3rd</option><option value="phantomparade">Phantom Parade</option><option value="prospi-a">Prospi A</option><option value="pokemon-go">Pokémon GO</option><option value="efootball">eFootball</option></select></div><div><label for="intl-guide-topic">What are you comparing?</label><select id="intl-guide-topic" data-guide-topic><option value="all">Any purchase topic</option><option value="pass">Passes &amp; daily packs</option><option value="trial">Free trials</option><option value="shop">App vs web shop</option><option value="rewards">Currencies &amp; rewards</option><option value="version">Japan-version reference</option></select></div></div>
       </details>
       </div>
     </div>
 
-    <section class="intl-hub-start" data-guide-start aria-labelledby="intl-hub-start">
-      <div class="intl-hub-section-heading"><h2 id="intl-hub-start">Featured guides</h2><p>Five essential guides to answer common questions fast.</p></div>
-      <div class="intl-guide-start-grid">
-        <a class="intl-guide-card intl-guide-card--featured" href="/en/articles/google-play-points-cash-conversion.html" data-guide-card data-category="earn" data-search="can you cash out google play points? earning &amp; spending  ">
-
-        <span class="intl-guide-card__category">Earning &amp; spending</span>
-        <span class="intl-guide-card__title">Can you cash out Google Play Points?</span>
-      </a>
-        <a class="intl-guide-card intl-guide-card--featured" href="/en/articles/google-play-quests.html" data-guide-card data-category="earn" data-search="google play quest not working? check progress and purchase rules earning &amp; spending  ">
-
-        <span class="intl-guide-card__category">Earning &amp; spending</span>
-        <span class="intl-guide-card__title">Google Play quest not working? Check progress and purchase rules</span>
-      </a>
-        <a class="intl-guide-card intl-guide-card--featured" href="/en/articles/google-play-points-not-showing.html" data-guide-card data-category="troubleshooting" data-search="google play points not showing up: what to check troubleshooting  ">
-
-        <span class="intl-guide-card__category">Troubleshooting</span>
-        <span class="intl-guide-card__title">Google Play Points not showing up: what to check</span>
-      </a>
-        <a class="intl-guide-card intl-guide-card--featured" href="/en/articles/google-play-points-country-differences.html" data-guide-card data-category="account" data-search="google play points available countries: full list and 6-region comparison account &amp; basics  ">
-
-        <span class="intl-guide-card__category">Account &amp; basics</span>
-        <span class="intl-guide-card__title">Google Play Points Available Countries: Full List and 6-Region Comparison</span>
-      </a>
-        <a class="intl-guide-card intl-guide-card--featured" href="/en/articles/google-play-points-gift-cards.html" data-guide-card data-category="earn" data-search="do gift cards earn google play points? earning &amp; spending  ">
-
-        <span class="intl-guide-card__category">Earning &amp; spending</span>
-        <span class="intl-guide-card__title">Do gift cards earn Google Play Points?</span>
-      </a>
-      </div>
-    </section>
-
     <!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight><span class="reader-spotlight-label">Before you buy</span><a href="/en/articles/google-play-points-promotion-not-applied.html">Check whether your Play Points offer applies</a><span class="reader-spotlight-until">Eligibility, activation and deadlines</span></aside><!-- reader-spotlight:end -->
 <section class="intl-hub-browser" aria-labelledby="intl-hub-browse">
-      <div class="intl-hub-section-heading intl-hub-browser__heading">
-        <h2 id="intl-hub-browse">Latest guides &amp; articles</h2>
-        <p class="intl-hub-page-summary" data-guide-page-summary>Showing 1–12 of 78 guides · Page 1 of 7</p>
+      <div class="intl-hub-result-toolbar">
+        <div class="intl-hub-result-heading">
+          <h2 id="intl-hub-browse" tabindex="-1">Guides</h2>
+          <p class="intl-guide-result" data-guide-result role="status" aria-live="polite">78 guides</p>
+        </div>
+        <div class="intl-hub-sort-container">
+          <label class="visually-hidden" for="intl-guide-sort">Sort by</label>
+          <select id="intl-guide-sort" class="intl-sort-select" data-guide-sort aria-label="Sort by">
+            <option value="relevance" hidden disabled>Relevance</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="updated">Recently updated</option>
+          </select>
+        </div>
       </div>
-      <p class="intl-guide-result is-default" data-guide-result aria-live="polite">78 guides shown</p>
-      <div class="intl-guide-grid" data-guide-grid data-page-size="12" data-result-template="{count} guides shown" data-result-template-single="1 guide shown" data-page-summary-template="Showing {start}–{end} of {total} guides · Page {page} of {pages}" data-prev-label="← Prev" data-next-label="Next →" data-pagination-label="Guide pagination">
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-gift-card-not-working.html" data-guide-card data-category="troubleshooting" data-search="why won’t my us google play gift card redeem? troubleshooting  ">
+      <p class="intl-hub-page-summary" data-guide-page-summary>Showing 1–12 of 78 · Page 1 of 7</p>
+      <div class="intl-guide-grid" data-guide-grid data-page-size="12" data-result-template="{count} guides" data-result-template-single="1 guide" data-page-summary-template="Showing {start}–{end} of {total} · Page {page} of {pages}" data-prev-label="← Prev" data-next-label="Next →" data-pagination-label="Guide pagination">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-gift-card-not-working.html" data-guide-card data-category="troubleshooting" data-published="2026-11-28" data-modified="2026-11-28" data-search="why won’t my us google play gift card redeem? troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/gift-card-square-v1.webp" width="96" height="96" loading="eager" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -224,7 +208,7 @@
           <span class="intl-guide-card__summary">Find out where to go for an inactive code, a US country mismatch, an already-redeemed card or a Google Play balance limit.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/play-credit-rate-change-2027.html" data-guide-card data-category="earn" data-search="us play points exchange rates change on january 5, 2027 earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/play-credit-rate-change-2027.html" data-guide-card data-category="earn" data-published="2026-11-28" data-modified="2026-11-28" data-search="us play points exchange rates change on january 5, 2027 earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/2026-11-25-play-credit-rate-change-2027-square-v1.webp" width="96" height="96" loading="eager" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -235,7 +219,7 @@
           <span class="intl-guide-card__summary">See which US Play credit rate changes in January, what 150 points will buy, and how to compare it with the coupons in your account.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-credit-uses.html" data-guide-card data-category="earn" data-search="what can you buy with google play credit in the us? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-credit-uses.html" data-guide-card data-category="earn" data-published="2026-11-28" data-modified="2026-11-28" data-search="what can you buy with google play credit in the us? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="eager" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -246,7 +230,7 @@
           <span class="intl-guide-card__summary">Use US Google Play credit for eligible games, apps, ebooks and movies. Check a small balance, subscriptions, expiration and Google Store purchases.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-payment-failed.html" data-guide-card data-category="troubleshooting" data-search="google play payment declined in the us? check the order first troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-payment-failed.html" data-guide-card data-category="troubleshooting" data-published="2026-11-28" data-modified="2026-11-28" data-search="google play payment declined in the us? check the order first troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-credit-not-working-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -257,18 +241,18 @@
           <span class="intl-guide-card__summary">Find out what to do about a declined card, an unlinked PayPal account or Cash App Pay, and a paid game item that never appeared.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/monster-hunter-now-web-store-vs-google-play.html" data-guide-card data-category="earn" data-search="should us monster hunter now players buy gems on the web or in-game? earning &amp; spending monster hunter now app vs web shop passes &amp; daily packs currencies &amp; rewards">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/monster-hunter-now-web-store-vs-google-play.html" data-guide-card data-category="earn" data-published="2026-11-28" data-modified="2026-11-28" data-search="monster hunter now us: web store vs google play gems guide earning &amp; spending monster hunter now app vs web shop passes &amp; daily packs currencies &amp; rewards">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/monster-hunter-now.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category" data-game="monster-hunter-now" data-topics="shop pass rewards">Monster Hunter Now</span>
             <time class="intl-guide-card__date" datetime="2026-11-28">Updated 2026-11-28</time>
           </span>
-          <span class="intl-guide-card__title">Should US Monster Hunter Now players buy gems on the web or in-game?</span>
+          <span class="intl-guide-card__title">Monster Hunter Now US: Web Store vs Google Play Gems Guide</span>
           <span class="intl-guide-card__summary">Compare first-purchase gems, Hunter Pass bonuses and Play Points using the dollar prices shown in your own Monster Hunter Now shops.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-games-pc-play-points.html" data-guide-card data-category="earn" data-search="google play games on pc and play points: why pc boosts do not travel to your phone earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-games-pc-play-points.html" data-guide-card data-category="earn" data-published="2026-11-19" data-modified="2026-11-19" data-search="google play games on pc and play points: why pc boosts do not travel to your phone earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/pc-play-games-points-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -279,7 +263,7 @@
           <span class="intl-guide-card__summary">Bought in-game items on Google Play Games on PC? See how PC checkouts earn Play Points and why &quot;on PC&quot; boosts stay off Android phones.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/web-store-external-billing-play-points.html" data-guide-card data-category="earn" data-search="game web stores and external billing: do they earn google play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/web-store-external-billing-play-points.html" data-guide-card data-category="earn" data-published="2026-11-19" data-modified="2026-11-19" data-search="game web stores and external billing: do they earn google play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/web-store-external-billing-points-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -290,7 +274,7 @@
           <span class="intl-guide-card__summary">Official game web shops often dangle bonus gems, while apps may show alternative billing. See why neither earns Google Play Points or accepts Play balance.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-pass-guide.html" data-guide-card data-category="earn" data-search="google play pass explained: games, weekly perks and cancellation earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-pass-guide.html" data-guide-card data-category="earn" data-published="2026-10-15" data-modified="2026-10-15" data-search="google play pass explained: games, weekly perks and cancellation earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-pass-worth-it-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -301,7 +285,7 @@
           <span class="intl-guide-card__summary">What does US Google Play Pass include? Compare catalog games, weekly offers, and Play Points perks, plus trial rules and what cancellation keeps.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-credit-subscriptions.html" data-guide-card data-category="earn" data-search="paying for subscriptions with google play credit: first bill and renewals earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-credit-subscriptions.html" data-guide-card data-category="earn" data-published="2026-10-14" data-modified="2026-10-14" data-search="paying for subscriptions with google play credit: first bill and renewals earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/subscription-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -312,7 +296,7 @@
           <span class="intl-guide-card__summary">Can Play Points exchanged for Google Play credit cover a subscription? See how billing store, matching currency, partial balances and auto-renewals work.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-basics.html" data-guide-card data-category="account" data-search="google play points explained: how us earning, rewards and levels work account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-basics.html" data-guide-card data-category="account" data-published="2026-10-14" data-modified="2026-10-14" data-search="google play points explained: how us earning, rewards and levels work account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/getting-started-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -323,18 +307,18 @@
           <span class="intl-guide-card__summary">New to Google Play Points in the US? Learn how to join, what $10 earns at Bronze, how Play credit differs from points, and how level progress stays separate.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-stamp-cards.html" data-guide-card data-category="earn" data-search="google play points stamp cards: how purchase counts and minimums work earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-stamp-cards.html" data-guide-card data-category="earn" data-published="2026-10-14" data-modified="2026-10-14" data-search="google play points stamp cards: purchase counts &amp; minimums earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/earn-play-points-free-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
             <time class="intl-guide-card__date" datetime="2026-10-14">Updated 2026-10-14</time>
           </span>
-          <span class="intl-guide-card__title">Google Play Points stamp cards: how purchase counts and minimums work</span>
+          <span class="intl-guide-card__title">Google Play Points Stamp Cards: Purchase Counts &amp; Minimums</span>
           <span class="intl-guide-card__summary">Understand Play Points stamp cards without confusing them with boosts or quests. See the $5 example, mobile-only rule, currency terms and reward deadlines.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/pokemon-sleep-premium-pass-plans.html" data-guide-card data-category="earn" data-search="pokémon sleep premium pass: 1-month vs 6-month plan compared earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/pokemon-sleep-premium-pass-plans.html" data-guide-card data-category="earn" data-published="2026-10-14" data-modified="2026-10-14" data-search="pokémon sleep premium pass: 1-month vs 6-month plan compared earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/images/game-icons/pokemon-sleep.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -345,7 +329,7 @@
           <span class="intl-guide-card__summary">Deciding between the 1-month and 6-month Pokémon Sleep Premium Pass? Compare daily 100 sleep points, local store pricing, streak rules and Play Points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-account-locked.html" data-guide-card data-category="troubleshooting" data-search="google play points locked? error message and support steps troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-account-locked.html" data-guide-card data-category="troubleshooting" data-published="2026-10-13" data-modified="2026-10-14" data-search="google play points locked? error message and support steps troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-locked-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -356,7 +340,7 @@
           <span class="intl-guide-card__summary">Google Play Points locked or unavailable? Separate a points restriction from a disabled Google Account, save the error and follow the right support route.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-install-offer-not-received.html" data-guide-card data-category="troubleshooting" data-search="play points app install reward not received? what to check troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-install-offer-not-received.html" data-guide-card data-category="troubleshooting" data-published="2026-10-13" data-modified="2026-10-14" data-search="play points app install reward not received? what to check troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/install-offer-points-not-received-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -367,7 +351,7 @@
           <span class="intl-guide-card__summary">Installed an app for Play Points with no reward? Check first-install eligibility, 2-minute use within 24 hours, the 7-day wait, and personalization.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/2026-10-12-google-play-fest-2026.html" data-guide-card data-category="earn" data-search="google play fest 2026 recap: us sweepstakes and past offers earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/2026-10-12-google-play-fest-2026.html" data-guide-card data-category="earn" data-published="2026-10-12" data-modified="2026-11-06" data-search="google play fest 2026 recap: us sweepstakes and past offers earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/campaign-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -378,7 +362,7 @@
           <span class="intl-guide-card__summary">The main Play Fest ended October 19. Review past US offers and the separate November 2 sweepstakes deadline, with eligibility and entry checks.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/2026-10-12-play-pass-double-points-6x.html" data-guide-card data-category="earn" data-search="play pass double points and 6x boosts: us play fest 2026 recap earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/2026-10-12-play-pass-double-points-6x.html" data-guide-card data-category="earn" data-published="2026-10-12" data-modified="2026-10-28" data-search="play pass double points and 6x boosts: us play fest 2026 recap earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-pass-worth-it-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -389,7 +373,7 @@
           <span class="intl-guide-card__summary">A record of the US Play Fest 2026 weekly bonus and 6x booster offers. The festival ended October 19; current Play Pass cards have their own terms.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/fgo-guaranteed-summon-play-points.html" data-guide-card data-category="earn" data-search="fgo 330-summon guarantee: saint quartz cost and google play points (2026) earning &amp; spending fate/grand order currencies &amp; rewards">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/fgo-guaranteed-summon-play-points.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="fgo 330-summon guarantee: saint quartz cost and google play points (2026) earning &amp; spending fate/grand order currencies &amp; rewards">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/fgo.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -400,7 +384,7 @@
           <span class="intl-guide-card__summary">Plan an eligible US FGO 330-Summon guarantee using the Saint Quartz and tickets you already hold, plus Google Play Points earned on USD packs.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/genshin-welkin-moon-play-points.html" data-guide-card data-category="earn" data-search="genshin impact’s blessing of the welkin moon: value for daily players earning &amp; spending genshin impact passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/genshin-welkin-moon-play-points.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="genshin impact’s blessing of the welkin moon: value for daily players earning &amp; spending genshin impact passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/genshin.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -411,18 +395,18 @@
           <span class="intl-guide-card__summary">Compare Genshin Impact’s Blessing of the Welkin Moon against direct top-ups using your real login days, and estimate US Google Play Points at checkout.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/monster-strike-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-search="monster strike japan-version purchases: orbs, web shop, and points earning &amp; spending monster strike japan-version reference app vs web shop">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/monster-strike-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="monster strike jp version: orbs, web shop &amp; play points earning &amp; spending monster strike japan-version reference app vs web shop">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/monst.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category" data-game="monst" data-topics="version shop">Monster Strike</span>
             <time class="intl-guide-card__date" datetime="2026-10-14">Updated 2026-10-14</time>
           </span>
-          <span class="intl-guide-card__title">Monster Strike Japan-version purchases: Orbs, Web Shop, and points</span>
+          <span class="intl-guide-card__title">Monster Strike JP Version: Orbs, Web Shop &amp; Play Points</span>
           <span class="intl-guide-card__summary">Compare Japan-version Monster Strike Orbs between the app and official Web Shop, and see which account rules govern Google Play Points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/honkai-star-rail-express-supply-pass.html" data-guide-card data-category="earn" data-search="honkai: star rail express supply pass: what you get over 30 days earning &amp; spending honkai: star rail passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/honkai-star-rail-express-supply-pass.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="honkai: star rail express supply pass: what you get over 30 days earning &amp; spending honkai: star rail passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/starrail.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -433,7 +417,7 @@
           <span class="intl-guide-card__summary">Compare Honkai: Star Rail’s Express Supply Pass 30-day Stellar Jade against your banner deadline, and estimate US Google Play Points at checkout.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/zenless-inter-knot-membership.html" data-guide-card data-category="earn" data-search="zzz inter-knot membership: daily polychromes or an immediate top-up? earning &amp; spending zenless zone zero passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/zenless-inter-knot-membership.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="zzz inter-knot membership: daily polychromes or an immediate top-up? earning &amp; spending zenless zone zero passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/zzz.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -444,7 +428,7 @@
           <span class="intl-guide-card__summary">Compare ZZZ’s Inter-Knot Membership daily Polychromes against immediate top-ups, and track eligible Google Play Points on Android.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/umamusume-umasuku-google-play-vs-webstore.html" data-guide-card data-category="earn" data-search="umamusume daily carat pack: plan ahead for your next scout earning &amp; spending umamusume passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/umamusume-umasuku-google-play-vs-webstore.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="umamusume daily carat pack: plan ahead for your next scout earning &amp; spending umamusume passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/umamusume.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -455,7 +439,7 @@
           <span class="intl-guide-card__summary">Compare Umamusume’s Daily Carat Pack with one-off Carat packs before your next Scout, and estimate Google Play Points on eligible USD Google Play purchases.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/colorful-stage-google-play-vs-web-store.html" data-guide-card data-category="earn" data-search="colorful stage! passes: choose between colorful+ and mysekai earning &amp; spending colorful stage! passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/colorful-stage-google-play-vs-web-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="colorful stage! passes: choose between colorful+ and mysekai earning &amp; spending colorful stage! passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/proseka.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -466,18 +450,18 @@
           <span class="intl-guide-card__summary">Compare COLORFUL STAGE! Colorful+ tiers, World Pass, and MYSEKAI Mission Pass by Crystal or mission rewards, then calculate US Google Play Points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/pokemon-tcg-pocket-premium-pass.html" data-guide-card data-category="earn" data-search="pokémon tcg pocket premium pass: benefits, trial, and cancellation earning &amp; spending pokémon tcg pocket passes &amp; daily packs free trials">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/pokemon-tcg-pocket-premium-pass.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="pokémon tcg pocket premium pass: perks, trial &amp; cancel guide earning &amp; spending pokémon tcg pocket passes &amp; daily packs free trials">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/pokepoke.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category" data-game="pokepoke" data-topics="pass trial">Pokémon TCG Pocket</span>
             <time class="intl-guide-card__date" datetime="2026-10-14">Updated 2026-10-14</time>
           </span>
-          <span class="intl-guide-card__title">Pokémon TCG Pocket Premium Pass: benefits, trial, and cancellation</span>
+          <span class="intl-guide-card__title">Pokémon TCG Pocket Premium Pass: Perks, Trial &amp; Cancel Guide</span>
           <span class="intl-guide-card__summary">Compare Pokémon TCG Pocket’s Premium Pass 14-day trial and monthly renewal, and estimate Google Play Points on eligible Android purchases.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/puzzle-and-dragons-pass.html" data-guide-card data-category="earn" data-search="p&amp;d pass: daily dungeons, the free trial, and when it is worth keeping earning &amp; spending puzzle &amp; dragons passes &amp; daily packs free trials">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/puzzle-and-dragons-pass.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="p&amp;d pass: daily dungeons, the free trial, and when it is worth keeping earning &amp; spending puzzle &amp; dragons passes &amp; daily packs free trials">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/pad.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -488,7 +472,7 @@
           <span class="intl-guide-card__summary">Compare P&amp;D Pass daily dungeons and the US 7-day trial against Magic Stone packs, and estimate Google Play Points on eligible Android purchases.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/arknights-monthly-card-limited-headhunting.html" data-guide-card data-category="earn" data-search="arknights monthly card: plan your pulls around the daily rewards earning &amp; spending arknights passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/arknights-monthly-card-limited-headhunting.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="arknights monthly card: plan your pulls around the daily rewards earning &amp; spending arknights passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/arknights.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -499,8 +483,8 @@
           <span class="intl-guide-card__summary">Compare Arknights Monthly Card daily rewards with an Originite Prime pack before a Limited Headhunting banner, plus US Google Play Points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/dokkan-google-play-vs-web-store.html" data-guide-card data-category="earn" data-search="dokkan battle google play vs official web store: dragon stones and rewards earning &amp; spending dokkan battle app vs web shop">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/dokkan.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/dokkan-google-play-vs-web-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="dokkan battle google play vs official web store: dragon stones and rewards earning &amp; spending dokkan battle app vs web shop">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-games-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category" data-game="dokkan" data-topics="shop">Dokkan Battle</span>
@@ -510,7 +494,7 @@
           <span class="intl-guide-card__summary">Compare Dokkan Battle Dragon Stone packs across Google Play and the official Web Store, including US Google Play Points you will actually use.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/heaven-burns-red-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-search="heaven burns red passes: choose between light and premium earning &amp; spending heaven burns red passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/heaven-burns-red-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="heaven burns red passes: choose between light and premium earning &amp; spending heaven burns red passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/hbr.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -521,7 +505,7 @@
           <span class="intl-guide-card__summary">Compare Heaven Burns Red’s Light and Premium passes before buying Quartz, and estimate Google Play Points on eligible US checkouts.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/honkai-impact-3rd-google-play-vs-top-up-center.html" data-guide-card data-category="earn" data-search="honkai impact 3rd google play vs top-up center: crystals and monthly card earning &amp; spending honkai impact 3rd app vs web shop">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/honkai-impact-3rd-google-play-vs-top-up-center.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="honkai impact 3rd google play vs top-up center: crystals and monthly card earning &amp; spending honkai impact 3rd app vs web shop">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/honkai3rd.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -532,7 +516,7 @@
           <span class="intl-guide-card__summary">Compare Honkai Impact 3rd Crystals across Google Play and the official Top-Up Center by server and reward timing, plus US Google Play Points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-search="jujutsu kaisen phantom parade passes: monthly or weekly? earning &amp; spending phantom parade passes &amp; daily packs">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="jujutsu kaisen phantom parade passes: monthly or weekly? earning &amp; spending phantom parade passes &amp; daily packs">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/phantomparade.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -543,7 +527,7 @@
           <span class="intl-guide-card__summary">Compare Jujutsu Kaisen Phantom Parade’s global Monthly and Weekly passes, and estimate US Google Play Points for your banner budget.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/prospi-a-google-play-vs-konami-store.html" data-guide-card data-category="earn" data-search="prospi a japan-version guide: energy packs and konami games store earning &amp; spending prospi a japan-version reference app vs web shop">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/prospi-a-google-play-vs-konami-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="prospi a japan-version guide: energy packs and konami games store earning &amp; spending prospi a japan-version reference app vs web shop">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/prospi-a.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -554,7 +538,7 @@
           <span class="intl-guide-card__summary">Compare Japan-version Prospi A Energy packs between the app and KONAMI Games Store, keeping store bonus Energy separate from Google Play Points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/pokemon-go-google-play-vs-web-store.html" data-guide-card data-category="earn" data-search="pokémon go google play vs web store: pokécoins, reward road and play points earning &amp; spending pokémon go passes &amp; daily packs app vs web shop currencies &amp; rewards">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/pokemon-go-google-play-vs-web-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="pokémon go google play vs web store: pokécoins, reward road and play points earning &amp; spending pokémon go passes &amp; daily packs app vs web shop currencies &amp; rewards">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/pokemon-go.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -565,7 +549,7 @@
           <span class="intl-guide-card__summary">Compare Pokémon GO PokéCoins, bundles, Reward Road progress, and Google Play Points between the in-game shop and the official Web Store.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/efootball-google-play-points-vs-efootball-points.html" data-guide-card data-category="earn" data-search="google play points vs efootball points: two completely different currencies earning &amp; spending efootball currencies &amp; rewards">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/en/articles/efootball-google-play-points-vs-efootball-points.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="google play points vs efootball points: two completely different currencies earning &amp; spending efootball currencies &amp; rewards">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/efootball.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -576,7 +560,7 @@
           <span class="intl-guide-card__summary">Keep Google Play Points, KONAMI eFootball Points, and eFootball Coins straight so you buy or redeem the right currency at checkout.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-country-change.html" data-guide-card data-category="account" data-search="what happens after changing play country account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-country-change.html" data-guide-card data-category="account" data-published="2026-08-05" data-modified="2026-08-05" data-search="what happens after changing play country account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-country-change-points-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -587,7 +571,7 @@
           <span class="intl-guide-card__summary">Learn the location, local payment method, 90-day, family, balance and Play Points consequences of changing a Google Play country to or from the United States.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-promotion-stacking.html" data-guide-card data-category="earn" data-search="do play points promotions stack? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-promotion-stacking.html" data-guide-card data-category="earn" data-published="2026-08-05" data-modified="2026-08-05" data-search="do play points promotions stack? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-multiplier-stacking-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -598,7 +582,7 @@
           <span class="intl-guide-card__summary">Google Play Points promotions do not combine on one purchase. Learn how the highest US earn rate, activation, pre-tax price and item rounding work.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-fastest-silver.html" data-guide-card data-category="levels" data-search="reach silver efficiently in the us levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-fastest-silver.html" data-guide-card data-category="levels" data-published="2026-08-05" data-modified="2026-08-05" data-search="reach silver efficiently in the us levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/fastest-silver-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -609,7 +593,7 @@
           <span class="intl-guide-card__summary">Reach the 150-point US Silver threshold efficiently by checking annual progress, activating bonus offers, and timing planned purchases.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-balance-combine-payment.html" data-guide-card data-category="earn" data-search="can you combine google play balance with another payment method? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-balance-combine-payment.html" data-guide-card data-category="earn" data-published="2026-08-04" data-modified="2026-09-12" data-search="can you combine google play balance with another payment method? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/payment-methods-points-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -620,7 +604,7 @@
           <span class="intl-guide-card__summary">Check when an insufficient Google Play balance can be combined with another payment method, and how Play Points and credit apply.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-device-change.html" data-guide-card data-category="account" data-search="play points after changing phones or devices account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-device-change.html" data-guide-card data-category="account" data-published="2026-08-04" data-modified="2026-08-04" data-search="play points after changing phones or devices account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/device-change-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -631,7 +615,7 @@
           <span class="intl-guide-card__summary">Missing Play Points after switching phones? Verify your Google account, Play country settings, payment profile, and point history.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-rounding-tax.html" data-guide-card data-category="earn" data-search="how play points handle tax, rounding and split purchases earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-rounding-tax.html" data-guide-card data-category="earn" data-published="2026-08-04" data-modified="2026-08-04" data-search="how play points handle tax, rounding and split purchases earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/points-value-100-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -642,7 +626,7 @@
           <span class="intl-guide-card__summary">Learn how Google Play Points exclude tax, round per item to whole points, and why split purchases can differ from combined totals.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-balance-history-progress.html" data-guide-card data-category="account" data-search="where to check play points balance, history and level progress account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-balance-history-progress.html" data-guide-card data-category="account" data-published="2026-08-04" data-modified="2026-10-16" data-search="where to check play points balance, history and level progress account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/check-balance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -653,7 +637,7 @@
           <span class="intl-guide-card__summary">Compare spendable Play Points balance, transaction history, and annual level progress, with US thresholds and the menus to check.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-apps-books-purchases.html" data-guide-card data-category="earn" data-search="do paid apps, games and books earn play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-apps-books-purchases.html" data-guide-card data-category="earn" data-published="2026-08-04" data-modified="2026-10-14" data-search="do paid apps, games and books earn play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/movies-books-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -664,7 +648,7 @@
           <span class="intl-guide-card__summary">See which US Google Play purchases earn Play Points: paid apps, games, in-app items, subscriptions and books, plus tax and account checks.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-games-vs-play-points.html" data-guide-card data-category="account" data-search="google play games vs play points: xp, achievements and rewards account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-games-vs-play-points.html" data-guide-card data-category="account" data-published="2026-08-04" data-modified="2026-08-04" data-search="google play games vs play points: xp, achievements and rewards account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-games-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -675,7 +659,7 @@
           <span class="intl-guide-card__summary">Compare Google Play Games XP and Play Points, see when gameplay or purchases earn rewards, and check how quests and PC billing work.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-earn-free.html" data-guide-card data-category="earn" data-search="legitimate ways to earn play points without extra spending earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-earn-free.html" data-guide-card data-category="earn" data-published="2026-08-04" data-modified="2026-10-13" data-search="legitimate ways to earn play points without extra spending earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/earn-play-points-free-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -686,7 +670,7 @@
           <span class="intl-guide-card__summary">Find no-purchase Play Points offers on US accounts: eligible weekly rewards, free-app installs and quests. Play Pass and purchase bonuses have separate costs.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-500-1000-cost.html" data-guide-card data-category="earn" data-search="how much spending for 500 or 1,000 play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-500-1000-cost.html" data-guide-card data-category="earn" data-published="2026-08-04" data-modified="2026-09-12" data-search="how much spending for 500 or 1,000 play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/points-value-500-1000-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -697,7 +681,7 @@
           <span class="intl-guide-card__summary">Compare fixed-rate spending for 500 or 1,000 US Play Points vs upgrading mid-way, based on pre-tax prices and per-item rounding.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-discounts-promo-codes.html" data-guide-card data-category="earn" data-search="do discounts and promo codes still earn play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-discounts-promo-codes.html" data-guide-card data-category="earn" data-published="2026-08-04" data-modified="2026-10-14" data-search="do discounts and promo codes still earn play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/promo-code-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -708,7 +692,7 @@
           <span class="intl-guide-card__summary">Learn how Play Store offers, promo codes, Play Points coupons and sale prices affect a US Play Points estimate, and what to verify before and after checkout.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-super-weekly-reward.html" data-guide-card data-category="levels" data-search="super weekly prize eligibility, prize stock and super tickets levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-super-weekly-reward.html" data-guide-card data-category="levels" data-published="2026-08-01" data-modified="2026-10-14" data-search="super weekly prize eligibility, prize stock and super tickets levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/super-weekly-reward-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -719,7 +703,7 @@
           <span class="intl-guide-card__summary">Check Super Weekly Prize tier eligibility, weekly Super Tickets, the 48-hour save window, eight-week expiry, and prize replacement rules.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-quests.html" data-guide-card data-category="earn" data-search="google play quest not working? check progress and purchase rules earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-quests.html" data-guide-card data-category="earn" data-published="2026-08-01" data-modified="2026-11-05" data-search="google play quest not working? check progress and purchase rules earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/google-play-quests-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -730,7 +714,7 @@
           <span class="intl-guide-card__summary">Google Play quest not updating? Check device, account, purchase eligibility, and game tasks before paying again or contacting support.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-multiple-accounts.html" data-guide-card data-category="account" data-search="can play points be transferred between accounts? account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-multiple-accounts.html" data-guide-card data-category="account" data-published="2026-07-25" data-modified="2026-11-26" data-search="can play points be transferred between accounts? account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/multiple-accounts-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -741,7 +725,7 @@
           <span class="intl-guide-card__summary">Google Play Points cannot be transferred or combined between accounts. Learn how account switching, family payments and country changes affect your points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-join-eligibility.html" data-guide-card data-category="account" data-search="eligibility and missing join button account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-join-eligibility.html" data-guide-card data-category="account" data-published="2026-07-25" data-modified="2026-10-14" data-search="eligibility and missing join button account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-cannot-join-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -752,7 +736,7 @@
           <span class="intl-guide-card__summary">Check United States Play Points availability, account management, payment method, billing address and Play country when the Join button is missing.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-weekly-reward.html" data-guide-card data-category="levels" data-search="weekly play points rewards levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-weekly-reward.html" data-guide-card data-category="levels" data-published="2026-07-25" data-modified="2026-10-16" data-search="weekly play points rewards levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/weekly-reward-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -763,7 +747,7 @@
           <span class="intl-guide-card__summary">Understand the US regular weekly prize for Silver and above, the separate Thursday Play Pass bonus or booster, and how to handle Super Weekly displays.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-level-maintenance-reset.html" data-guide-card data-category="levels" data-search="keeping your level and the yearly reset levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-level-maintenance-reset.html" data-guide-card data-category="levels" data-published="2026-07-25" data-modified="2026-10-16" data-search="keeping your level and the yearly reset levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/january-rank-reset-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -774,8 +758,8 @@
           <span class="intl-guide-card__summary">How long a Google Play Points level lasts, how the January review checks prior-year points, and why balance differs from level progress.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/maintenance/platinum/" data-guide-card data-category="levels" data-search="platinum maintenance calculator levels &amp; rewards  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/maintenance/platinum/" data-guide-card data-category="levels" data-published="2026-07-25" data-modified="2026-07-25" data-search="platinum maintenance calculator levels &amp; rewards  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/gold-platinum-worth-it-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Levels &amp; rewards</span>
@@ -785,7 +769,7 @@
           <span class="intl-guide-card__summary">Calculate the points and eligible spend still needed to maintain Google Play Points Platinum in the United States, with base-rate and year-end pace estimates.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/maintenance/diamond/" data-guide-card data-category="levels" data-search="diamond maintenance calculator levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/maintenance/diamond/" data-guide-card data-category="levels" data-published="2026-07-25" data-modified="2026-07-25" data-search="diamond maintenance calculator levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -796,8 +780,8 @@
           <span class="intl-guide-card__summary">Calculate the points and eligible spend still needed to maintain Google Play Points Diamond in the United States, with base-rate and year-end pace estimates.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-use-coupons.html" data-guide-card data-category="earn" data-search="how to use points and coupons earning &amp; spending  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-use-coupons.html" data-guide-card data-category="earn" data-published="2026-07-25" data-modified="2026-11-28" data-search="how to use points and coupons earning &amp; spending  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/pixel-discount-coupon-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
@@ -807,7 +791,7 @@
           <span class="intl-guide-card__summary">What can you buy with Google Play Points? Compare coupons, Play credit, in-app items and partner rewards by real value, restrictions, expiry and refund rules.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-coupon-not-applied.html" data-guide-card data-category="troubleshooting" data-search="coupon not applied troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-coupon-not-applied.html" data-guide-card data-category="troubleshooting" data-published="2026-07-25" data-modified="2026-11-28" data-search="coupon not applied troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-coupon-not-applied-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -818,7 +802,7 @@
           <span class="intl-guide-card__summary">Fix a Google Play Points coupon that does not apply by checking the app, purchase value, competing promotion, account, country, and currency.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-play-credit-not-working.html" data-guide-card data-category="troubleshooting" data-search="play credit cannot be exchanged or used troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-play-credit-not-working.html" data-guide-card data-category="troubleshooting" data-published="2026-07-25" data-modified="2026-10-14" data-search="play credit cannot be exchanged or used troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-credit-not-working-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -829,7 +813,7 @@
           <span class="intl-guide-card__summary">Check points, expiry, account, country, currency, eligible purchases, and checkout settings when Play Points credit cannot be exchanged or used.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-cash-conversion.html" data-guide-card data-category="earn" data-search="can you cash out google play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-cash-conversion.html" data-guide-card data-category="earn" data-published="2026-07-24" data-modified="2026-11-28" data-search="can you cash out google play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-cash-conversion-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -840,7 +824,7 @@
           <span class="intl-guide-card__summary">Can you redeem Google Play Points for cash? No—but Play credit, coupons, and eligible rewards can still reduce planned Google Play spending. See the rules.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-expiration.html" data-guide-card data-category="account" data-search="do google play points expire? account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-expiration.html" data-guide-card data-category="account" data-published="2026-07-24" data-modified="2026-11-26" data-search="do google play points expire? account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/expiration-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -851,7 +835,7 @@
           <span class="intl-guide-card__summary">Google Play Points expire one year after the last time you earn or use points. Learn what resets the date and how to check the exact expiry shown in Play.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-refund.html" data-guide-card data-category="earn" data-search="what happens to play points after a refund? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-refund.html" data-guide-card data-category="earn" data-published="2026-07-24" data-modified="2026-07-24" data-search="what happens to play points after a refund? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/refund-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -862,7 +846,7 @@
           <span class="intl-guide-card__summary">See how Google Play refunds affect earned points, balance, and tier progress, plus separate rules for redeemed rewards and coupon orders.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-family-sharing.html" data-guide-card data-category="account" data-search="can play points be shared with family? account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-family-sharing.html" data-guide-card data-category="account" data-published="2026-07-24" data-modified="2026-07-24" data-search="can play points be shared with family? account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/family-sharing-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -873,7 +857,7 @@
           <span class="intl-guide-card__summary">Google Play Points cannot be transferred or combined with family members. Learn who earns points and how Family Library and family payments differ.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-100-value.html" data-guide-card data-category="earn" data-search="how much are 100 google play points worth? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-100-value.html" data-guide-card data-category="earn" data-published="2026-07-24" data-modified="2026-09-12" data-search="how much are 100 google play points worth? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/points-value-100-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -884,7 +868,7 @@
           <span class="intl-guide-card__summary">US account example: estimate spending needed for 100 Google Play Points by US level, then see why redemption value varies by reward, country, and account.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-levels.html" data-guide-card data-category="levels" data-search="google play points levels by region levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-levels.html" data-guide-card data-category="levels" data-published="2026-07-07" data-modified="2026-10-14" data-search="google play points levels by region levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-levels-guide-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -895,7 +879,7 @@
           <span class="intl-guide-card__summary">Compare official US Google Play Points thresholds, earn rates, weekly prize eligibility, and spending estimates from Bronze to Diamond.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-country-differences.html" data-guide-card data-category="account" data-search="google play points available countries: full list and 6-region comparison account &amp; basics  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-country-differences.html" data-guide-card data-category="account" data-published="2026-07-07" data-modified="2026-11-26" data-search="google play points available countries: full list and 6-region comparison account &amp; basics  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-country-change-points-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -906,7 +890,7 @@
           <span class="intl-guide-card__summary">See the 36 countries and regions Google lists for Play Points, plus earning rates and level thresholds for the six regions supported by our calculator.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-gift-cards.html" data-guide-card data-category="earn" data-search="do gift cards earn google play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-gift-cards.html" data-guide-card data-category="earn" data-published="2026-07-07" data-modified="2026-11-28" data-search="do gift cards earn google play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/gift-card-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -917,7 +901,7 @@
           <span class="intl-guide-card__summary">In the US, you can use Play Points for eligible brand gift cards on Android. See the 150-point minimum, which cards qualify, and when purchases earn points.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-subscriptions.html" data-guide-card data-category="earn" data-search="do subscriptions earn google play points? earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-subscriptions.html" data-guide-card data-category="earn" data-published="2026-07-07" data-modified="2026-10-14" data-search="do subscriptions earn google play points? earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/subscription-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -928,7 +912,7 @@
           <span class="intl-guide-card__summary">Eligible subscriptions billed through Google Play can earn Play Points. Learn how renewals, trials, refunds, and promotions vary by account and country.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-platinum-diamond-cost.html" data-guide-card data-category="levels" data-search="how much to reach platinum or diamond? levels &amp; rewards  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-platinum-diamond-cost.html" data-guide-card data-category="levels" data-published="2026-07-07" data-modified="2026-10-16" data-search="how much to reach platinum or diamond? levels &amp; rewards  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/diamond-worth-it-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -939,7 +923,7 @@
           <span class="intl-guide-card__summary">Compare US Play Points Platinum (3,000 pts) and Diamond (10,000 pts): earn rates, annual maintenance spending estimates, and perks.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-not-showing.html" data-guide-card data-category="troubleshooting" data-search="google play points not showing up: what to check troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-not-showing.html" data-guide-card data-category="troubleshooting" data-published="2026-07-07" data-modified="2026-10-14" data-search="google play points not showing up: what to check troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-reflection-timing-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -950,7 +934,7 @@
           <span class="intl-guide-card__summary">Play Points menu missing, purchase points not showing, or only a bonus missing? Check the right account, eligibility, Points history, and offer rules.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-promotion-not-applied.html" data-guide-card data-category="troubleshooting" data-search="google play points promotion not applied? check your offer troubleshooting  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/google-play-points-promotion-not-applied.html" data-guide-card data-category="troubleshooting" data-published="2026-07-07" data-modified="2026-10-24" data-search="google play points promotion not applied? check your offer troubleshooting  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-promotion-not-showing-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -961,7 +945,7 @@
           <span class="intl-guide-card__summary">Checklist for Google Play Points bonuses that did not apply: activation, offer dates, app eligibility, point caps, and base-rate checks.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/2026-06-20-discount-gift-cards.html" data-guide-card data-category="earn" data-search="gift card discounts: checks before buying earning &amp; spending  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/articles/2026-06-20-discount-gift-cards.html" data-guide-card data-category="earn" data-published="2026-06-20" data-modified="2026-08-05" data-search="gift card discounts: checks before buying earning &amp; spending  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/discount-gift-cards-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -972,8 +956,8 @@
           <span class="intl-guide-card__summary">Compare Google Play gift card offers by effective cost, authorized seller, US account country and currency, reward caps, and the amount you already plan to use.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/amount/10000/" data-guide-card data-category="earn" data-search="points for $50 of eligible us spending earning &amp; spending  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/amount/10000/" data-guide-card data-category="earn" data-published="" data-modified="2026-08-18" data-search="points for $50 of eligible us spending earning &amp; spending  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/points-value-500-1000-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
@@ -983,8 +967,8 @@
           <span class="intl-guide-card__summary">Estimate how many Google Play Points a US account may earn from $50 of eligible pre-tax spending, then compare level rates and promotion special earn rates.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/points-cost/" data-guide-card data-category="earn" data-search="points-to-spend converter (100 to 1,000 pt) earning &amp; spending  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/points-cost/" data-guide-card data-category="earn" data-published="" data-modified="2026-07-24" data-search="points-to-spend converter (100 to 1,000 pt) earning &amp; spending  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/points-value-1-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
@@ -994,8 +978,8 @@
           <span class="intl-guide-card__summary">Estimate the eligible spend needed to earn 100, 500 or 1,000 Google Play Points in the US by level and promotion multiplier.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/campaign/2x/" data-guide-card data-category="earn" data-search="2x play points promo calculator earning &amp; spending  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/campaign/2x/" data-guide-card data-category="earn" data-published="" data-modified="2026-08-18" data-search="2x play points promo calculator earning &amp; spending  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-day-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
@@ -1005,8 +989,8 @@
           <span class="intl-guide-card__summary">Compare your normal Google Play Points tier rate with a final eligible 2 pt / $1 special earn rate shown in Google Play. This does not multiply the tier rate by 2.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/campaign/3x/" data-guide-card data-category="earn" data-search="3x play points promo calculator earning &amp; spending  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/campaign/3x/" data-guide-card data-category="earn" data-published="" data-modified="2026-08-18" data-search="3x play points promo calculator earning &amp; spending  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-points-calendar-schedule-guide-2026-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
@@ -1016,8 +1000,8 @@
           <span class="intl-guide-card__summary">Compare your normal Google Play Points tier rate with a final eligible 3 pt / $1 special earn rate shown in Google Play. This does not multiply the tier rate by 3.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/campaign/wait/" data-guide-card data-category="earn" data-search="should you wait for a play points promo? earning &amp; spending  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/best-use-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/campaign/wait/" data-guide-card data-category="earn" data-published="" data-modified="2026-08-21" data-search="should you wait for a play points promo? earning &amp; spending  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/new-year-campaign-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Earning &amp; spending</span>
@@ -1027,8 +1011,8 @@
           <span class="intl-guide-card__summary">Compare your normal tier earn rate with the final special earn rate shown by an eligible Google Play promotion to decide whether waiting is worth it.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/silver/" data-guide-card data-category="levels" data-search="us silver: estimate the remaining cost levels &amp; rewards  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/silver/" data-guide-card data-category="levels" data-published="" data-modified="2026-08-18" data-search="us silver: estimate the remaining cost levels &amp; rewards  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/fastest-silver-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Levels &amp; rewards</span>
@@ -1038,8 +1022,8 @@
           <span class="intl-guide-card__summary">Estimate the US Google Play Points Silver threshold of 150 points and compare planned purchases with confirmed earning offers.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/gold/" data-guide-card data-category="levels" data-search="us gold: estimate the remaining cost levels &amp; rewards  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/gold/" data-guide-card data-category="levels" data-published="" data-modified="2026-09-23" data-search="us gold: estimate the remaining cost levels &amp; rewards  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/fastest-gold-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Levels &amp; rewards</span>
@@ -1049,8 +1033,8 @@
           <span class="intl-guide-card__summary">Estimate how much spending may be needed to reach Google Play Points Gold, with country and promotion notes.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/platinum/" data-guide-card data-category="levels" data-search="us platinum: estimate the remaining cost levels &amp; rewards  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/platinum/" data-guide-card data-category="levels" data-published="" data-modified="2026-08-21" data-search="us platinum: estimate the remaining cost levels &amp; rewards  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/fastest-platinum-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Levels &amp; rewards</span>
@@ -1060,8 +1044,8 @@
           <span class="intl-guide-card__summary">Estimate how much spending may be needed to reach Google Play Points Platinum, with US, Korea, Taiwan, and Japan region notes.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/diamond/" data-guide-card data-category="levels" data-search="us diamond: estimate the remaining cost levels &amp; rewards  ">
-        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
+        <a class="intl-guide-card intl-guide-card--visual" href="/en/status/diamond/" data-guide-card data-category="levels" data-published="" data-modified="2026-08-18" data-search="us diamond: estimate the remaining cost levels &amp; rewards  ">
+        <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/diamond-vip-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
             <span class="intl-guide-card__category">Levels &amp; rewards</span>
@@ -1090,9 +1074,10 @@
     <h2 class="sidebar-widget-title">Find a guide</h2>
     <div class="sidebar-widget-body">
       <form class="sidebar-search-form" action="/en/articles/" method="get" role="search">
-        <input class="sidebar-search-input" type="search" name="q" placeholder="Search (e.g. Genshin, coupons)" aria-label="Search guides">
+        <input class="sidebar-search-input" type="search" name="q" placeholder="Search guides..." aria-label="Search guides">
         <button class="sidebar-search-button" type="submit">Search</button>
       </form>
+      <button type="button" class="sidebar-library-btn" data-open-reading-library><span class="sidebar-library-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span class="sidebar-library-copy"><strong>Saved &amp; history</strong><span data-library-hint>Read later &amp; recently viewed</span></span></span><span class="sidebar-library-right"><span class="saved-badge" data-saved-count hidden>0</span><svg class="sidebar-library-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
       <div class="sidebar-search-footer"><a class="sidebar-browse-link" href="/en/articles/">See all guides</a></div>
     </div>
   </section>
@@ -1101,11 +1086,11 @@
     <div class="sidebar-widget-body">
       <p class="sidebar-widget-note">Readership: 2026-10-24–2026-11-22</p>
       <ol class="sidebar-popular-list">
-        <li class="sidebar-popular-item sidebar-popular-has-thumb"><span class="sidebar-popular-rank">01</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/campaign-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/en/articles/2026-10-12-google-play-fest-2026.html">Google Play Fest 2026 recap: US sweepstakes and past offers</a></div></li>
-        <li class="sidebar-popular-item sidebar-popular-has-thumb"><span class="sidebar-popular-rank">02</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/play-country-change-points-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/en/articles/google-play-points-country-differences.html">Google Play Points Available Countries: Full List and 6-Region Comparison</a></div></li>
-        <li class="sidebar-popular-item sidebar-popular-has-thumb"><span class="sidebar-popular-rank">03</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/play-points-cash-conversion-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/en/articles/google-play-points-cash-conversion.html">Can You Redeem Google Play Points for Cash?</a></div></li>
-        <li class="sidebar-popular-item"><span class="sidebar-popular-rank">04</span><div><a class="sidebar-popular-link" href="/en/articles/google-play-quests.html">Google Play quest not working? Check progress and purchase rules</a></div></li>
-        <li class="sidebar-popular-item"><span class="sidebar-popular-rank">05</span><div><a class="sidebar-popular-link" href="/en/articles/google-play-points-levels.html">US Google Play Points levels: requirements, rates and benefits</a></div></li>
+        <li class="sidebar-popular-item sidebar-popular-has-thumb" data-rank="1"><span class="sidebar-popular-rank">01</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/campaign-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/en/articles/2026-10-12-google-play-fest-2026.html">Google Play Fest 2026 recap: US sweepstakes and past offers</a></div></li>
+        <li class="sidebar-popular-item sidebar-popular-has-thumb" data-rank="2"><span class="sidebar-popular-rank">02</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/play-country-change-points-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/en/articles/google-play-points-country-differences.html">Google Play Points Available Countries: Full List and 6-Region Comparison</a></div></li>
+        <li class="sidebar-popular-item sidebar-popular-has-thumb" data-rank="3"><span class="sidebar-popular-rank">03</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/play-points-cash-conversion-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/en/articles/google-play-points-cash-conversion.html">Can You Redeem Google Play Points for Cash?</a></div></li>
+        <li class="sidebar-popular-item" data-rank="4"><span class="sidebar-popular-rank">04</span><div><a class="sidebar-popular-link" href="/en/articles/google-play-quests.html">Google Play quest not working? Check progress and purchase rules</a></div></li>
+        <li class="sidebar-popular-item" data-rank="5"><span class="sidebar-popular-rank">05</span><div><a class="sidebar-popular-link" href="/en/articles/google-play-points-levels.html">US Google Play Points levels: requirements, rates and benefits</a></div></li>
       </ol>
     </div>
   </section>
@@ -1150,7 +1135,7 @@
 <script src="/js/analytics-core.js?v=8c30c353a7" defer></script>
 <script src="/js/intent-tracking.js?v=ca7c172b7b" defer></script>
 <script src="/js/third-party.js?v=a36b6a3824" defer></script>
-<script src="/js/intl-guide-hub.js?v=dc91d47173" defer data-intl-hub-discovery-script></script>
+<script src="/js/intl-guide-hub.js?v=de05630bbf" defer data-intl-hub-discovery-script></script>
 <script src="/js/site-reader-tools.js?v=f232cae5bc" defer data-site-reader-tools></script>
 </body>
 </html>

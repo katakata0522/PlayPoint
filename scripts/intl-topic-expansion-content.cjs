@@ -113,7 +113,7 @@ const TOPICS = [
   {
     slug: 'google-play-points-stamp-cards', jaAlternate: '/articles/2026-10-13-play-points-stamp-cards.html', source: '9077192', category: 'earn',
     en: {
-      title: 'Google Play Points stamp cards: how purchase counts and minimums work',
+      title: 'Google Play Points Stamp Cards: Purchase Counts & Minimums',
       description: 'Understand Play Points stamp cards without confusing them with boosts or quests. See the $5 example, mobile-only rule, currency terms and reward deadlines.',
       intro: 'Seeing “one more purchase to unlock your reward” can make any stamp card hard to ignore. A Play Points stamp card rewards a set number of qualifying purchases, which feels like a great bonus when your usual plans already fit—as long as you know that total spend alone is not what fills the card.',
       sections: [

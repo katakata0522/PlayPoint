@@ -161,7 +161,9 @@
     const hub = locale === 'ja' ? '/blog/' : `/${locale}/articles/`;
     const isHub = pathname === hub || pathname === hub + 'index.html';
     const article = document.querySelector('article.content, article'), h1 = document.querySelector('main h1, h1');
-    if (!isHub && (!safePath(pathname) || !h1)) return;
+    const canSaveCurrent = !isHub && safePath(pathname) && Boolean(h1);
+    const hasDrawerTrigger = Boolean(document.querySelector('[data-open-reading-library]'));
+    if (!isHub && !canSaveCurrent && !hasDrawerTrigger) return;
     let store, storeError; try { store = makeStore(root.localStorage); store.read(); } catch (error) { store = null; storeError = error; }
     const element = (tag, text) => { const el = document.createElement(tag); if (text) el.textContent = text; return el; };
     const status = element('span'); status.setAttribute('role', 'status');
@@ -177,8 +179,8 @@
     let buttonStatus;
     function attempt(action) { try { if (!store) throw storeError || Error('No storage'); action(); } catch (error) { status.textContent = describeError(error); if (buttonStatus) buttonStatus.textContent = status.textContent; } }
     let button, current, updateButton;
-    const localLibrary = locale === 'ja' && document.querySelector('.guide-header');
-    if (!isHub) {
+    const localLibrary = Boolean(document.querySelector('.guide-header'));
+    if (canSaveCurrent) {
       current = { path: pathname, title: h1.textContent.trim() };
       const tools = document.querySelector('[data-reading-tools]') || element('div'); tools.className = 'reading-tools';
       button = element('button', copy[0]); button.type = 'button'; button.setAttribute('aria-pressed', 'false');
@@ -203,8 +205,10 @@
     const controls = element('div'); panel.append(controls, status);
     const mount = document.querySelector('[data-intl-guide-controls], #article-grid, #articles-grid, #blog-grid, .articles-grid');
     if (!panel.isConnected) {
+      const intlDialogBody = locale !== 'ja' ? document.getElementById('intl-library-dialog-body') : null;
       const intlLibrarySlot = document.querySelector('[data-intl-reading-library-slot]');
-      if (!isHub && localLibrary) {
+      if (intlDialogBody) intlDialogBody.append(panel);
+      else if (!isHub && localLibrary && locale === 'ja') {
         const sidebar = document.querySelector('aside.ja-article-sidebar');
         // 保存・閲覧履歴を追従見出しの前に置き、スクロール中の重なりを防ぐ。
         sidebar.insertBefore(panel, sidebar.querySelector('.reader-follow'));
@@ -244,6 +248,7 @@
         if (state[type].length) { const clear = element('button', copy[6]); clear.type = 'button'; clear.dataset.readingFocus = 'clear:' + type; clear.addEventListener('click', () => { if (root.confirm(recoveryCopy[6])) attempt(() => { store.clear(type); render(); status.textContent = recoveryCopy[7]; }); }); controls.append(clear); }
       });
       if (restoreKey) (Array.from(controls.querySelectorAll('[data-reading-focus]')).find(el => el.dataset.readingFocus === restoreKey) || controls.querySelector('input'))?.focus({ preventScroll: true });
+      root.dispatchEvent(new root.CustomEvent('playpoint:reading-library-change'));
     }
     function openFromHash() { if (root.location.hash === '#reading-library') { panel.open = true; panel.scrollIntoView({ block: 'start' }); } }
     if (store) attempt(render);

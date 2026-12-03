@@ -10,7 +10,7 @@ const UPDATED_AT = '2026-10-08';
 const AUTHOR_CONTENT = Object.freeze({
   en: {
     title: 'About Katakata & editorial standards',
-    seoTitle: 'About Katakata & Editorial Policy | PlayPoint',
+    seoTitle: 'About Katakata & Editorial Policy | Google Play Points Calculator',
     description: 'Editorial standards and calculator verification notes by Katakata: checking first-party Google Play Help docs and country rules before publishing.',
     eyebrow: 'Operator profile',
     lead: 'Katakata builds and runs the Google Play Points Calculator and edits guides on Play Points math, redemptions, regional differences, and troubleshooting. Reaching Diamond tier in September 2026 myself (nobody was more surprised than me!), I maintain these tools and weekly reward logs while actually using Play Points across mobile games and everyday apps.',
