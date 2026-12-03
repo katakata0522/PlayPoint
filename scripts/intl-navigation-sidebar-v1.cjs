@@ -280,7 +280,7 @@ function renderPopularWidget(localeKey, currentPath, catalog = [], rootDir = pat
         ? '<span class="sidebar-popular-current-title">' + escapeHtml(item.label) + '</span><span class="sidebar-popular-reading">' + escapeHtml(copy.reading) + '</span>'
         : '<a class="sidebar-popular-link" href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + '</a>';
       if (thumbSrc) {
-        return '        <li class="sidebar-popular-item sidebar-popular-item--thumb' + isCurrentClass + '"><span class="sidebar-popular-rank">' + rank + '</span><div class="sidebar-popular-thumb' + (square ? ' sidebar-popular-thumb--square' : '') + '"><img src="' + escapeHtml(thumbSrc) + '"' + (dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : '') + ' alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">' + title + '</div></li>';
+        return '        <li class="sidebar-popular-item' + isCurrentClass + ' sidebar-popular-has-thumb"><span class="sidebar-popular-rank">' + rank + '</span><div class="sidebar-popular-thumb' + (square ? ' sidebar-popular-thumb--square' : '') + '"><img src="' + escapeHtml(thumbSrc) + '"' + (dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : '') + ' alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy">' + title + '</div></li>';
       }
       return '        <li class="sidebar-popular-item' + isCurrentClass + '"><span class="sidebar-popular-rank">' + rank + '</span><div>' + title + '</div></li>';
     }),

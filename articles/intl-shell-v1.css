@@ -56,7 +56,7 @@ html[lang]:not([lang="ja"]) body .intl-global-nav .nav-sub { color: var(--readin
 .sidebar-widget-note { margin: 0 0 10px; color: var(--reading-muted, #526176); font-size: 12px; line-height: 1.5; }
 .sidebar-popular-list, .sidebar-related-list { list-style: none; margin: 0; padding: 0; }
 .sidebar-popular-item { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--reading-border, #cbd5e1); }
-html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-popular-item--thumb { grid-template-columns: 24px 48px minmax(0, 1fr); gap: 10px; align-items: start; }
+html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-popular-has-thumb { grid-template-columns: 24px 48px minmax(0, 1fr); gap: 10px; align-items: start; }
 html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-popular-thumb--square { width: 48px; height: 48px; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; flex: 0 0 48px; background: var(--reading-soft, #edf4f1); border: 1px solid var(--reading-border, #d7e3df); }
 html[lang]:not([lang="ja"]) body .intl-article-sidebar .sidebar-popular-thumb--square img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sidebar-popular-item:first-child { padding-top: 2px; }
