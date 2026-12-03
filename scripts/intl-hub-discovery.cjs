@@ -106,7 +106,7 @@ const SLUG_THUMBNAIL_OVERRIDES = Object.freeze({
   'google-play-payment-failed': '/articles/thumbnails/play-credit-not-working-square-v1.webp',
   'google-play-credit-subscriptions': '/articles/thumbnails/subscription-square-v1.webp',
   'google-play-points-stamp-cards': '/articles/thumbnails/earn-play-points-free-square-v1.webp',
-  '2026-10-12-google-play-fest-2026': '/articles/thumbnails/play-fest-2026-deals-square-v1.webp',
+  '2026-10-12-google-play-fest-2026': '/articles/thumbnails/campaign-square-v1.webp',
   '2026-10-12-play-pass-double-points-6x': '/articles/thumbnails/play-pass-worth-it-square-v1.webp',
   'google-play-balance-combine-payment': '/articles/thumbnails/payment-methods-points-square-v1.webp',
   'google-play-points-platinum-diamond-cost': '/articles/thumbnails/diamond-worth-it-square-v1.webp',

@@ -84,6 +84,35 @@
       [
         "결제창에 새 혜택이 보일 때",
         "한국 공지에는 대상 인앱 구매에서의 포인트 직접 사용, 실물 상품, 기프트 카드, 개인별 특가도 나옵니다. 혜택은 순차적으로 제공됩니다. 구매 전에는 본인 계정의 사용 메뉴와 결제창에 표시된 조건으로 비교하세요."
+      ],
+      [
+        "Play 크레딧·게임 쿠폰 비교 기준",
+        "교환 비율 변경 전후로 보유 포인트를 어디에 쓰면 좋을지 핵심 기준을 나란히 정리했습니다.",
+        {
+          "headers": [
+            "선택 항목",
+            "교환 비율·사용 조건",
+            "유효기간 및 등급 반영"
+          ],
+          "rows": [
+            [
+              "일부 Google Play 크레딧 (2027년 1월 5일부터)",
+              "150포인트당 1,000원 (300포인트 = 2,000원 기준)",
+              "교환일로부터 1년 유효, 앱·도서 등 다양한 콘텐츠에 범용 사용"
+            ],
+            [
+              "특정 게임 할인 쿠폰",
+              "대상 게임 전용·최소 결제 금액 조건 확인 필요",
+              "같은 포인트의 크레딧보다 할인액이 크더라도 불필요한 추가 지출 여부 비교"
+            ],
+            [
+              "교환 전 보유 포인트",
+              "사용 시 사용 가능 포인트만 차감",
+              "마지막 적립·사용일로부터 1년 유효, 올해 누적된 등급 실적은 그대로 유지"
+            ]
+          ],
+          "after": "실제 교환을 결정하기 전에는 Play Points 사용 화면에 표시된 크레딧 단가와 현재 보유한 게임별 할인 쿠폰의 최소 결제 조건을 나란히 비교해 보세요. 1월 5일 전이라도 1년 이내에 사용할 예정인 크레딧이나 확정된 구매 계획이 있다면 유리한 비율이 유지되는 동안 미리 교환해 두는 쪽이 손해를 줄일 수 있습니다."
+        }
       ]
     ],
     "faq": [
@@ -144,6 +173,35 @@
       [
         "結帳折抵與實體獎勵何時看得到？",
         "台灣公告也提到符合資格的應用程式內購可直接用點數折抵，並預告新的獎勵與個人化優惠。這些功能會陸續開放。要買遊戲商品時，直接看這一筆結帳能選哪些優惠，就能算出自己實付的金額。"
+      ],
+      [
+        "Play 抵用金改制與優惠券比較",
+        "把兌換比率、使用範圍與效期放在同一張表核對，更容易判斷要把點數換成抵用金還是遊戲優待券。",
+        {
+          "headers": [
+            "項目",
+            "兌換門檻與用途",
+            "效期與等級影響"
+          ],
+          "rows": [
+            [
+              "部分 Play 抵用金（2027 年 1 月 5 日起）",
+              "每 150 點兌換 NT$30（300 點 ＝ NT$60）",
+              "自兌換日起 1 年到期，可用於遊戲與電子書等商品"
+            ],
+            [
+              "指定遊戲優待券",
+              "僅限該款遊戲使用，須留意最低消費額門檻",
+              "適合確定購買該禮包；先對照同點數可換抵用金的折抵金額"
+            ],
+            [
+              "剩餘 Play 點數與等級進度",
+              "兌換僅扣除目前可用點數",
+              "最近一次取得或使用起算 1 年有效；白金級 4,000 點等年度進度不受影響"
+            ]
+          ],
+          "after": "在決定 1 月 5 日前要不要先換好抵用金時，建議同時確認自己未來一年內是否確定會消費這筆餘額，以及目前帳號是否有適用的指定遊戲優待券。只要點數換成 Play 抵用金就會重新起算一年的有效期限，不需為了趕比率變化而超出原本預算強行消費，依自己真正會購買的遊戲或電子書進度規劃最穩妥。"
+        }
       ]
     ],
     "faq": [
@@ -197,6 +255,35 @@
       [
         "If an order exists but the game has not credited you",
         "For a pending order, keep the confirmation email and check the status again before placing another order. If the Play order completed, close and reopen the game on the account where you expected the item. The game developer can investigate a delivery issue with the order number and item name. A purchase billed on a publisher’s own website has a receipt from that seller."
+      ],
+      [
+        "Payment issue quick check",
+        "Match what you see on screen with the checks below before attempting a second payment on the same item.",
+        {
+          "headers": [
+            "What happened",
+            "What to inspect first",
+            "Next action"
+          ],
+          "rows": [
+            [
+              "Card declined at checkout",
+              "Expiration date, funds, billing ZIP, and alerts at payments.google.com",
+              "Resolve verification alerts or contact your card issuer before retrying"
+            ],
+            [
+              "PayPal or Cash App Pay unavailable",
+              "Item-level checkout eligibility and whether Security Key requires browser linking",
+              "Link PayPal in a browser first or confirm your Cash App Pay account"
+            ],
+            [
+              "Order completed but item missing",
+              "Pending confirmation email, Play order history, or publisher web-store receipt",
+              "Restart the game, then send the order number and item name to the developer"
+            ]
+          ],
+          "after": "When switching payment methods mid-order, confirm whether the first attempt left a pending authorization or completed receipt in Budget & history. Only retry after the status settles—otherwise you can trigger duplicate charges or end up waiting on separate refunds for the same digital item."
+        }
       ]
     ],
     "faq": [
@@ -250,6 +337,35 @@
       [
         "주문은 완료됐는데 아이템이 안 들어왔다면",
         "Play 구매 확인 이메일과 게임 계정이 같은 구매를 가리키는지 살펴보고 게임을 완전히 닫았다가 다시 여세요. 여전히 보이지 않으면 구매한 상품명과 Google Play 주문 번호를 게임 고객센터에 전달하세요. 게임사의 웹 상점에서 결제했다면 해당 상점이 보낸 영수증에서 주문을 찾을 수 있습니다."
+      ],
+      [
+        "증상별 확인 순서 비교",
+        "중복 결제를 막으려면 현재 화면 상태에 맞는 확인 경로를 먼저 고른 뒤 다시 결제 여부를 결정하는 편이 안전합니다.",
+        {
+          "headers": [
+            "결제 상태",
+            "먼저 확인할 항목",
+            "다음 조치"
+          ],
+          "rows": [
+            [
+              "카드 승인 거절",
+              "카드 만료일·한도·청구지 주소와 Google 결제 센터 확인 알림",
+              "정보가 맞는데도 거절되면 카드사에 결제 일시·금액을 전달해 문의"
+            ],
+            [
+              "카카오페이·토스·네이버페이 미표시",
+              "간편결제 가입 상태 및 해당 상품 결제창 지원 여부",
+              "간편결제 승인만 보이면 Play 주문 상태를 확인한 뒤 재시도 결정"
+            ],
+            [
+              "주문 완료 후 아이템 미지급",
+              "결제한 Google 계정·게임 계정 일치 여부와 웹 상점 영수증",
+              "게임을 완전히 종료 후 재실행하고, 주문 번호·상품명으로 게임 고객센터 문의"
+            ]
+          ],
+          "after": "결제 수단을 바꿔 다시 시도할 때는 먼저 사용한 카드나 간편결제 앱의 승인 알림이 실제 Play 주문 완료로 이어졌는지부터 확인해야 합니다. 같은 기기에서 Google 계정을 여러 개 전환해 쓰는 경우라면 주문 내역의 수신 이메일 주소를 대조해야 중복 결제나 환불 대기 시간을 줄일 수 있습니다."
+        }
       ]
     ],
     "faq": [
@@ -303,6 +419,40 @@
       [
         "信用卡被拒，或遊戲道具遲遲沒到",
         "刷卡被拒時，先核對卡片效期、帳單地址及可用額度，也看看 Google 付款中心有沒有需要處理的通知。已收到 Google Play 的成功訂單，卻沒看到道具，可以重新開啟遊戲、確認遊戲帳號，再帶著訂單編號向遊戲客服查詢。 台灣的 Play 餘額保有上限是 NT$15,000，這和玉山產生繳費編號的交易限額是兩件事。"
+      ],
+      [
+        "付款問題與管道對照表",
+        "根據付款管道與目前訂單狀態選擇對應檢查方式，能減少重複扣款或繳費編號過期的困擾。",
+        {
+          "headers": [
+            "遇到狀況",
+            "先核對項目",
+            "建議處理方式"
+          ],
+          "rows": [
+            [
+              "超商／ATM 繳費編號無法產生",
+              "玉山電子支付帳戶連結狀態與每月交易限額",
+              "登入玉山電子支付確認狀態；此編號僅供該訂單繳費，不可當禮物卡兌換"
+            ],
+            [
+              "等待超商或 ATM 繳款",
+              "7-ELEVEN、全家、萊爾富為 3 天有效；虛擬 ATM 為 24 小時",
+              "單次方式不可用於訂閱；已繳費保留收據並看訂單，過期再回購買頁重選"
+            ],
+            [
+              "信用卡被拒",
+              "卡片效期、帳單地址、可用額度與 Google 付款中心通知",
+              "先處理付款中心待辦通知或洽發卡行，再決定是否重新下單"
+            ],
+            [
+              "訂單已成立卻未收到道具",
+              "台灣 Play 餘額上限為 NT$15,000，並確認非開發商網頁商店請款",
+              "確認結帳的 Google 帳戶並重啟遊戲，帶著訂單編號洽詢遊戲客服"
+            ]
+          ],
+          "after": "在還沒確認這筆交易是失敗、待繳費還是已完成之前，請先打開同一組 Google 帳戶的交易記錄核對訂單編號與收據狀態。尤其是已拿到超商或虛擬 ATM 繳費編號但尚未付款時，直接改用信用卡重下單很容易造成同時扣款兩次，確認原訂單取消或逾期後再重新選購最安全。"
+        }
       ]
     ],
     "faq": [
@@ -368,6 +518,40 @@
       [
         "Does an old card expire?",
         "An ordinary purchased US Google Play gift card has no expiration date under the US terms. Credit you get by exchanging Play Points expires one year after the exchange. A promotional code may have a deadline of its own. Decide which kind of value you have before writing off an old card or rushing to spend the balance."
+      ],
+      [
+        "Quick check by error message",
+        "Match the message on your screen with the checks below so you bring the right proof to the store or Google support.",
+        {
+          "headers": [
+            "Symptom on screen",
+            "Likely cause",
+            "What to check first"
+          ],
+          "rows": [
+            [
+              "Invalid code or card not activated",
+              "Character typo or missing till activation",
+              "Re-enter carefully, then ask the retailer to verify activation with your receipt"
+            ],
+            [
+              "Code already redeemed",
+              "Applied to another Google account on your device",
+              "Check Play balance across work and personal Google accounts before retrying"
+            ],
+            [
+              "Country or currency mismatch",
+              "Card origin differs from account country or current location",
+              "Wait until you are back in the US with matching Play country settings"
+            ],
+            [
+              "Balance limit exceeded",
+              "Would push US Play balance above the $2,000 cap or hit daily limit",
+              "Use existing balance on an eligible purchase or wait for the daily period to reset"
+            ]
+          ],
+          "after": "Keep the receipt and a clear photo of the card code together before contacting support. Once the retailer confirms activation and you verify the balance sits below the $2,000 cap on your matching US account, Google support can trace the serial number without extra back-and-forth."
+        }
       ]
     ],
     "faq": [
@@ -425,6 +609,40 @@
       [
         "오래된 카드와 포인트로 받은 크레딧",
         "일반 유상 기프트 카드에는 한국 약관상 만료일이 없습니다. 반면 Play Points로 교환한 크레딧은 교환한 날부터 1년간 쓸 수 있으며 프로모션 코드는 자체 기한이 있을 수 있습니다. 국내 거주자가 등록한 유상 카드 등의 잔액 환불은 별도 조건이 적용되므로 해당 안내에서 구매 형태와 남은 금액을 확인하세요."
+      ],
+      [
+        "오류 유형별 확인 기준",
+        "화면의 오류 메시지에 따라 영수증을 가지고 판매점에 문의할지, 계정·한도를 먼저 조정할지 구분할 수 있습니다.",
+        {
+          "headers": [
+            "오류·상태",
+            "주요 원인",
+            "우선 확인 방법"
+          ],
+          "rows": [
+            [
+              "유효하지 않음 / 미활성화",
+              "코드 입력 오타 또는 매장 활성화 누락",
+              "문자 대조 후 영수증을 지참해 구매 매장에 활성화 확인 요청"
+            ],
+            [
+              "이미 사용됨 / 국가 불일치",
+              "기기의 다른 계정 등록 또는 해외 위치·국가 설정 불일치",
+              "다른 Google 계정 잔액을 확인하고 한국 내 계정 설정으로 재시도"
+            ],
+            [
+              "보유·일일 한도(50만 원) 초과",
+              "한국 Play 잔액 보유 한도 및 일일 등록 한도 각 50만 원 제한",
+              "기존 잔액 사용 후 다시 등록하거나 일일 한도 해제 시점 확인"
+            ],
+            [
+              "카드 vs 포인트 크레딧 유효기간",
+              "유상 카드는 만료일 없음, 포인트 크레딧은 교환 후 1년 유효",
+              "약관 및 구매 형태별로 만료 기한과 잔액 환불 조건을 구분 확인"
+            ]
+          ],
+          "after": "지원팀에 문의하기 전에 영수증 원본과 실물 카드 일련번호가 잘 보이는 사진을 함께 준비해 두면 확인이 훨씬 빨라집니다. 매장에서 정상 활성화를 확인했고 보유 한도 50만 원 미만인 한국 계정에서도 같은 오류가 반복될 때만 추가 등록을 멈추고 공식 문의로 넘기는 것이 안전합니다."
+        }
       ]
     ],
     "faq": [
@@ -490,6 +708,35 @@
       [
         "When Play Points change your choice",
         "Eligible purchases billed by Google Play can earn Play Points. Purchases through the publisher’s own checkout do not. If Play shows a coupon you can use on this pack, compare the final dollar amount after applying it. If both totals are otherwise equal, the option that gives you rewards you will actually use is the better buy."
+      ],
+      [
+        "Web Store vs Google Play quick comparison",
+        "Use the verified purchase-day figures below to decide whether the Web Store bonus or in-app Play Points and coupons fit your current checkout better.",
+        {
+          "headers": [
+            "Item or pack type",
+            "Official Web Store",
+            "Google Play (in-app)"
+          ],
+          "rows": [
+            [
+              "Prime Hunter Pass (at purchase)",
+              "500 gems + 150 web bonus (650 total)",
+              "500 gems at purchase + Play Points if eligible"
+            ],
+            [
+              "Extreme Hunter Pass (at purchase)",
+              "600 gems + 300 web bonus (900 total)",
+              "600 gems at purchase + Play Points if eligible"
+            ],
+            [
+              "Regular gem packs (repeat buy)",
+              "Same base gem count once first-buy tag is used",
+              "Compare final USD checkout price after any Play coupon"
+            ]
+          ],
+          "after": "Before confirming your order, sign into the exact account linked to your active hunter profile and double-check both checkout totals. Even modest Google Play coupons or point multipliers can offset the extra Web Store gems when you buy regularly on Android."
+        }
       ]
     ],
     "faq": [
@@ -543,6 +790,40 @@
       [
         "게임 안에 Play 쿠폰이 뜨면",
         "해당 팩에 쓸 수 있는 쿠폰과 최소 결제 금액을 확인한 뒤 할인된 원화 가격으로 다시 비교하세요. Google Play가 청구하는 대상 구매는 Play Points를 적립할 수 있지만 게임사 웹스토어의 자체 결제에는 적립되지 않습니다. 다음에 쓸 계획이 있는 포인트만 혜택으로 계산하면 선택이 쉬워집니다."
+      ],
+      [
+        "웹스토어 vs Google Play 핵심 비교",
+        "같은 16,600원 팩이나 헌터 패스라도 첫 구매인지 반복 구매인지에 따라 유리한 결제 경로가 달라집니다. 구매 전 두 상점의 현재 조건을 표 기준으로 대조해 보세요.",
+        {
+          "headers": [
+            "비교 대상",
+            "공식 웹스토어 기준",
+            "Google Play 인앱 결제 기준"
+          ],
+          "rows": [
+            [
+              "16,600원 보석 팩 (첫 구매)",
+              "2,470개 지급 (동일 금액 220개 추가)",
+              "2,250개 지급 + 대상 결제 시 Play Points 적립"
+            ],
+            [
+              "일반 보석 팩 (2회차 이후)",
+              "첫 구매 이후 기본 보석 수량 동일",
+              "Play 할인 쿠폰 및 최소 결제 금액 적용 후 실결제액 비교"
+            ],
+            [
+              "프라임 헌터 패스 (구매 즉시)",
+              "500개 + 웹 보너스 150개 (총 650개)",
+              "500개 즉시 지급 + 일일 보상은 접속 일수별로 별도 합산"
+            ],
+            [
+              "익스트림 헌터 패스 (구매 즉시)",
+              "600개 + 웹 보너스 300개 (총 900개)",
+              "600개 즉시 지급 + Play Points 적립 및 쿠폰 적용 가능"
+            ]
+          ],
+          "after": "결제 전에는 현재 플레이 중인 헌터 계정과 웹스토어 로그인 계정이 정확히 일치하는지도 한 번 더 점검하는 것이 좋습니다. 보석 수가 같아 보이는 2회차 이후 일반 팩이나 헌터 패스는 보유 중인 Play 할인 쿠폰 적용 금액과 다가오는 포인트 배율 프로모션 여부까지 합산해 고르면 실제 체감 비용 차이를 분명하게 가릴 수 있습니다."
+        }
       ]
     ],
     "faq": [
@@ -600,6 +881,35 @@
       [
         "手上有 Play 優待券時",
         "先看這款商品是否適用、券有沒有達到低消。透過 Google Play 結帳的合格消費可累積 Play 點數，轉到遊戲商自己的網店付款則無法累積。用折抵後的實付金額再算一次，有時遊戲內的優惠會改變原本的選擇。"
+      ],
+      [
+        "Web Store 與 Google Play 重點對照",
+        "無論打算單買寶石包還是入手獵人通行證，下單前把官方 Web Store 的加贈寶石和 Google Play 的點數回饋與優待券並排核對，就能選出對自己帳號最實惠的管道。",
+        {
+          "headers": [
+            "商品類型",
+            "官方 Web Store 結帳",
+            "Google Play 遊戲內結帳"
+          ],
+          "rows": [
+            [
+              "高級獵人通行證（購買當下）",
+              "500 顆寶石 ＋ 網店加贈 150 顆（共 650 顆）",
+              "500 顆寶石 ＋ 適用資格可累積 Play 點數"
+            ],
+            [
+              "極限獵人通行證（購買當下）",
+              "600 顆寶石 ＋ 網店加贈 300 顆（共 900 顆）",
+              "600 顆寶石 ＋ 適用資格可累積 Play 點數"
+            ],
+            [
+              "一般寶石包（第二次以後購買）",
+              "首購用完後兩邊基本寶石數相同，網店付款無 Play 點數",
+              "用台灣帳號顯示的 NT$ 售價與優待券後實付金額再比一次"
+            ]
+          ],
+          "after": "下單前也別忘了核對 Web Store 登入的遊戲帳號是否與手機內正在遊玩的獵人檔案相同，以免寶石入錯帳號。若是已經領過首購加贈的回購玩家，把台灣 Google Play 帳號內的優待券折扣、可用點數回饋與 Web Store 的購買當下加贈數量一起比較，通常比只看單一通路的頁面更不容易買貴。"
+        }
       ]
     ],
     "faq": [
@@ -657,6 +967,35 @@
       [
         "가족 구성원도 이용 중이라면",
         "가족 관리자 계정으로 구독했다면 그 계정에서 취소하세요. 공유로 이용하던 가족도 현재 결제 기간이 끝나면 이용 권한을 잃습니다. 각자 계속할 게임의 저장 방식을 확인하고 종료일을 공유해 두면 됩니다."
+      ],
+      [
+        "해지 시점별 이용 범위 비교",
+        "해지를 누른 직후와 실제 이용 종료일 이후의 차이를 표로 정리하면 계속할 게임의 구매·백업 시점을 정하기 쉽습니다.",
+        {
+          "headers": [
+            "구분 시점",
+            "앱·게임 및 혜택 상태",
+            "미리 확인할 점"
+          ],
+          "rows": [
+            [
+              "해지 신청 직후 ~ 결제 기간 종료일",
+              "이미 결제한 기간까지 Play Pass 카탈로그 앱·게임 유지",
+              "앱 삭제만으로는 해지되지 않으므로 정기 결제 화면에서 종료일 확인"
+            ],
+            [
+              "결제 기간 종료 후 (유료·무료 게임)",
+              "유료 게임은 개별 구매·재구독 요청, 무료 게임은 광고·인앱 과금 복귀 가능",
+              "계속 즐길 1~2개 게임은 단품 구매 가격과 재구독 비용을 비교"
+            ],
+            [
+              "저장 데이터·가족 공유",
+              "현재 기기에 앱·데이터는 남지만 가족 공유 권한은 종료일에 함께 만료",
+              "기기 변경이나 삭제 전 게임 내 계정 연동 및 클라우드 저장 확인"
+            ]
+          ],
+          "after": "특히 무료 체험 기간을 이용 중이었다면 이용 종료일 하루 전까지는 Play 스토어 정기 결제 화면에서 취소 완료 여부를 다시 확인해 두는 것이 안전합니다. 가족 공유 그룹을 함께 쓰고 있었다면 구성원에게도 만료 일정을 미리 알려 저장 데이터 연동이나 개별 앱 구매 여부를 미리 정할 수 있게 도와주세요."
+        }
       ]
     ],
     "faq": [
@@ -710,6 +1049,35 @@
       [
         "家人共享的權益怎麼算？",
         "若由家庭群組管理員訂閱，取消要由管理員操作。家人啟用的共享權益會在目前帳單週期結束時一起到期。家人原本在玩的遊戲可趁到期前確認購買方式及保存進度。"
+      ],
+      [
+        "取消訂閱前後的權益差異",
+        "把取消當下、到期之後以及換機／家人共享的規則並列整理，方便提前決定要單買哪些遊戲或備份哪個帳號。",
+        {
+          "headers": [
+            "階段",
+            "遊戲與功能存取權",
+            "建議提前確認事項"
+          ],
+          "rows": [
+            [
+              "取消後 ～ 本期到期日前",
+              "已付費期間內仍可正常開啟 Play Pass 遊戲與權益",
+              "刪除 App 不會停止扣款，請在訂閱頁確認實際結束日"
+            ],
+            [
+              "帳單週期到期後",
+              "付費遊戲須單購或重新訂閱；免費遊戲可能恢復廣告與內購收費",
+              "評估常玩遊戲的單買售價是否比繼續月訂閱更划算"
+            ],
+            [
+              "存檔與家庭群組共享",
+              "原裝置上的 App 與資料會保留，但家人共享權限於到期日一併結束",
+              "換手機或解除安裝前，務必先在遊戲內完成雲端或帳號綁定"
+            ]
+          ],
+          "after": "另外也建議在帳單週期到期前一到兩天，回到 Play 商店的「付款與訂閱」頁面確認狀態已顯示為已取消，避免誤以為刪除遊戲就能停止扣款。如果這期間還有家人透過家庭群組共享 Play Pass，記得提前提醒家人備份進度或決定是否改買常用遊戲，才不會在到期當天突然無法開啟。"
+        }
       ]
     ],
     "faq": [

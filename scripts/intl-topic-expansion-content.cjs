@@ -224,7 +224,7 @@ const TOPICS = [
     en: {
       title: 'Google Play Games on PC and Play Points: why PC boosts do not travel to your phone',
       seoTitle: 'Google Play Games on PC & Play Points: PC Boost Rules',
-      description: 'Bought in-game items on Google Play Games on PC? Learn how desktop purchases earn Play Points, why "on PC" boosts never apply on Android phones, and where quests live.',
+      description: 'Bought in-game items on Google Play Games on PC? See how PC checkouts earn Play Points and why "on PC" boosts stay off Android phones.',
       intro: 'Playing mobile games on a bigger monitor with Google Play Games on PC feels seamless—and eligible purchases made there earn Google Play Points just like on Android. The catch is that desktop promotions follow their own device rules, which often surprises players switching between PC and phone.',
       sections: [
         ['Desktop purchases earn Play Points, playtime does not', ['Google’s official Play Points rules confirm you earn points on eligible Google Play purchases made on an Android device, computer, or smart TV.', 'Just launching a title or logging hours on PC will not generate regular Play Points on its own—an eligible checkout has to happen through Google Play.']],

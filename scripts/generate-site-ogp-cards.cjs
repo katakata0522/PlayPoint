@@ -166,7 +166,8 @@ function extractPageInfo(rootDir, rel) {
 
   // Keep subtitle compact and informative
   const subtitle = desc.length > 155 ? desc.slice(0, 152).trimEnd() + '…' : desc;
-  return { rel, loc, title, subtitle, category, gameIconDataUri, outRel: ogpPathForRelativePage(rel) };
+  const isArticleHub = /^(?:en|ko|tw)\/articles\/index\.html$/.test(rel);
+  return { rel, loc, title, subtitle, category, gameIconDataUri, isArticleHub, outRel: ogpPathForRelativePage(rel) };
 }
 
 function escapeHtml(value) {
@@ -178,7 +179,7 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri }) {
+function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArticleHub }) {
   const theme = LOCALE_META[loc] || LOCALE_META.ja;
   const fontStack = loc === 'ko'
     ? '"Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif'
@@ -187,6 +188,72 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri }) {
       : loc === 'ja'
         ? '"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif'
         : '"Segoe UI","Inter",system-ui,sans-serif';
+
+  if (isArticleHub) {
+    const regionPill = { en: 'UNITED STATES · EN', ko: '대한민국 · 한국어', tw: '台灣 · 繁體中文' }[loc] || theme.domainLabel;
+    return `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #f6faf8;
+    background-image: radial-gradient(circle at 92% 16%, rgba(18, 100, 88, 0.12) 0%, transparent 44%), radial-gradient(circle at 86% 86%, rgba(20, 132, 116, 0.08) 0%, transparent 38%);
+    color: #142d33;
+    font-family: ${fontStack};
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 46px 64px;
+    position: relative;
+  }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 10px; background: linear-gradient(90deg, #0f5c54 0%, #1d8376 100%); }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; font-size: 30px; font-weight: 850; letter-spacing: -0.03em; color: #142d33; }
+  .dots { display: inline-flex; align-items: center; gap: 5px; margin-left: 12px; }
+  .dots i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #126458; }
+  .dots i:nth-child(2) { width: 10px; height: 10px; }
+  .dots i:nth-child(3) { width: 13px; height: 13px; }
+  .region-badge { padding: 7px 16px; border-radius: 999px; background: #e6f1ee; border: 1px solid #bfd7d1; font-size: 18px; font-weight: 750; letter-spacing: 0.03em; color: #126458; }
+  .middle-row { display: flex; align-items: center; gap: 44px; margin: 12px 0; }
+  .copy { flex: 1; min-width: 0; }
+  .category { font-size: 21px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #126458; margin-bottom: 12px; }
+  h1 { font-size: 50px; line-height: 1.24; font-weight: 850; color: #142d33; margin-bottom: 16px; overflow-wrap: break-word; }
+  p.sub { font-size: 22px; line-height: 1.52; color: #3d6660; font-weight: 500; }
+  .visual { flex: 0 0 196px; width: 196px; height: 196px; border-radius: 32px; background: linear-gradient(145deg, #0f3d3e 0%, #175c5b 100%); border: 2px solid #2b7f78; box-shadow: 0 14px 28px rgba(15, 61, 62, 0.16); display: grid; place-items: center; }
+  .bottom-row { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 2px solid #c5dbd5; font-size: 21px; font-weight: 650; color: #3d6660; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="top-row">
+    <span class="brand">Play Points<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    <span class="region-badge">${escapeHtml(regionPill)}</span>
+  </div>
+  <div class="middle-row">
+    <div class="copy">
+      <div class="category">${escapeHtml(category)}</div>
+      <h1 id="card-title">${escapeHtml(title)}</h1>
+      <p class="sub">${escapeHtml(subtitle)}</p>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#99f6e4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" fill="rgba(153,246,228,0.14)"/>
+        <path d="M8 7h8M8 11h6" stroke="#fcd34d" stroke-width="1.9"/>
+      </svg>
+    </div>
+  </div>
+  <div class="bottom-row">
+    <span>playpoint-sim.com</span>
+    <span>${escapeHtml(category)}</span>
+  </div>
+</body>
+</html>`;
+  }
 
   const iconBlock = gameIconDataUri
     ? `<div class="icon-frame"><img src="${gameIconDataUri}" width="168" height="168" alt="" /></div>`
@@ -366,28 +433,30 @@ async function generateAll(rootDir = ROOT) {
       count += 1;
     }
 
-    // 2. Refresh 2026-10-23-seven-eleven-gift-card-lottery.jpg for ended status
-    const sevenHtml = buildCardHtml({
-      loc: 'ja',
-      title: '【応募・抽選終了】セブンのGoogle Playギフトカード抽選｜1万円で100pt保証の条件',
-      subtitle: '購入11/15・応募11/16・抽選11/17で受付終了。10口抽選条件の記録と現在の購入先比較。',
-      category: 'キャンペーン記録',
-      gameIconDataUri: null
-    });
-    await page.setContent(sevenHtml, { waitUntil: 'load' });
-    await page.evaluate(() => {
-      const h1 = document.getElementById('card-title');
-      let size = 48;
-      while (h1 && h1.scrollHeight > 220 && size > 30) {
-        size -= 2;
-        h1.style.fontSize = size + 'px';
-      }
-    });
-    await page.screenshot({
-      path: path.join(rootDir, 'articles/ogp/2026-10-23-seven-eleven-gift-card-lottery.jpg'),
-      type: 'jpeg',
-      quality: 90
-    });
+    // 2. Refresh 2026-10-23-seven-eleven-gift-card-lottery.jpg for ended status (full run only)
+    if (!onlyList && !onlyMissing) {
+      const sevenHtml = buildCardHtml({
+        loc: 'ja',
+        title: '【応募・抽選終了】セブンのGoogle Playギフトカード抽選｜1万円で100pt保証の条件',
+        subtitle: '購入11/15・応募11/16・抽選11/17で受付終了。10口抽選条件の記録と現在の購入先比較。',
+        category: 'キャンペーン記録',
+        gameIconDataUri: null
+      });
+      await page.setContent(sevenHtml, { waitUntil: 'load' });
+      await page.evaluate(() => {
+        const h1 = document.getElementById('card-title');
+        let size = 48;
+        while (h1 && h1.scrollHeight > 220 && size > 30) {
+          size -= 2;
+          h1.style.fontSize = size + 'px';
+        }
+      });
+      await page.screenshot({
+        path: path.join(rootDir, 'articles/ogp/2026-10-23-seven-eleven-gift-card-lottery.jpg'),
+        type: 'jpeg',
+        quality: 90
+      });
+    }
 
     console.log(`Generated ${count} site/game OGP cards + refreshed Seven-Eleven OGP.`);
   } finally {
