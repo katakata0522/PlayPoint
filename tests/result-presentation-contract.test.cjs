@@ -138,7 +138,15 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
       perDay: '/day'
     }
   };
-  const strip = html => html.replace(/<[^>]+>/g, '');
+  const strip = html => {
+    let prev;
+    let next = String(html || '');
+    do {
+      prev = next;
+      next = next.replace(/<[^>]*>?/g, '');
+    } while (next !== prev);
+    return next.replace(/[<>]/g, '');
+  };
   const single = renderMainResult({
     config: enConfig,
     neededPoints: 100,
