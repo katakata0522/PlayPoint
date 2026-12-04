@@ -4,9 +4,10 @@
 export function renderCurrencyAmount(value, config) {
     const amountMarkup = `<span class="count-target result-amount__value" data-value="${value}">0</span>`;
     const unitMarkup = `<span class="result-amount__unit">${config.currencySymbol}</span>`;
+    const unitSpacer = config.currencyPosition === 'suffix' && /^[A-Za-z]/.test(config.currencySymbol) ? ' ' : '';
     const inner = config.currencyPosition === 'prefix'
         ? `${unitMarkup}${amountMarkup}`
-        : `${amountMarkup}${unitMarkup}`;
+        : `${amountMarkup}${unitSpacer}${unitMarkup}`;
     return `<span class="result-amount">${inner}</span>`;
 }
 
@@ -14,11 +15,20 @@ function renderPointsAmount(value, unit = 'pt') {
     return `<span class="result-amount"><span class="count-target result-amount__value" data-value="${value}">0</span><span class="result-amount__unit">${unit}</span></span>`;
 }
 
+function formatRemainingMonths(remainingMonths, texts) {
+    const unit = texts.resultLabelMonths || '';
+    if (/^months$/i.test(unit)) {
+        return `${remainingMonths} ${remainingMonths === 1 ? 'month' : 'months'}`;
+    }
+    return `${remainingMonths}${unit}`;
+}
+
 function renderResultHero({ label, approxLabel = '', amountHtml, metaHtml = '', paceHtml = '' }) {
+    const approxSpacer = approxLabel && /[A-Za-z.]$/.test(approxLabel) ? ' ' : '';
     return `
                 <div class="result-hero">
                     <p class="result-hero__label">${label}</p>
-                    <p class="result-hero__amount">${approxLabel ? `<span class="result-hero__approx">${approxLabel}</span>` : ''}${amountHtml}</p>
+                    <p class="result-hero__amount">${approxLabel ? `<span class="result-hero__approx">${approxLabel}</span>${approxSpacer}` : ''}${amountHtml}</p>
                     ${metaHtml}
                     ${paceHtml}
                 </div>
@@ -28,7 +38,10 @@ function renderResultHero({ label, approxLabel = '', amountHtml, metaHtml = '', 
 export function renderMainResult({ config, neededPoints, totalAmountNeeded, remainingMonths,
     remainingDays, finalRate, rateSourceLabel, comparison, guidanceContent = '', purchaseCheckContent = '', progressCheer = '' }) {
     const texts = config.uiText;
-        const calculationNoteText = texts.calculationNote.replace('{months}', remainingMonths);
+        const calculationNoteText = (remainingMonths === 1
+            ? texts.calculationNote.replace('{months} months', '1 month')
+            : texts.calculationNote
+        ).replace('{months}', remainingMonths);
         let resultContent = '';
         let resultDetailsContent = '';
 
@@ -47,9 +60,10 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
             // 追加支出が不要な状態では、購入導線や追加の支出判断リンクを出さない。
             resultDetailsContent = '';
         } else {
+            const remainingMonthsLabel = formatRemainingMonths(remainingMonths, texts);
             const monthlyResultContent = remainingMonths > 0
                 ? `
-                    <dt>${texts.resultLabelMonthlyYen} (${remainingMonths}${texts.resultLabelMonths})</dt>
+                    <dt>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel})</dt>
                     <dd><b>${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth}</b></dd>
                 `
                 : '';
@@ -83,7 +97,7 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
             `;
 
             const monthlyPace = remainingMonths > 0
-                ? `<span>${texts.resultLabelMonthlyYen} (${remainingMonths}${texts.resultLabelMonths}) ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth || ''}</span>`
+                ? `<span>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel}) ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth || ''}</span>`
                 : '';
             const dailyPace = remainingDays > 0
                 ? `<span>${texts.resultLabelDailyYen || '1日あたり目安'} ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay || ''}</span>`

@@ -31,9 +31,12 @@
   groups.ko.push(['기프트카드', '기프트 카드', '상품권']);
   groups.ko.push(['할인', '쿠폰', '프로모션']);
   groups.ko[2].push('안 들어옴');
-  // ひらがな入力でも商品名を探せる。表示用の文字列は変換しない。
+  // ひらがな入力・アクセント記号省略でも同じ記事を探せる。表示用の文字列は変換しない。
+  function foldLatin(value) {
+    return String(value || '').replace(/[a-z\u00c0-\u024f]+/gi, word => word.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  }
   function fold(value, locale) {
-    const text = normalize(value);
+    const text = foldLatin(normalize(value));
     return locale === 'ja' ? text.replace(/[ぁ-ゖ]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60)) : text;
   }
   groups.ja[0].push('ポイント', 'ぷれいぽいんと');
@@ -255,8 +258,9 @@
       return { text: shortExcerpt(article.description, locale), id: best.id || '', heading: best.heading || '' };
     }
     const text = String(best.text || best.heading).replace(/\s+/g, ' ').trim();
-    const phrase = String(query).toLowerCase().replace(/\s+/g, ' ').trim();
-    const literal = [phrase, ...phrase.split(' ')].map(term => ({ index: text.toLowerCase().indexOf(term), length: term.length })).filter(hit => hit.index >= 0);
+    const foldedText = text.replace(/[\u00c0-\u024f]/g, ch => ch.normalize('NFD')[0]).toLowerCase();
+    const phrase = foldLatin(normalize(query));
+    const literal = [phrase, ...phrase.split(' ')].filter(Boolean).map(term => ({ index: foldedText.indexOf(term), length: term.length })).filter(hit => hit.index >= 0);
     const hit = literal[0];
     const start = Math.max(0, (hit?.index || 0) - 30);
     return { text: shortExcerpt(text, locale, start, hit ? hit.index + hit.length : 0), id: best.id || '', heading: best.heading || '' };

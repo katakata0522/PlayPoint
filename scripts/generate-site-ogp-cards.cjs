@@ -89,7 +89,7 @@ function collectFallbackPages(rootDir = ROOT) {
           /^(?:(?:en|ko|tw)\/)?games\/(?:[^/]+\/)?index\.html$/.test(rel) ||
           /^(?:(?:en|ko|tw)\/)?(?:status|maintenance|campaign|amount|points-cost|compare)\//.test(rel) ||
           /^(?:en|ko|tw)\/(?:articles\/index|author\/katakata)\.html$/.test(rel) ||
-          /^(?:hk|in)\/google-play-points-guide\.html$/.test(rel)
+          /^(?:hk|in)\/google-play-(?:points-guide|payment-failed)\.html$/.test(rel)
         ) {
           results.push(rel);
         }

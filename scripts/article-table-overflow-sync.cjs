@@ -73,7 +73,7 @@ function syncScrollableRegions(rootDir) {
   for (const file of listPublicHtmlFiles(rootDir)) {
     const current = fs.readFileSync(file, 'utf8');
     summary.checked += 1;
-    const readingPage = /intl-layout-container|main-content-column|lp-wrapper|maintenance-shell/.test(current);
+    const readingPage = /intl-layout-container|main-content-column|lp-wrapper|maintenance-shell|region-main/.test(current);
     const next = makeScrollableRegionsAccessible(readingPage ? markResponsiveTables(current) : current);
     if (next === current) continue;
     fs.writeFileSync(file, next, 'utf8');

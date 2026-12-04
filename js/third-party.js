@@ -137,7 +137,7 @@
             return Promise.resolve(null);
         }
         if (!weeklyRewardUiPromise) {
-            weeklyRewardUiPromise = import('/js/weekly-reward-ui.js?v=f91657e982')
+            weeklyRewardUiPromise = import('/js/weekly-reward-ui.js?v=7f6710d9e1')
                 .catch((error) => {
                     weeklyRewardUiPromise = null;
                     throw error;

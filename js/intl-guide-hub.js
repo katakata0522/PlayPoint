@@ -16,6 +16,8 @@
   const moreFilters = document.querySelector('[data-guide-more]');
   const filterSummary = moreFilters?.querySelector('summary');
   const defaultFilterLabel = filterSummary?.textContent;
+  const sidebarForm = document.querySelector('.sidebar-search-form');
+  const sidebarSearch = sidebarForm?.querySelector('.sidebar-search-input');
   if (!grid || !search || !result || !empty) return;
   const PAGE_SIZE = Math.max(1, Number(grid.dataset.pageSize || 12));
   const locale = location.pathname.split('/')[1];
@@ -64,9 +66,13 @@
     if (!hasSearch && sortMode === 'relevance') sortMode = readStoredSort();
     sortSelect.value = sortMode;
   }
+  function syncSidebarSearch() {
+    if (sidebarSearch && sidebarSearch.value !== search.value) sidebarSearch.value = search.value;
+  }
   function readUrl() {
     const params = new URLSearchParams(location.search);
     search.value = params.get('pp_q') ?? params.get('q') ?? '';
+    syncSidebarSearch();
     for (const [select, key] of [[gameFilter, 'game'], [topicFilter, 'topic']]) {
       if (select) select.value = [...select.options].some(option => option.value === params.get(key)) ? params.get(key) : 'all';
     }
@@ -114,9 +120,9 @@
   function recover() {
     recovery.replaceChildren();
     const selectedGame = gameFilter && !['all', 'games'].includes(gameFilter.value) ? gameFilter.value : null;
-    if (selectedGame && (topicFilter?.value !== 'all' || search.value.trim())) addButton({ en: 'Show other guides for this game', ko: '이 게임의 다른 가이드 보기', tw: '查看此遊戲的其他指南' }[locale], () => { search.value = ''; updateSortControl(); topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); });
+    if (selectedGame && (topicFilter?.value !== 'all' || search.value.trim())) addButton({ en: 'Show other guides for this game', ko: '이 게임의 다른 가이드 보기', tw: '查看此遊戲的其他指南' }[locale], () => { search.value = ''; syncSidebarSearch(); updateSortControl(); topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); });
     if (activeCategory !== 'all') addButton(copy[0], () => { selectCategory('all'); writeUrl(true); trackFilter(); });
-    addButton(copy[1], () => { search.value = ''; updateSortControl(); if (gameFilter) gameFilter.value = 'all'; if (topicFilter) topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); search.focus(); });
+    addButton(copy[1], () => { search.value = ''; syncSidebarSearch(); updateSortControl(); if (gameFilter) gameFilter.value = 'all'; if (topicFilter) topicFilter.value = 'all'; selectCategory('all'); writeUrl(true); trackFilter(); search.focus(); });
     const candidates = selectedGame ? articles.filter(article => cards.some(card => new URL(card.href).pathname === article.path && card.querySelector('[data-game]')?.dataset.game === selectedGame)) : articles;
     const suggestions = window.PlayPointSearch?.suggest(candidates, search.value, locale) || [];
     const heading = document.createElement('p'); heading.textContent = copy[suggestions.length ? 2 : 3]; recovery.append(heading);
@@ -308,6 +314,7 @@
   [gameFilter, topicFilter].filter(Boolean).forEach(select => select.addEventListener('change', () => { currentPage = 1; applyFilters(); writeUrl(true); trackFilter(); }));
   search.addEventListener('focus', loadBodySearch, { once: true });
   search.addEventListener('input', () => {
+    syncSidebarSearch();
     currentPage = 1;
     const hasQuery = Boolean(search.value.trim());
     if (hasQuery && !sortIsExplicit) sortMode = 'relevance';
@@ -318,6 +325,22 @@
     if (hasQuery) loadBodySearch();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length }), 400);
+  });
+  sidebarForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    search.value = (sidebarSearch?.value || '').trim();
+    syncSidebarSearch();
+    currentPage = 1;
+    const hasQuery = Boolean(search.value);
+    if (hasQuery && !sortIsExplicit) sortMode = 'relevance';
+    else if (!hasQuery && sortMode === 'relevance') { sortIsExplicit = false; sortMode = readStoredSort(); }
+    updateSortControl();
+    applyFilters();
+    writeUrl(true);
+    if (hasQuery) loadBodySearch();
+    window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length });
+    const section = grid.closest('.intl-hub-browser') || grid;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   function applyHash() {
     const map = { '#intl-hub-account': 'account', '#intl-hub-earn': 'earn', '#intl-hub-levels': 'levels', '#intl-hub-trouble': 'troubleshooting' };

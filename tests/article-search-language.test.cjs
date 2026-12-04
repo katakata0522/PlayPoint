@@ -240,3 +240,15 @@ test('空入力は全件、未知語・記号だけ・過長入力は誤って�
   const tooMany = Array.from({length:13},(_,i) => 'word'+i).join(' ');
   assert.equal(search.matches({ title:tooMany },tooMany,'ja'),false);
 });
+
+test('英語検索ではPokemonのようなアクセント省略入力でもPokémon記事に一致し、日本語・韓国語の文字結合は壊さない', () => {
+  const localized = require('../en/articles/article-search-index.json').articles;
+  const rank = query => localized.filter(article => search.matches(article, query, 'en')).sort((a, b) => search.score(b, query, 'en') - search.score(a, query, 'en')).map(article => article.path);
+  const withAccent = rank('Pokémon');
+  const asciiOnly = rank('Pokemon');
+  assert.ok(withAccent.length >= 3, 'Pokémon articles must exist in EN index');
+  assert.deepEqual(asciiOnly, withAccent);
+  assert.ok(hits('ゲーム ポイント').length > 0, 'Japanese dakuten matching stays intact');
+  const ko = require('../ko/articles/article-search-index.json').articles;
+  assert.ok(ko.some(article => search.matches(article, '포켓몬', 'ko')), 'Korean Hangul matching stays intact');
+});
