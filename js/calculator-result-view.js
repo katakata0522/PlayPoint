@@ -4,11 +4,11 @@
 export function renderCurrencyAmount(value, config) {
     const amountMarkup = `<span class="count-target result-amount__value" data-value="${value}">0</span>`;
     const unitMarkup = `<span class="result-amount__unit">${config.currencySymbol}</span>`;
-    const unitSpacer = config.currencyPosition === 'suffix' && /^[A-Za-z]/.test(config.currencySymbol) ? ' ' : '';
+    const spaced = config.currencyPosition === 'suffix' && /^[A-Za-z]/.test(config.currencySymbol);
     const inner = config.currencyPosition === 'prefix'
         ? `${unitMarkup}${amountMarkup}`
-        : `${amountMarkup}${unitSpacer}${unitMarkup}`;
-    return `<span class="result-amount">${inner}</span>`;
+        : `${amountMarkup}${spaced ? ' ' : ''}${unitMarkup}`;
+    return `<span class="result-amount${spaced ? ' result-amount--spaced' : ''}">${inner}</span>`;
 }
 
 function renderPointsAmount(value, unit = 'pt') {
