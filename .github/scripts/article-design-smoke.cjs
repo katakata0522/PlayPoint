@@ -403,7 +403,7 @@ async function inspectIntlReading(browser, baseUrl) {
       if (item.width <= 760) {
         const menu = page.locator('.intl-mobile-menu');
         await menu.locator(':scope > summary').click();
-        assert(await menu.locator('nav a:visible').count() === 9, item.locale + ': mobile menu links including popular guides must be visible');
+        assert(await menu.locator('nav a:visible').count() === 10, item.locale + ': mobile menu links including popular guides must be visible');
         const menuBounds = await menu.locator('nav').boundingBox();
         assert(menuBounds && menuBounds.x >= 0 && menuBounds.x + menuBounds.width <= item.width, item.locale + ': mobile menu must fit the screen');
         await menu.locator('[data-reader-popular]').click();

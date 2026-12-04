@@ -23,11 +23,22 @@ function jpConfig() {
   return REGION_CONFIGS.JP;
 }
 
+function stripHtmlTags(html) {
+  let out = '';
+  let inTag = false;
+  for (const ch of String(html || '')) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>') inTag = false;
+    else if (!inTag) out += ch;
+  }
+  return out;
+}
+
 // 画面と同じく、数字の要素へ地域の区切りで最終値を入れてから文字列にする。
 function visibleText(html, config) {
-  return String(html || '')
-    .replace(/data-value="([\d.]+)">0</g, (match, value) => `>${Number(value).toLocaleString(config.lang)}<`)
-    .replace(/<[^>]*>/g, '')
+  const hydrated = String(html || '')
+    .replace(/data-value="([\d.]+)">0</g, (match, value) => `>${Number(value).toLocaleString(config.lang)}<`);
+  return stripHtmlTags(hydrated)
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -114,15 +125,7 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
   const { renderMainResult, renderCurrencyAmount } = await loadResultView();
   const enConfig = REGION_CONFIGS.US;
   assert.equal(enConfig.currencyPosition, undefined, '本番の米国設定に通貨位置の項目がない状態で検査する');
-  const strip = html => {
-    let prev;
-    let next = String(html || '');
-    do {
-      prev = next;
-      next = next.replace(/<[^>]*>?/g, '');
-    } while (next !== prev);
-    return next.replace(/[<>]/g, '');
-  };
+  const strip = stripHtmlTags;
   const single = renderMainResult({
     config: enConfig,
     neededPoints: 100,
