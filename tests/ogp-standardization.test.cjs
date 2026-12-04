@@ -217,3 +217,30 @@ test('多言語トップページは1200x630の専用OGP画像と各言語メタ
     assert.match(html, new RegExp(`<meta name=["']twitter:image["'] content=["']https:\\/\\/playpoint-sim\\.com\\/${escapedImage}["']\\s*\\/?>`), `${file} に専用 twitter:image があること`);
   }
 });
+
+test('OGP画像に焼き込む見出し・説明文・分類のハッシュ台帳が最新HTMLと一致する', () => {
+  const {
+    LEDGER_RELATIVE_PATH,
+    verifyOgpBakedCopyLedger
+  } = require('../scripts/ogp-baked-copy-audit.cjs');
+  const result = verifyOgpBakedCopyLedger(root);
+  assert.ok(result.totalExpected > 0, 'OGP焼き込みハッシュ検査の対象が空でないこと');
+  const stale = result.mismatched.slice(0, 10).map(item => `${item.expected.source} (${item.expected.image})`);
+  const missing = result.missing.slice(0, 10).map(item => item.source);
+  const extra = result.extra.slice(0, 10).map(item => item.source);
+  assert.equal(
+    result.missing.length,
+    0,
+    `${LEDGER_RELATIVE_PATH} に未登録ページがあります: ${missing.join(', ')}。node scripts/ogp-baked-copy-audit.cjs --write を確認してください。`
+  );
+  assert.equal(
+    result.extra.length,
+    0,
+    `${LEDGER_RELATIVE_PATH} に不要エントリがあります: ${extra.join(', ')}。`
+  );
+  assert.equal(
+    result.mismatched.length,
+    0,
+    `OGP画像の焼き込み文言がHTMLとずれています（計${result.mismatched.length}件）: ${stale.join(', ')}。該当画像を再生成（generate-site-ogp-cards.cjs / generate-intl-article-ogp.cjs）してください。`
+  );
+});

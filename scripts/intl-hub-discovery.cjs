@@ -33,6 +33,8 @@ const HUB_COPY = Object.freeze({
     nextLabel: 'Next →',
     paginationAria: 'Guide pagination',
     updatedPrefix: 'Updated ',
+    publishedPrefix: 'Published ',
+    regionNoticeHtml: '<p class="intl-hub-region-note" role="note" data-intl-hub-region-note>Guides on this page use US (USD) rules. Reading from India? Open the <a href="/in/" hreflang="en-IN">India (INR) calculator</a> or <a href="/in/google-play-points-guide.html" hreflang="en-IN">India ₹5 &amp; levels guide</a>.</p>',
     empty: 'No guides match this search. Try another keyword or category.'
   },
   ko: {
@@ -57,6 +59,8 @@ const HUB_COPY = Object.freeze({
     nextLabel: '다음 →',
     paginationAria: '페이지 이동',
     updatedPrefix: '',
+    publishedPrefix: '',
+    regionNoticeHtml: '',
     empty: '검색 조건에 맞는 가이드가 없습니다. 다른 키워드나 분류를 선택해 보세요.'
   },
   tw: {
@@ -81,6 +85,8 @@ const HUB_COPY = Object.freeze({
     nextLabel: '下一頁 →',
     paginationAria: '文章分頁',
     updatedPrefix: '',
+    publishedPrefix: '',
+    regionNoticeHtml: '<p class="intl-hub-region-note" role="note" data-intl-hub-region-note>本頁內容以台灣（NT$）規則為主。香港讀者可使用 <a href="/hk/" hreflang="zh-HK">香港版計算器</a> 並參考 <a href="/hk/google-play-points-guide.html" hreflang="zh-HK">香港等級與 HK$7 指南</a>。</p>',
     empty: '找不到符合條件的指南，請改用其他關鍵字或分類。'
   }
 });
@@ -140,6 +146,7 @@ const HREF_THUMBNAIL_OVERRIDES = Object.freeze({
 const CATEGORY_FALLBACK_THUMBNAIL = Object.freeze({
   levels: '/articles/thumbnails/playpoints-rank-maintenance-square-v1.webp',
   earn: '/articles/thumbnails/best-use-square-v1.webp',
+  games: '/articles/thumbnails/play-games-square-v1.webp',
   troubleshooting: '/articles/thumbnails/play-credit-not-working-square-v1.webp',
   account: '/articles/thumbnails/getting-started-square-v1.webp'
 });
@@ -270,8 +277,10 @@ function renderCard(link, labels, _unused = false, meta = {}, index = 0, copy = 
   };
   const datePublished = meta.datePublished || '';
   const dateModified = meta.dateModified || datePublished;
-  const dateText = dateModified || datePublished || '';
-  const dateMarkup = dateText ? `<time class="intl-guide-card__date" datetime="${escapeHtml(dateText)}">${escapeHtml((copy.updatedPrefix || '') + dateText)}</time>` : '';
+  const isUpdated = Boolean(dateModified && datePublished && dateModified !== datePublished);
+  const dateText = isUpdated ? dateModified : (datePublished || dateModified || '');
+  const datePrefix = isUpdated ? (copy.updatedPrefix || '') : (copy.publishedPrefix || '');
+  const dateMarkup = dateText ? `<time class="intl-guide-card__date" datetime="${escapeHtml(dateText)}">${escapeHtml(datePrefix + dateText)}</time>` : '';
   const badgeText = game ? game.name : categoryLabel;
   const summaryMarkup = meta.description ? `<span class="intl-guide-card__summary">${escapeHtml(meta.description)}</span>` : '';
   return `<a class="intl-guide-card intl-guide-card--${thumb.kind}" href="${escapeHtml(link.href)}" data-guide-card data-category="${escapeHtml(link.category)}" data-published="${escapeHtml(datePublished)}" data-modified="${escapeHtml(dateModified)}" data-search="${escapeHtml(search)}">
@@ -317,9 +326,10 @@ function renderHubBody(localeKey, links, metaByHref = new Map()) {
   const totalPages = Math.max(1, Math.ceil(links.length / pageSize));
   const initialSummary = copy.pageSummary(1, Math.min(pageSize, links.length), links.length, 1, totalPages);
 
-  return `${renderPurposeStrip(copy)}
+  const regionNotice = copy.regionNoticeHtml ? `${copy.regionNoticeHtml}\n    ` : '';
+  return `${regionNotice}${renderPurposeStrip(copy)}
     <div class="intl-guide-controls" data-intl-guide-controls>
-      <div class="intl-hub-anchors" aria-hidden="true"><span id="intl-hub-account"></span><span id="intl-hub-earn"></span><span id="intl-hub-levels"></span><span id="intl-hub-trouble"></span></div>
+      <div class="intl-hub-anchors" aria-hidden="true"><span id="intl-hub-account"></span><span id="intl-hub-earn"></span><span id="intl-hub-game-billing"></span><span id="intl-hub-levels"></span><span id="intl-hub-trouble"></span></div>
       <div class="intl-hub-search-row">
         <div class="intl-hub-search-field">
           <label class="visually-hidden" for="intl-guide-search">${escapeHtml(copy.searchLabel)}</label>

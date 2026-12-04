@@ -157,12 +157,12 @@ test('記事・LPの計算機判定は共通analytics境界へ集約し6地域�
   assert.doesNotMatch(intent, /function isCalculatorDestination/);
 });
 
-test('英語トップの法務・情報ラベルは日本語ページだと分かるランタイム表記と一致する', () => {
+test('英語トップの日本語ページ導線は日本語だと分かるランタイム表記と一致する', () => {
   const { createLocales } = require('../scripts/locale-config.cjs');
   const runtime = read('js/config.js');
   const homepage = read('en/index.html');
   const generated = createLocales().en.staticText;
-  const markedKeys = ['linkPrivacy', 'linkTerms', 'linkQA', 'linkLatest'];
+  const markedKeys = ['linkQA', 'linkLatest'];
 
   for (const key of markedKeys) {
     const expected = usRuntimeLinkText(runtime, key);
@@ -172,6 +172,45 @@ test('英語トップの法務・情報ラベルは日本語ページだと分�
       homepage.includes(`data-lang-key="${key}">${expected}<`),
       `en/index.html baked ${key} lags js/config.js`
     );
+  }
+});
+
+test('6地域計算機トップの法務リンクは各国の法務ページを指し静的・ランタイム表記が一致する', () => {
+  const { loadConfigs } = require('./helpers/playpoint-calculator-test-context.cjs');
+  const { createLocales } = require('../scripts/locale-config.cjs');
+  const { hasExplicitTargetMarker } = require('../scripts/navigation-source-map.cjs');
+  const runtimeConfigs = loadConfigs(true);
+  const locales = createLocales();
+  const cases = [
+    { region: 'JP', file: 'index.html', localeKey: null, privacy: '/privacy.html', terms: '/terms.html' },
+    { region: 'US', file: 'en/index.html', localeKey: 'en', privacy: '/en/privacy.html', terms: '/en/terms.html' },
+    { region: 'KR', file: 'ko/index.html', localeKey: 'ko', privacy: '/ko/privacy.html', terms: '/ko/terms.html' },
+    { region: 'TW', file: 'tw/index.html', localeKey: 'tw', privacy: '/tw/privacy.html', terms: '/tw/terms.html' },
+    { region: 'HK', file: 'hk/index.html', localeKey: null, privacy: '/tw/privacy.html', terms: '/tw/terms.html', fallbackMarker: 'tw' },
+    { region: 'IN', file: 'in/index.html', localeKey: null, privacy: '/en/privacy.html', terms: '/en/terms.html', fallbackMarker: 'en' }
+  ];
+
+  for (const { region, file, localeKey, privacy, terms, fallbackMarker } of cases) {
+    const html = read(file);
+    const uiText = runtimeConfigs[region].uiText;
+    for (const [key, expectedPath] of [['linkPrivacy', privacy], ['linkTerms', terms]]) {
+      const runtimeLink = uiText[key];
+      const resolvedRuntimePath = new URL(runtimeLink.href, 'https://playpoint-sim.com/' + (file === 'index.html' ? '' : file)).pathname;
+      assert.equal(resolvedRuntimePath, expectedPath, `${region} runtime ${key} path`);
+      if (localeKey) {
+        assert.equal(locales[localeKey].staticText[key], runtimeLink.text, `${region} staticText ${key}`);
+      }
+      const match = html.match(new RegExp(`<a\\b[^>]*href="([^"]+)"[^>]*data-lang-key="${key}"[^>]*>([^<]+)<\\/a>`));
+      assert.ok(match, `${region} static ${key} missing`);
+      const resolvedStaticPath = new URL(match[1], 'https://playpoint-sim.com/' + (file === 'index.html' ? '' : file)).pathname;
+      assert.equal(resolvedStaticPath, expectedPath, `${region} static ${key} path`);
+      assert.equal(match[2], runtimeLink.text, `${region} baked ${key} text`);
+      if (fallbackMarker) {
+        assert.ok(hasExplicitTargetMarker(runtimeLink.text, fallbackMarker), `${region} ${key} must mark fallback language`);
+      } else {
+        assert.doesNotMatch(runtimeLink.text, /\(Japanese\)|\(일본어\)|\(日文\)/, `${region} ${key} must not carry Japanese marker`);
+      }
+    }
   }
 });
 

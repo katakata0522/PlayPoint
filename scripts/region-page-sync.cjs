@@ -72,14 +72,25 @@ function replaceContentDate(html, contentDate = REGION_CONTENT_DATE) {
     .replace(/((?:最後更新|內容更新)[:：]\s*)\d{4}-\d{2}-\d{2}/g, `$1${contentDate}`);
 }
 
-// 香港・インドは既存の同言語プロフィールを参照し、遷移先言語を可視化する。
-function labelFallbackAuthorLinks(html, sourceLocale, marker) {
-  const target = `/${sourceLocale}/author/katakata.html`;
+// 香港・インドは既存の同言語プロフィール・法務ページを参照し、遷移先言語を可視化する。
+function labelFallbackLinks(html, targets, marker) {
   return html.replace(/<a\b([^>]*?\bhref=(["'])([^"']+)\2[^>]*)>([\s\S]*?)<\/a>/gi,
     (full, attributes, _quote, href, content) => {
-      if (href !== target || content.includes(marker)) return full;
+      if (!targets.has(href) || content.includes(marker)) return full;
       return `<a${attributes}>${content}${marker}</a>`;
     });
+}
+
+function labelFallbackAuthorLinks(html, sourceLocale, marker) {
+  return labelFallbackLinks(html, new Set([`/${sourceLocale}/author/katakata.html`]), marker);
+}
+
+function labelFallbackLegalLinks(html, sourceLocale, marker) {
+  return labelFallbackLinks(
+    html,
+    new Set([`/${sourceLocale}/privacy.html`, `/${sourceLocale}/terms.html`]),
+    marker
+  );
 }
 
 function buildHongKongPage(source) {
@@ -112,6 +123,7 @@ function buildHongKongPage(source) {
   html = html.replace('href="./articles/" data-lang-key="linkArticles"', 'href="../tw/articles/" data-lang-key="linkArticles"');
   html = labelFallbackGameLink(html, '../tw/games/', '🎮 遊戲計算（台灣規則・非香港）');
   html = labelFallbackAuthorLinks(html, 'tw', '（繁體中文）');
+  html = labelFallbackLegalLinks(html, 'tw', '（繁體中文）');
   html = html.replace(/(<h1 id="main-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.mainTitle}$2`);
   html = html.replace(/(<p id="site-description"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.siteDescription}$2`);
   // HK$14などの金額を置換文字列の$1として解釈させず、そのまま挿入する。
@@ -164,6 +176,7 @@ function buildIndiaPage(source) {
   html = html.replace('href="./articles/" data-lang-key="linkArticles"', 'href="../en/articles/" data-lang-key="linkArticles"');
   html = labelFallbackGameLink(html, '../en/games/', '🎮 Game calculators (U.S. rules, not India)');
   html = labelFallbackAuthorLinks(html, 'en', ' (English)');
+  html = labelFallbackLegalLinks(html, 'en', ' (English)');
   html = html.replace(/(<h1 id="main-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.mainTitle}$2`);
   html = html.replace(/(<p id="site-description"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.siteDescription}$2`);
   html = html.replace(/(<footer class="page-footer">)/, (_match, footer) => `${config.factNote}\n\n${footer}`);

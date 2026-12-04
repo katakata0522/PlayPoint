@@ -1865,7 +1865,7 @@ const INTL_ARTICLES = [
 const ARTICLE_HUB_CONTENT = {
   en: {
     title: 'Google Play Points Guides & Updates',
-    titleTag: 'Google Play Points Guides & Updates | US Levels, Promos & Game Billing',
+    titleTag: 'Google Play Points Guides | US Levels, Promos & Game Billing',
     description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
     eyebrow: 'US Guides & Billing Hub',
     intro: 'Choose the guide or calculation that matches your goal. Each article puts the answer first and notes what to check in Google Play.',

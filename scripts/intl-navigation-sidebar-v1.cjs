@@ -18,8 +18,8 @@ const CHROME_END = '<!-- INTL_ARTICLE_CHROME_END -->';
 const FOOTER_START = '<!-- INTL_SITE_FOOTER_START -->';
 const FOOTER_END = '<!-- INTL_SITE_FOOTER_END -->';
 const SHELL_STYLESHEET = '/articles/intl-shell-v1.css';
-const SECTION_ORDER = ['home', 'guides', 'troubleshooting', 'earn', 'levels', 'account'];
-const SECTION_ANCHORS = Object.freeze({ account: 'intl-hub-account', earn: 'intl-hub-earn', levels: 'intl-hub-levels', troubleshooting: 'intl-hub-trouble' });
+const SECTION_ORDER = ['home', 'guides', 'troubleshooting', 'earn', 'games', 'levels', 'account'];
+const SECTION_ANCHORS = Object.freeze({ account: 'intl-hub-account', earn: 'intl-hub-earn', games: 'intl-hub-game-billing', levels: 'intl-hub-levels', troubleshooting: 'intl-hub-trouble' });
 const REGION_PATHS = Object.freeze({ ja: '/', en: '/en/', ko: '/ko/', tw: '/tw/', hk: '/hk/', in: '/in/' });
 const HUB_REGION_PATHS = Object.freeze({ ja: '/blog/', en: '/en/articles/', ko: '/ko/articles/', tw: '/tw/articles/', hk: '/hk/', in: '/in/' });
 
@@ -184,6 +184,7 @@ function renderChrome(localeKey, title, section, variant, newline) {
     guides: [guidesHref, locale.blog, copy.navSub.guides],
     troubleshooting: [categoryHref(localeKey, 'troubleshooting'), copy.nav.troubleshooting, copy.navSub.troubleshooting],
     earn: [categoryHref(localeKey, 'earn'), copy.nav.earn, copy.navSub.earn],
+    games: [categoryHref(localeKey, 'games'), copy.nav.games, copy.navSub.games],
     levels: [categoryHref(localeKey, 'levels'), copy.nav.levels, copy.navSub.levels],
     account: [categoryHref(localeKey, 'account'), copy.nav.account, copy.navSub.account]
   };
@@ -261,7 +262,7 @@ function renderNextWidget(localeKey, role, variant, newline, relativePath, rootD
 
 function renderPopularWidget(localeKey, currentPath, catalog = [], rootDir = path.resolve(__dirname, '..'), newline = '\n') {
   const copy = COPY[localeKey];
-  const popular = getPopularGuides(localeKey, currentPath, 5);
+  const popular = getPopularGuides(localeKey, currentPath, 3);
   const byHref = new Map(catalog.map(item => [item.href, item]));
   const imageCache = new Map();
   return [
@@ -325,7 +326,7 @@ function renderAuthorWidget(localeKey, newline) {
 
 function renderBrowseWidget(localeKey, section, catalog = [], newline = '\n', rootDir = path.resolve(__dirname, '..')) {
   const copy = COPY[localeKey];
-  const items = ['account', 'earn', 'levels', 'troubleshooting'];
+  const items = ['account', 'earn', 'games', 'levels', 'troubleshooting'];
   const counts = new Map(items.map(k => [k, 0]));
   for (const article of catalog) {
     const cat = article.section || 'account';

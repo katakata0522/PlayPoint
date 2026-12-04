@@ -476,9 +476,9 @@ const LOCALE_LAYOUT = Object.freeze({
 });
 
 const INTL_NAV = Object.freeze({
-  en: { account: 'Account & basics', earn: 'Earn & spend', levels: 'Levels & rewards', troubleshooting: 'Troubleshooting' },
-  ko: { account: '계정·기본', earn: '적립·사용', levels: '등급·리워드', troubleshooting: '문제 해결' },
-  tw: { account: '帳號與基本', earn: '積點與使用', levels: '等級與回饋', troubleshooting: '問題排解' }
+  en: { account: 'Account & basics', earn: 'Earn & spend', games: 'Game billing', levels: 'Levels & rewards', troubleshooting: 'Troubleshooting' },
+  ko: { account: '계정·기본', earn: '적립·사용', games: '게임별 결제', levels: '등급·리워드', troubleshooting: '문제 해결' },
+  tw: { account: '帳號與基本', earn: '積點與使用', games: '遊戲別課金', levels: '等級與回饋', troubleshooting: '問題排解' }
 });
 
 const INTL_NAV_SUB = Object.freeze({
@@ -487,6 +487,7 @@ const INTL_NAV_SUB = Object.freeze({
     guides: 'Play Points guide',
     account: 'Country, eligibility, setup',
     earn: 'Purchases, coupons, credit',
+    games: 'Passes & web shops',
     levels: 'Progress & weekly perks',
     troubleshooting: 'Missing points & errors'
   },
@@ -495,6 +496,7 @@ const INTL_NAV_SUB = Object.freeze({
     guides: 'Play Points 가이드',
     account: '국가·계정 설정',
     earn: '결제·쿠폰·교환',
+    games: '패스·웹샵 비교',
     levels: '진행도·주간 혜택',
     troubleshooting: '미반영·오류 확인'
   },
@@ -503,6 +505,7 @@ const INTL_NAV_SUB = Object.freeze({
     guides: 'Play Points 指南',
     account: '地區與帳號設定',
     earn: '購買、優惠與兌換',
+    games: '月卡與網頁商店',
     levels: '進度與每週福利',
     troubleshooting: '未入帳與錯誤確認'
   }
@@ -529,7 +532,7 @@ const INTL_SIDEBAR = Object.freeze({
     tipTitle: 'Quick rule',
     tipBody: 'Page language does not change earning rules. Your Play country, account, eligible purchase, and current offer determine the conditions.',
     categoriesTitle: 'Browse guides',
-    categories: [['Account & basics', 'intl-hub-account'], ['Earning & spending', 'intl-hub-earn'], ['Levels & rewards', 'intl-hub-levels'], ['Troubleshooting', 'intl-hub-trouble']]
+    categories: [['Account & basics', 'intl-hub-account'], ['Earning & spending', 'intl-hub-earn'], ['Game billing', 'intl-hub-game-billing'], ['Levels & rewards', 'intl-hub-levels'], ['Troubleshooting', 'intl-hub-trouble']]
   },
   ko: {
     calculatorHeading: '남은 필요 금액 계산',
@@ -551,7 +554,7 @@ const INTL_SIDEBAR = Object.freeze({
     tipTitle: '핵심 기준',
     tipBody: '페이지 언어가 적립 규칙을 바꾸지 않습니다. Play 국가, 계정, 대상 결제, 현재 오퍼가 실제 조건을 결정합니다.',
     categoriesTitle: '가이드 찾아보기',
-    categories: [['계정·기본', 'intl-hub-account'], ['적립·사용', 'intl-hub-earn'], ['등급·리워드', 'intl-hub-levels'], ['문제 해결', 'intl-hub-trouble']]
+    categories: [['계정·기본', 'intl-hub-account'], ['적립·사용', 'intl-hub-earn'], ['게임별 결제', 'intl-hub-game-billing'], ['등급·리워드', 'intl-hub-levels'], ['문제 해결', 'intl-hub-trouble']]
   },
   tw: {
     calculatorHeading: '估算剩餘所需金額',
@@ -573,7 +576,7 @@ const INTL_SIDEBAR = Object.freeze({
     tipTitle: '快速判斷',
     tipBody: '頁面語言不會改變積點規則。Play 國家或地區、帳號、適用購買與目前活動才是實際條件。',
     categoriesTitle: '瀏覽指南',
-    categories: [['帳號與基本', 'intl-hub-account'], ['積點與使用', 'intl-hub-earn'], ['等級與回饋', 'intl-hub-levels'], ['問題排解', 'intl-hub-trouble']]
+    categories: [['帳號與基本', 'intl-hub-account'], ['積點與使用', 'intl-hub-earn'], ['遊戲別課金', 'intl-hub-game-billing'], ['等級與回饋', 'intl-hub-levels'], ['問題排解', 'intl-hub-trouble']]
   }
 });
 
@@ -669,6 +672,7 @@ function renderArticleChrome(localeKey, title, newline, options = {}) {
     '    <a class="' + navClass('guides') + '" href="' + guidesHref + '"><span>' + escapeHtml(locale.blog) + '</span><span class="nav-sub">' + escapeHtml(navSubs.guides) + '</span></a>',
     '    <a class="' + navClass('account') + '" href="' + guidesHref + '#intl-hub-account"><span>' + escapeHtml(navLabels.account) + '</span><span class="nav-sub">' + escapeHtml(navSubs.account) + '</span></a>',
     '    <a class="' + navClass('earn') + '" href="' + guidesHref + '#intl-hub-earn"><span>' + escapeHtml(navLabels.earn) + '</span><span class="nav-sub">' + escapeHtml(navSubs.earn) + '</span></a>',
+    '    <a class="' + navClass('games') + '" href="' + guidesHref + '#intl-hub-game-billing"><span>' + escapeHtml(navLabels.games) + '</span><span class="nav-sub">' + escapeHtml(navSubs.games) + '</span></a>',
     '    <a class="' + navClass('levels') + '" href="' + guidesHref + '#intl-hub-levels"><span>' + escapeHtml(navLabels.levels) + '</span><span class="nav-sub">' + escapeHtml(navSubs.levels) + '</span></a>',
     '    <a class="' + navClass('troubleshooting') + '" href="' + guidesHref + '#intl-hub-trouble"><span>' + escapeHtml(navLabels.troubleshooting) + '</span><span class="nav-sub">' + escapeHtml(navSubs.troubleshooting) + '</span></a>',
     '  </div>',

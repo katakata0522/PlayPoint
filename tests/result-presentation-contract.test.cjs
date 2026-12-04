@@ -7,6 +7,11 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '..');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
+const { loadConfigs } = require('./helpers/playpoint-calculator-test-context.cjs');
+
+// 仮の設定ではなく、本番と同じconfig.jsとregion-expansion-config.jsの6地域分を使う。
+const REGION_CONFIGS = loadConfigs(true);
+const REGION_KEYS = ['JP', 'US', 'KR', 'TW', 'HK', 'IN'];
 
 async function loadResultView() {
   const source = read('js/calculator-result-view.js');
@@ -14,29 +19,28 @@ async function loadResultView() {
   return import(dataUrl);
 }
 
-function jpConfig(overrides = {}) {
-  return {
-    currencyPosition: 'suffix',
-    currencySymbol: '円',
-    rateUnit: '100円',
-    uiText: {
-      calculationNote: '残り{months}か月の目安です。',
-      resultLabelNeededPoints: '目標までの必要ポイント',
-      resultLabelTotalYen: '合計の必要課金額目安',
-      resultLabelMonthlyYen: '月平均目安',
-      resultLabelDailyYen: '1日あたり目安',
-      resultLabelMonths: 'か月',
-      resultLabelRate: '適用獲得率',
-      resultLabelEarnedPoints: '獲得ポイント目安',
-      resultDetailsSummary: '計算の詳細を見る',
-      roundingNoteWithoutPack: '購入ごとの丸めを含まない概算です。',
-      roundingNoteReverse: '逆算の概算です。',
-      approxLabel: '約',
-      perMonth: '/月',
-      perDay: '/日',
-      ...overrides
-    }
-  };
+function jpConfig() {
+  return REGION_CONFIGS.JP;
+}
+
+function stripHtmlTags(html) {
+  let out = '';
+  let inTag = false;
+  for (const ch of String(html || '')) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>') inTag = false;
+    else if (!inTag) out += ch;
+  }
+  return out;
+}
+
+// 画面と同じく、数字の要素へ地域の区切りで最終値を入れてから文字列にする。
+function visibleText(html, config) {
+  const hydrated = String(html || '')
+    .replace(/data-value="([\d.]+)">0</g, (match, value) => `>${Number(value).toLocaleString(config.lang)}<`);
+  return stripHtmlTags(hydrated)
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 test('必要課金額は主役の数字として出し、単位の円は数字と別要素にする', async () => {
@@ -119,33 +123,9 @@ test('早見表は数字と円を分けず、狭い画面では表の中だけ�
 
 test('英語計算結果はApprox.とUSDの空白および1 month単複数を正しく保つ', async () => {
   const { renderMainResult, renderCurrencyAmount } = await loadResultView();
-  const enConfig = {
-    currencySymbol: 'USD',
-    rateUnit: '$1',
-    uiText: {
-      calculationNote: '*Pace estimate split across the remaining <b>{months} months</b> through December 31 of the current year.',
-      resultLabelNeededPoints: 'Points needed for goal',
-      resultLabelTotalYen: 'Estimated total spending',
-      resultLabelMonthlyYen: 'Monthly average',
-      resultLabelDailyYen: 'Daily average',
-      resultLabelMonths: 'months',
-      resultLabelRate: 'Effective rate',
-      resultDetailsSummary: 'View calculation details',
-      roundingNoteWithoutPack: 'Rough estimate.',
-      approxLabel: 'Approx.',
-      perMonth: '/month',
-      perDay: '/day'
-    }
-  };
-  const strip = html => {
-    let prev;
-    let next = String(html || '');
-    do {
-      prev = next;
-      next = next.replace(/<[^>]*>?/g, '');
-    } while (next !== prev);
-    return next.replace(/[<>]/g, '');
-  };
+  const enConfig = REGION_CONFIGS.US;
+  assert.equal(enConfig.currencyPosition, undefined, '本番の米国設定に通貨位置の項目がない状態で検査する');
+  const strip = stripHtmlTags;
   const single = renderMainResult({
     config: enConfig,
     neededPoints: 100,
@@ -180,4 +160,84 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
   const multiText = strip(multi.resultContent) + '\n' + strip(multi.resultDetailsContent);
   assert.match(multiText, /Monthly average \(3 months\)/);
   assert.match(multiText, /remaining 3 months through/);
+});
+
+// 6地域の本番設定で、利用者に見える主な文字列を固定する。
+// 通貨の位置・空白、単数/複数、表示言語の取り違えをここで検出する。
+const EXPECTED_REGION_TEXT = {
+  JP: { hero: '約1,000円', one: '月平均目安 (1ヶ月) 約 1,000円/月', other: '月平均目安 (3ヶ月) 約 334円/月', free: '🎉 課金不要' },
+  US: { hero: 'Approx. 1,000 USD', one: 'Monthly average (1 month) Approx. 1,000 USD/month', other: 'Monthly average (3 months) Approx. 334 USD/month', free: '🎉 No spending needed' },
+  KR: { hero: '약1,000₩', one: '월 평균 기준 (1개월) 약 1,000₩/월', other: '월 평균 기준 (3개월) 약 334₩/월', free: '🎉 결제 불필요' },
+  TW: { hero: '約NT$1,000', one: '月平均參考 (1個月) 約 NT$1,000/月', other: '月平均參考 (3個月) 約 NT$334/月', free: '🎉 無需消費' },
+  HK: { hero: '約HK$1,000', one: '月平均參考 (1個月) 約 HK$1,000/月', other: '月平均參考 (3個月) 約 HK$334/月', free: '🎉 無需消費' },
+  IN: { hero: 'Approx. ₹1,000', one: 'Monthly average (1 month) Approx. ₹1,000/month', other: 'Monthly average (3 months) Approx. ₹334/month', free: '🎉 No spending needed' }
+};
+
+function renderRegion(view, config, overrides = {}) {
+  return view.renderMainResult({
+    config,
+    neededPoints: 100,
+    totalAmountNeeded: 1000,
+    remainingMonths: 3,
+    remainingDays: 90,
+    finalRate: 1,
+    rateSourceLabel: '',
+    comparison: { baseAmount: 1200, selectedAmount: 1000, savedAmount: 200 },
+    ...overrides
+  });
+}
+
+test('6地域の本番設定で計算結果の表示文字列が固定値と一致する', async () => {
+  const view = await loadResultView();
+  for (const key of REGION_KEYS) {
+    const config = REGION_CONFIGS[key];
+    const expected = EXPECTED_REGION_TEXT[key];
+    const single = renderRegion(view, config, { remainingMonths: 1, remainingDays: 27 });
+    const multi = renderRegion(view, config);
+    const free = renderRegion(view, config, { neededPoints: 0, totalAmountNeeded: 0, comparison: null });
+    const singleHero = visibleText(single.resultContent.match(/<p class="result-hero__amount">[\s\S]*?<\/p>/)?.[0], config);
+
+    assert.equal(singleHero, expected.hero, `${key} hero`);
+    assert.ok(visibleText(single.resultDetailsContent, config).includes(expected.one), `${key} 1か月: ${visibleText(single.resultDetailsContent, config)}`);
+    assert.ok(visibleText(multi.resultDetailsContent, config).includes(expected.other), `${key} 3か月: ${visibleText(multi.resultDetailsContent, config)}`);
+    assert.ok(visibleText(free.resultContent, config).startsWith(expected.free), `${key} 課金不要`);
+  }
+  // 英語の注記は1か月だけ単数形の文言へ切り替え、インドは自国の条件を書いた注記を保つ。
+  const usOne = visibleText(renderRegion(view, REGION_CONFIGS.US, { remainingMonths: 1 }).resultDetailsContent, REGION_CONFIGS.US);
+  assert.match(usOne, /remaining 1 month through/);
+  assert.doesNotMatch(usOne, /1 months/);
+  const inOne = visibleText(renderRegion(view, REGION_CONFIGS.IN, { remainingMonths: 1 }).resultDetailsContent, REGION_CONFIGS.IN);
+  assert.match(inOne, /India Play Points conditions/);
+});
+
+test('表示処理が使う文言は6地域すべての設定に揃い、海外画面に日本語が混ざらない', async () => {
+  const view = await loadResultView();
+  const source = read('js/calculator-result-view.js');
+  const requiredKeys = new Set([...source.matchAll(/texts\.(\w+)/g)].map(match => match[1]));
+  // 単数形は任意（持たない言語は複数形の文言を使う）なので、必須なのは基本形だけ。
+  requiredKeys.add('resultLabelMonths');
+  requiredKeys.add('calculationNote');
+  assert.ok(requiredKeys.size >= 20, `抽出した文言キーが少なすぎる: ${requiredKeys.size}`);
+  const codeWithoutComments = source.replace(/^\s*\/\/.*$/gm, '');
+  assert.ok(!/[\u3040-\u30ff]/.test(codeWithoutComments), '表示処理に日本語の予備文言を埋め込まない');
+
+  for (const key of REGION_KEYS) {
+    const texts = REGION_CONFIGS[key].uiText;
+    for (const textKey of requiredKeys) {
+      assert.equal(typeof texts[textKey], 'string', `${key}.uiText.${textKey} がない`);
+      assert.ok(texts[textKey].trim(), `${key}.uiText.${textKey} が空`);
+    }
+    if (key === 'JP') continue;
+    const config = REGION_CONFIGS[key];
+    const outputs = [
+      renderRegion(view, config, { remainingMonths: 1 }),
+      renderRegion(view, config, { comparison: { baseAmount: 1000, selectedAmount: 1000, savedAmount: 0 } }),
+      renderRegion(view, config, { neededPoints: 0, totalAmountNeeded: 0, comparison: null })
+    ].map(result => result.resultContent + result.resultDetailsContent);
+    outputs.push(view.renderReverseResult({ config, earnedPoints: 12, finalRate: 1.2, rateSourceLabel: '' }));
+    for (const html of outputs) {
+      assert.doesNotMatch(html, /[\u3040-\u30ff]/, `${key} の結果に日本語のかなが混ざっている`);
+      if (key === 'US' || key === 'IN') assert.doesNotMatch(html, /[\u3000-\u9fff\uac00-\ud7af]/, `${key} の結果にCJK文字が混ざっている`);
+    }
+  }
 });

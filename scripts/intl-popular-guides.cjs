@@ -13,7 +13,7 @@ function normalizePath(value) {
   return normalized.startsWith('/') ? normalized : '/' + normalized;
 }
 
-function getPopularGuides(localeKey, currentPath = '', limit = 5) {
+function getPopularGuides(localeKey, currentPath = '', limit = 3) {
   const current = normalizePath(currentPath);
   return (INTL_POPULAR_GUIDES[localeKey] || [])
     .slice(0, limit)

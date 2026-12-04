@@ -16,12 +16,24 @@ function renderPointsAmount(value, unit = 'pt') {
     return `<span class="result-amount"><span class="count-target result-amount__value" data-value="${value}">0</span><span class="result-amount__unit">${unit}</span></span>`;
 }
 
-function formatRemainingMonths(remainingMonths, texts) {
-    const unit = texts.resultLabelMonths || '';
-    if (/^months$/i.test(unit)) {
-        return `${remainingMonths} ${remainingMonths === 1 ? 'month' : 'months'}`;
+// 単数・複数は言語ごとの標準規則で選ぶ。単数形の文言を持たない言語は従来の文言を使う。
+function isSingularCount(count, config) {
+    try {
+        return new Intl.PluralRules(config.lang || 'en').select(count) === 'one';
+    } catch {
+        return count === 1;
     }
-    return `${remainingMonths}${unit}`;
+}
+
+function pickCountText(count, config, otherKey, oneKey) {
+    const texts = config.uiText;
+    return isSingularCount(count, config) && texts[oneKey] ? texts[oneKey] : texts[otherKey];
+}
+
+function formatRemainingMonths(remainingMonths, config) {
+    const unit = pickCountText(remainingMonths, config, 'resultLabelMonths', 'resultLabelMonth') || '';
+    // 英字の単位だけ数字との間に空白を入れる（日本語・韓国語・中国語は詰める）。
+    return `${remainingMonths}${/^[A-Za-z]/.test(unit) ? ' ' : ''}${unit}`;
 }
 
 function renderResultHero({ label, approxLabel = '', amountHtml, metaHtml = '', paceHtml = '' }) {
@@ -39,17 +51,15 @@ function renderResultHero({ label, approxLabel = '', amountHtml, metaHtml = '', 
 export function renderMainResult({ config, neededPoints, totalAmountNeeded, remainingMonths,
     remainingDays, finalRate, rateSourceLabel, comparison, guidanceContent = '', purchaseCheckContent = '', progressCheer = '' }) {
     const texts = config.uiText;
-        const calculationNoteText = (remainingMonths === 1
-            ? texts.calculationNote.replace('{months} months', '1 month')
-            : texts.calculationNote
-        ).replace('{months}', remainingMonths);
+        const calculationNoteText = pickCountText(remainingMonths, config, 'calculationNote', 'calculationNoteOne')
+            .replace('{months}', remainingMonths);
         let resultContent = '';
         let resultDetailsContent = '';
 
         if (neededPoints === 0) {
             resultContent = `
                 <div class="result-free-clear">
-                    🎉 ${texts.resultLabelFreeClear || '課金不要'}
+                    🎉 ${texts.resultLabelFreeClear}
                 </div>
                 ${renderResultHero({
                     label: texts.resultLabelTotalYen,
@@ -61,7 +71,7 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
             // 追加支出が不要な状態では、購入導線や追加の支出判断リンクを出さない。
             resultDetailsContent = '';
         } else {
-            const remainingMonthsLabel = formatRemainingMonths(remainingMonths, texts);
+            const remainingMonthsLabel = formatRemainingMonths(remainingMonths, config);
             const monthlyResultContent = remainingMonths > 0
                 ? `
                     <dt>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel})</dt>
@@ -70,23 +80,23 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
                 : '';
             const dailyResultContent = remainingDays > 0
                 ? `
-                    <dt>${texts.resultLabelDailyYen || '1日あたり目安'}</dt>
-                    <dd><b>${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay || '/日'}</b></dd>
+                    <dt>${texts.resultLabelDailyYen}</dt>
+                    <dd><b>${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay}</b></dd>
                 `
                 : '';
             const comparisonContent = comparison
                 ? `
-                    <aside class="result-rate-comparison" aria-label="${texts.resultComparisonTitle || '通常時との比較'}">
-                        <strong>${texts.resultComparisonTitle || '通常時との比較'}</strong>
+                    <aside class="result-rate-comparison" aria-label="${texts.resultComparisonTitle}">
+                        <strong>${texts.resultComparisonTitle}</strong>
                         <dl>
-                            <dt>${texts.resultComparisonBase || '通常還元の場合'}</dt>
+                            <dt>${texts.resultComparisonBase}</dt>
                             <dd>${texts.approxLabel} ${renderCurrencyAmount(comparison.baseAmount, config)}</dd>
-                            <dt>${texts.resultComparisonSelected || '現在の還元条件'}</dt>
+                            <dt>${texts.resultComparisonSelected}</dt>
                             <dd>${texts.approxLabel} ${renderCurrencyAmount(comparison.selectedAmount, config)}</dd>
-                            <dt>${texts.resultComparisonSaved || '差額'}</dt>
+                            <dt>${texts.resultComparisonSaved}</dt>
                             <dd><b>${renderCurrencyAmount(comparison.savedAmount, config)}</b></dd>
                         </dl>
-                        ${comparison.savedAmount === 0 ? `<p>${texts.resultComparisonSame || 'この条件では必要額の概算が同じため、差額はありません。'}</p>` : ''}
+                        ${comparison.savedAmount === 0 ? `<p>${texts.resultComparisonSame}</p>` : ''}
                     </aside>
                 `
                 : '';
@@ -98,10 +108,10 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
             `;
 
             const monthlyPace = remainingMonths > 0
-                ? `<span>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel}) ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth || ''}</span>`
+                ? `<span>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel}) ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth}</span>`
                 : '';
             const dailyPace = remainingDays > 0
-                ? `<span>${texts.resultLabelDailyYen || '1日あたり目安'} ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay || ''}</span>`
+                ? `<span>${texts.resultLabelDailyYen} ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay}</span>`
                 : '';
             const paceHtml = (monthlyPace || dailyPace)
                 ? `<p class="result-hero__pace">${monthlyPace}${dailyPace}</p>`
@@ -119,7 +129,7 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
             `;
             resultDetailsContent = `
                 <details>
-                    <summary>${texts.resultDetailsSummary || '計算の詳細を見る'}</summary>
+                    <summary>${texts.resultDetailsSummary}</summary>
                     <div class="result-details-content">
                         <dl class="result-detail-grid">
                             ${monthlyResultContent}

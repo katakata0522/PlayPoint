@@ -97,17 +97,19 @@ test('日本語の既存記事と記事データは同じ更新日を持つ', ()
   assert.strictEqual(extractArticleStructuredData(html)?.dateModified?.slice(0, 10), date);
 });
 
-test('専用サイトマップは4言語URLと完全なhreflangを持ちrobots.txtから発見できる', () => {
+test('専用サイトマップは4言語URLを持ちrobots.txtから発見できHTML側でhreflangが揃う', () => {
   const sitemap = read('sitemap-intl-rank-maintenance.xml');
   const robots = read('robots.txt');
 
   assert.ok(robots.includes('Sitemap: https://playpoint-sim.com/sitemap-intl-rank-maintenance.xml'));
+  assert.doesNotMatch(sitemap, /xhtml:link|xmlns:xhtml/);
   assert.strictEqual((sitemap.match(/<url>/g) || []).length, 4);
 
   for (const page of pages) {
     assert.ok(sitemap.includes(`<loc>${urls[page.lang]}</loc>`));
+    const html = read(page.file);
     for (const alternate of pages) {
-      assert.ok(sitemap.includes(`hreflang="${alternate.lang}" href="${urls[alternate.lang]}"`));
+      assert.ok(html.includes(`hreflang="${alternate.lang}" href="${urls[alternate.lang]}"`), `${page.file}: html hreflang ${alternate.lang}`);
     }
   }
 });

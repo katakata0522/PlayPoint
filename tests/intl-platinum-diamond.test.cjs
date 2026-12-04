@@ -105,6 +105,7 @@ test('専用サイトマップと記事一覧から4言語ページを発見で�
   const human = read('sitemap.html');
 
   assert.strictEqual((sitemap.match(/<url>/g) || []).length, Object.keys(urls).length);
+  assert.doesNotMatch(sitemap, /xhtml:link|xmlns:xhtml/);
   assert.ok(robots.includes('Sitemap: https://playpoint-sim.com/sitemap-intl-platinum-diamond.xml'));
 
   for (const [lang, url] of Object.entries(urls)) {
@@ -112,14 +113,15 @@ test('専用サイトマップと記事一覧から4言語ページを発見で�
 
     const page = pages.find(candidate => candidate.lang === lang);
     assert.ok(page, `missing page metadata for ${lang}`);
-    const date = modifiedDate(read(page.file), page.file);
+    const html = read(page.file);
+    const date = modifiedDate(html, page.file);
     const entryStart = sitemap.indexOf(`<loc>${url}</loc>`);
     const entryEnd = sitemap.indexOf('</url>', entryStart);
     const entry = sitemap.slice(entryStart, entryEnd);
     assert.ok(entry.includes(`<lastmod>${date}</lastmod>`), `${page.file}: sitemap lastmod`);
 
     for (const [alternateLang, alternateUrl] of Object.entries(urls)) {
-      assert.ok(sitemap.includes(`hreflang="${alternateLang}" href="${alternateUrl}"`));
+      assert.ok(html.includes(`hreflang="${alternateLang}" href="${alternateUrl}"`), `${page.file}: html hreflang ${alternateLang}`);
     }
     if (lang !== 'ja') {
       const localePath = lang === 'zh-TW' ? 'tw/' : `${lang}/`;

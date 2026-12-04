@@ -82,6 +82,13 @@ async function run() {
     }
     console.log('海外記事専用OGP生成:', targets.length);
   } finally { await browser.close(); }
+
+  const articleSet = new Set(articleImages(root).map(item => item.file));
+  const updatedArticleSources = targets.map(item => item.file).filter(file => articleSet.has(file));
+  if (updatedArticleSources.length > 0) {
+    const { writeOgpBakedCopyLedger } = require('./ogp-baked-copy-audit.cjs');
+    writeOgpBakedCopyLedger(root, { onlySources: new Set(updatedArticleSources) });
+  }
 }
 if (require.main === module) run().catch(error => { console.error(error); process.exitCode = 1; });
 module.exports = { run };
