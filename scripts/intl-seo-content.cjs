@@ -143,7 +143,7 @@ const PAGE_TYPES = {
     },
     tw: {
       title: 'Google Play Points 鑽石等級需要多少？',
-      description: '估算 Google Play Points 鑽石等級所需點數與金額，並確認台灣、日本、美國、韓國的活動差異與官方條件確認重點。',
+      description: '估算台灣 Google Play Points 鑽石級（15,000 點）所需點數與未稅消費金額，並比較目前等級積點率、活動特別積點率與美日韓地區規則差異。',
       eyebrow: '鑽石等級規劃',
       h1: 'Google Play Points 鑽石等級需要多少？',
       lead: '想衝鑽石等級時，先確認還差多少點、是否有活動特別積點率，以及所在地區的規則是否相同，會比直接估總金額更安全。',
@@ -244,7 +244,7 @@ const PAGE_TYPES = {
     jaPath: '/status/gold/',
     en: {
       title: 'Google Play Points Gold cost calculator',
-      description: 'Estimate how much spending may be needed to reach Google Play Points Gold, with country and promotion notes.',
+      description: 'Estimate how much pre-tax USD spending is needed to reach US Google Play Points Gold (600 points), comparing base earn rates and active promotions.',
       eyebrow: 'Gold status planning',
       h1: 'How much does it take to reach Google Play Points Gold?',
       lead: 'Gold is often the first status goal that feels reachable. Use the missing points from Google Play, compare normal earning with promotions, and keep local eligibility in view.',
@@ -288,7 +288,7 @@ const PAGE_TYPES = {
     },
     tw: {
       title: 'Google Play Points 黃金級需要多少？',
-      description: '估算 Google Play Points 黃金級所需點數與金額，並用目前等級、剩餘點數與活動特別積點率比較是否值得升級。',
+      description: '估算台灣 Google Play Points 黃金級（1,000 點）所需點數與未稅消費金額，結合目前等級、剩餘點數與活動特別積點率評估是否值得升級。',
       eyebrow: '黃金級規劃',
       h1: 'Google Play Points 黃金級需要多少？',
       lead: '黃金級通常是第一個比較容易規劃的目標。請輸入還差多少點，再比較一般回饋、活動特別積點率與地區條件。',
