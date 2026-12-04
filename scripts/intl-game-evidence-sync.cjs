@@ -70,9 +70,9 @@ function description(name, entry, locale, id) {
   if (locale === 'en') {
     const firstOffer = entry.offers.en[0]?.names.en || '';
     const candidates = [
-      `${name}: ${names ? `compare ${names} and ` : ''}estimate US Google Play Points from your USD checkout amount.`,
-      firstOffer ? `${name}: compare ${firstOffer} & more to estimate US Google Play Points from USD purchases.` : '',
-      `${name}: estimate US Google Play Points from USD in-app purchases, passes & promo rates.`
+      `${name}: ${names ? `compare ${names} and ` : ''}estimate US Google Play Points from your USD Android checkout amount, tier earn rate & active promos.`,
+      firstOffer ? `${name}: compare ${firstOffer} & estimate US Google Play Points from your USD Android checkout amount, level earn rate & promos.` : '',
+      `${name}: estimate US Google Play Points from your USD Google Play checkout amount, tier earn rate, active promos & official billing rules.`
     ].filter(Boolean);
     return candidates.find(text => text.length <= 155) || candidates[candidates.length - 1];
   }

@@ -72,7 +72,7 @@ const AMOUNT_ENTRY_OVERRIDES = {
   tw: {
     query: 'status=1&amount=1500&multiplier=1',
     title: 'NT$1,500 可獲得多少 Google Play Points？',
-    description: '估算台灣帳號消費 NT$1,500 可獲得多少 Google Play Points，並比較等級積點率與活動特別積點率。',
+    description: '估算台灣帳號消費 NT$1,500 可獲得多少 Google Play Points，並對照銅級至鑽石級基本積點率、活動特別積點率與單筆四捨五入規則。',
     eyebrow: 'NT$1,500 反推估算',
     h1: '消費 NT$1,500 可獲得多少 Google Play Points？',
     lead: '台灣銅級基本積點率為每 NT$30 1 點。先用 NT$1,500 作為簡單起點，再依目前等級與實際確認的活動特別積點率調整。',
