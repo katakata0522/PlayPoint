@@ -8,12 +8,12 @@
             yearDetails: '年間の記録を見る', toolsDetails: '通知・バックアップ', recordedWeeks: '週記録', points: 'pt'
         },
         en: {
-            monthsToggle: 'Choose month', currentWeek: 'This week’s reward', thisMonth: 'This month',
+            monthsToggle: 'Choose month', currentWeek: 'This week’s prize', thisMonth: 'This month',
             edit: 'Edit', close: 'Close', input: 'Enter', noRecord: 'Not recorded',
             yearDetails: 'View yearly records', toolsDetails: 'Reminders & backup', recordedWeeks: 'weeks recorded', points: 'pt'
         },
         ko: {
-            monthsToggle: '월 선택', currentWeek: '이번 주 리워드', thisMonth: '이번 달 기록',
+            monthsToggle: '월 선택', currentWeek: '이번 주 특별 혜택', thisMonth: '이번 달 기록',
             edit: '수정', close: '닫기', input: '입력', noRecord: '미기록',
             yearDetails: '연간 기록 보기', toolsDetails: '알림·백업', recordedWeeks: '주 기록', points: 'pt'
         },

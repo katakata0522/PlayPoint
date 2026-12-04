@@ -116,3 +116,58 @@ test('早見表は数字と円を分けず、狭い画面では表の中だけ�
   assert.doesNotMatch(css, /\.lp-comparison-table \{[\r\n]+min-width: 0 !important;/);
   assert.match(css, /\.lp-table-wrap \{[^{}]*overflow-x: auto;/);
 });
+
+test('英語計算結果はApprox.とUSDの空白および1 month単複数を正しく保つ', async () => {
+  const { renderMainResult } = await loadResultView();
+  const enConfig = {
+    currencyPosition: 'suffix',
+    currencySymbol: 'USD',
+    rateUnit: '$1',
+    uiText: {
+      calculationNote: '*Pace estimate split across the remaining <b>{months} months</b> through December 31 of the current year.',
+      resultLabelNeededPoints: 'Points needed for goal',
+      resultLabelTotalYen: 'Estimated total spending',
+      resultLabelMonthlyYen: 'Monthly average',
+      resultLabelDailyYen: 'Daily average',
+      resultLabelMonths: 'months',
+      resultLabelRate: 'Effective rate',
+      resultDetailsSummary: 'View calculation details',
+      roundingNoteWithoutPack: 'Rough estimate.',
+      approxLabel: 'Approx.',
+      perMonth: '/month',
+      perDay: '/day'
+    }
+  };
+  const strip = html => html.replace(/<[^>]+>/g, '');
+  const single = renderMainResult({
+    config: enConfig,
+    neededPoints: 100,
+    totalAmountNeeded: 100,
+    remainingMonths: 1,
+    remainingDays: 27,
+    finalRate: 1,
+    rateSourceLabel: '',
+    comparison: null
+  });
+  const singleText = strip(single.resultContent) + '\n' + strip(single.resultDetailsContent);
+  assert.match(singleText, /Approx\. 0 USD/);
+  assert.match(single.resultContent, /<span class="result-hero__approx">Approx\.<\/span> <span class="result-amount">/);
+  assert.match(single.resultContent, /0<\/span> <span class="result-amount__unit">USD<\/span>/);
+  assert.match(singleText, /Monthly average \(1 month\)/);
+  assert.doesNotMatch(singleText, /1months|1 months/);
+  assert.match(singleText, /remaining 1 month through/);
+
+  const multi = renderMainResult({
+    config: enConfig,
+    neededPoints: 300,
+    totalAmountNeeded: 300,
+    remainingMonths: 3,
+    remainingDays: 90,
+    finalRate: 1,
+    rateSourceLabel: '',
+    comparison: null
+  });
+  const multiText = strip(multi.resultContent) + '\n' + strip(multi.resultDetailsContent);
+  assert.match(multiText, /Monthly average \(3 months\)/);
+  assert.match(multiText, /remaining 3 months through/);
+});
