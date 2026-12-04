@@ -585,6 +585,10 @@ display: inline-flex;
 align-items: baseline;
 gap: 0.12em;
 }
+.result-amount--spaced {
+display: inline;
+white-space: nowrap;
+}
 .result-amount__value {
 font-weight: 800;
 color: var(--result-amount-color);

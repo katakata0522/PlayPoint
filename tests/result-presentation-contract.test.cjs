@@ -159,8 +159,10 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
   });
   const singleText = strip(single.resultContent) + '\n' + strip(single.resultDetailsContent);
   assert.match(singleText, /Approx\. 0 USD/);
-  assert.match(single.resultContent, /<span class="result-hero__approx">Approx\.<\/span> <span class="result-amount">/);
+  assert.match(single.resultContent, /<span class="result-hero__approx">Approx\.<\/span> <span class="result-amount result-amount--spaced">/);
   assert.match(single.resultContent, /0<\/span> <span class="result-amount__unit">USD<\/span>/);
+  assert.doesNotMatch(renderMainResult({ config: jpConfig(), neededPoints: 100, totalAmountNeeded: 10000, remainingMonths: 1, remainingDays: 27, finalRate: 1, rateSourceLabel: '', comparison: null }).resultContent, /result-amount--spaced/);
+  assert.match(read('style.css'), /\.result-amount--spaced\s*\{\s*display:\s*inline;\s*white-space:\s*nowrap;/);
   assert.match(singleText, /Monthly average \(1 month\)/);
   assert.doesNotMatch(singleText, /1months|1 months/);
   assert.match(singleText, /remaining 1 month through/);
