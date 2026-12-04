@@ -462,6 +462,11 @@ async function generateAll(rootDir = ROOT) {
   } finally {
     await browser.close();
   }
+
+  if (targets.length > 0) {
+    const { writeOgpBakedCopyLedger } = require('./ogp-baked-copy-audit.cjs');
+    writeOgpBakedCopyLedger(rootDir, { onlySources: new Set(targets) });
+  }
 }
 
 if (require.main === module) {

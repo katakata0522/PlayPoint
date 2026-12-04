@@ -123,21 +123,17 @@ test('verified Japanese counterparts have reciprocal hreflang sets', () => {
   }
 });
 
-test('international expansion sitemap adds ja only for verified equivalents', () => {
+test('international expansion sitemap delegates hreflang to HTML and adds ja only for verified equivalents', () => {
   const xml = fs.readFileSync(path.join(root, 'sitemap-intl-content-expansion.xml'), 'utf8');
+  assert.doesNotMatch(xml, /xhtml:link|xmlns:xhtml/);
   for (const [slug, jaPath] of Object.entries(ARTICLE_JA_ALTERNATES)) {
     if (slug === 'index.html' || !xml.includes('/en/articles/' + slug)) continue;
-    const start = xml.indexOf('<loc>https://playpoint-sim.com/en/articles/' + slug + '</loc>');
-    assert.ok(start >= 0);
-    const blockEnd = xml.indexOf('</url>', start);
-    const block = xml.slice(start, blockEnd);
-    assert.ok(block.includes('hreflang="ja" href="https://playpoint-sim.com' + jaPath + '"'));
+    const html = fs.readFileSync(path.join(root, 'en', 'articles', slug), 'utf8');
+    assert.ok(html.includes('hreflang="ja" href="https://playpoint-sim.com' + jaPath + '"'), slug + ': HTML ja hreflang');
   }
   const slug = 'google-play-points-rounding-tax.html';
-  const start = xml.indexOf('<loc>https://playpoint-sim.com/en/articles/' + slug + '</loc>');
-  assert.ok(start >= 0);
-  const block = xml.slice(start, xml.indexOf('</url>', start));
-  assert.ok(!block.includes('hreflang="ja"'));
+  const html = fs.readFileSync(path.join(root, 'en', 'articles', slug), 'utf8');
+  assert.ok(!html.includes('hreflang="ja"'));
 });
 
 test('partial translations link only the languages that have real counterparts', () => {

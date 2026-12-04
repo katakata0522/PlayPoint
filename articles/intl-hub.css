@@ -58,6 +58,20 @@ html[lang]:not([lang="ja"]) body .intl-layout-container .intl-article-hub .conte
   line-height: 1.55;
 }
 
+.intl-article-hub .intl-hub-region-note {
+  margin: 0 0 10px;
+  color: var(--reading-muted, #51686c);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.intl-article-hub .intl-hub-region-note a {
+  color: var(--reading-link, #126458);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* 1. 目的別クイック導線 4枚（日本版 /blog/ と同構造の1行コンパクト帯） */
 .intl-hub-purpose-strip {
   display: grid;

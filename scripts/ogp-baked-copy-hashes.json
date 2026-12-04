@@ -1,0 +1,2170 @@
+{
+  "entries": [
+    {
+      "source": "amount/10000/index.html",
+      "image": "images/ogp/pages/amount-10000.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "14e9644e5c4892c7518f1006eb771c5c7b4371654ea64217b1fb0caf8f47a971"
+    },
+    {
+      "source": "attention.html",
+      "image": "images/ogp/pages/attention.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "0b8ccbab11561035145f215def1d20504f89cee3397c67666a4d487d6511e65c"
+    },
+    {
+      "source": "campaign/2x/index.html",
+      "image": "images/ogp/pages/campaign-2x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "09639576cbb2e35ad79661cf10bd1ecde789f997dc6688216d6384a6015eb6b5"
+    },
+    {
+      "source": "campaign/3x/index.html",
+      "image": "images/ogp/pages/campaign-3x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "009041bfe2618efd288f9abdd505b6c800cebcbcb4ce9c9f24809b1087edb5e8"
+    },
+    {
+      "source": "campaign/wait/index.html",
+      "image": "images/ogp/pages/campaign-wait.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "cddcd9ccc412598ee46152408065db71d3c838f4e93c8ec10bae7cd1f99a4b78"
+    },
+    {
+      "source": "compare/earning-rates/index.html",
+      "image": "images/ogp/pages/compare-earning-rates.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "217a48ebfa7d0699ebb3c8086d166054036989c6cba0e159664fa5e9d41e9871"
+    },
+    {
+      "source": "compare/redemption-value/index.html",
+      "image": "images/ogp/pages/compare-redemption-value.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8b5b414fe51a23a9f9d0aadf1a8f347ce4cfddd8e20ebbeea8d31abfaf627ebd"
+    },
+    {
+      "source": "en/amount/10000/index.html",
+      "image": "images/ogp/pages/en-amount-10000.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "2a0c754f2ca0bfd85f4cda950f691a18dd73539f5c2acab233a9a326ea73bcb0"
+    },
+    {
+      "source": "en/articles/2026-06-20-discount-gift-cards.html",
+      "image": "articles/ogp/en-2026-06-20-discount-gift-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "509b625a45ecd6ba48b1a5b9a6f92263b80c734293cee9a5ff6d7ae95744cc24"
+    },
+    {
+      "source": "en/articles/2026-10-12-google-play-fest-2026.html",
+      "image": "articles/ogp/en-2026-10-12-google-play-fest-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "67519c73e70489d91d9fb7cec3ad23ef27af59127ff0977d6e6691f6413328ba"
+    },
+    {
+      "source": "en/articles/2026-10-12-play-pass-double-points-6x.html",
+      "image": "articles/ogp/en-2026-10-12-play-pass-double-points-6x.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a2d45e271d33028667695655bdfa6b8419e507a6177e7f17a91b047098df6d0c"
+    },
+    {
+      "source": "en/articles/arknights-monthly-card-limited-headhunting.html",
+      "image": "articles/ogp/en-arknights-monthly-card-limited-headhunting.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2a8e195b1c44e7e064f6860cd7abf6eb9a3e4f1a41156475fad3171a02fca28b"
+    },
+    {
+      "source": "en/articles/colorful-stage-google-play-vs-web-store.html",
+      "image": "articles/ogp/en-colorful-stage-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "422ff28ee15167c20e9132e9b418f53bbbec7b7ce1b62d54502bdc5a6a627e74"
+    },
+    {
+      "source": "en/articles/dokkan-google-play-vs-web-store.html",
+      "image": "articles/ogp/en-dokkan-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "93bbe67d1a484443d38b641de64c23443f9c794b2c14e5a38d1e08f12ac6bc1f"
+    },
+    {
+      "source": "en/articles/efootball-google-play-points-vs-efootball-points.html",
+      "image": "articles/ogp/en-efootball-google-play-points-vs-efootball-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "650a20bcbd0cf7d33c7ddd7f6b7dc82bbebcb49798ffbe0c7ace5d61e7b9b3d9"
+    },
+    {
+      "source": "en/articles/fgo-guaranteed-summon-play-points.html",
+      "image": "articles/ogp/en-fgo-guaranteed-summon-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "20b256a83842df58f36ddda93e8087c772c83a31b94005c3b4f8643156f81370"
+    },
+    {
+      "source": "en/articles/genshin-welkin-moon-play-points.html",
+      "image": "articles/ogp/en-genshin-welkin-moon-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "df2b8592bf6110e03ce2d338b59ff6d9abe46b2cfe38ac9ca5cc97119e3596e9"
+    },
+    {
+      "source": "en/articles/google-play-balance-combine-payment.html",
+      "image": "articles/ogp/en-google-play-balance-combine-payment.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "eea3e0b720214138161fdd207c95dda0d1aca4f6f5f6362397a182c45671fb97"
+    },
+    {
+      "source": "en/articles/google-play-credit-subscriptions.html",
+      "image": "articles/ogp/en-google-play-credit-subscriptions.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a4243895070c7546a9a19056d3a523a0c142e58632fc0a7584ac5ad54cfd5545"
+    },
+    {
+      "source": "en/articles/google-play-credit-uses.html",
+      "image": "articles/ogp/en-google-play-credit-uses.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "73cdabda31970064be9eeacdedb02e3b16ed760fc2b5d10b4e48342288a7816c"
+    },
+    {
+      "source": "en/articles/google-play-games-pc-play-points.html",
+      "image": "articles/ogp/en-google-play-games-pc-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a846bc2d602ca09205b2a3e20ff5be26580dd7788b039c743060e7bd8bbb59e2"
+    },
+    {
+      "source": "en/articles/google-play-games-vs-play-points.html",
+      "image": "articles/ogp/en-google-play-games-vs-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "325a2b6b90e770d32984702c678e433e791eb828ee75810d8ffda726834671a0"
+    },
+    {
+      "source": "en/articles/google-play-gift-card-not-working.html",
+      "image": "articles/ogp/en-google-play-gift-card-not-working.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1ffaa39d31bf08476080f9232d3380da1eaadfcc311d1d1fa84faccb3d406b3d"
+    },
+    {
+      "source": "en/articles/google-play-pass-guide.html",
+      "image": "articles/ogp/en-google-play-pass-guide.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "da298a8115ec9d54f57fb8f07d39531d6f3a6926ea2a363e8ab95849ae511108"
+    },
+    {
+      "source": "en/articles/google-play-payment-failed.html",
+      "image": "articles/ogp/en-google-play-payment-failed.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "05d564f4e2d8cbcc786e5fa34d6a4c7791747a42b69971b979346608bb38ddb3"
+    },
+    {
+      "source": "en/articles/google-play-points-100-value.html",
+      "image": "articles/ogp/en-google-play-points-100-value.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "72359cc1d4a75d31006896173bf9fb5c7ac32ffd51ef337e5ec8ad5df96aea14"
+    },
+    {
+      "source": "en/articles/google-play-points-500-1000-cost.html",
+      "image": "articles/ogp/en-google-play-points-500-1000-cost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e2c937c2957d1e71404e37c0bb429a20559c189a3587ab6b2813aafccc57b801"
+    },
+    {
+      "source": "en/articles/google-play-points-account-locked.html",
+      "image": "articles/ogp/en-google-play-points-account-locked.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f7fdcef0245d6ad188fb231cecefdd9f1d2c152990715631b8a756a436b7aaa6"
+    },
+    {
+      "source": "en/articles/google-play-points-apps-books-purchases.html",
+      "image": "articles/ogp/en-google-play-points-apps-books-purchases.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dbb0be7d86bc09b4a5a667e13e08a37f2207df6c0e453681625deb4daba53b68"
+    },
+    {
+      "source": "en/articles/google-play-points-balance-history-progress.html",
+      "image": "articles/ogp/en-google-play-points-balance-history-progress.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f74128621a1821bcb68a8aabcaaeac5f7ee2cd705294ce85bc71a78bc4dc26e5"
+    },
+    {
+      "source": "en/articles/google-play-points-basics.html",
+      "image": "articles/ogp/en-google-play-points-basics.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1f7db4cba7777071ec045668478316ba8c5fe3f05dc27333f6f0fa4b47e0826f"
+    },
+    {
+      "source": "en/articles/google-play-points-cash-conversion.html",
+      "image": "articles/ogp/en-google-play-points-cash-conversion.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "26e2b16f42a3642f3aedf54694ad87c0e1fb3b2446fc0c5c9598ca052ff65ce8"
+    },
+    {
+      "source": "en/articles/google-play-points-country-change.html",
+      "image": "articles/ogp/en-google-play-points-country-change.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dea33fe5bc8b4c51e7f8277beea18403d99d1c48157ea6b00e76b01482fa84c8"
+    },
+    {
+      "source": "en/articles/google-play-points-country-differences.html",
+      "image": "articles/ogp/en-google-play-points-country-differences.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "115136dcf5488968d31bf8c8e9044a8e59726e83ed64ca74aa9da2f078981313"
+    },
+    {
+      "source": "en/articles/google-play-points-coupon-not-applied.html",
+      "image": "articles/ogp/en-google-play-points-coupon-not-applied.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b613ac73cd62f82f3668ac5f803d3f73ab5a9cff3d029081bdacf9080d62ba49"
+    },
+    {
+      "source": "en/articles/google-play-points-device-change.html",
+      "image": "articles/ogp/en-google-play-points-device-change.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6e8c881ed084a87c37bb4fca82f780fc7e2cbdc557308581c61672c101caf6ef"
+    },
+    {
+      "source": "en/articles/google-play-points-discounts-promo-codes.html",
+      "image": "articles/ogp/en-google-play-points-discounts-promo-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a98f63f1f7d2f1406ca016c6a55af54a787bb391ffb7fdc0bcd3042c14d9d197"
+    },
+    {
+      "source": "en/articles/google-play-points-earn-free.html",
+      "image": "articles/ogp/en-google-play-points-earn-free.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "698548d80342242eb788471f7a8369a7158a6ad4f6bea1dbedb2af674644c0bd"
+    },
+    {
+      "source": "en/articles/google-play-points-expiration.html",
+      "image": "articles/ogp/en-google-play-points-expiration.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e398d9dfc8b813d2006d6baadc630d6777f9a0ce1a611bfc12bbd792e54bb93a"
+    },
+    {
+      "source": "en/articles/google-play-points-family-sharing.html",
+      "image": "articles/ogp/en-google-play-points-family-sharing.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "56774fbdb7615eb3f1c001d96dc89e3b55e00c0db7baa0d375e5d4d3fc3fc248"
+    },
+    {
+      "source": "en/articles/google-play-points-fastest-silver.html",
+      "image": "articles/ogp/en-google-play-points-fastest-silver.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "0be27b79678c0d02eeb095bb4b0b7ab313e625e86d71cb1181420e49aa139e00"
+    },
+    {
+      "source": "en/articles/google-play-points-gift-cards.html",
+      "image": "articles/ogp/en-google-play-points-gift-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "03d2a7e5824e12af2831494f17858b4081beefb27ca9da51eb305bbca0527a63"
+    },
+    {
+      "source": "en/articles/google-play-points-install-offer-not-received.html",
+      "image": "articles/ogp/en-google-play-points-install-offer-not-received.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9dcdb53c439641bc9bde677deba881def5f3a79c3a569d3203d1488939e5d3b6"
+    },
+    {
+      "source": "en/articles/google-play-points-join-eligibility.html",
+      "image": "articles/ogp/en-google-play-points-join-eligibility.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "47c883fdfbf0b3890fda1d149b90f876c4f5b65fa76daf8aba7b856c2e436afc"
+    },
+    {
+      "source": "en/articles/google-play-points-level-maintenance-reset.html",
+      "image": "articles/ogp/en-google-play-points-level-maintenance-reset.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a332c31f69d9f38110f5cdc239f83a8ea35c06c4b68f1aef3ae9f718d78b1531"
+    },
+    {
+      "source": "en/articles/google-play-points-levels.html",
+      "image": "articles/ogp/en-google-play-points-levels.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "c410de059a0661ccb085e5ba7a56ef2ca83497d3b99b1b49267441756576c783"
+    },
+    {
+      "source": "en/articles/google-play-points-multiple-accounts.html",
+      "image": "articles/ogp/en-google-play-points-multiple-accounts.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "58b5fef4f9e1e4fe32dd188ad6843098e8a229d9b841d2f86d6ee8142b9e0753"
+    },
+    {
+      "source": "en/articles/google-play-points-not-showing.html",
+      "image": "articles/ogp/en-google-play-points-not-showing.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b1226d99c45b6c59b972c9cf6617e215e04e153db356337d470c9951c0a93f73"
+    },
+    {
+      "source": "en/articles/google-play-points-platinum-diamond-cost.html",
+      "image": "articles/ogp/en-google-play-points-platinum-diamond-cost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "89a821238ae30567b03c3baf0c8ac8594c70fe2c9e33b2be57eecc9369b9e423"
+    },
+    {
+      "source": "en/articles/google-play-points-play-credit-not-working.html",
+      "image": "articles/ogp/en-google-play-points-play-credit-not-working.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6b2187866efdf46cac83ad90f58b92e46bf16080f65439e55be02114484b77f3"
+    },
+    {
+      "source": "en/articles/google-play-points-promotion-not-applied.html",
+      "image": "articles/ogp/en-google-play-points-promotion-not-applied.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a4f6561a80511d03c1ff28a6e334eabe5aab16539438896a150a6e638075ab38"
+    },
+    {
+      "source": "en/articles/google-play-points-promotion-stacking.html",
+      "image": "articles/ogp/en-google-play-points-promotion-stacking.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "5c382c8fa41d81409f1db78d123b2f125033465066a52248524c49031030c0a2"
+    },
+    {
+      "source": "en/articles/google-play-points-refund.html",
+      "image": "articles/ogp/en-google-play-points-refund.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "76d5f42d99fdffa2031b389b5d0e3acb73afd86e862da889cb342c5f89aec45e"
+    },
+    {
+      "source": "en/articles/google-play-points-rounding-tax.html",
+      "image": "articles/ogp/en-google-play-points-rounding-tax.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9736a06f874998b20083e8e353ae7e83c97625b08518321128b7d7708a36a996"
+    },
+    {
+      "source": "en/articles/google-play-points-stamp-cards.html",
+      "image": "articles/ogp/en-google-play-points-stamp-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "05b4870c9f166222e0e87c52359ee7294287e07267761974dde18bdfbde02540"
+    },
+    {
+      "source": "en/articles/google-play-points-subscriptions.html",
+      "image": "articles/ogp/en-google-play-points-subscriptions.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7ec09178d917dac1c9cbbcb2aa1a4cb59f6f995d97e666d9fb58146d685dae93"
+    },
+    {
+      "source": "en/articles/google-play-points-super-weekly-reward.html",
+      "image": "articles/ogp/en-google-play-points-super-weekly-reward.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9ad4ca4bd71b4d1e85e013457e789e36fce0a8b225aae1da7cc56cb29481edf0"
+    },
+    {
+      "source": "en/articles/google-play-points-use-coupons.html",
+      "image": "articles/ogp/en-google-play-points-use-coupons.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "46a663ba806824feae795bab3840f065fde1b3970add4f6717550fa0de32d2bd"
+    },
+    {
+      "source": "en/articles/google-play-points-weekly-reward.html",
+      "image": "articles/ogp/en-google-play-points-weekly-reward.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "beaaa1a408e93d5942ecb56b65b421b901a5550612f8e3b4600fc451e3b011ec"
+    },
+    {
+      "source": "en/articles/google-play-quests.html",
+      "image": "articles/ogp/en-google-play-quests.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "4edb631afc794ebb4bceb8d17d71c23c2b50ac56235abf5733c871d5a12f6017"
+    },
+    {
+      "source": "en/articles/heaven-burns-red-google-play-vs-web-shop.html",
+      "image": "articles/ogp/en-heaven-burns-red-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e3c5c678ed7d04ec316d6cd960b1b9475f697ac902e39b0b9ac834651b740b32"
+    },
+    {
+      "source": "en/articles/honkai-impact-3rd-google-play-vs-top-up-center.html",
+      "image": "articles/ogp/en-honkai-impact-3rd-google-play-vs-top-up-center.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "cae3f53961088196f08f3e38e411a45fe9565d61645b535a68a624f174c20373"
+    },
+    {
+      "source": "en/articles/honkai-star-rail-express-supply-pass.html",
+      "image": "articles/ogp/en-honkai-star-rail-express-supply-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "869e2ec8e06fc48e757a336a2804e3ca47446b82b5ece74bc9a0a736a6e32edb"
+    },
+    {
+      "source": "en/articles/index.html",
+      "image": "images/ogp/pages/en-articles-hub.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "21cfa05748ee222dd24f29c56bbd37da13c27dc1ea787667d7b603045848dab6"
+    },
+    {
+      "source": "en/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
+      "image": "articles/ogp/en-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e76fe3fc5cd8d9f65b67ff5076675d8e92da916b3c31cc114ade12706e697ca6"
+    },
+    {
+      "source": "en/articles/monster-hunter-now-web-store-vs-google-play.html",
+      "image": "articles/ogp/en-monster-hunter-now-web-store-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "164f2e97e95c5efff65edaad17ec9975a541b82e88a6d8e87c2ad70442b2f026"
+    },
+    {
+      "source": "en/articles/monster-strike-google-play-vs-web-shop.html",
+      "image": "articles/ogp/en-monster-strike-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "736732ea44cc7b1cca51a1d7c63a76d0e72a558cb763b21eb486f362f6218eb9"
+    },
+    {
+      "source": "en/articles/play-credit-rate-change-2027.html",
+      "image": "articles/ogp/en-play-credit-rate-change-2027.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "327c859152ffbbdd238cc51c104e5639e1414ca7a980f4bc5a93d98d484cb6ee"
+    },
+    {
+      "source": "en/articles/pokemon-go-google-play-vs-web-store.html",
+      "image": "articles/ogp/en-pokemon-go-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6b55e42eb3fafa8b609c9068904e1353bd13d33769e3bd567d21e79464bb85d0"
+    },
+    {
+      "source": "en/articles/pokemon-sleep-premium-pass-plans.html",
+      "image": "articles/ogp/en-pokemon-sleep-premium-pass-plans.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "55827edb75facd5a4d02eb6d9016a909e14752ebad962294f053fccf130d782a"
+    },
+    {
+      "source": "en/articles/pokemon-tcg-pocket-premium-pass.html",
+      "image": "articles/ogp/en-pokemon-tcg-pocket-premium-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7424ca3d3c31964f28ef11da1e45809707b14d4b66fbb4dc710c5367c0c3ccff"
+    },
+    {
+      "source": "en/articles/prospi-a-google-play-vs-konami-store.html",
+      "image": "articles/ogp/en-prospi-a-google-play-vs-konami-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8582ee3c3f53316709db01c020f8ea350b92f4073bd05e1cb09a09fc2d132863"
+    },
+    {
+      "source": "en/articles/puzzle-and-dragons-pass.html",
+      "image": "articles/ogp/en-puzzle-and-dragons-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "65fc3b01034192070949a8b977f9dfb573be1d02eb6ffc98207acc01c784bf3b"
+    },
+    {
+      "source": "en/articles/umamusume-umasuku-google-play-vs-webstore.html",
+      "image": "articles/ogp/en-umamusume-umasuku-google-play-vs-webstore.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "bd2e6272f0d178e43a4f2fb3bc2cda886021caa20ca90d46e15cfe860cf379ea"
+    },
+    {
+      "source": "en/articles/web-store-external-billing-play-points.html",
+      "image": "articles/ogp/en-web-store-external-billing-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f99117affe9b54fa614946b74ba52d6e457aff779934c3531ef8de02d9a8c696"
+    },
+    {
+      "source": "en/articles/zenless-inter-knot-membership.html",
+      "image": "articles/ogp/en-zenless-inter-knot-membership.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "5421ba5aa9c8179b127ee43373b3e9eb75465eb61af0ec92cbbd54951aefcd85"
+    },
+    {
+      "source": "en/author/katakata.html",
+      "image": "images/ogp/pages/en-author-katakata.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "357def8d011e4fe1640668d6b16c0e5010772275f87eac03218ff13a57c9d71d"
+    },
+    {
+      "source": "en/campaign/2x/index.html",
+      "image": "images/ogp/pages/en-campaign-2x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "58f36b2ab7803c957055e0e6691ecc4125bd03f2e0998c9249ef0782621e25df"
+    },
+    {
+      "source": "en/campaign/3x/index.html",
+      "image": "images/ogp/pages/en-campaign-3x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "6adbb9afd2195af1d42c0c99d9373959d3a8ffc5107af6be895579f0e1c2155a"
+    },
+    {
+      "source": "en/campaign/wait/index.html",
+      "image": "images/ogp/pages/en-campaign-wait.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "cec9aadf9ceec62985ef459e17809abb91c764fe4c19402a661714982a2425c6"
+    },
+    {
+      "source": "en/games/arknights/index.html",
+      "image": "images/ogp/games/en-arknights.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "b3d44c06abcca63117f6577c66705583009d947a7918a4cac7bdbe30824eb8fd"
+    },
+    {
+      "source": "en/games/bluearchive/index.html",
+      "image": "images/ogp/games/en-bluearchive.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "87f4d2b7036668d52300a3f7bd4fa19a2b9c3e4f89b2d9bec318e65917317004"
+    },
+    {
+      "source": "en/games/dokkan/index.html",
+      "image": "images/ogp/games/en-dokkan.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "6ac764a927c9e4289351604d6ddc18796d1f060708449eb539fa5c53c5ec95f9"
+    },
+    {
+      "source": "en/games/efootball/index.html",
+      "image": "images/ogp/games/en-efootball.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "717cc1e90d7d5cb7b43dbacf35db1805c615bdc59af7a77d8dfe801b131a81cb"
+    },
+    {
+      "source": "en/games/fgo/index.html",
+      "image": "images/ogp/games/en-fgo.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "159d3f846e7355f86a95d5e2b129a20ad78128f18a0ab3442be073502064b7e7"
+    },
+    {
+      "source": "en/games/gakumas/index.html",
+      "image": "images/ogp/games/en-gakumas.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "99596105807925704a0649c6aa638cab8d267bcdf1e6c0d67e6d8c87eec9646c"
+    },
+    {
+      "source": "en/games/genshin/index.html",
+      "image": "images/ogp/games/en-genshin.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "61e2e5d630c1492aa14e9414a23057879d3d810f34c0acf65ff437add4af7499"
+    },
+    {
+      "source": "en/games/hbr/index.html",
+      "image": "images/ogp/games/en-hbr.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "e7c8b8ea9357c69f0b11c33d631fe30b5f6e4747a85f1f33fb16aaafdcac95bf"
+    },
+    {
+      "source": "en/games/honkai3rd/index.html",
+      "image": "images/ogp/games/en-honkai3rd.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "4a6e977cc76b4d98512f3585ab0a14609d3ed458acab61cd9432a26f15787dfa"
+    },
+    {
+      "source": "en/games/index.html",
+      "image": "images/ogp/games/en-portal.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "5a1bfcdcac138a448d709a8b87784df13f312e4defcb247e3e4f2b5901427aa2"
+    },
+    {
+      "source": "en/games/mementomori/index.html",
+      "image": "images/ogp/games/en-mementomori.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "1a08be63998b9a2e891359ab2e48c04a63e56d4b97951969349ded917c5e241e"
+    },
+    {
+      "source": "en/games/monst/index.html",
+      "image": "images/ogp/games/en-monst.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "89ab30729922bcfd23edcbbe20a38741dd183c3e0715b5d57f23d2ee8184df40"
+    },
+    {
+      "source": "en/games/nikke/index.html",
+      "image": "images/ogp/games/en-nikke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "326abe26391a744c634e3803496135ab048a1e1085889fd2764c38cd236a92f1"
+    },
+    {
+      "source": "en/games/pad/index.html",
+      "image": "images/ogp/games/en-pad.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "6e4c0c6c0795d6a2d9be9f1a3b340974b060c64f501430e6e7fd7821ee0f45a3"
+    },
+    {
+      "source": "en/games/phantomparade/index.html",
+      "image": "images/ogp/games/en-phantomparade.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "7ea01dd378b4fca4cfe99bdca396dd06dfe60ad68702c16cb97a2ca9d17e4678"
+    },
+    {
+      "source": "en/games/pokemon-go/index.html",
+      "image": "images/ogp/games/en-pokemon-go.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "51a9716c636c3748c5de3ce6d40335af1964e2df7d396ff5c87ff89a88c60390"
+    },
+    {
+      "source": "en/games/pokepoke/index.html",
+      "image": "images/ogp/games/en-pokepoke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8168a7aa447a89cffdb1a4a8e6cde2c04be1bd8c0f7a681ec2d0d58283064f5b"
+    },
+    {
+      "source": "en/games/proseka/index.html",
+      "image": "images/ogp/games/en-proseka.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d021841856a737e00068b909b280186c5d097ffb25fa9435d45a79c64332ae0a"
+    },
+    {
+      "source": "en/games/prospi-a/index.html",
+      "image": "images/ogp/games/en-prospi-a.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "9af74bf39869c0bbf56ce1e493fd7d95e93dfd67f114c058f8c478a90adef6fd"
+    },
+    {
+      "source": "en/games/reverse1999/index.html",
+      "image": "images/ogp/games/en-reverse1999.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "1d6c5ddcc3b5fc81df6d1651b5c4bf4cdc753bb12fc6737266bbe604f2fdb406"
+    },
+    {
+      "source": "en/games/shadowversewb/index.html",
+      "image": "images/ogp/games/en-shadowversewb.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "23d84fb5d288eb371be7ae9b141fc6d87ac24048bb70cbe0c628a3dd74cd18bf"
+    },
+    {
+      "source": "en/games/starrail/index.html",
+      "image": "images/ogp/games/en-starrail.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8695cbca5304c4168a4b4d4df2973b9637d711ab95c27a2fd603b5457ae0779d"
+    },
+    {
+      "source": "en/games/umamusume/index.html",
+      "image": "images/ogp/games/en-umamusume.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "20d4360c8558b1559bd9ba28608603f2f228f88bf449467296825b04f92bf756"
+    },
+    {
+      "source": "en/games/wutheringwaves/index.html",
+      "image": "images/ogp/games/en-wutheringwaves.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "11d84628d4e01ca105bc2377fa4fb2c506d3c0e2c1876bc23de0f55e6fe2cebd"
+    },
+    {
+      "source": "en/games/zzz/index.html",
+      "image": "images/ogp/games/en-zzz.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "b5834d013f90ca00bca1f2f2069d0b704f2053c92a8a2934b10800976d855ca7"
+    },
+    {
+      "source": "en/index.html",
+      "image": "images/ogp/pages/en-home.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "07b889345540fac9dfdf7675a644148731bf52f64db9f4acd43535d0969a1728"
+    },
+    {
+      "source": "en/maintenance/diamond/index.html",
+      "image": "images/ogp/pages/en-maintenance-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "f8ce34574676fe5a65122ddb8f0e7216a3d11b59caf9dd6cdc1183503935375b"
+    },
+    {
+      "source": "en/maintenance/platinum/index.html",
+      "image": "images/ogp/pages/en-maintenance-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "af658e0c161de67d1b776327a6b9039ff669b7658282bfb0d15b95e617d57963"
+    },
+    {
+      "source": "en/points-cost/index.html",
+      "image": "images/ogp/pages/en-points-cost.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "fb3947ca3b7e210cb9b4a189097f3f4653945694cc5068e43c9269c2f7a3fc0c"
+    },
+    {
+      "source": "en/status/diamond/index.html",
+      "image": "images/ogp/pages/en-status-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "7daf837731a28b44bf8d735ef2856a2c5405ba35fd1b105af80168e104773503"
+    },
+    {
+      "source": "en/status/gold/index.html",
+      "image": "images/ogp/pages/en-status-gold.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "3e203ad4ed6ad1ae3836799406ab3d06aa5faba8b916732ceb350badb914f749"
+    },
+    {
+      "source": "en/status/platinum/index.html",
+      "image": "images/ogp/pages/en-status-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "506d44e09002ed06291d012993eebe5154fc5afc76aafb0034aa573c2cba15d4"
+    },
+    {
+      "source": "en/status/silver/index.html",
+      "image": "images/ogp/pages/en-status-silver.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "0e5e9e431cac1a67ac9b6a81651e4f3510316ffd008484ac70464571dbc5329a"
+    },
+    {
+      "source": "games/arknights/index.html",
+      "image": "images/ogp/games/ja-arknights.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "129f8aa14f59f16366bbda42666344f0259acaba030dd45add29b61bb00b4253"
+    },
+    {
+      "source": "games/bluearchive/index.html",
+      "image": "images/ogp/games/ja-bluearchive.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "39479d549954601f488f0e1c643307eaab233f5d62972e391f8dc899a110882a"
+    },
+    {
+      "source": "games/dokkan/index.html",
+      "image": "images/ogp/games/ja-dokkan.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "b7c5b10153388a5f09087ae90b19468712fb926cc8b7731332a2869f3917f009"
+    },
+    {
+      "source": "games/efootball/index.html",
+      "image": "images/ogp/games/ja-efootball.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "67730a4ed9485ff33b55ca4ff74a29cd8f25a0f652116c3a1aae2e188981b392"
+    },
+    {
+      "source": "games/fgo/index.html",
+      "image": "images/ogp/games/ja-fgo.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "b196cebc7aed4f2cdc3d6ef512a2926ada79266fa2f481dd6227a4cbb7b5a14e"
+    },
+    {
+      "source": "games/gakumas/index.html",
+      "image": "images/ogp/games/ja-gakumas.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "422a79918822fa84fbab791b957be45638eb69abd3cf74b8660bf1c851f422a7"
+    },
+    {
+      "source": "games/genshin/index.html",
+      "image": "images/ogp/games/ja-genshin.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "afd41f6751e68c12ad55cf9c90ac7e30be2434b1785377e56e41a2e92720f466"
+    },
+    {
+      "source": "games/hbr/index.html",
+      "image": "images/ogp/games/ja-hbr.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "4c8f6e896469a8591fc7de774177de107b7c209bbc715fbc0d46d4e111250cca"
+    },
+    {
+      "source": "games/honkai3rd/index.html",
+      "image": "images/ogp/games/ja-honkai3rd.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8832fcb84813ba28d7654314eb7088d1d252ab5bbad552ada54ffe892ab471cf"
+    },
+    {
+      "source": "games/index.html",
+      "image": "images/ogp/games/ja-portal.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "28514565a93c76459630579b18e34d65e930556130462c8793bfc65dfae43671"
+    },
+    {
+      "source": "games/mementomori/index.html",
+      "image": "images/ogp/games/ja-mementomori.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "7c7b47a9bd2f05c740e6dc77506b9d6a99499271c0dc3c8ff07cd107d98c36c7"
+    },
+    {
+      "source": "games/monst/index.html",
+      "image": "images/ogp/games/ja-monst.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "f10c0653cc20c7689e49243ef15adcc1512216d3525c50cb6717fb6a0a972fb8"
+    },
+    {
+      "source": "games/nikke/index.html",
+      "image": "images/ogp/games/ja-nikke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "1846a1fd5d9dbd39eb885229455d2d2ae6b345a15d6975080543286edfdc7f36"
+    },
+    {
+      "source": "games/pad/index.html",
+      "image": "images/ogp/games/ja-pad.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "b9b6d91833b91bd699ba410904710bcf71af5301887e4910b169f92d49c5d8d1"
+    },
+    {
+      "source": "games/phantomparade/index.html",
+      "image": "images/ogp/games/ja-phantomparade.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8275d690bd7521c4eb23eefcbd140c014c5e58b362192c79396fe8ffeeba0203"
+    },
+    {
+      "source": "games/pokemon-go/index.html",
+      "image": "images/ogp/games/ja-pokemon-go.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "da0cbcdb7dd0bac27a54c2c8201be9c85d309c8ef403640c39570948e248a65e"
+    },
+    {
+      "source": "games/pokepoke/index.html",
+      "image": "images/ogp/games/ja-pokepoke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "df927ede6c0d206754ed52cdd52c42cc9fa4f100461e9ebe9ad72b36baa5b327"
+    },
+    {
+      "source": "games/proseka/index.html",
+      "image": "images/ogp/games/ja-proseka.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "6a8734a0e8988e82b6cf8b1ae92dc156171d0f243b8491fe5df4c8be158437fb"
+    },
+    {
+      "source": "games/prospi-a/index.html",
+      "image": "images/ogp/games/ja-prospi-a.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "ef46d32d106d6bb6bad9ae9462a4639382ef55111d724b3d7008252306f0ea86"
+    },
+    {
+      "source": "games/reverse1999/index.html",
+      "image": "images/ogp/games/ja-reverse1999.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "0aa65f3a78bc51d7882f18a29bb3feb7a120f16c85e41e789e4ed489689377cd"
+    },
+    {
+      "source": "games/shadowversewb/index.html",
+      "image": "images/ogp/games/ja-shadowversewb.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8cd144f979413977b7d43f85218a2919d5aa07b0b0ec338437cfbc2a4f2a068e"
+    },
+    {
+      "source": "games/starrail/index.html",
+      "image": "images/ogp/games/ja-starrail.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "2b86218e53d5d8b443c9eaa337a0739d9beb17ee72d40baae462e40e0c81b538"
+    },
+    {
+      "source": "games/umamusume/index.html",
+      "image": "images/ogp/games/ja-umamusume.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "af77a8205af865c77f7115844063a74412bf9ec20430043ab51405caea5d0a61"
+    },
+    {
+      "source": "games/wutheringwaves/index.html",
+      "image": "images/ogp/games/ja-wutheringwaves.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "2596cb3c096c9431cce1a754196d7e939676ac597cbc6300450ad2cadc6cb2ef"
+    },
+    {
+      "source": "games/zzz/index.html",
+      "image": "images/ogp/games/ja-zzz.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "929048dabeef27dd904b41a049f9692cbd76e8bb735b641756afcc4d452d24d3"
+    },
+    {
+      "source": "hk/google-play-payment-failed.html",
+      "image": "images/ogp/pages/hk-google-play-payment-failed.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "3b7d0c753e82c816e5cd1e35ee7fc03e3b9540e9c23fc2ce4f33de217a062f30"
+    },
+    {
+      "source": "hk/google-play-points-guide.html",
+      "image": "images/ogp/pages/hk-google-play-points-guide.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "029d7addfb65a7a772b49a8a0c298b9540f362d1d69343bb94629affbce479e9"
+    },
+    {
+      "source": "hk/index.html",
+      "image": "images/ogp/pages/hk-home.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "14d3e089006f45e0b749c47c5282f7110bc6fcb40e1a7a0c3d4e067142858933"
+    },
+    {
+      "source": "in/google-play-payment-failed.html",
+      "image": "images/ogp/pages/in-google-play-payment-failed.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "899ee3336ade1fc86eefedb192eea9c162264147e8016362301e9fb8f5aa5fb4"
+    },
+    {
+      "source": "in/google-play-points-guide.html",
+      "image": "images/ogp/pages/in-google-play-points-guide.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "f628eb9da33209e2a257c2a22fe35c84beafb55cfc761989b5a39f11980d244f"
+    },
+    {
+      "source": "in/index.html",
+      "image": "images/ogp/pages/in-home.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "920f2f8858d754e96d76910873ada1bb453e3dae28ec7b5ef909512c45257e84"
+    },
+    {
+      "source": "ko/amount/10000/index.html",
+      "image": "images/ogp/pages/ko-amount-10000.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "1b969523086b955a3c55893fd42f4f4b21f0a41016a11b1d11aaba5b8fc3bdbb"
+    },
+    {
+      "source": "ko/articles/2026-06-20-discount-gift-cards.html",
+      "image": "articles/ogp/ko-2026-06-20-discount-gift-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "224a0bcce886d4fbcc57193e27a84c131407737cdc70e1070d73e2c97687d1ef"
+    },
+    {
+      "source": "ko/articles/2026-10-12-google-play-fest-2026.html",
+      "image": "articles/ogp/ko-2026-10-12-google-play-fest-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9b2e4ab3fccaa6c36fc8c19279e7fd38810b804fa4712dbe9c8ad89209733e30"
+    },
+    {
+      "source": "ko/articles/2026-10-12-play-pass-double-points-6x.html",
+      "image": "articles/ogp/ko-2026-10-12-play-pass-double-points-6x.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "fdd469cac843b5c46348adbd575d4b32fd701b8035cfba456af27966ead272c7"
+    },
+    {
+      "source": "ko/articles/arknights-monthly-card-limited-headhunting.html",
+      "image": "articles/ogp/ko-arknights-monthly-card-limited-headhunting.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "784b436309364746f146ceaf61db823776bdf6a42b2f4c6c5085ef0d69ba8b71"
+    },
+    {
+      "source": "ko/articles/bluearchive-recruitment-stack-update-2026.html",
+      "image": "articles/ogp/ko-bluearchive-recruitment-stack-update-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "0ff17a09ad62f0cff2531aa7c875fcf714c1605f762286a109bcb6ac40064a64"
+    },
+    {
+      "source": "ko/articles/colorful-stage-google-play-vs-web-store.html",
+      "image": "articles/ogp/ko-colorful-stage-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d3c15c104e91f7ba53b4fa9624e40ea53a2baba76b8ca6f76c37566ffffab356"
+    },
+    {
+      "source": "ko/articles/dokkan-google-play-vs-web-store.html",
+      "image": "articles/ogp/ko-dokkan-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d2028d67ba6a2ce6c247d2af921b4f0d3372af3fd6d127dae068d09701e67206"
+    },
+    {
+      "source": "ko/articles/efootball-google-play-points-vs-efootball-points.html",
+      "image": "articles/ogp/ko-efootball-google-play-points-vs-efootball-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d8e878374e0a534a90650bda1c871a3a5129360f9a56ee7d4c34ce14cad58f65"
+    },
+    {
+      "source": "ko/articles/fgo-guaranteed-summon-play-points.html",
+      "image": "articles/ogp/ko-fgo-guaranteed-summon-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "babd5b893d626d33c07262822a52fb54e771e46d410e05ce8ea7fa02abad2fda"
+    },
+    {
+      "source": "ko/articles/genshin-welkin-moon-play-points.html",
+      "image": "articles/ogp/ko-genshin-welkin-moon-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "848d0bbc1f255050f7409a7cdd9d49925dcc4238ba4811c2fdc012807af2aa1d"
+    },
+    {
+      "source": "ko/articles/google-play-balance-combine-payment.html",
+      "image": "articles/ogp/ko-google-play-balance-combine-payment.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2c750b303e7a2a8f3044574b4c95586edc96f877ef3c0e38ea2830e6cbb2d7a3"
+    },
+    {
+      "source": "ko/articles/google-play-credit-subscriptions.html",
+      "image": "articles/ogp/ko-google-play-credit-subscriptions.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ccfb3b63400a847cc3d33baf593832714cd332962ad78f9ad0795099d928299c"
+    },
+    {
+      "source": "ko/articles/google-play-credit-uses.html",
+      "image": "articles/ogp/ko-google-play-credit-uses.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "14eba97b57d48a91306b47615d7049c8ac4374cf56da651989885d95a8caf264"
+    },
+    {
+      "source": "ko/articles/google-play-games-pc-play-points.html",
+      "image": "articles/ogp/ko-google-play-games-pc-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "540c0d61da70aa53966f2754b6128a1f4e6335ad65945dc2d5e9659386f1c802"
+    },
+    {
+      "source": "ko/articles/google-play-games-vs-play-points.html",
+      "image": "articles/ogp/ko-google-play-games-vs-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "3d219a09ae29f84d3c9168521a6d13127f91b34a4b0ba51ef0bae2969433925c"
+    },
+    {
+      "source": "ko/articles/google-play-gift-card-not-working.html",
+      "image": "articles/ogp/ko-google-play-gift-card-not-working.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b56e9a88f584c2312cf00f1278bf2d752c2d6d2bb0f43341f33e759b36013c15"
+    },
+    {
+      "source": "ko/articles/google-play-pass-after-cancellation.html",
+      "image": "articles/ogp/ko-google-play-pass-after-cancellation.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "035811240650f4df9df591fff20024a5626aed5e851185b7e728569e2903d71e"
+    },
+    {
+      "source": "ko/articles/google-play-payment-failed.html",
+      "image": "articles/ogp/ko-google-play-payment-failed.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e1c4917fb9e4d3542505e518d86926c7f43bfd9e4b56edcf834ca5b49467081e"
+    },
+    {
+      "source": "ko/articles/google-play-points-100-value.html",
+      "image": "articles/ogp/ko-google-play-points-100-value.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "227843d69d87b71f9ab65dfec1abfe765f834301b49691a884651804418a4fa6"
+    },
+    {
+      "source": "ko/articles/google-play-points-500-1000-cost.html",
+      "image": "articles/ogp/ko-google-play-points-500-1000-cost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b356a8d2ec64430427c96c7490409d9f61744510134eb92078885c02566077c8"
+    },
+    {
+      "source": "ko/articles/google-play-points-apps-books-purchases.html",
+      "image": "articles/ogp/ko-google-play-points-apps-books-purchases.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "056117090d34394ecd1711693e690a900776542a6d459cb4588a4d8bd204ca2f"
+    },
+    {
+      "source": "ko/articles/google-play-points-balance-history-progress.html",
+      "image": "articles/ogp/ko-google-play-points-balance-history-progress.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a467ccb325148278529771933ffff96a49b7aa48f2874f19d22708aa7feab742"
+    },
+    {
+      "source": "ko/articles/google-play-points-basics.html",
+      "image": "articles/ogp/ko-google-play-points-basics.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "15aa38f9c7c97607444c16b3debef8fb7a0098fac7944853ee7c6c470a49ced5"
+    },
+    {
+      "source": "ko/articles/google-play-points-cash-conversion.html",
+      "image": "articles/ogp/ko-google-play-points-cash-conversion.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1eba924ef2369acddf190bfbadadd05d796c76d4c786a84d56e9a138b978418e"
+    },
+    {
+      "source": "ko/articles/google-play-points-country-change.html",
+      "image": "articles/ogp/ko-google-play-points-country-change.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "88c403ffdcacb15894a871951816439d63168ce42cd5f3ab129edc9cb2b060c9"
+    },
+    {
+      "source": "ko/articles/google-play-points-country-differences.html",
+      "image": "articles/ogp/ko-google-play-points-country-differences.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "135f413d37e8f4fe0c0112d15cadc1a779fd09651888f5f589210fd78d75e53b"
+    },
+    {
+      "source": "ko/articles/google-play-points-coupon-not-applied.html",
+      "image": "articles/ogp/ko-google-play-points-coupon-not-applied.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2826b532c0b04b8236d902f77abc6bdbb4d3723f52807f4b837535650aa35681"
+    },
+    {
+      "source": "ko/articles/google-play-points-device-change.html",
+      "image": "articles/ogp/ko-google-play-points-device-change.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f84432aa59c4e0116b80b9a5bddfc27b418d96d306f019f39185d92f52ff989f"
+    },
+    {
+      "source": "ko/articles/google-play-points-discounts-promo-codes.html",
+      "image": "articles/ogp/ko-google-play-points-discounts-promo-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "732f947b222def4f23c92619e88cf1741284794db012807c0fed2f1ac2bc9790"
+    },
+    {
+      "source": "ko/articles/google-play-points-earn-free.html",
+      "image": "articles/ogp/ko-google-play-points-earn-free.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "c2d4e89528287503cac742aa3fbad3730ed444f81e8720da3c5b9c43de5c050a"
+    },
+    {
+      "source": "ko/articles/google-play-points-expiration.html",
+      "image": "articles/ogp/ko-google-play-points-expiration.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a762f7cd73675f9f7092a3626769472e290b894d6d828707dd26d7632bb0f2a4"
+    },
+    {
+      "source": "ko/articles/google-play-points-family-sharing.html",
+      "image": "articles/ogp/ko-google-play-points-family-sharing.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "37fcb9ea04897e6e94274f47e22791f1415c1874c8de2c7f41f6ca203a8fe9d6"
+    },
+    {
+      "source": "ko/articles/google-play-points-fastest-silver.html",
+      "image": "articles/ogp/ko-google-play-points-fastest-silver.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a676a6643d0b7c151bd699bb924e88554d08d67397510ed87da144c1c6853fb9"
+    },
+    {
+      "source": "ko/articles/google-play-points-gift-cards.html",
+      "image": "articles/ogp/ko-google-play-points-gift-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6d0d81956e4b15a42c76af4b2a32fa4365bd5d528f1081c7c01cc82fd373a281"
+    },
+    {
+      "source": "ko/articles/google-play-points-join-eligibility.html",
+      "image": "articles/ogp/ko-google-play-points-join-eligibility.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "39968ab481c60964981f781845a934e2c3c2402b698ddb6c3d571b2dc807d195"
+    },
+    {
+      "source": "ko/articles/google-play-points-level-maintenance-reset.html",
+      "image": "articles/ogp/ko-google-play-points-level-maintenance-reset.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d255529beb3ca880c177d8540eab56cf1207f9983c065c3ebe48ee8f6409d35c"
+    },
+    {
+      "source": "ko/articles/google-play-points-levels.html",
+      "image": "articles/ogp/ko-google-play-points-levels.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "19d7b225abc8926a152ed6bda7db9561cc5af2a1b6cb2266e14170c03ab6519d"
+    },
+    {
+      "source": "ko/articles/google-play-points-multiple-accounts.html",
+      "image": "articles/ogp/ko-google-play-points-multiple-accounts.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "deea0c8245f10d588a9edc477ecfaff4559064b0eb3c7682912eb57657070630"
+    },
+    {
+      "source": "ko/articles/google-play-points-not-showing.html",
+      "image": "articles/ogp/ko-google-play-points-not-showing.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6498aeb1b885ec37f0e47f51d0726d6d48a4aa67d99517069672976ccc2f0c97"
+    },
+    {
+      "source": "ko/articles/google-play-points-platinum-diamond-cost.html",
+      "image": "articles/ogp/ko-google-play-points-platinum-diamond-cost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1c9b3c256996845bbaa8c2dacac32d6b88ce946251e327970e34d3e5b5e892e5"
+    },
+    {
+      "source": "ko/articles/google-play-points-play-credit-not-working.html",
+      "image": "articles/ogp/ko-google-play-points-play-credit-not-working.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "c308185b06511538e1ae30d0f6495debd02aa3098cef6f9124022cb6f53f22ae"
+    },
+    {
+      "source": "ko/articles/google-play-points-promotion-not-applied.html",
+      "image": "articles/ogp/ko-google-play-points-promotion-not-applied.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "55ec39c3be70b7e818ed20b5af3fcdd32cbafbe8c1124c66795cbb7a155cfd83"
+    },
+    {
+      "source": "ko/articles/google-play-points-promotion-stacking.html",
+      "image": "articles/ogp/ko-google-play-points-promotion-stacking.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "5193cd308f398c521f43cf13a2a1fde06e2aa14b8ff5fa3c76247a5363162680"
+    },
+    {
+      "source": "ko/articles/google-play-points-refund.html",
+      "image": "articles/ogp/ko-google-play-points-refund.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "671a7da8a67fd81377dbc6f9c00694e9dc4d28351c800b5267e5138b316bf2de"
+    },
+    {
+      "source": "ko/articles/google-play-points-rounding-tax.html",
+      "image": "articles/ogp/ko-google-play-points-rounding-tax.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dae26a94c9ab0f7cf0deb55038188797ab1d282f41a5c9ccacf5742677be7af1"
+    },
+    {
+      "source": "ko/articles/google-play-points-stamp-cards.html",
+      "image": "articles/ogp/ko-google-play-points-stamp-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "091031f2b92cc4b9d5cb73c32f9054e6b5faaf58aacfe698c23d1a7d15cbf68e"
+    },
+    {
+      "source": "ko/articles/google-play-points-subscriptions.html",
+      "image": "articles/ogp/ko-google-play-points-subscriptions.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "c0cf28067f9c819defeb775184b6e8e987ed5fc9d7bd56499745bd962e835f01"
+    },
+    {
+      "source": "ko/articles/google-play-points-super-weekly-reward.html",
+      "image": "articles/ogp/ko-google-play-points-super-weekly-reward.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7f65e1a85fbb8d1af09fad73bb593b172e21885164b625e9cf91debaaa48b2d7"
+    },
+    {
+      "source": "ko/articles/google-play-points-use-coupons.html",
+      "image": "articles/ogp/ko-google-play-points-use-coupons.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "74b2b93785bb679ce8edee303d2794e892e27188d0b811a1e60571f1ce46b075"
+    },
+    {
+      "source": "ko/articles/google-play-points-weekly-reward.html",
+      "image": "articles/ogp/ko-google-play-points-weekly-reward.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "0c4fdede1cb1b483eb39431611c7d0c5d57ff7ca702c69b1118c0f30b899911b"
+    },
+    {
+      "source": "ko/articles/google-play-quests.html",
+      "image": "articles/ogp/ko-google-play-quests.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "edbd66033589ea75a53abf525f5cc4291e21db77e7cceda8ff404317afa56ebc"
+    },
+    {
+      "source": "ko/articles/heaven-burns-red-google-play-vs-web-shop.html",
+      "image": "articles/ogp/ko-heaven-burns-red-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "23b0959edee11f57ccdf79eebcfeb0728134cfb42db46acf25a2cf62ecae344b"
+    },
+    {
+      "source": "ko/articles/honkai-impact-3rd-google-play-vs-top-up-center.html",
+      "image": "articles/ogp/ko-honkai-impact-3rd-google-play-vs-top-up-center.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d0c78e29e4c328fda54889363d6158cdf07c84bfc47545193870cf2ebce92764"
+    },
+    {
+      "source": "ko/articles/honkai-star-rail-express-supply-pass.html",
+      "image": "articles/ogp/ko-honkai-star-rail-express-supply-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a6da81a9ee0ba983cb7f5a0e52230b2f2d6ad321cfef9f1869c298651bf8d0c1"
+    },
+    {
+      "source": "ko/articles/index.html",
+      "image": "images/ogp/pages/ko-articles-hub.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "2fb0c1be8cf47eb5195a72324414e1e452fc8f9ff9f022a5a4057062733e375e"
+    },
+    {
+      "source": "ko/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
+      "image": "articles/ogp/ko-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9a6d8bbed6c9ece00ee753fd456fed121b1e0a9f5ddc5bfc0d54c2072470ec71"
+    },
+    {
+      "source": "ko/articles/monster-hunter-now-web-store-vs-google-play.html",
+      "image": "articles/ogp/ko-monster-hunter-now-web-store-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "cb4ae21df87015257fc4d5824eecfc1d698604c2bdb9c176856a1ce9722b277b"
+    },
+    {
+      "source": "ko/articles/monster-strike-google-play-vs-web-shop.html",
+      "image": "articles/ogp/ko-monster-strike-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dc08127cb6608767232eed7dfb93235b172b5f9921a54150df1ac25f753f81c4"
+    },
+    {
+      "source": "ko/articles/play-credit-rate-change-2027.html",
+      "image": "articles/ogp/ko-play-credit-rate-change-2027.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "0937996196df3475f1d84a7d853ebccc9fda90c914063e3946d8e8e6f92c7a58"
+    },
+    {
+      "source": "ko/articles/pokemon-go-google-play-vs-web-store.html",
+      "image": "articles/ogp/ko-pokemon-go-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "00dc9f1e0e7eac6f1cfe0d2479de734ae5fc48c94587c56d3675bb445fc7053b"
+    },
+    {
+      "source": "ko/articles/pokemon-sleep-premium-pass-plans.html",
+      "image": "articles/ogp/ko-pokemon-sleep-premium-pass-plans.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6d6cbd868078bae9834523923c15388560402001bd15a4d367a515155652b8cc"
+    },
+    {
+      "source": "ko/articles/pokemon-tcg-pocket-premium-pass.html",
+      "image": "articles/ogp/ko-pokemon-tcg-pocket-premium-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e0c0cb26c6ce6463e2222916121e49d051166a84eee323b27eb55be4353eba32"
+    },
+    {
+      "source": "ko/articles/prospi-a-google-play-vs-konami-store.html",
+      "image": "articles/ogp/ko-prospi-a-google-play-vs-konami-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "43e21d33476691ede27afdf1dca5029bf5e5d84627dd5816d51158ba00d8988d"
+    },
+    {
+      "source": "ko/articles/puzzle-and-dragons-pass.html",
+      "image": "articles/ogp/ko-puzzle-and-dragons-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8cf416a0f0c0d493b848101c76a5b8a03ab9da07479d93b1a9101c9931a31ba0"
+    },
+    {
+      "source": "ko/articles/umamusume-umasuku-google-play-vs-webstore.html",
+      "image": "articles/ogp/ko-umamusume-umasuku-google-play-vs-webstore.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "82c06f6b5421ad9dd1e8d5d27d0c96117b5976601b8dc9e717db38be48673372"
+    },
+    {
+      "source": "ko/articles/web-store-external-billing-play-points.html",
+      "image": "articles/ogp/ko-web-store-external-billing-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ac76804562e5f7a5c5a9c3b11f6857d2a1aaf885a4d7cefb54551200286ebd25"
+    },
+    {
+      "source": "ko/articles/zenless-inter-knot-membership.html",
+      "image": "articles/ogp/ko-zenless-inter-knot-membership.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "78709409c333b5e4c2b5b2758ad4c4c7cd3ebc4a398968f07d804e4ec3d96f53"
+    },
+    {
+      "source": "ko/author/katakata.html",
+      "image": "images/ogp/pages/ko-author-katakata.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "a8acdfa80b36f68af85c14364b7869e55192e5a6662eb8e67ca5970892955b40"
+    },
+    {
+      "source": "ko/campaign/2x/index.html",
+      "image": "images/ogp/pages/ko-campaign-2x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "af1007c93751f911ea81e4a195a3db3c9ae2df4d2105670302ed7234bfca563e"
+    },
+    {
+      "source": "ko/campaign/3x/index.html",
+      "image": "images/ogp/pages/ko-campaign-3x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "ba19460d8329684129cbd317f72b1df4c0bb866c918df6739ccf8b901ce87d08"
+    },
+    {
+      "source": "ko/campaign/wait/index.html",
+      "image": "images/ogp/pages/ko-campaign-wait.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "9f1cfbd009487bc97ca403a40c3254023cc6cf41457af912b6890919f70e94c2"
+    },
+    {
+      "source": "ko/games/arknights/index.html",
+      "image": "images/ogp/games/ko-arknights.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "95061e53e4cb7fbd1c784319b4190ae0e50e0630020d6e631d93c4d1a67b0747"
+    },
+    {
+      "source": "ko/games/bluearchive/index.html",
+      "image": "images/ogp/games/ko-bluearchive.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "47daffa05e602ed9aa71d53c7c6aa425712b31613c49ef252599d9dae368b81e"
+    },
+    {
+      "source": "ko/games/dokkan/index.html",
+      "image": "images/ogp/games/ko-dokkan.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "aaf572bb0de11dcd70a508da50783700c654f5e45188e4c19cae174a636044d0"
+    },
+    {
+      "source": "ko/games/efootball/index.html",
+      "image": "images/ogp/games/ko-efootball.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "26f55df1f54b7b779ebf7f42fe984a71b4d7e1916ca69bb0e36756e10dab5427"
+    },
+    {
+      "source": "ko/games/fgo/index.html",
+      "image": "images/ogp/games/ko-fgo.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "e579e1e0caf1cd786d62cd66558fc9e0d544ea67d5f67df8e93c7b52abf19694"
+    },
+    {
+      "source": "ko/games/gakumas/index.html",
+      "image": "images/ogp/games/ko-gakumas.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "52c88369b46ab0725ef98dd67476328daef5f9e24038cfc8cb697bf46ae3168b"
+    },
+    {
+      "source": "ko/games/genshin/index.html",
+      "image": "images/ogp/games/ko-genshin.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "51fdb9dc93b1a8f5dffef609ef228771117be3c15d96196f4c1c0d54b94b56f9"
+    },
+    {
+      "source": "ko/games/hbr/index.html",
+      "image": "images/ogp/games/ko-hbr.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "fd44d66e62b38503e3c408ca8d0b089284225da4c33d83f2b7632edc5506a88c"
+    },
+    {
+      "source": "ko/games/honkai3rd/index.html",
+      "image": "images/ogp/games/ko-honkai3rd.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8ab42badd54e64982445839d2b3d3940cacaac82957842d3897c48453a7c568f"
+    },
+    {
+      "source": "ko/games/index.html",
+      "image": "images/ogp/games/ko-portal.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "cdd7af7e04234edf37df5326b0a85a73c0113b9bef6cfb26f9fd5bf12c28ddd2"
+    },
+    {
+      "source": "ko/games/mementomori/index.html",
+      "image": "images/ogp/games/ko-mementomori.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d9b0740a28ecd864e357ffa8f0e4297549f020e230758fcddd2db64e13bae271"
+    },
+    {
+      "source": "ko/games/monst/index.html",
+      "image": "images/ogp/games/ko-monst.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8e40eacb7635ce4a6f59e6d1c3d0cba0b934ab37e9fc5c67ba9c2378a7e16edd"
+    },
+    {
+      "source": "ko/games/nikke/index.html",
+      "image": "images/ogp/games/ko-nikke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d823a4afcd6528278e8cc7a8c23dc9424a1a020df5a6695eb4a08f57061b5596"
+    },
+    {
+      "source": "ko/games/pad/index.html",
+      "image": "images/ogp/games/ko-pad.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "e97c48a337e515a7ded31fa97cdf9124bd74d2d132fbfaf7a65a6cdc17d755bb"
+    },
+    {
+      "source": "ko/games/phantomparade/index.html",
+      "image": "images/ogp/games/ko-phantomparade.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "7e06c24a0e76da3e6d5d480071004741a7839134160f691b3cfe5c91b1146c5d"
+    },
+    {
+      "source": "ko/games/pokemon-go/index.html",
+      "image": "images/ogp/games/ko-pokemon-go.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "fe8a6729fef9c5c3252bc874ee8661b681ecd81374336290808a6ef50fe82067"
+    },
+    {
+      "source": "ko/games/pokepoke/index.html",
+      "image": "images/ogp/games/ko-pokepoke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "fdbe0c9ff78c8bf531d7819ae892049648935f280b1111650acfdfb1e561ca28"
+    },
+    {
+      "source": "ko/games/proseka/index.html",
+      "image": "images/ogp/games/ko-proseka.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "53f622968ea20d48361c8c18af84b18358c73a81ebbe99312989d6c02aabd67b"
+    },
+    {
+      "source": "ko/games/prospi-a/index.html",
+      "image": "images/ogp/games/ko-prospi-a.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "5bf70da488da880bfc6dcb5c0614400fdb7e8a29b6d578ce425bbefeb575f5f3"
+    },
+    {
+      "source": "ko/games/reverse1999/index.html",
+      "image": "images/ogp/games/ko-reverse1999.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "5dbd3bc0bb25dbefe6817b0a51640e01454b27cf3c867dda24e53db5564a8f25"
+    },
+    {
+      "source": "ko/games/shadowversewb/index.html",
+      "image": "images/ogp/games/ko-shadowversewb.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "75b68d32089f90fe78b354bdab2d666ae31a39eb7033a40e7e6b7755aca012e9"
+    },
+    {
+      "source": "ko/games/starrail/index.html",
+      "image": "images/ogp/games/ko-starrail.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "62b1b0c9a4c29606d98608814f37ea57f9b8611a87427105045d6a4d94221aed"
+    },
+    {
+      "source": "ko/games/umamusume/index.html",
+      "image": "images/ogp/games/ko-umamusume.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "bd097e554be669314f5443a581ddb1154f49b7e98c225dcc09efc4ddaad76ae4"
+    },
+    {
+      "source": "ko/games/wutheringwaves/index.html",
+      "image": "images/ogp/games/ko-wutheringwaves.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "b4a52a0a6e17afd2799a4aa3937c769d966f550c562e8495013e9716d5a24796"
+    },
+    {
+      "source": "ko/games/zzz/index.html",
+      "image": "images/ogp/games/ko-zzz.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "340123c9d8179f97638b40e69d1b1869b27bc53963662d224e58588aa04e7b07"
+    },
+    {
+      "source": "ko/index.html",
+      "image": "images/ogp/pages/ko-home.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "3e87f2b67a9290a18eec1644e799e9705bbe44e002d74544140f4b761fa8ac23"
+    },
+    {
+      "source": "ko/maintenance/diamond/index.html",
+      "image": "images/ogp/pages/ko-maintenance-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "fabb5e2b69d4816e09644d9e3a9c8cb60e98048676219d9651d309637be5fc5c"
+    },
+    {
+      "source": "ko/maintenance/platinum/index.html",
+      "image": "images/ogp/pages/ko-maintenance-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "475c14b70d15651383117d6d37dcd33cb4266f177e4d6042681c3234bc55268d"
+    },
+    {
+      "source": "ko/points-cost/index.html",
+      "image": "images/ogp/pages/ko-points-cost.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "c74159b3a0ed5d73c48c90fabb278622a8268a23a6234fd956962fdc06c96e0e"
+    },
+    {
+      "source": "ko/status/diamond/index.html",
+      "image": "images/ogp/pages/ko-status-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d541c674b1e58cdee92fe1a42158871f5965512eb6e84ef832347cc3662b848a"
+    },
+    {
+      "source": "ko/status/gold/index.html",
+      "image": "images/ogp/pages/ko-status-gold.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "ed80715b06fae56fb174d5cc206880efd8bb6da8e9dff2edc2586b7eb6981fae"
+    },
+    {
+      "source": "ko/status/platinum/index.html",
+      "image": "images/ogp/pages/ko-status-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d32ac2babfc3c4a66725347be7ab942a7ea3f28632e455fb215281485fb51381"
+    },
+    {
+      "source": "ko/status/silver/index.html",
+      "image": "images/ogp/pages/ko-status-silver.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "55c474d796767808748fb6df0a61b0291ae07501e19d581ba767a401ed9b4d93"
+    },
+    {
+      "source": "maintenance/diamond/index.html",
+      "image": "images/ogp/pages/maintenance-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "eb5c54436b7e08f1f467580346c958fbad485edd547133441aa2fe6cf1ffcccb"
+    },
+    {
+      "source": "maintenance/platinum/index.html",
+      "image": "images/ogp/pages/maintenance-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "7f40d7c04233cbc6c181f1411777154bb6f0b1c681d46429a882b3deae9d61fd"
+    },
+    {
+      "source": "points-cost/index.html",
+      "image": "images/ogp/pages/points-cost.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "076372ff2628ec1acf5be6ee0d2dae25966c9d796d6aab49b2b167e87214e5f3"
+    },
+    {
+      "source": "status/diamond/index.html",
+      "image": "images/ogp/pages/status-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "21cfbb5b504012dc8aa44cb427cc94be0f3af27a9753b312e9fc242684714827"
+    },
+    {
+      "source": "status/gold/index.html",
+      "image": "images/ogp/pages/status-gold.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "24dacc92208f500db540e4f86928353c3ba8d83a99d8a0b561fcf8864c5288c9"
+    },
+    {
+      "source": "status/platinum/index.html",
+      "image": "images/ogp/pages/status-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "92d958eb22d55ef611aa63e88b8430b978a52bdf72b1b3cf4d79e957ba5ac3fe"
+    },
+    {
+      "source": "status/silver/index.html",
+      "image": "images/ogp/pages/status-silver.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "6737e6cd2d1d07c76890b6a9cc2a5636d520af31c338ef198f6bc003d9ba483f"
+    },
+    {
+      "source": "tw/amount/10000/index.html",
+      "image": "images/ogp/pages/tw-amount-10000.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "06f1da0dc7d9db69d54db60b636ae693709d24a607c9c62d4b83086cecbe1969"
+    },
+    {
+      "source": "tw/articles/2026-06-20-discount-gift-cards.html",
+      "image": "articles/ogp/tw-2026-06-20-discount-gift-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "be9b408395634acf7ea67df9bf992f7197d5ef4f841187441d52e02f6b55d266"
+    },
+    {
+      "source": "tw/articles/2026-10-12-google-play-fest-2026.html",
+      "image": "articles/ogp/tw-2026-10-12-google-play-fest-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "324249fe3a71819f56e289c9112dfc6c4d2f558c8adb73a504b3452e7881b10a"
+    },
+    {
+      "source": "tw/articles/2026-10-12-play-pass-double-points-6x.html",
+      "image": "articles/ogp/tw-2026-10-12-play-pass-double-points-6x.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9ea1fbb13bc8046d1932dfe8d1cc282b5e14c76ad14cb0e64e819d5ededbc6ef"
+    },
+    {
+      "source": "tw/articles/arknights-monthly-card-limited-headhunting.html",
+      "image": "articles/ogp/tw-arknights-monthly-card-limited-headhunting.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "5b0fd0288798a7917a214d95e99db36812bb242eb50f8440b935d3bf65394d24"
+    },
+    {
+      "source": "tw/articles/colorful-stage-google-play-vs-web-store.html",
+      "image": "articles/ogp/tw-colorful-stage-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "91f125d321b4fead13d036fbab3a7489ff1f85469411da4d58f44f4832901197"
+    },
+    {
+      "source": "tw/articles/dokkan-google-play-vs-web-store.html",
+      "image": "articles/ogp/tw-dokkan-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ec442c014209d528dc7f3236613cb593975d1d42c1276292bb94a5cf06cfbd66"
+    },
+    {
+      "source": "tw/articles/efootball-google-play-points-vs-efootball-points.html",
+      "image": "articles/ogp/tw-efootball-google-play-points-vs-efootball-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6da277b5bf344a8356fc365dbbdef52bde83e0538ca4d60e031659296fbbb8f6"
+    },
+    {
+      "source": "tw/articles/fgo-guaranteed-summon-play-points.html",
+      "image": "articles/ogp/tw-fgo-guaranteed-summon-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b86e145587f3c57f9b14706800059ac14d6d16b31737eecf25fd8004fb2a495b"
+    },
+    {
+      "source": "tw/articles/gakuen-idolmaster-japan-google-play-vs-web-shop.html",
+      "image": "articles/ogp/tw-gakuen-idolmaster-japan-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "59387c72556034980d7a96edce48bf1d05ec89205bf085101e9520781a7fe76b"
+    },
+    {
+      "source": "tw/articles/genshin-welkin-moon-play-points.html",
+      "image": "articles/ogp/tw-genshin-welkin-moon-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "27387a3a50db4986a7dc2c05aed3395dd34849493f50588eca12573e4d0250b1"
+    },
+    {
+      "source": "tw/articles/google-play-balance-combine-payment.html",
+      "image": "articles/ogp/tw-google-play-balance-combine-payment.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "cd9643847d5d2e4322e668000607558833c132ce235a327a473eb998defc64b7"
+    },
+    {
+      "source": "tw/articles/google-play-credit-subscriptions.html",
+      "image": "articles/ogp/tw-google-play-credit-subscriptions.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b762eaa9301129ca2a020d48b44d6741c9fb372279ea58afab93b494b5aa1a8f"
+    },
+    {
+      "source": "tw/articles/google-play-credit-uses.html",
+      "image": "articles/ogp/tw-google-play-credit-uses.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "79f21c9a2333a97559d5b8b37983c1be6371082f480cfd24305ca31059857128"
+    },
+    {
+      "source": "tw/articles/google-play-games-pc-play-points.html",
+      "image": "articles/ogp/tw-google-play-games-pc-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "391b3a7c9072c9614152258fc26395afadd86ba7bdb91eba8bfb44be975d525c"
+    },
+    {
+      "source": "tw/articles/google-play-games-vs-play-points.html",
+      "image": "articles/ogp/tw-google-play-games-vs-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "37553ddc099803b184d84c9b426eba0e4c1cbb8e46f9cd2a90ad5483df312ee4"
+    },
+    {
+      "source": "tw/articles/google-play-pass-after-cancellation.html",
+      "image": "articles/ogp/tw-google-play-pass-after-cancellation.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "32654622401e8d237fa2250bff9ea5e1aff41340eb1a1370838e63e5f77904c5"
+    },
+    {
+      "source": "tw/articles/google-play-payment-failed.html",
+      "image": "articles/ogp/tw-google-play-payment-failed.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1a691f32f49fa2cf4c608b49f426f5ea883728a0a4890c708e0794130d7ec09a"
+    },
+    {
+      "source": "tw/articles/google-play-points-100-value.html",
+      "image": "articles/ogp/tw-google-play-points-100-value.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f4829a04e4099654dc01f5ed2ce3e6326a43b1fc747377831cf94e71c34385dc"
+    },
+    {
+      "source": "tw/articles/google-play-points-500-1000-cost.html",
+      "image": "articles/ogp/tw-google-play-points-500-1000-cost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9ecb836b53abf1158794012fa08b207efc696124887fe9b43db13678ab45db92"
+    },
+    {
+      "source": "tw/articles/google-play-points-apps-books-purchases.html",
+      "image": "articles/ogp/tw-google-play-points-apps-books-purchases.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2d809c60823583f50e268bd0e7fcd1a2c365e782ea5ea0afe4b6140b79ffb19f"
+    },
+    {
+      "source": "tw/articles/google-play-points-balance-history-progress.html",
+      "image": "articles/ogp/tw-google-play-points-balance-history-progress.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "53172497d9e331aa616fadc9c849b57aab6fe3a6f68b98b3be00606bbb5d3c33"
+    },
+    {
+      "source": "tw/articles/google-play-points-basics.html",
+      "image": "articles/ogp/tw-google-play-points-basics.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "01fb573509372b5b46b422e54b0bb36a983d531192e149a90d646854297eca41"
+    },
+    {
+      "source": "tw/articles/google-play-points-cash-conversion.html",
+      "image": "articles/ogp/tw-google-play-points-cash-conversion.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "358dda0a9f31a8bc34955e501a175732b5355a4be4e7708d0e4f611bfd8b863c"
+    },
+    {
+      "source": "tw/articles/google-play-points-country-change.html",
+      "image": "articles/ogp/tw-google-play-points-country-change.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1bfdd126ae7df25107bc10aaab1671d090483923c3f4bd6e8599179603e347c7"
+    },
+    {
+      "source": "tw/articles/google-play-points-country-differences.html",
+      "image": "articles/ogp/tw-google-play-points-country-differences.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "054c34bce919bedbc9d2ba3683fdbc6cef4d8944170b83bfd27079a9700141a5"
+    },
+    {
+      "source": "tw/articles/google-play-points-coupon-not-applied.html",
+      "image": "articles/ogp/tw-google-play-points-coupon-not-applied.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ca8e9853f8f1d41addce27d1fe72c77febd7d445cd90bedadb3195e81558c14f"
+    },
+    {
+      "source": "tw/articles/google-play-points-device-change.html",
+      "image": "articles/ogp/tw-google-play-points-device-change.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f8273dc03560d5e8073c1b5e6f0dec9b443b0cfae116267ce5fd396bbdfc4f83"
+    },
+    {
+      "source": "tw/articles/google-play-points-discounts-promo-codes.html",
+      "image": "articles/ogp/tw-google-play-points-discounts-promo-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "5c24a4b4f704991d6b39d8fb52f31307b177dc833d26b7f359459f87aa46be0a"
+    },
+    {
+      "source": "tw/articles/google-play-points-earn-free.html",
+      "image": "articles/ogp/tw-google-play-points-earn-free.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "322f3c8f57615284c600c4683b3f3d7fcd7f39604a12c0dfcbea4b4b53dbe785"
+    },
+    {
+      "source": "tw/articles/google-play-points-expiration.html",
+      "image": "articles/ogp/tw-google-play-points-expiration.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "565b33f7edac92e052f5a7e1844ca5ce87b73384feb6b3aca82a19434ac0c819"
+    },
+    {
+      "source": "tw/articles/google-play-points-family-sharing.html",
+      "image": "articles/ogp/tw-google-play-points-family-sharing.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "58197474311ac2b3a61ff11aa4a4a4084a65c44b13b92b17fb945a9f9a9ec1d9"
+    },
+    {
+      "source": "tw/articles/google-play-points-fastest-silver.html",
+      "image": "articles/ogp/tw-google-play-points-fastest-silver.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dc021d3eca8a41a98a9e816aea0a869cccbfd8e6e0567dea67499159016a420d"
+    },
+    {
+      "source": "tw/articles/google-play-points-gift-cards.html",
+      "image": "articles/ogp/tw-google-play-points-gift-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "58e1725759c08df7ca873f3d22b28b67639b95a8a7ecec7fd6587202b96ead8e"
+    },
+    {
+      "source": "tw/articles/google-play-points-join-eligibility.html",
+      "image": "articles/ogp/tw-google-play-points-join-eligibility.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "baa5d207debe845af225d97be239cbf82e0fa0807369eb08315f8eb24ca0685a"
+    },
+    {
+      "source": "tw/articles/google-play-points-level-maintenance-reset.html",
+      "image": "articles/ogp/tw-google-play-points-level-maintenance-reset.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d75b1f2fdc55b8f9bbaf5cb711631f01240f52e4cb8789c62e4fa158078739a6"
+    },
+    {
+      "source": "tw/articles/google-play-points-levels.html",
+      "image": "articles/ogp/tw-google-play-points-levels.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "1ee5756c1a63c04bec1d24c6b3cafc4b4b2dc85f8a21b8bdb02ba8f25dbdfe21"
+    },
+    {
+      "source": "tw/articles/google-play-points-multiple-accounts.html",
+      "image": "articles/ogp/tw-google-play-points-multiple-accounts.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7655f43eba1b2826013e84d8b7c6ce0eb18bde386d6e9b9847da7e9e7d21838b"
+    },
+    {
+      "source": "tw/articles/google-play-points-not-showing.html",
+      "image": "articles/ogp/tw-google-play-points-not-showing.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "01cb324fa6fe9b86d09c11a91807cb448ebc56d66dedf498d629b8144933b79c"
+    },
+    {
+      "source": "tw/articles/google-play-points-platinum-diamond-cost.html",
+      "image": "articles/ogp/tw-google-play-points-platinum-diamond-cost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9d46a1458f81694d7c299405b0d114fc5a39907d0000145a911b9ba2ba984c91"
+    },
+    {
+      "source": "tw/articles/google-play-points-play-credit-not-working.html",
+      "image": "articles/ogp/tw-google-play-points-play-credit-not-working.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e525547ea7e14596966c0b6b5e8509fc807540ace8de4e2c13abb98ec371ab92"
+    },
+    {
+      "source": "tw/articles/google-play-points-promotion-not-applied.html",
+      "image": "articles/ogp/tw-google-play-points-promotion-not-applied.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8f36204de15556d1294a694eebfdb3d1492dd8f4c2c9ee42a9221558bd1aa2dc"
+    },
+    {
+      "source": "tw/articles/google-play-points-promotion-stacking.html",
+      "image": "articles/ogp/tw-google-play-points-promotion-stacking.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "4d40d5e172143bdf6be25f7a40569cefa88cdd6539a9017b3bc38b6c8a129bae"
+    },
+    {
+      "source": "tw/articles/google-play-points-refund.html",
+      "image": "articles/ogp/tw-google-play-points-refund.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "935bb888cc05b3da8ac33ff83f0eff94d221fbdac3f925c504c6150fcaaa55fe"
+    },
+    {
+      "source": "tw/articles/google-play-points-reward-codes.html",
+      "image": "articles/ogp/tw-google-play-points-reward-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "154d14079955fd1daee5db074c9246143b899130c5128ee7db44dedc084bc2dd"
+    },
+    {
+      "source": "tw/articles/google-play-points-rounding-tax.html",
+      "image": "articles/ogp/tw-google-play-points-rounding-tax.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "283557ec534d040347e65f647877f6c892ed9225201463a82aad27681688ab39"
+    },
+    {
+      "source": "tw/articles/google-play-points-stamp-cards.html",
+      "image": "articles/ogp/tw-google-play-points-stamp-cards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "740ea40469dc70e6fb323100d6dbe809d17c2968d5c97c69b0f26553bcaed086"
+    },
+    {
+      "source": "tw/articles/google-play-points-subscriptions.html",
+      "image": "articles/ogp/tw-google-play-points-subscriptions.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "bd89f82cbc38d0a58ea26a55c1bedc496b32eca4bd83482b7ce8d99848938175"
+    },
+    {
+      "source": "tw/articles/google-play-points-super-weekly-reward.html",
+      "image": "articles/ogp/tw-google-play-points-super-weekly-reward.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "3323e9cfba93a27c469c9f48e8e6900eee921ef23f88876d51f4a93caa1d2cfe"
+    },
+    {
+      "source": "tw/articles/google-play-points-use-coupons.html",
+      "image": "articles/ogp/tw-google-play-points-use-coupons.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a49a1ffc4e5343718bc406cd1c55cb030867507258fa2d76a79df6e683a553b8"
+    },
+    {
+      "source": "tw/articles/google-play-points-weekly-reward.html",
+      "image": "articles/ogp/tw-google-play-points-weekly-reward.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8f10fbe91cf1018c4ee3f22facc32ee5ac7d2f0d1b51331be606d2f1517c03fc"
+    },
+    {
+      "source": "tw/articles/google-play-quests.html",
+      "image": "articles/ogp/tw-google-play-quests.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "02a42194f83984cd33549ba52400385aefe2d7c9332cb08ae3616f370ff02ece"
+    },
+    {
+      "source": "tw/articles/heaven-burns-red-google-play-vs-web-shop.html",
+      "image": "articles/ogp/tw-heaven-burns-red-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "65bfac2b25623d03b61cff1f05fbefeb030e302ca8fa68d2de410f5453b8995b"
+    },
+    {
+      "source": "tw/articles/honkai-impact-3rd-google-play-vs-top-up-center.html",
+      "image": "articles/ogp/tw-honkai-impact-3rd-google-play-vs-top-up-center.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8ac8c65083744295d11ab47fcef8c6353fd13b564c063f5e021d80bfb8b16e5d"
+    },
+    {
+      "source": "tw/articles/honkai-star-rail-express-supply-pass.html",
+      "image": "articles/ogp/tw-honkai-star-rail-express-supply-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dea1eb10fe51833c1932f46575844b223ae4345d7a5191d513886afedc788552"
+    },
+    {
+      "source": "tw/articles/index.html",
+      "image": "images/ogp/pages/tw-articles-hub.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "51abc1d33f2604498b73c606433ee10840d260b34719b54bc1be61c4c6cbfd0e"
+    },
+    {
+      "source": "tw/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
+      "image": "articles/ogp/tw-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d1ad18e537f0dcf14d07dc59823e4c1809b5299d1a8b6954827e641be69873e8"
+    },
+    {
+      "source": "tw/articles/monster-hunter-now-web-store-vs-google-play.html",
+      "image": "articles/ogp/tw-monster-hunter-now-web-store-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7060df3b42389b463cf00682452e9f25c2d0a60d72d71d3f2d0a685f44e979a3"
+    },
+    {
+      "source": "tw/articles/monster-strike-google-play-vs-web-shop.html",
+      "image": "articles/ogp/tw-monster-strike-google-play-vs-web-shop.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ecafe60dd9cf14aa615c774196cad861abd60fe4683566622fd110a6eb302275"
+    },
+    {
+      "source": "tw/articles/play-credit-rate-change-2027.html",
+      "image": "articles/ogp/tw-play-credit-rate-change-2027.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dd96849aeb8123ee9735cdea068a3ca889f3ac4d9c04ae6cee325e4d0c6174fa"
+    },
+    {
+      "source": "tw/articles/pokemon-go-google-play-vs-web-store.html",
+      "image": "articles/ogp/tw-pokemon-go-google-play-vs-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "37055f5cea4926977a34c172d8bd09f52b8751d67ccd23c54c9c526c2eeb4e74"
+    },
+    {
+      "source": "tw/articles/pokemon-sleep-premium-pass-plans.html",
+      "image": "articles/ogp/tw-pokemon-sleep-premium-pass-plans.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "869fda59270e8b1b55cd3bebca4eb6be59a510b0f2ff7b229e8241e73e0b57a2"
+    },
+    {
+      "source": "tw/articles/pokemon-tcg-pocket-premium-pass.html",
+      "image": "articles/ogp/tw-pokemon-tcg-pocket-premium-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8a0b062b840261ab5866c9454d6d7b6aa42b515091214a3fe8ce1f47f2e644b4"
+    },
+    {
+      "source": "tw/articles/prospi-a-google-play-vs-konami-store.html",
+      "image": "articles/ogp/tw-prospi-a-google-play-vs-konami-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "169504e1fe8d04720a47f8f5f0f21e82b7cb25086b6c3d707492ac9de86930cc"
+    },
+    {
+      "source": "tw/articles/puzzle-and-dragons-pass.html",
+      "image": "articles/ogp/tw-puzzle-and-dragons-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "112864f9acb48454531cbd410ae9b3044ffbec5df4eba1ed1ee12565cd8809ac"
+    },
+    {
+      "source": "tw/articles/umamusume-umasuku-google-play-vs-webstore.html",
+      "image": "articles/ogp/tw-umamusume-umasuku-google-play-vs-webstore.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "04d281f41eeb771aa4f76b9fa0bdb1740985ec381c6c12d378dbe3659298fbd6"
+    },
+    {
+      "source": "tw/articles/web-store-external-billing-play-points.html",
+      "image": "articles/ogp/tw-web-store-external-billing-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b354c0e6a7311221f7d9572f787998416f9a9fed24b574d1e2e3d70cce346c49"
+    },
+    {
+      "source": "tw/articles/zenless-inter-knot-membership.html",
+      "image": "articles/ogp/tw-zenless-inter-knot-membership.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "75cdecfec5f3d1c36c8b6566d3c43937c50988864e9ad3dbb6531e02fbe4b7de"
+    },
+    {
+      "source": "tw/author/katakata.html",
+      "image": "images/ogp/pages/tw-author-katakata.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "e0ef61cda4b3a5fd734dd8ad494ea5c3e040d64a9852e93f6f6201b81af8dc47"
+    },
+    {
+      "source": "tw/campaign/2x/index.html",
+      "image": "images/ogp/pages/tw-campaign-2x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "972c2197ae1d18094fa6cc0e572acc2d96593818af45e7b90749b1bdb9fe00f4"
+    },
+    {
+      "source": "tw/campaign/3x/index.html",
+      "image": "images/ogp/pages/tw-campaign-3x.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "470e2151276cf62ed797ac4832c7313d1a0142e981c5255f732f7c660fd1d880"
+    },
+    {
+      "source": "tw/campaign/wait/index.html",
+      "image": "images/ogp/pages/tw-campaign-wait.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "379839b9b097754182a440353f8ee6b9bc42a0871343fb6f39d9d8a5253242ac"
+    },
+    {
+      "source": "tw/games/arknights/index.html",
+      "image": "images/ogp/games/tw-arknights.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d50ef482df14ecc7f7d7c6a3cbcfcd537b4c4cdd88aaef5ee2b1916cc0c77a7c"
+    },
+    {
+      "source": "tw/games/bluearchive/index.html",
+      "image": "images/ogp/games/tw-bluearchive.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "2d9684e0e126390b2e5052e854a74c6c69c00539ccf2b5700c846b439d69faa4"
+    },
+    {
+      "source": "tw/games/dokkan/index.html",
+      "image": "images/ogp/games/tw-dokkan.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d3163ab5ecbf5d8f357cf444685cac5ba48a608810d005415b341ae128d9bd66"
+    },
+    {
+      "source": "tw/games/efootball/index.html",
+      "image": "images/ogp/games/tw-efootball.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "93c1a0f6d595da8df2ec1ad6b2476756d3d260996075d17aefd710a9b0e54be0"
+    },
+    {
+      "source": "tw/games/fgo/index.html",
+      "image": "images/ogp/games/tw-fgo.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "be3c59f4980dedace7f1efd2df66a38285c77c24a79b38a9a5fed5be6384a03a"
+    },
+    {
+      "source": "tw/games/gakumas/index.html",
+      "image": "images/ogp/games/tw-gakumas.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "88a3c42f8447d403051236f6c3138e822d6782a73dc78d102f231251e16e5e65"
+    },
+    {
+      "source": "tw/games/genshin/index.html",
+      "image": "images/ogp/games/tw-genshin.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "2c4d3df995a23f01f401f1100f02695ef6f35c70921f6c1b4165cfa472ac8781"
+    },
+    {
+      "source": "tw/games/hbr/index.html",
+      "image": "images/ogp/games/tw-hbr.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "caf43e43538b1e55bfb69e27857d270d384cb15f295fa282b3b8f94f32af75e3"
+    },
+    {
+      "source": "tw/games/honkai3rd/index.html",
+      "image": "images/ogp/games/tw-honkai3rd.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "f618f7662fb4e6ef59d73ff0543eaa4dae0fb84706f4cb28143d858077194056"
+    },
+    {
+      "source": "tw/games/index.html",
+      "image": "images/ogp/games/tw-portal.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "baddad5ee40b7a0683321c04c2f2f422b4e69f2b827c41b933af27f23201db41"
+    },
+    {
+      "source": "tw/games/mementomori/index.html",
+      "image": "images/ogp/games/tw-mementomori.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "47ec076d5e22d33712e77e9a66381b66a95f64cb3d0d74f9c9748887832e0e5f"
+    },
+    {
+      "source": "tw/games/monst/index.html",
+      "image": "images/ogp/games/tw-monst.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "6de680cbda0df3ea80e52e020ef3721c9c14c8975bd91f646077c43803410fe1"
+    },
+    {
+      "source": "tw/games/nikke/index.html",
+      "image": "images/ogp/games/tw-nikke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "fb617d6dd8bf22316bc002ef5333a59fe6c991ecbdff7d9147bc12183690d827"
+    },
+    {
+      "source": "tw/games/pad/index.html",
+      "image": "images/ogp/games/tw-pad.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "88572252957de6e44119cc7369abb17f583e884375abeb4f61c06897b68f16ec"
+    },
+    {
+      "source": "tw/games/phantomparade/index.html",
+      "image": "images/ogp/games/tw-phantomparade.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "cef69d241ecf6b6b2a8c8af44f507cc9f64f3fefe8eb1f20725892e47aa4a43e"
+    },
+    {
+      "source": "tw/games/pokemon-go/index.html",
+      "image": "images/ogp/games/tw-pokemon-go.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "bf5efbdd41ed8b21b85ab5b069b460c11b2f94a3a61bf83e8b1e03b383942cfa"
+    },
+    {
+      "source": "tw/games/pokepoke/index.html",
+      "image": "images/ogp/games/tw-pokepoke.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "551ceb6093b127c6906a583b685df45c6a696480d54d7f20159f51d77d0a2d8a"
+    },
+    {
+      "source": "tw/games/proseka/index.html",
+      "image": "images/ogp/games/tw-proseka.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "bac19870d48bbadbb7a206a2c1526c34b0cf3089554b8eeaf84cc8b8734c9576"
+    },
+    {
+      "source": "tw/games/prospi-a/index.html",
+      "image": "images/ogp/games/tw-prospi-a.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "be5c2e4bc85100c312f66fb7787e5cd3c6e4cf742638c71898813784bf115faf"
+    },
+    {
+      "source": "tw/games/reverse1999/index.html",
+      "image": "images/ogp/games/tw-reverse1999.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "87b4045ec1399b964bde71f75f68b948e54625b3699a66a49368af649167a571"
+    },
+    {
+      "source": "tw/games/shadowversewb/index.html",
+      "image": "images/ogp/games/tw-shadowversewb.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "0992c2bfd73f391c7fab9d91934525234ed3a881a0cacfa09694e77bed56d82f"
+    },
+    {
+      "source": "tw/games/starrail/index.html",
+      "image": "images/ogp/games/tw-starrail.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "5d38fc86b6f34b25a78f02a66d46636cacba4e547aef064a0368574360c30275"
+    },
+    {
+      "source": "tw/games/umamusume/index.html",
+      "image": "images/ogp/games/tw-umamusume.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "1785bdfd9c1703a4b2f08753de1775fe48e306023a5d91b9c05238a82c9a7901"
+    },
+    {
+      "source": "tw/games/wutheringwaves/index.html",
+      "image": "images/ogp/games/tw-wutheringwaves.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "d8fe40ccb7f44e90ddfc6fa8370e793fb1b35f3501a05ab13cae5048ff5ac116"
+    },
+    {
+      "source": "tw/games/zzz/index.html",
+      "image": "images/ogp/games/tw-zzz.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "012fa179e3c4f9d392b686448841b6499c3d9338d8bce59f807d7a394375a4ae"
+    },
+    {
+      "source": "tw/index.html",
+      "image": "images/ogp/pages/tw-home.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "33567ec76cccbb6e233ec603ac6f5d6d62c2c6b4781628b6fe4d4d2bfdae6534"
+    },
+    {
+      "source": "tw/maintenance/diamond/index.html",
+      "image": "images/ogp/pages/tw-maintenance-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "16338378eda5c253f9fdc3eac7989356cf92d0dced084bb26c7bef50792a1f23"
+    },
+    {
+      "source": "tw/maintenance/platinum/index.html",
+      "image": "images/ogp/pages/tw-maintenance-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "e731ac4e21fb20bd231df41393492533bcf81cd13eec8a79c843514e2060f8ce"
+    },
+    {
+      "source": "tw/points-cost/index.html",
+      "image": "images/ogp/pages/tw-points-cost.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "3a20af9106db3977f70821f314c5c65b41ade10c21b991bc3db4dce3f891a9b9"
+    },
+    {
+      "source": "tw/status/diamond/index.html",
+      "image": "images/ogp/pages/tw-status-diamond.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "e13260a60ee7fc2e734724ac7ad6bc3a687ec3a0a50e79e075d36f94ef9384e3"
+    },
+    {
+      "source": "tw/status/gold/index.html",
+      "image": "images/ogp/pages/tw-status-gold.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "ebe920973f72f7cf62908b8bcecbf44184449ffab4acded854f0a0a70b974749"
+    },
+    {
+      "source": "tw/status/platinum/index.html",
+      "image": "images/ogp/pages/tw-status-platinum.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "3ccefd039dee32cba2909e2257aaf60c9d93904b677841f3ced20e221cedd304"
+    },
+    {
+      "source": "tw/status/silver/index.html",
+      "image": "images/ogp/pages/tw-status-silver.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "8ca31f576b149fbc801ddee8557f312179dec688c83440a816ae412b203e61db"
+    }
+  ]
+}

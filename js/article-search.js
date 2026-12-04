@@ -9,7 +9,6 @@
   };
   function normalize(value) { return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim(); }
   // 海外版でもアクセントの有無や現地のゲーム名から同じ記事へ辿れる。
-  groups.en.push(['Pokémon Sleep', 'Pokemon Sleep']);
   groups.en.push(['quest', 'quests']);
   groups.ko.push(['포켓몬 슬립', 'Pokémon Sleep', 'Pokemon Sleep']);
   groups.tw.push(['Pokémon Sleep', 'Pokemon Sleep', '寶可夢睡眠']);

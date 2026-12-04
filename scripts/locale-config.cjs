@@ -82,8 +82,8 @@ function createLocales() {
             confirmImportBtn: 'Execute Restore',
             backupPlaceholder: 'Paste your exported data here',
             backupDataLabel: 'Data to restore',
-            linkPrivacy: 'Privacy Policy (Japanese)',
-            linkTerms: 'Terms of Service (Japanese)',
+            linkPrivacy: 'Privacy Policy',
+            linkTerms: 'Terms of Service',
             linkQA: 'Afterword & Updates (Japanese)',
             linkFeedback: 'Feedback',
             linkAbout: 'What are Play Points?',
@@ -234,7 +234,7 @@ function createLocales() {
             totalLabel: '합계:',
             averageLabel: '평균:',
             perWeekUnit: 'pt/주',
-            guestNotice: '[!] 일지 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기·브라우저로 이동할 때는 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.',
+            guestNotice: '[!] 일기 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기·브라우저로 이동할 때는 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.',
             reminderTitle: '금요 주간 혜택 알림 (캘린더)',
             reminderDesc: '일반 주간 특별 혜택이 표시되는 대상 계정이라면 매주 금요일 확인 알림을 등록할 수 있습니다.',
             btnGoogleCal: 'Google 캘린더 등록',
@@ -245,8 +245,8 @@ function createLocales() {
             confirmImportBtn: '복원 실행',
             backupPlaceholder: '내보낸 데이터를 여기에 붙여넣어 주세요',
             backupDataLabel: '복원할 데이터',
-            linkPrivacy: '개인정보처리방침 (일본어)',
-            linkTerms: '이용약관 (일본어)',
+            linkPrivacy: '개인정보처리방침',
+            linkTerms: '이용약관',
             linkQA: '후기 및 업데이트 (일본어)',
             linkFeedback: '의견 제안',
             linkAbout: 'Play 포인트란?',
@@ -286,10 +286,10 @@ function createLocales() {
         },
         {
           "@type": "Question",
-          "name": "주간 혜택 일지 데이터는 저장되나요?",
+          "name": "주간 혜택 일기 데이터는 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "일지 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요."
+            "text": "일기 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요."
           }
         }
       ]
@@ -312,8 +312,8 @@ function createLocales() {
             <p>A. 아니요. 이 사이트는 Google이 운영하는 공식 페이지가 아니라 개인이 운영하는 비공식 계산 도구입니다. 계산 결과는 참고용으로만 사용하고, 최신 등급 조건과 혜택은 Google Play 공식 화면에서 확인해 주세요.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 주간 혜택 일지 데이터는 저장되나요?</summary>
-            <p>A. 일지 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</p>
+            <summary>Q. 주간 혜택 일기 데이터는 저장되나요?</summary>
+            <p>A. 일기 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</p>
         </details>
     </section>
     <!-- FAQ_SECTION_END -->`,
@@ -408,8 +408,8 @@ function createLocales() {
             confirmImportBtn: '執行還原',
             backupPlaceholder: '請將匯出的資料貼至此處',
             backupDataLabel: '要還原的資料',
-            linkPrivacy: '隱私權政策 (日文)',
-            linkTerms: '服務條款 (日文)',
+            linkPrivacy: '隱私權政策',
+            linkTerms: '服務條款',
             linkQA: '後記與更新資訊 (日文)',
             linkFeedback: '意見回饋',
             linkAbout: '什麼是 Play Points？',
@@ -449,7 +449,7 @@ function createLocales() {
         },
         {
           "@type": "Question",
-          "name": "每週獎勵紀錄的資料會被儲存嗎？",
+          "name": "每週獎勵日記的資料會被儲存嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "日記資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動移轉；如有需要請保留匯出資料。"
@@ -475,7 +475,7 @@ function createLocales() {
             <p>A. 不是。本站不是 Google 官方營運的頁面，而是個人製作的非官方試算工具。計算結果請作為參考，最新等級條件與優惠內容請以 Google Play 官方畫面為準。</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 每週獎勵紀錄的資料會被儲存嗎？</summary>
+            <summary>Q. 每週獎勵日記的資料會被儲存嗎？</summary>
             <p>A. 日記資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動移轉；如有需要請保留匯出資料。</p>
         </details>
     </section>

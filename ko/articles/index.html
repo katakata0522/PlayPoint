@@ -19,7 +19,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/articles/article-shared.css?v=473b48f413">
     <link rel="stylesheet" href="/articles/intl-article.css?v=1dd732a9ec">
-<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=a85701b825">
+<link rel="stylesheet" href="/articles/intl-shell-v1.css?v=7d71c390b6">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Google Play Points 계산기">
     <meta property="og:title" content="Google Play Points 가이드 &amp; 공략 | 한국 등급·프로모션·게임 결제">
@@ -52,7 +52,7 @@
   "inLanguage": "ko"
 }
     </script>
-    <link rel="stylesheet" href="/articles/intl-hub.css?v=aba464fbd9" data-intl-hub-discovery-style>
+    <link rel="stylesheet" href="/articles/intl-hub.css?v=001c04d0f4" data-intl-hub-discovery-style>
 <script src="/js/guide-navigation.js?v=429216aae7" defer></script>
 <link rel="stylesheet" href="/articles/japanese-shell.css?v=6cc44e063a">
 <script type="application/ld+json" data-intl-breadcrumbs>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"계산기","item":"https://playpoint-sim.com/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://playpoint-sim.com/ko/articles/"}]}</script>
@@ -62,7 +62,7 @@
 <script defer src="/js/reading-theme.js?v=98e6f62abf"></script>
 <link rel="stylesheet" href="/articles/article-discovery.css?v=c4ff7564bf">
 <link rel="stylesheet" href="/articles/reading-theme.css?v=3ae6001cfa">
-<script defer src="/js/article-search.js?v=ebfc14c0a5"></script>
+<script defer src="/js/article-search.js?v=e7bda042ed"></script>
 <script defer src="/js/reading-library.js?v=53f5bd1fd3"></script>
 <!-- discovery-assets:end -->
 </head>
@@ -91,6 +91,7 @@
         <a href="/ko/articles/">가이드</a>
         <a href="/ko/articles/#intl-hub-trouble">문제 해결</a>
         <a href="/ko/articles/#intl-hub-earn">적립·사용</a>
+        <a href="/ko/articles/#intl-hub-game-billing">게임별 결제</a>
         <a href="/ko/articles/#intl-hub-levels">등급·리워드</a>
         <a href="/ko/articles/#intl-hub-account">계정·기본</a>
         <a href="#reader-popular" data-reader-popular>많이 읽는 가이드</a>
@@ -108,6 +109,7 @@
     <a class="nav-item active" href="/ko/articles/" aria-current="page"><span>가이드</span><span class="nav-sub">Play Points 가이드</span></a>
     <a class="nav-item" href="/ko/articles/#intl-hub-trouble"><span>문제 해결</span><span class="nav-sub">미반영·오류 확인</span></a>
     <a class="nav-item" href="/ko/articles/#intl-hub-earn"><span>적립·사용</span><span class="nav-sub">결제·쿠폰·교환</span></a>
+    <a class="nav-item" href="/ko/articles/#intl-hub-game-billing"><span>게임별 결제</span><span class="nav-sub">패스·웹샵 비교</span></a>
     <a class="nav-item" href="/ko/articles/#intl-hub-levels"><span>등급·리워드</span><span class="nav-sub">진행도·주간 혜택</span></a>
     <a class="nav-item" href="/ko/articles/#intl-hub-account"><span>계정·기본</span><span class="nav-sub">국가·계정 설정</span></a>
   </div>
@@ -159,7 +161,7 @@
       </a>
     </nav>
     <div class="intl-guide-controls" data-intl-guide-controls>
-      <div class="intl-hub-anchors" aria-hidden="true"><span id="intl-hub-account"></span><span id="intl-hub-earn"></span><span id="intl-hub-levels"></span><span id="intl-hub-trouble"></span></div>
+      <div class="intl-hub-anchors" aria-hidden="true"><span id="intl-hub-account"></span><span id="intl-hub-earn"></span><span id="intl-hub-game-billing"></span><span id="intl-hub-levels"></span><span id="intl-hub-trouble"></span></div>
       <div class="intl-hub-search-row">
         <div class="intl-hub-search-field">
           <label class="visually-hidden" for="intl-guide-search">가이드 검색</label>
@@ -168,7 +170,7 @@
         </div>
         <div class="intl-hub-category-field">
           <label class="visually-hidden" for="intl-guide-category">분류</label>
-          <select id="intl-guide-category" class="intl-category-select" data-guide-category aria-label="분류"><option value="all">모든 가이드 (77)</option><option value="account">계정·기본 (10)</option><option value="earn">적립·사용 (49)</option><option value="levels">등급·리워드 (12)</option><option value="troubleshooting">문제 해결 (6)</option></select>
+          <select id="intl-guide-category" class="intl-category-select" data-guide-category aria-label="분류"><option value="all">모든 가이드 (77)</option><option value="account">계정·기본 (10)</option><option value="earn">적립·사용 (29)</option><option value="games">게임별 결제 (20)</option><option value="levels">등급·리워드 (12)</option><option value="troubleshooting">문제 해결 (6)</option></select>
         </div>
       </div>
       <div class="intl-guide-shortcuts">
@@ -230,7 +232,7 @@
           <span class="intl-guide-card__summary">한국 Google Play 결제 실패 시 주문 내역 확인부터 신용·체크카드, 카카오페이·네이버페이·토스페이·페이코, 통신사 결제, Play 잔액 오류와 미지급 대응까지 정리했습니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/monster-hunter-now-web-store-vs-google-play.html" data-guide-card data-category="earn" data-published="2026-11-28" data-modified="2026-11-28" data-search="몬스터 헌터 나우 보석, 웹스토어와 구글 플레이 어디서 살까? 적립·사용 몬스터 헌터 나우 앱·웹샵 비교 패스·일일 상품 재화·포인트">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/monster-hunter-now-web-store-vs-google-play.html" data-guide-card data-category="games" data-published="2026-11-28" data-modified="2026-11-28" data-search="몬스터 헌터 나우 보석, 웹스토어와 구글 플레이 어디서 살까? 게임별 결제 몬스터 헌터 나우 앱·웹샵 비교 패스·일일 상품 재화·포인트">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/monster-hunter-now.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -274,11 +276,11 @@
           <span class="intl-guide-card__summary">보너스 재화를 더 주는 게임 공식 웹 상점이나 앱 내 대체 결제, Google Play Points도 같이 적립될까요? 3가지 결제 경로 비교표, PC 결제 차이, 5가지 확인 포인트와 환불 창구를 정리했습니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/bluearchive-recruitment-stack-update-2026.html" data-guide-card data-category="earn" data-published="2026-10-15" data-modified="2026-11-28" data-search="블루아카이브 모집 스택 개편 안내: 천장·이월·마일리지 적립·사용  ">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/bluearchive-recruitment-stack-update-2026.html" data-guide-card data-category="games" data-published="2026-10-15" data-modified="2026-11-28" data-search="블루아카이브 모집 스택 개편 안내: 천장·이월·마일리지 게임별 결제  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/bluearchive.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
-            <span class="intl-guide-card__category">적립·사용</span>
+            <span class="intl-guide-card__category">게임별 결제</span>
             <time class="intl-guide-card__date" datetime="2026-11-28">2026-11-28</time>
           </span>
           <span class="intl-guide-card__title">블루아카이브 모집 스택 개편 안내: 천장·이월·마일리지</span>
@@ -329,11 +331,11 @@
           <span class="intl-guide-card__summary">한 번만 더 사면 보상을 받는 스탬프 카드, 어떻게 채워질까요? 부스트·퀘스트와의 차이표, 5,000원 예시, 누락 점검 체크리스트와 모바일 전용 규칙을 정리했습니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/ko/articles/pokemon-sleep-premium-pass-plans.html" data-guide-card data-category="earn" data-published="2026-10-14" data-modified="2026-10-14" data-search="포켓몬 슬립 프리미엄 패스: 1개월과 6개월 플랜, 매일 혜택으로 고르기 적립·사용  ">
+        <a class="intl-guide-card intl-guide-card--visual" href="/ko/articles/pokemon-sleep-premium-pass-plans.html" data-guide-card data-category="games" data-published="2026-10-14" data-modified="2026-10-14" data-search="포켓몬 슬립 프리미엄 패스: 1개월과 6개월 플랜, 매일 혜택으로 고르기 게임별 결제  ">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/images/game-icons/pokemon-sleep.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
-            <span class="intl-guide-card__category">적립·사용</span>
+            <span class="intl-guide-card__category">게임별 결제</span>
             <time class="intl-guide-card__date" datetime="2026-10-14">2026-10-14</time>
           </span>
           <span class="intl-guide-card__title">포켓몬 슬립 프리미엄 패스: 1개월과 6개월 플랜, 매일 혜택으로 고르기</span>
@@ -362,7 +364,7 @@
           <span class="intl-guide-card__summary">10월 Play 페스타 당시 안내된 주간 보너스 2배·40포인트와 6배 부스트의 기록입니다. 현재 혜택은 본인 카드의 조건과 구분해 확인하세요.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/fgo-guaranteed-summon-play-points.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="fgo 확정 소환 준비: 성정석과 호부로 부족한 횟수 계산하기 적립·사용 페이트/그랜드 오더 재화·포인트">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/fgo-guaranteed-summon-play-points.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="fgo 확정 소환 준비: 성정석과 호부로 부족한 횟수 계산하기 게임별 결제 페이트/그랜드 오더 재화·포인트">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/fgo.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -373,7 +375,7 @@
           <span class="intl-guide-card__summary">FGO 확정 소환 조건에 보유 중인 성정석과 호부를 먼저 반영해 충전 예산을 세우고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/genshin-welkin-moon-play-points.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="원신 공월 축복은 얼마나 이득일까? 창세의 결정·원석·play points 적립·사용 원신 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/genshin-welkin-moon-play-points.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="원신 공월 축복은 얼마나 이득일까? 창세의 결정·원석·play points 게임별 결제 원신 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/genshin.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -384,7 +386,7 @@
           <span class="intl-guide-card__summary">원신 공월 축복의 매일 원석 90개를 실제 로그인 일수에 맞춰 계산해 보고, 창세의 결정 충전 및 한국 Google Play Points 적립과 함께 비교합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/monster-strike-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="몬스터 스트라이크 일본판: 오브 구매와 웹샵 비교 적립·사용 몬스터 스트라이크 일본판 참고 앱·웹샵 비교">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/monster-strike-google-play-vs-web-shop.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="몬스터 스트라이크 일본판: 오브 구매와 웹샵 비교 게임별 결제 몬스터 스트라이크 일본판 참고 앱·웹샵 비교">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/monst.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -395,7 +397,7 @@
           <span class="intl-guide-card__summary">일본판 몬스터 스트라이크의 인앱 결제와 웹샵 오브 수량을 비교하고, 결제 계정에 따른 Google Play Points 적립 기준을 정리합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/honkai-star-rail-express-supply-pass.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="붕괴: 스타레일 열차 보급 허가증: 30일 동안 받을 성옥 계산 적립·사용 붕괴: 스타레일 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/honkai-star-rail-express-supply-pass.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="붕괴: 스타레일 열차 보급 허가증: 30일 동안 받을 성옥 계산 게임별 결제 붕괴: 스타레일 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/starrail.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -406,7 +408,7 @@
           <span class="intl-guide-card__summary">붕괴: 스타레일 열차 보급 허가증과 즉시 충전을 비교하고, 한국 Google Play Points 적립 기준까지 한눈에 정리합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/zenless-inter-knot-membership.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="젠레스 존 제로 로프넷 회원: 매일 받는 폴리크롬과 일반 충전 비교 적립·사용 젠레스 존 제로 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/zenless-inter-knot-membership.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="젠레스 존 제로 로프넷 회원: 매일 받는 폴리크롬과 일반 충전 비교 게임별 결제 젠레스 존 제로 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/zzz.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -417,7 +419,7 @@
           <span class="intl-guide-card__summary">젠레스 존 제로 로프넷 회원과 일반 충전을 변조 일정에 맞춰 비교하고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/umamusume-umasuku-google-play-vs-webstore.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="우마무스메 먼슬리 우마: 쥬얼 충전 전에 따져볼 혜택 적립·사용 우마무스메 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/umamusume-umasuku-google-play-vs-webstore.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="우마무스메 먼슬리 우마: 쥬얼 충전 전에 따져볼 혜택 게임별 결제 우마무스메 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/umamusume.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -428,7 +430,7 @@
           <span class="intl-guide-card__summary">우마무스메 먼슬리 우마와 일반 쥬얼 충전을 가챠 일정에 맞춰 비교하고, 한국 Google Play 결제 시 예상 Play Points 적립액도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/colorful-stage-google-play-vs-web-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="프로젝트 세카이 컬러풀·미션 패스: 내 목표에 맞는 상품 고르기 적립·사용 프로젝트 세카이 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/colorful-stage-google-play-vs-web-store.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="프로젝트 세카이 컬러풀·미션 패스: 내 목표에 맞는 상품 고르기 게임별 결제 프로젝트 세카이 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/proseka.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -439,7 +441,7 @@
           <span class="intl-guide-card__summary">프로젝트 세카이 컬러풀 패스와 프리미엄 미션 패스의 유료·무료 크리스탈 및 보상을 비교하고, 한국 Google Play Points 적립 조건도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/pokemon-tcg-pocket-premium-pass.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="포켓몬 카드 게임 pocket 프리미엄 패스: 혜택·체험·해지 정리 적립·사용 포켓몬 카드 게임 pocket 패스·일일 상품 무료 체험">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/pokemon-tcg-pocket-premium-pass.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="포켓몬 카드 게임 pocket 프리미엄 패스: 혜택·체험·해지 정리 게임별 결제 포켓몬 카드 게임 pocket 패스·일일 상품 무료 체험">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/pokepoke.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -450,7 +452,7 @@
           <span class="intl-guide-card__summary">포켓몬 카드 게임 Pocket 프리미엄 패스의 14일 무료 체험과 추가 개봉·해지 조건을 정리하고, Google Play Points 적립 기준도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/puzzle-and-dragons-pass.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="퍼드패스: 전용 던전과 마법석 충전, 어떤 쪽이 맞을까? 적립·사용 퍼즐앤드래곤 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/puzzle-and-dragons-pass.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="퍼드패스: 전용 던전과 마법석 충전, 어떤 쪽이 맞을까? 게임별 결제 퍼즐앤드래곤 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/pad.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -461,7 +463,7 @@
           <span class="intl-guide-card__summary">퍼드패스 전용 던전과 마법석 충전을 이번 달 플레이 일정에 맞춰 비교하고, 한국 Google Play 결제 기준의 포인트 적립도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/arknights-monthly-card-limited-headhunting.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="명일방주 한정 헤드헌팅 준비: 즉시 재화와 일일 보상 나누기 적립·사용 명일방주 재화·포인트">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/arknights-monthly-card-limited-headhunting.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="명일방주 한정 헤드헌팅 준비: 즉시 재화와 일일 보상 나누기 게임별 결제 명일방주 재화·포인트">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/arknights.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -472,7 +474,7 @@
           <span class="intl-guide-card__summary">명일방주 한정 헤드헌팅 전에 월정액의 일일 보상과 오리지늄 충전을 비교하고, 한국 Google Play Points 적립 기준까지 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--visual" href="/ko/articles/dokkan-google-play-vs-web-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="드래곤볼 z 폭렬격전: google play와 웹 스토어의 용석 혜택 비교 적립·사용 드래곤볼 z 폭렬격전 앱·웹샵 비교">
+        <a class="intl-guide-card intl-guide-card--visual" href="/ko/articles/dokkan-google-play-vs-web-store.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="드래곤볼 z 폭렬격전: google play와 웹 스토어의 용석 혜택 비교 게임별 결제 드래곤볼 z 폭렬격전 앱·웹샵 비교">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--visual"><img src="/articles/thumbnails/play-games-square-v1.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -483,7 +485,7 @@
           <span class="intl-guide-card__summary">드래곤볼 Z 폭렬격전의 Google Play 결제와 공식 웹 스토어 간 용석 수량 및 Google Play Points 적립 가치를 나란히 비교합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/heaven-burns-red-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="헤븐 번즈 레드 라이트·프리미엄 패스: 예산에 맞게 고르기 적립·사용 헤븐 번즈 레드 패스·일일 상품">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/heaven-burns-red-google-play-vs-web-shop.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="헤븐 번즈 레드 라이트·프리미엄 패스: 예산에 맞게 고르기 게임별 결제 헤븐 번즈 레드 패스·일일 상품">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/hbr.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -494,7 +496,7 @@
           <span class="intl-guide-card__summary">헤븐 번즈 레드 라이트·프리미엄 패스의 혜택을 픽업 전 쿼츠 구매와 비교하고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/honkai-impact-3rd-google-play-vs-top-up-center.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="붕괴3rd google play vs 공식 충전 센터: 수정·월정액·play points 적립·사용 붕괴3rd 앱·웹샵 비교">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/honkai-impact-3rd-google-play-vs-top-up-center.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="붕괴3rd google play vs 공식 충전 센터: 수정·월정액·play points 게임별 결제 붕괴3rd 앱·웹샵 비교">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/honkai3rd.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -505,7 +507,7 @@
           <span class="intl-guide-card__summary">붕괴3rd 수정 충전과 월정액을 같은 서버 기준으로 비교하고, Google Play와 공식 충전 센터의 Play Points 적용 차이를 정리합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="주술회전 팬텀 퍼레이드: 글로벌판 결제와 가챠 예산 적립·사용 주술회전 팬텀 퍼레이드 재화·포인트">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="주술회전 팬텀 퍼레이드: 글로벌판 결제와 가챠 예산 게임별 결제 주술회전 팬텀 퍼레이드 재화·포인트">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/phantomparade.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -516,7 +518,7 @@
           <span class="intl-guide-card__summary">주술회전 팬텀 퍼레이드 글로벌판 월간·주간 상품을 비교하고, 일본 웹샵과의 차이 및 Google Play Points 적립 기준을 정리합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/prospi-a-google-play-vs-konami-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="프로스피a 일본판: 에너지 충전과 konami games store 적립·사용 프로스피a 일본판 참고 앱·웹샵 비교">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/prospi-a-google-play-vs-konami-store.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="프로스피a 일본판: 에너지 충전과 konami games store 게임별 결제 프로스피a 일본판 참고 앱·웹샵 비교">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/prospi-a.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -527,7 +529,7 @@
           <span class="intl-guide-card__summary">일본판 프로스피A 에너지 상품을 인앱 구매와 KONAMI Games Store에서 비교하고, 상점 추가 혜택과 Google Play Points를 구분해 정리합니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/pokemon-go-google-play-vs-web-store.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="pokémon go google play vs web store: 포켓코인·리워드 로드·play points 적립·사용 pokémon go 패스·일일 상품 앱·웹샵 비교 재화·포인트">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/pokemon-go-google-play-vs-web-store.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="pokémon go google play vs web store: 포켓코인·리워드 로드·play points 게임별 결제 pokémon go 패스·일일 상품 앱·웹샵 비교 재화·포인트">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/pokemon-go.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -538,7 +540,7 @@
           <span class="intl-guide-card__summary">Pokémon GO 인앱 상점과 Web Store의 포켓코인·번들을 비교하고, 리워드 로드와 Google Play Points 적립을 나누어 계산해 봅니다.</span>
         </span>
       </a>
-        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/efootball-google-play-points-vs-efootball-points.html" data-guide-card data-category="earn" data-published="2026-09-13" data-modified="2026-10-14" data-search="efootball™ 포인트와 google play points: 사용처부터 다릅니다 적립·사용 efootball 재화·포인트">
+        <a class="intl-guide-card intl-guide-card--app-icon" href="/ko/articles/efootball-google-play-points-vs-efootball-points.html" data-guide-card data-category="games" data-published="2026-09-13" data-modified="2026-10-14" data-search="efootball™ 포인트와 google play points: 사용처부터 다릅니다 게임별 결제 efootball 재화·포인트">
         <span class="intl-guide-card__thumb intl-guide-card__thumb--app-icon"><img src="/images/game-icons/efootball.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span>
         <span class="intl-guide-card__body">
           <span class="intl-guide-card__meta">
@@ -1078,8 +1080,6 @@
         <li class="sidebar-popular-item sidebar-popular-has-thumb" data-rank="1"><span class="sidebar-popular-rank">01</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/play-points-cash-conversion-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/ko/articles/google-play-points-cash-conversion.html">구글 플레이 포인트 현금화 가능할까?</a></div></li>
         <li class="sidebar-popular-item sidebar-popular-has-thumb" data-rank="2"><span class="sidebar-popular-rank">02</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/super-weekly-reward-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/ko/articles/google-play-points-super-weekly-reward.html">구글 플레이 슈퍼티켓 얻는 법·사용법: Super Weekly Prize</a></div></li>
         <li class="sidebar-popular-item sidebar-popular-has-thumb" data-rank="3"><span class="sidebar-popular-rank">03</span><div class="sidebar-popular-thumb sidebar-popular-thumb--square"><img src="/articles/thumbnails/pixel-discount-coupon-square-v1.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></div><div class="sidebar-popular-feature-copy"><a class="sidebar-popular-link" href="/ko/articles/google-play-points-use-coupons.html">Google Play Points 사용법: 쿠폰·Play 크레딧 교환 방법</a></div></li>
-        <li class="sidebar-popular-item" data-rank="4"><span class="sidebar-popular-rank">04</span><div><a class="sidebar-popular-link" href="/ko/articles/google-play-points-earn-free.html">새 결제 없이 Google Play Points를 모으는 방법</a></div></li>
-        <li class="sidebar-popular-item" data-rank="5"><span class="sidebar-popular-rank">05</span><div><a class="sidebar-popular-link" href="/ko/articles/google-play-points-play-credit-not-working.html">Google Play 크레딧 교환·사용이 안 될 때 확인할 것</a></div></li>
       </ol>
     </div>
   </section>
@@ -1087,7 +1087,8 @@
     <h2 class="sidebar-widget-title">가이드 찾아보기</h2>
     <div class="sidebar-widget-body sidebar-browse-grid"><ul class="sidebar-browse-list">
       <li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/ko/articles/#intl-hub-account"><span>계정·기본</span><span class="sidebar-browse-count" aria-label="10개">10</span></a></li>
-      <li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/ko/articles/#intl-hub-earn"><span>적립·사용</span><span class="sidebar-browse-count" aria-label="49개">49</span></a></li>
+      <li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/ko/articles/#intl-hub-earn"><span>적립·사용</span><span class="sidebar-browse-count" aria-label="29개">29</span></a></li>
+      <li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/ko/articles/#intl-hub-game-billing"><span>게임별 결제</span><span class="sidebar-browse-count" aria-label="20개">20</span></a></li>
       <li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/ko/articles/#intl-hub-levels"><span>등급·리워드</span><span class="sidebar-browse-count" aria-label="12개">12</span></a></li>
       <li class="sidebar-browse-item"><a class="sidebar-browse-category" href="/ko/articles/#intl-hub-trouble"><span>문제 해결</span><span class="sidebar-browse-count" aria-label="6개">6</span></a></li>
     </ul></div>
@@ -1124,7 +1125,7 @@
 <script src="/js/analytics-core.js?v=8c30c353a7" defer></script>
 <script src="/js/intent-tracking.js?v=ca7c172b7b" defer></script>
 <script src="/js/third-party.js?v=0539c17639" defer></script>
-<script src="/js/intl-guide-hub.js?v=e3860fe251" defer data-intl-hub-discovery-script></script>
+<script src="/js/intl-guide-hub.js?v=7e928c035c" defer data-intl-hub-discovery-script></script>
 <script src="/js/site-reader-tools.js?v=f232cae5bc" defer data-site-reader-tools></script>
 </body>
 </html>

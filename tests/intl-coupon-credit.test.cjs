@@ -94,17 +94,22 @@ test('クーポン・Playクレジット問題解決記事は4言語でSEO公開
   }
 });
 
-test('専用サイトマップは設定済み記事を完全なhreflang付きで公開しrobots.txtから発見できる', () => {
+test('専用サイトマップは設定済み記事を公開しrobots.txtから発見できHTML側でhreflangが揃う', () => {
   const sitemap = read('sitemap-intl-coupon-credit.xml');
   const robots = read('robots.txt');
   assert.ok(robots.includes('Sitemap: https://playpoint-sim.com/sitemap-intl-coupon-credit.xml'));
+  assert.doesNotMatch(sitemap, /xhtml:link|xmlns:xhtml/);
   assert.strictEqual((sitemap.match(/<url>/g) || []).length, topics.length * locales.length);
   for (const topic of topics) {
     for (const locale of locales) {
       const relativePath = fileFor(topic, locale);
       const url = `https://playpoint-sim.com/${relativePath}`;
       assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
-      assert.ok(sitemap.includes(`hreflang="${locale.lang}" href="${url}"`), `${url}: sitemap hreflang`);
+      const html = read(relativePath);
+      for (const alternate of locales) {
+        const altUrl = `https://playpoint-sim.com/${fileFor(topic, alternate)}`;
+        assert.ok(html.includes(`hreflang="${alternate.lang}" href="${altUrl}"`), `${relativePath}: html hreflang ${alternate.lang}`);
+      }
     }
   }
 });

@@ -366,6 +366,20 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
 
     mainResult.presentation = await verifyResultPresentation(page, locale.key);
 
+    if (locale.key === 'US') {
+      await page.locator('#currentStatus').selectOption({ index: 0 });
+      await waitForStage(page, 'US Bronze earn-rate update', () => (
+        Math.abs(Number(document.querySelector('#baseRate')?.value) - 1) < 1e-9
+      ));
+      await page.locator('#neededPoints').fill('100');
+      await page.locator('#calculateButton').click();
+      await waitForStage(page, 'US 100 USD calculation', () => (
+        document.querySelector('#result')?.dataset.requiredYen === '100'
+      ));
+      const heroAmountText = normalizeText(await page.locator('#result .result-hero__amount').innerText());
+      assert(heroAmountText.includes('Approx. 100 USD'), `US result must show Approx. 100 USD: ${heroAmountText}`);
+    }
+
     await page.locator('#tab-reverse').click();
     await page.locator('#amountYen').fill('1000');
     await page.locator('#reverseCalculateButton').click();

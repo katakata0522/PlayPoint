@@ -224,6 +224,7 @@ test('専用サイトマップ・robots・一覧から地域別維持計算を�
   const localeCount = 4;
 
   assert.equal(locs.length, tiers.length * localeCount);
+  assert.doesNotMatch(sitemap, /xhtml:link|xmlns:xhtml/);
   assert.ok(robots.includes('Sitemap: https://playpoint-sim.com/sitemap-intl-maintenance-calculators.xml'));
 
   for (const tier of tiers) {
@@ -235,7 +236,6 @@ test('専用サイトマップ・robots・一覧から地域別維持計算を�
     ];
     for (const url of urls) {
       assert.ok(locs.includes(url));
-      assert.ok(sitemap.includes('href="' + url + '"'));
       assert.ok(!mainSitemap.includes('<loc>' + url + '</loc>'));
       if (!url.includes('playpoint-sim.com/maintenance/')) {
         const locale = url.match(/playpoint-sim\.com\/(en|ko|tw)\//)?.[1];

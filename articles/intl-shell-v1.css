@@ -33,7 +33,7 @@ box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
 .site-region-menu .site-region-current { background: var(--reading-note-bg, #eef7f8); color: var(--reading-link, #0f4c5c); font-weight: 800; }
 .site-region-menu .site-region-current::after { content: "✓"; color: #0f766e; }
 html[lang]:not([lang="ja"]) body .intl-global-nav { background: var(--reading-surface, #fff); border-bottom: 1px solid var(--reading-border, #d7e3df); box-shadow: none; padding: 0 20px; }
-html[lang]:not([lang="ja"]) body .intl-global-nav .global-nav-inner { display: flex; justify-content: flex-start; flex-wrap: wrap; overflow: visible; gap: 0 22px; max-width: 1160px; margin: auto; padding: 0; }
+html[lang]:not([lang="ja"]) body .intl-global-nav .global-nav-inner { display: flex; justify-content: flex-start; flex-wrap: wrap; overflow: visible; gap: 0 18px; max-width: 1160px; margin: auto; padding: 0; }
 html[lang]:not([lang="ja"]) body .intl-global-nav .nav-item { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; color: var(--reading-muted, #51686c); padding: 7px 4px; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; font-weight: 700; text-align: left; }
 html[lang]:not([lang="ja"]) body .intl-global-nav .nav-item:hover,
 html[lang]:not([lang="ja"]) body .intl-global-nav .nav-item[aria-current="page"],

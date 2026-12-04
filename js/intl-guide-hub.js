@@ -40,7 +40,7 @@
   const loadingCopy = { en: 'Searching article text…', ko: '본문 검색 중…', tw: '正在搜尋內文…' }[locale];
   const categories = categoryFilter
     ? new Set(Array.from(categoryFilter.options).map(option => option.value))
-    : new Set(buttons.length ? buttons.map(button => button.dataset.guideFilter) : ['all', 'account', 'earn', 'levels', 'troubleshooting']);
+    : new Set(buttons.length ? buttons.map(button => button.dataset.guideFilter) : ['all', 'account', 'earn', 'games', 'levels', 'troubleshooting']);
   function readStoredSort() {
     try {
       const parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
@@ -343,7 +343,7 @@
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   function applyHash() {
-    const map = { '#intl-hub-account': 'account', '#intl-hub-earn': 'earn', '#intl-hub-levels': 'levels', '#intl-hub-trouble': 'troubleshooting' };
+    const map = { '#intl-hub-account': 'account', '#intl-hub-earn': 'earn', '#intl-hub-game-billing': 'games', '#intl-hub-levels': 'levels', '#intl-hub-trouble': 'troubleshooting' };
     if (map[location.hash]) selectCategory(map[location.hash]);
   }
   window.addEventListener('hashchange', applyHash);

@@ -147,6 +147,7 @@ test('言語別記事一覧と専用サイトマップから対象ページを�
   const sitemap = read('sitemap-intl-content-expansion.xml');
   const robots = read('robots.txt');
   assert.ok(robots.includes('Sitemap: https://playpoint-sim.com/sitemap-intl-content-expansion.xml'));
+  assert.doesNotMatch(sitemap, /xhtml:link|xmlns:xhtml/);
   for (const locale of locales) {
     const index = read(`${locale.key}/articles/index.html`);
     for (const topic of topics) {
@@ -154,7 +155,6 @@ test('言語別記事一覧と専用サイトマップから対象ページを�
       const url = `https://playpoint-sim.com/${relativePath}`;
       assert.ok(index.includes(`/${relativePath}`), `${locale.key} index: ${topic.slug}`);
       assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
-      assert.ok(sitemap.includes(`hreflang="${locale.hreflang}" href="${url}"`), `${url}: hreflang`);
     }
   }
 });

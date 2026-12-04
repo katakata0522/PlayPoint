@@ -139,11 +139,15 @@ test('hub anchors and article active navigation share the taxonomy categories', 
   const enHub = read('en/articles/index.html');
   assert.match(enHub, /id="intl-hub-account"/);
   assert.match(enHub, /id="intl-hub-earn"/);
+  assert.match(enHub, /id="intl-hub-game-billing"/);
   assert.match(enHub, /id="intl-hub-levels"/);
   assert.match(enHub, /id="intl-hub-trouble"/);
+  assert.equal((enHub.match(/id="intl-hub-game-billing"/g) || []).length, 1, 'game billing anchor must stay unique');
 
   const coupons = read('en/articles/google-play-points-use-coupons.html');
   assert.match(coupons, /class="nav-item active" href="\/en\/articles\/#intl-hub-earn"/);
+  const genshin = read('en/articles/genshin-welkin-moon-play-points.html');
+  assert.match(genshin, /class="nav-item active" href="\/en\/articles\/#intl-hub-game-billing"/);
   const missing = read('en/articles/google-play-points-not-showing.html');
   assert.match(missing, /class="nav-item active" href="\/en\/articles\/#intl-hub-trouble"/);
 });
@@ -230,4 +234,37 @@ test('international hubs keep media-card layout, language-neutral thumbnails, pa
     assert.match(article, /class="site-footer intl-site-footer"/, `${locale}: article missing full-width site footer`);
     assert.doesNotMatch(article, /class="article-footer"/, `${locale}: trapped article-footer must be removed`);
   }
+});
+
+test('international hubs surface HK/IN notice, game-billing category split, accurate Published/Updated dates, and compact US title', () => {
+  const enHub = read('en/articles/index.html');
+  const koHub = read('ko/articles/index.html');
+  const twHub = read('tw/articles/index.html');
+
+  assert.match(enHub, /data-intl-hub-region-note[^>]*>[\s\S]*href="\/in\/"[\s\S]*href="\/in\/google-play-points-guide\.html"/);
+  assert.match(twHub, /data-intl-hub-region-note[^>]*>[\s\S]*href="\/hk\/"[\s\S]*href="\/hk\/google-play-points-guide\.html"/);
+  assert.doesNotMatch(koHub, /data-intl-hub-region-note/);
+
+  const enGamesCount = (enHub.match(/data-guide-card data-category="games"/g) || []).length;
+  const enEarnCount = (enHub.match(/data-guide-card data-category="earn"/g) || []).length;
+  assert.ok(enGamesCount >= 18, `US hub should separate game billing guides (${enGamesCount})`);
+  assert.ok(enEarnCount <= 32, `US hub earn category should no longer be overloaded (${enEarnCount})`);
+
+  const cardDates = [...enHub.matchAll(/data-guide-card data-category="[^"]+" data-published="([^"]*)" data-modified="([^"]*)"[\s\S]*?<time class="intl-guide-card__date"[^>]*>([^<]+)<\/time>/g)];
+  assert.ok(cardDates.length > 0, 'US hub cards should include date badges');
+  let publishedCount = 0;
+  let updatedCount = 0;
+  for (const [, published, modified, label] of cardDates) {
+    if (published && modified && published === modified) {
+      publishedCount += 1;
+      assert.equal(label, `Published ${published}`, `Unmodified guide must show Published: ${label}`);
+    } else if (modified && published && modified !== published) {
+      updatedCount += 1;
+      assert.equal(label, `Updated ${modified}`, `Modified guide must show Updated: ${label}`);
+    }
+  }
+  assert.ok(publishedCount > 0 && updatedCount > 0, `US hub should distinguish Published (${publishedCount}) and Updated (${updatedCount})`);
+
+  const enTitle = enHub.match(/<title>([^<]+)<\/title>/)?.[1] || '';
+  assert.ok(enTitle.length > 0 && enTitle.length <= 65, `US hub <title> should stay compact (${enTitle.length} chars): ${enTitle}`);
 });
