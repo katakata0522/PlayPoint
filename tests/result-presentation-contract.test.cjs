@@ -118,9 +118,8 @@ test('早見表は数字と円を分けず、狭い画面では表の中だけ�
 });
 
 test('英語計算結果はApprox.とUSDの空白および1 month単複数を正しく保つ', async () => {
-  const { renderMainResult } = await loadResultView();
+  const { renderMainResult, renderCurrencyAmount } = await loadResultView();
   const enConfig = {
-    currencyPosition: 'suffix',
     currencySymbol: 'USD',
     rateUnit: '$1',
     uiText: {
@@ -162,6 +161,7 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
   assert.match(single.resultContent, /<span class="result-hero__approx">Approx\.<\/span> <span class="result-amount result-amount--spaced">/);
   assert.match(single.resultContent, /0<\/span> <span class="result-amount__unit">USD<\/span>/);
   assert.doesNotMatch(renderMainResult({ config: jpConfig(), neededPoints: 100, totalAmountNeeded: 10000, remainingMonths: 1, remainingDays: 27, finalRate: 1, rateSourceLabel: '', comparison: null }).resultContent, /result-amount--spaced/);
+  assert.doesNotMatch(renderCurrencyAmount(100, { currencySymbol: 'NT$' }), /result-amount--spaced/);
   assert.match(read('style.css'), /\.result-amount--spaced\s*\{\s*display:\s*inline;\s*white-space:\s*nowrap;/);
   assert.match(singleText, /Monthly average \(1 month\)/);
   assert.doesNotMatch(singleText, /1months|1 months/);

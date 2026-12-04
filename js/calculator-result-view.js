@@ -4,8 +4,9 @@
 export function renderCurrencyAmount(value, config) {
     const amountMarkup = `<span class="count-target result-amount__value" data-value="${value}">0</span>`;
     const unitMarkup = `<span class="result-amount__unit">${config.currencySymbol}</span>`;
-    const spaced = config.currencyPosition === 'suffix' && /^[A-Za-z]/.test(config.currencySymbol);
-    const inner = config.currencyPosition === 'prefix'
+    const isPrefix = config.currencyPosition === 'prefix';
+    const spaced = !isPrefix && /^[A-Za-z]+$/.test(config.currencySymbol);
+    const inner = isPrefix
         ? `${unitMarkup}${amountMarkup}`
         : `${amountMarkup}${spaced ? ' ' : ''}${unitMarkup}`;
     return `<span class="result-amount${spaced ? ' result-amount--spaced' : ''}">${inner}</span>`;
