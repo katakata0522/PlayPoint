@@ -10,7 +10,7 @@ const plain = value => JSON.parse(JSON.stringify(value));
 function load(root, day) {
   class FixedDate extends Date { constructor(...args) { super(...(args.length ? args : [day])); } static now() { return new FixedDate().getTime(); } }
   const events = [];
-  const context = { Date: FixedDate, console, __TEST_ENV__: true, Option: function(text,value){return {text,value:String(value),dataset:{}};},
+  const context = { Date: FixedDate, URL, console, __TEST_ENV__: true, Option: function(text,value){return {text,value:String(value),dataset:{}};},
     UI: { displayResult(element, html, error = false) { element.html = html; element.error = error; }, displayResultDetails(html) { context.details = html; } },
     SHARE: { buildMainShareUrl: () => 'https://playpoint-sim.com/?mode=main', buildReverseShareUrl: () => 'https://playpoint-sim.com/?mode=reverse' },
     PlayPointAnalytics: { track: (...args) => events.push(args), markEngaged: () => events.push(['engaged']), getEntryContext: () => ({}) }

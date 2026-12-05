@@ -49,7 +49,7 @@
     <meta name="twitter:image" content="https://playpoint-sim.com/ogp.png">
 
     <link rel="stylesheet" href="style.css?v=0bc844bfa4">
-    <link rel="modulepreload" href="js/main.js?v=e5976028b6">
+    <link rel="modulepreload" href="js/main.js?v=f6e7ac63fe">
     <link rel="modulepreload" href="js/config.js">
     <link rel="modulepreload" href="js/region-rules.js">
     <link rel="modulepreload" href="js/region-navigation.js">
@@ -59,7 +59,7 @@
     <link rel="modulepreload" href="js/calculator.js">
     <link rel="modulepreload" href="js/calculator-core.js">
     <link rel="modulepreload" href="js/calculator-result-view.js">
-    <link rel="modulepreload" href="js/main-calculator-ui.js?v=f69e1f1334">
+    <link rel="modulepreload" href="js/main-calculator-ui.js?v=3bbe17f707">
     <link rel="modulepreload" href="js/result-navigation-config.js">
     <link rel="modulepreload" href="js/region-expansion-config.js">
     <link rel="modulepreload" href="js/web-vitals.js">
@@ -311,7 +311,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <input type="number" id="baseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="multiplier" class="label-with-tooltip">
-                <span id="multiplier-caption" data-simplified-calculator-copy="multiplierLabel">キャンペーン特別獲得率（例：3pt/100円）</span>
+                <span id="multiplier-caption" data-simplified-calculator-copy="multiplierLabel">キャンペーン特別獲得率（1〜15pt/100円、例：3）</span>
                 <span class="info-btn" id="multiplier-help" aria-labelledby="multiplier-caption multiplier-help" role="button" tabindex="0" aria-label="説明を表示" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-multiplier" hidden></div>
             </label>
@@ -369,7 +369,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <input type="number" id="reverseBaseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="reverseMultiplier" class="label-with-tooltip">
-                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">キャンペーン特別獲得率（例：3pt/100円）</span>
+                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">キャンペーン特別獲得率（1〜15pt/100円、例：3）</span>
                 <span class="info-btn" id="reverseMultiplier-help" aria-labelledby="reverseMultiplier-caption reverseMultiplier-help" role="button" tabindex="0" aria-label="説明を表示" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-reverse-multiplier" hidden></div>
             </label>
@@ -545,7 +545,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="js/main.js?v=e5976028b6"></script>
+<script type="module" src="js/main.js?v=f6e7ac63fe"></script>
 <script src="js/third-party.js?v=0539c17639" defer></script>
 
 </body>

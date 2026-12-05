@@ -19,7 +19,7 @@ const read = relativePath => fs.readFileSync(path.join(root, relativePath), 'utf
 const expectedLabels = Object.freeze({
   'index.html': [
     '100円あたりの獲得率（自動入力・編集可）',
-    'キャンペーン特別獲得率（例：3pt/100円）',
+    'キャンペーン特別獲得率（1〜15pt/100円、例：3）',
     '獲得率・キャンペーンを調整（任意）'
   ],
   'en/index.html': [
@@ -79,7 +79,7 @@ test('旧HTMLを初回描画から安定する静的レイアウトへ安全に�
   assert.match(converted, /id="playpoint-first-view-critical"/);
   assert.match(converted, /id="playpoint-first-view-state"/);
   assert.match(converted, /100円あたりの獲得率（自動入力・編集可）/);
-  assert.match(converted, /キャンペーン特別獲得率（例：3pt\/100円）/);
+  assert.match(converted, /キャンペーン特別獲得率（1〜15pt\/100円、例：3）/);
   assert.ok(!converted.includes('data-lang-key="labelBaseRate"'));
   assert.ok(!converted.includes('data-lang-key="labelMultiplier"'));
   assert.equal(ensureStaticCalculatorLayout(converted), converted, '静的化処理は冪等である');

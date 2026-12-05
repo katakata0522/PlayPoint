@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'playpoint-calc-v';
-const CACHE_NAME = 'playpoint-calc-v20261204_1253-60b78858';
+const CACHE_NAME = 'playpoint-calc-v20261204_1253-3176aac1';
 // 初回は計算機の必須シェルだけを先読みし、記事・日記などは実利用時にキャッシュする。
 const ASSETS = [
   './js/ad-url-privacy.js?v=23412c06ee',
@@ -21,8 +21,8 @@ const ASSETS = [
   './js/calculator-result-view.js',
   './js/region-rules.js',
   './js/share.js',
-  './js/main-calculator-ui.js?v=f69e1f1334',
-  './js/main.js?v=e5976028b6',
+  './js/main-calculator-ui.js?v=3bbe17f707',
+  './js/main.js?v=f6e7ac63fe',
   './js/web-vitals.js',
   './js/region-navigation.js',
   './js/region-expansion-config.js',

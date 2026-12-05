@@ -81,7 +81,7 @@ export const CONFIGS = {
             sectionTitleStatus: "ステータス入力", labelCurrentStatus: "現在のステータス",
             labelTargetStatus: "目標ステータス", labelNeededPoints: "目標までの必要ポイント",
             neededPointsPlaceholder: "例：250", sectionTitleRate: "還元設定",
-            labelBaseRate: "通常獲得率（ステータスから自動入力）", labelMultiplier: "キャンペーン特別獲得率（例：3pt/100円）", labelMultiplierReverse: "キャンペーン特別獲得率（例：3pt/100円）",
+            labelBaseRate: "通常獲得率（ステータスから自動入力）", labelMultiplier: "キャンペーン特別獲得率（1〜15pt/100円、例：3）", labelMultiplierReverse: "キャンペーン特別獲得率（1〜15pt/100円、例：3）",
             warningRate: "Google Playに表示された特別獲得率と通常獲得率の高い方を試算に使います。ステータスの通常獲得率へ倍率を掛けません。対象・上限・有効化はキャンペーン画面で確認してください。",
             calculateButton: "必要額を計算する", copyButton: "コピーする", tweetButton: "結果をXでシェア",
             sectionTitleReverse: "金額からポイント", labelAmountYen: "課金額（円）",

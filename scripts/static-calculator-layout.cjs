@@ -5,7 +5,7 @@ const { getRegionRule } = require('../js/region-rules.js');
 
 const STATIC_LABELS = Object.freeze({
   baseRate: '100円あたりの獲得率（自動入力・編集可）',
-  multiplier: 'キャンペーン特別獲得率（例：3pt/100円）'
+  multiplier: 'キャンペーン特別獲得率（1〜15pt/100円、例：3）'
 });
 
 const ADVANCED_SETTINGS_ID = 'calculator-advanced-settings';
