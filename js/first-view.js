@@ -1,6 +1,7 @@
 'use strict';
 
 import { STATE, CONSTANTS } from './config.js';
+import { REGION_RULES } from './region-rules.js';
 
 const SETTINGS_ID = 'calculator-advanced-settings';
 const SETTINGS_BODY_ID = 'calculator-advanced-settings-body';
@@ -145,7 +146,7 @@ function normalizeLastCalculation(value) {
         || !Number.isSafeInteger(points) || points < 0) return null;
     const snapshot = { region: value.region, currentStatus: value.currentStatus, targetStatus: value.targetStatus, neededPoints: String(points) };
     // 以前の保存データには獲得率がない。存在する有効な数値だけを引き継ぐ。
-    for (const [key, min, max] of [['baseRate', 0.1, 100], ['multiplier', 1, 10]]) {
+    for (const [key, min, max] of [['baseRate', 0.1, 100], ['multiplier', 1, REGION_RULES[value.region]?.maxPromotionRate]]) {
         const raw = value[key];
         if (typeof raw !== 'number' && typeof raw !== 'string') continue;
         const rate = Number(raw);

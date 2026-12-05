@@ -231,6 +231,19 @@ test('最新情報ハブの共通componentはlatest階層からサイトルー�
 
 const { classifyBenefit, matchesAudience, matchesFilter } = require('../latest/hub.js');
 
+test('大感謝祭は事前登録締切の分まで受付中とし、本編の開始と終了を日本時間で切り替える', () => {
+  const card = latestHtml.match(/<article[^>]*data-benefit-id="diamond-valley-2026"[^>]*>/)[0];
+  const get = name => card.match(new RegExp(`data-${name}="([^"]+)"`))[1];
+  const offer = { start: get('start'), eventStart: get('event-start'), end: get('end') };
+  const at = iso => classifyBenefit(offer, Date.parse(iso));
+  assert.equal(at('2026-12-07T00:00:00+09:00'), 'registration');
+  assert.equal(at('2026-12-07T08:59:59+09:00'), 'registration');
+  assert.equal(matchesFilter('registration', 'active'), true);
+  assert.equal(at('2026-12-07T09:00:00+09:00'), 'active');
+  assert.equal(at('2027-01-11T08:59:59+09:00'), 'soon');
+  assert.equal(at('2027-01-11T09:00:00+09:00'), 'ended');
+});
+
 test('特典の絞り込みは既知の対象条件だけ除外し、未指定や個別オファーを隠さない', () => {
   assert.equal(matchesAudience({ minRank: 'silver' }, 'bronze'), false);
   assert.equal(matchesAudience({ minRank: 'silver' }, 'silver'), true);

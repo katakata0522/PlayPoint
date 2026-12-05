@@ -122,6 +122,8 @@ function populateStaticStatusSelects(content, region = 'JP', { statusUp = 'æ˜‡æ 
     .join('');
 
   return content
+    .replace(/<input\b[^>]*\bid="(?:multiplier|reverseMultiplier)"[^>]*>/g,
+      input => input.replace(/\bmax="[^"]*"/, `max="${rule.maxPromotionRate}"`))
     .replace(/(<select\b[^>]*\bid="currentStatus"[^>]*>)[\s\S]*?(<\/select>)/i, `$1${statusOptions}$2`)
     .replace(/(<select\b[^>]*\bid="reverseStatus"[^>]*>)[\s\S]*?(<\/select>)/i, `$1${statusOptions}$2`)
     .replace(/(<select\b[^>]*\bid="targetStatus"[^>]*>)[\s\S]*?(<\/select>)/i, `$1${targetOptions}$2`);

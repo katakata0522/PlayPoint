@@ -78,6 +78,7 @@ function loadFirstView({ search = '', language = 'en-US', region = 'JP' } = {}) 
     STORAGE_REGION_KEY: 'playpointRegion'
   };
   const context = {
+    REGION_RULES: require('../js/region-rules.js').REGION_RULES,
     document,
     window,
     sessionStorage,
@@ -270,11 +271,13 @@ test('前回の通常計算は地域別に端末内へ1件だけ保持し、別�
   assert.equal(fixture.api.getLastMainCalculationForRegion('JP', fixture.localStorage).neededPoints, '1728');
   assert.equal(fixture.api.getLastMainCalculationForRegion('US', fixture.localStorage).neededPoints, '900');
   assert.equal(fixture.api.getLastMainCalculationForRegion('JP', fixture.localStorage).baseRate, undefined);
-  const custom = { ...jp, baseRate: '2.5', multiplier: '3' };
+  const custom = { ...jp, baseRate: '2.5', multiplier: '15' };
   fixture.api.saveLastMainCalculationForRegion('JP', custom, fixture.localStorage);
   const restored = fixture.api.getLastMainCalculationForRegion('JP', fixture.localStorage);
   assert.equal(restored.baseRate, '2.5');
-  assert.equal(restored.multiplier, '3');
+  assert.equal(restored.multiplier, '15');
+  fixture.api.saveLastMainCalculationForRegion('US', { ...us, multiplier: '15' }, fixture.localStorage);
+  assert.equal(fixture.api.getLastMainCalculationForRegion('US', fixture.localStorage).multiplier, undefined);
 });
 
 test('同じランク条件の再計算だけ前回との差を表示する', () => {

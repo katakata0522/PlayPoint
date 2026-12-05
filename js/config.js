@@ -90,6 +90,7 @@ export const CONFIGS = {
             errorNeededPoints: "Google Playに表示される不足ポイントを、0以上の整数で入力してください。すでに達成している場合は0を入力できます。",
             errorTargetStatus: "目標ステータスを選択してください",
             errorRate: "計算に使用する還元率が0以下です", errorMonth: "年内の残り期間の計算に失敗しました（現在12月、またはシステム時刻をご確認ください）",
+            errorPromotionRate: "特別獲得率は100円あたり1〜{max}ポイントの範囲で、0.1刻みで入力してください。",
             errorInputReverse: "有効な数値を入力してください", errorRateReverse: "計算に使用する還元率が0以下です",
             errorTargetConsistency: "必要ポイントが、選択した目標の上限を超えています。",
             errorTargetConsistencyDetail: "{target}を目指す場合は0〜{max}ptで入力してください。別のランクを目指す場合は「目標ステータス」を変更してください。",

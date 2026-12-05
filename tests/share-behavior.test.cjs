@@ -52,6 +52,7 @@ function loadShare({ search = '', href = 'https://playpoint-sim.com/?utm_source=
     .replace(/^export\s+/gm, '')
     .concat('\n;globalThis.__testShare = SHARE;');
   const context = {
+    CONFIGS: require('../js/region-rules.js').REGION_RULES,
     STATE,
     CONSTANTS,
     CALC,
@@ -176,6 +177,18 @@ test('share URL hydration rejects unsupported status and out-of-range numeric va
     ['switchMode', 'main'],
     'calculate'
   ]);
+});
+
+test('日本の特別獲得率15は両モードの共有URLから復元し、上限を超える値は引き継がない', () => {
+  for (const mode of ['main', 'reverse']) {
+    for (const rate of [15, 15.1]) {
+      const field = { value: '1' };
+      const dom = { [mode === 'main' ? 'multiplier' : 'reverseMultiplier']: field };
+      const { SHARE } = loadShare({ search: `?mode=${mode}&multiplier=${rate}`, dom });
+      SHARE.applyFromUrl();
+      assert.equal(field.value, rate === 15 ? '15' : '1');
+    }
+  }
 });
 
 test('reverse share URL hydration validates status, amount and multiplier before calculating', () => {

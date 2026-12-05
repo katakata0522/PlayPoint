@@ -159,7 +159,7 @@ function restoreLastMainCalculation() {
     setSelect(STATE.dom.currentStatus, saved.currentStatus);
     setSelect(STATE.dom.targetStatus, saved.targetStatus);
     restoreRateInput(STATE.dom.baseRate, saved.baseRate, 0.1, 100);
-    restoreRateInput(STATE.dom.multiplier, saved.multiplier ?? 1, 1, 10);
+    restoreRateInput(STATE.dom.multiplier, saved.multiplier ?? 1, 1, CONFIGS[STATE.currentRegion].maxPromotionRate);
     if (STATE.dom.neededPoints) {
         STATE.dom.neededPoints.value = saved.neededPoints;
         STATE.dom.neededPoints.dispatchEvent(new Event('input', { bubbles: true }));

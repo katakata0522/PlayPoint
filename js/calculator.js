@@ -124,18 +124,21 @@ export const CALC = {
         }).slice(0, 3);
     },
 
-    renderResultGuidance(totalAmountNeeded, targetStatusLabel, multiplier, remainingDays, targetKind = 'upgrade', targetRankKey = '') {
+    renderResultGuidance(totalAmountNeeded, targetStatusLabel, multiplier, remainingDays, targetKind = 'upgrade', targetRankKey = '', shareUrl = '') {
         const links = this.getResultGuidanceLinks(totalAmountNeeded, targetStatusLabel, multiplier, remainingDays, targetKind, targetRankKey);
         if (!links.length) return '';
 
         const items = links
             .map((link, index) => {
+                const href = link.href === 'campaign/3x/' && shareUrl
+                    ? link.href + '#' + new URL(shareUrl).searchParams.toString().replaceAll('&', '&amp;')
+                    : link.href;
                 const analyticsAttribute = link.linkType === 'decision'
                     ? 'data-result-decision-link'
                     : 'data-result-related-link';
                 return `
                     <li>
-                        <a href="${link.href}" ${analyticsAttribute} data-link-position="${index + 1}">
+                        <a href="${href}" ${analyticsAttribute} data-link-position="${index + 1}">
                             <span>${link.title}</span>
                             ${link.note ? `<small>${link.note}</small>` : ''}
                         </a>
@@ -415,6 +418,9 @@ export const CALC = {
             return UI.displayResult(STATE.dom.result, texts.errorNeededPoints || texts.errorInput, true);
         }
         if (!targetStatusLabel) return UI.displayResult(STATE.dom.result, texts.errorTargetStatus || texts.errorInput, true);
+        if (multiplier === null && texts.errorPromotionRate) {
+            return UI.displayResult(STATE.dom.result, texts.errorPromotionRate.replace('{max}', config.maxPromotionRate), true);
+        }
         if (finalRate === null || finalRate <= 0) return UI.displayResult(STATE.dom.result, texts.errorRate, true);
         if (maxNeededPoints === null) return UI.displayResult(STATE.dom.result, texts.errorTargetStatus || texts.errorInput, true);
         if (neededPoints > maxNeededPoints) {
@@ -440,10 +446,11 @@ export const CALC = {
             ? CALC_PURE.computeRateComparison({
                 neededPoints: finalNeededPoints, selectedRate: finalRate, baseRate: normalRate, spendUnit
             }) : null;
+        const shareUrl = SHARE ? SHARE.buildMainShareUrl() : '';
         const { resultContent, resultDetailsContent } = renderMainResult({
             config, neededPoints: finalNeededPoints, totalAmountNeeded, remainingMonths, remainingDays,
             finalRate, rateSourceLabel, comparison,
-            guidanceContent: this.renderResultGuidance(totalAmountNeeded, targetStatusLabel, multiplier, remainingDays, targetKind, targetRankKey),
+            guidanceContent: this.renderResultGuidance(totalAmountNeeded, targetStatusLabel, multiplier, remainingDays, targetKind, targetRankKey, shareUrl),
             purchaseCheckContent: finalNeededPoints > 0 ? this.renderPurchaseCheckLink() : '',
             progressCheer: this.getProgressCheer(finalNeededPoints)
         });
@@ -452,7 +459,7 @@ export const CALC = {
         UI.displayResultDetails(resultDetailsContent);
         STATE.dom.result.dataset.requiredYen = totalAmountNeeded;
         STATE.dom.result.dataset.targetStatusLabel = targetStatusLabel;
-        STATE.dom.result.dataset.shareUrl = SHARE ? SHARE.buildMainShareUrl() : '';
+        STATE.dom.result.dataset.shareUrl = shareUrl;
         ANALYTICS.track('calculation_completed', {
             calculation_mode: 'rank_up',
             region: STATE.currentRegion,
@@ -474,6 +481,9 @@ export const CALC = {
         const finalRate = rateDetails ? rateDetails.finalRate : null;
         const rateSourceLabel = this.getRateSourceLabel(rateDetails, texts);
 
+        if (texts.errorPromotionRate && this.getValidNumberInput(STATE.dom.reverseMultiplier, 1) === null) {
+            return UI.displayResult(STATE.dom.reverseResult, texts.errorPromotionRate.replace('{max}', config.maxPromotionRate), true);
+        }
         if (amountYen === null || finalRate === null) return UI.displayResult(STATE.dom.reverseResult, texts.errorInputReverse, true);
         if (hasEligibleAmount && (eligibleAmount === null || eligibleAmount > amountYen)) {
             return UI.displayResult(STATE.dom.reverseResult, texts.errorEligibleAmount, true);

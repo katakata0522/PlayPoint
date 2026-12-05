@@ -4,10 +4,11 @@
 // 既存の確認済み値を移設したもの。移設日を公式再確認日として扱わない。
 const TIER_IDS = ['bronze', 'silver', 'gold', 'platinum', 'diamond'];
 
-function regionRule(spendUnit, currencyCode, tiers) {
+function regionRule(spendUnit, currencyCode, tiers, maxPromotionRate = 10) {
     return Object.freeze({
         spendUnit,
         currencyCode,
+        maxPromotionRate,
         tiers: Object.freeze(tiers.map(([label, rate, threshold], index) =>
             Object.freeze({ id: TIER_IDS[index], label, rate, threshold })))
     });
@@ -17,7 +18,7 @@ export const REGION_RULES = Object.freeze({
     JP: regionRule(100, 'JPY', [
         ['ブロンズ', 1, 0], ['シルバー', 1.25, 250], ['ゴールド', 1.5, 1000],
         ['プラチナ', 1.75, 4000], ['ダイヤモンド', 2, 15000]
-    ]),
+    ], 15),
     US: regionRule(1, 'USD', [
         ['Bronze', 1, 0], ['Silver', 1.1, 150], ['Gold', 1.2, 600],
         ['Platinum', 1.4, 3000], ['Diamond', 1.6, 10000]
@@ -49,7 +50,7 @@ export function getRegionRule(region) {
 // 既存の呼び出し形式は保ち、同じ数値・昇格候補を別々に手書きしない。
 // 呼び出しごとに新しいオブジェクトと配列を返し、別地域や次回生成を汚染しない。
 export function createRegionCalculationConfig(region) {
-    const { spendUnit, tiers } = getRegionRule(region);
+    const { spendUnit, tiers, maxPromotionRate } = getRegionRule(region);
     return {
         statuses: Object.fromEntries(tiers.map(tier => [tier.label, tier.rate])),
         statusRates: Object.fromEntries(tiers.map(tier => [tier.rate, tier.rate])),
@@ -57,6 +58,7 @@ export function createRegionCalculationConfig(region) {
         tierIdsByLabel: Object.fromEntries(tiers.map(tier => [tier.label, tier.id])),
         statusPointsMapping: Object.fromEntries(tiers.map((tier, index) =>
             [tier.rate, tiers.slice(index + 1).map(next => next.label)])),
-        spendUnit
+        spendUnit,
+        maxPromotionRate
     };
 }
