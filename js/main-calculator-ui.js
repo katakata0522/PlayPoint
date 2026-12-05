@@ -4,7 +4,7 @@ export const SIMPLIFIED_CALCULATOR_COPY = Object.freeze({
     JP: {
         neededPointsHint: 'Google Playの「あと○ポイント」を入力。交換用の残高とは別です。達成済みは0を入力できます。',
         baseRateLabel: '100円あたりの獲得率（自動入力・編集可）',
-        multiplierLabel: 'キャンペーン特別獲得率（例：3pt/100円）'
+        multiplierLabel: 'キャンペーン特別獲得率（1〜15pt/100円、例：3）'
     },
     US: {
         neededPointsHint: 'Enter the points to your next level shown in Google Play, not your redeemable points balance. Enter 0 if already reached.',

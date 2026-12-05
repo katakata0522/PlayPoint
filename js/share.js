@@ -1,6 +1,6 @@
 'use strict';
 
-import { STATE, CONSTANTS } from './config.js';
+import { CONFIGS, STATE, CONSTANTS } from './config.js';
 import { CALC } from './calculator.js';
 import { UI } from './ui.js';
 
@@ -123,7 +123,8 @@ export const SHARE = {
         const mode = params.get('mode');
         const status = this.getNumber(params, 'status', 1, 2);
         const target = params.get('target');
-        const multiplier = this.getNumber(params, 'multiplier', 1, 10);
+        const maxPromotionRate = CONFIGS[STATE.currentRegion].maxPromotionRate;
+        const multiplier = this.getNumber(params, 'multiplier', 1, maxPromotionRate);
         const dom = STATE.dom;
 
         if (mode === 'reverse') {
@@ -138,7 +139,7 @@ export const SHARE = {
                 const settings = dom.reverseEligibleAmount.closest?.('details');
                 if (settings) settings.open = dom.reverseEligibleAmount.value !== '';
             }
-            restoreRateInput(dom.reverseMultiplier, multiplier, 1, 10);
+            restoreRateInput(dom.reverseMultiplier, multiplier, 1, maxPromotionRate);
             UI.switchMode(CONSTANTS.MODE_REVERSE);
 
             // 共有URLからの復元時に自動計算を実行
@@ -157,7 +158,7 @@ export const SHARE = {
         if (Number.isSafeInteger(points) && dom.neededPoints && (!Number.isFinite(maxPoints) || points <= maxPoints)) {
             dom.neededPoints.value = String(points);
         }
-        restoreRateInput(dom.multiplier, multiplier, 1, 10);
+        restoreRateInput(dom.multiplier, multiplier, 1, maxPromotionRate);
         if ((multiplier > 1 || this.getNumber(params, 'baseRate', 0.1, 100) > 0) && typeof document !== 'undefined') {
             document.documentElement?.setAttribute?.('data-playpoint-advanced-settings', 'open');
             const advancedWrapper = document.getElementById?.('calculator-advanced-settings');

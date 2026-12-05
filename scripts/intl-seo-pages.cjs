@@ -254,7 +254,7 @@ function renderSeoPage(localeKey, pageKey, assetVersions, contentModifiedAt = ge
         <p class="lp-eyebrow">${escapeHtml(content.eyebrow)}</p>
         <h1>${escapeHtml(content.h1)}</h1>
         <div class="lp-action-row">
-            <a class="lp-primary-link" href="${calcHref}">${escapeHtml(content.cta)}</a>
+            <a class="lp-primary-link"${pageKey === 'campaign3x' ? ' data-compare-preset' : ''} href="${calcHref}">${escapeHtml(content.cta)}</a>
             <a class="lp-secondary-link" href="${content.secondaryHref}">${escapeHtml(content.secondary)}</a>
         </div>
         <p class="lp-lead">${escapeHtml(content.lead)}</p>
@@ -304,7 +304,7 @@ function renderSeoPage(localeKey, pageKey, assetVersions, contentModifiedAt = ge
         <p class="copyright">© 2026 PlayPoint Simulation Tool</p>
     </footer>
 </main>
-<script defer src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
+${pageKey === 'campaign3x' ? '<script defer src="/campaign/3x/compare.js?v=1"></script>\n' : ''}<script defer src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
 <script defer src="/js/third-party.js?v=${assetVersions.thirdPartyVersion}"></script>
 </body>
 </html>

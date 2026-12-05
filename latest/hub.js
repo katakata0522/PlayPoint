@@ -6,10 +6,12 @@
   function classifyBenefit(offer, now = Date.now()) {
     const start = offer.start ? Date.parse(offer.start) : null;
     const end = offer.end ? Date.parse(offer.end) : null;
-    if ((start !== null && !Number.isFinite(start)) || (end !== null && !Number.isFinite(end))) return 'unknown';
+    const eventStart = offer.eventStart ? Date.parse(offer.eventStart) : null;
+    if ([start, eventStart, end].some(time => time !== null && !Number.isFinite(time))) return 'unknown';
     if (offer.kind === 'report' && start === null && end === null) return 'unknown';
     if (end !== null && now >= end) return 'ended';
     if (start !== null && now < start) return 'upcoming';
+    if (eventStart !== null && now < eventStart) return 'registration';
     if (end !== null && end - now <= SOON_MS) return 'soon';
     return 'active';
   }
@@ -21,7 +23,7 @@
   }
   function matchesFilter(state, filter = 'all') {
     if (filter === 'all') return true;
-    return filter === 'active' ? state === 'active' || state === 'soon' : state === filter;
+    return filter === 'active' ? ['registration', 'active', 'soon'].includes(state) : state === filter;
   }
   function sortBucket(state, offer = {}) {
     if (state === 'ended') return 5;
@@ -92,7 +94,7 @@
       card.dataset.benefitState = state;
       card.hidden = !shown;
       if (shown) visible++;
-      badge.textContent = state === 'ended' ? '終了' : state === 'upcoming' ? '開始予定' : state === 'soon' ? 'まもなく終了' : card.dataset.kind === 'report' ? '配布報告・条件は個別確認' : state === 'unknown' ? '日時を確認中' : card.dataset.category === 'other' ? '個別の対象を確認' : card.dataset.kind === 'weekly' ? '毎週チェック' : card.dataset.kind === 'account' ? 'アカウント別' : '開催中';
+      badge.textContent = state === 'ended' ? '終了' : state === 'upcoming' ? '開始予定' : state === 'registration' ? '事前登録受付中' : state === 'soon' ? 'まもなく終了' : card.dataset.kind === 'report' ? '配布報告・条件は個別確認' : state === 'unknown' ? '日時を確認中' : card.dataset.category === 'other' ? '個別の対象を確認' : card.dataset.kind === 'weekly' ? '毎週チェック' : card.dataset.kind === 'account' ? 'アカウント別' : '開催中';
     });
     note.textContent = descriptions[filter];
     count.textContent = visible + '件の情報';

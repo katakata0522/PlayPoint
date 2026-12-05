@@ -5,7 +5,7 @@ const { getRegionRule } = require('../js/region-rules.js');
 
 const STATIC_LABELS = Object.freeze({
   baseRate: '100円あたりの獲得率（自動入力・編集可）',
-  multiplier: 'キャンペーン特別獲得率（例：3pt/100円）'
+  multiplier: 'キャンペーン特別獲得率（1〜15pt/100円、例：3）'
 });
 
 const ADVANCED_SETTINGS_ID = 'calculator-advanced-settings';
@@ -122,6 +122,8 @@ function populateStaticStatusSelects(content, region = 'JP', { statusUp = '昇�
     .join('');
 
   return content
+    .replace(/<input\b[^>]*\bid="(?:multiplier|reverseMultiplier)"[^>]*>/g,
+      input => input.replace(/\bmax="[^"]*"/, `max="${rule.maxPromotionRate}"`))
     .replace(/(<select\b[^>]*\bid="currentStatus"[^>]*>)[\s\S]*?(<\/select>)/i, `$1${statusOptions}$2`)
     .replace(/(<select\b[^>]*\bid="reverseStatus"[^>]*>)[\s\S]*?(<\/select>)/i, `$1${statusOptions}$2`)
     .replace(/(<select\b[^>]*\bid="targetStatus"[^>]*>)[\s\S]*?(<\/select>)/i, `$1${targetOptions}$2`);

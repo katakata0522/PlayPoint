@@ -1702,6 +1702,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `calculator-funnel-behavior.test.cjs` | 計測・同意・広告 | 開始イベントは計算モードごとに最初の操作だけを記録する |
 | `calculator-input-validation.test.cjs` | 計算 | 有限な範囲内入力だけを計算値として受け入れる |
 | `calculator-result-guidance-visibility.test.cjs` | UI・導線 | 計算後の次アクションは詳細折りたたみの外で、購入確認より後に表示する |
+| `campaign-compare-preset.test.cjs` | UI・導線 | 3倍ガイドの計算リンクは直前のランク・目標・不足ポイント・通常獲得率を引き継ぎ、直接訪問では各地域の計算例を使う |
 | `campaign-lp-meaning-consistency.test.cjs` | 内容・事実・対象範囲 | ${label} campaign LP does not describe the input as a multiplier |
 | `changelog-hygiene.test.cjs` | 内容・事実・対象範囲 | 更新履歴はLatest表示を最新エントリ1件だけに持つ |
 | `ci-guardrails.test.cjs` | 公開・CI | 必須PR GateがローカルChromium検証を所有し、Standalone Browser SmokeをActions登録しない |

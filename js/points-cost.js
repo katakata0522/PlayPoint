@@ -20,6 +20,7 @@ const REGIONS = {
     rateLabel: '適用レート',
     note: '購入ごとにポイントが四捨五入されるため、実際の合計は購入の分け方や対象金額で前後します。',
     error: 'ポイント数と特別獲得率を正しく入力してください。',
+    rateError: '特別獲得率は100円あたり1〜{max}ポイントの範囲で、0.1刻みで入力してください。',
     copied: '計算条件のURLをコピーしました'
   },
   US: {
@@ -146,13 +147,15 @@ function init() {
 
   function calculate({ track = true } = {}) {
     const points = getNumber(pointsInput, 1, 1000000);
-    const multiplier = getNumber(multiplierInput, 1, 10);
+    const multiplier = getNumber(multiplierInput, 1, Number(multiplierInput.max));
     const statusIndex = Number(statusSelect.value);
     const status = config.statuses[statusIndex];
 
     if (points === null || multiplier === null || !status) {
       result.classList.add('is-error');
-      result.textContent = config.error;
+      result.textContent = multiplier === null && config.rateError
+        ? config.rateError.replace('{max}', multiplierInput.max)
+        : config.error;
       copyButton.hidden = true;
       return;
     }
@@ -203,7 +206,7 @@ function init() {
   const multiplier = Number(params.get('multiplier'));
   if (Number.isFinite(points) && points >= 1 && points <= 1000000) pointsInput.value = String(points);
   if (Number.isInteger(status) && status >= 0 && status < config.statuses.length) statusSelect.value = String(status);
-  if (Number.isFinite(multiplier) && multiplier >= 1 && multiplier <= 10) multiplierInput.value = String(multiplier);
+  if (Number.isFinite(multiplier) && multiplier >= 1 && multiplier <= Number(multiplierInput.max)) multiplierInput.value = String(multiplier);
   if (params.has('points')) calculate({ track: false });
 }
 
