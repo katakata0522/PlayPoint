@@ -14,9 +14,9 @@ const EXPLICIT_TARGET_MARKERS = Object.freeze({
   ja: /(?:\bJapanese\b|\bJapan\b|日本語|日本|일본어|日文)/i,
   en: /(?:\bEnglish\b|\bU\.?S\.?\b|United States|영문|英文|英語)/i,
   ko: /(?:\bKorean\b|\bKorea\b|한국어|대한민국|韓國|韩国|韓国)/i,
-  tw: /(?:Traditional Chinese|\bTaiwan\b|繁體中文|繁体中文|台灣|台湾|대만|번체)/i,
+  tw: /(?:Traditional Chinese|\bTaiwan\b|繁體中文|繁体中文|繁[體体]字|台灣|台湾|대만|번체)/i,
   hk: /(?:Hong Kong|香港|홍콩)/i,
-  in: /(?:\bIndia\b|인도|印度)/i
+  in: /(?:\bIndia\b|인도|印度|(?<![\p{Script=Katakana}ー])インド(?![\p{Script=Katakana}ー]))/iu
 });
 
 const GENERATOR_GROUPS = Object.freeze([
