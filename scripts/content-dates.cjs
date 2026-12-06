@@ -151,7 +151,7 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   'campaign/2x/index.html': '2026-08-21',
   'campaign/3x/index.html': '2026-12-06',
   'campaign/wait/index.html': '2026-08-21',
-  'amount/10000/index.html': '2026-08-25',
+  'amount/10000/index.html': '2026-12-06',
   'compare/redemption-value/index.html': '2026-11-28',
   'compare/earning-rates/index.html': '2026-09-23',
   ...gameContentDateOverrides,
