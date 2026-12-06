@@ -74,13 +74,18 @@ test('explicit switches and visible destination markers are separated from accid
     ['영문 등급 가이드 보기', 'en'],
     ['한국어', 'ko'],
     ['繁體中文指南（台灣）', 'tw'],
+    ['繁体字のRSS', 'tw'],
     ['Hong Kong', 'hk'],
-    ['India', 'in']
+    ['India', 'in'],
+    ['インドの決済エラー（英語）', 'in']
   ];
   for (const [label, targetLocale] of examples) {
     assert.equal(hasExplicitTargetMarker(label, targetLocale), true, `destination marker must be recognized: ${label} -> ${targetLocale}`);
   }
   assert.equal(hasExplicitTargetMarker('Privacy Policy', 'ja'), false, 'unmarked cross-locale link must stay reviewable');
+  assert.equal(hasExplicitTargetMarker('決済エラー（英語）', 'in'), false);
+  assert.equal(hasExplicitTargetMarker('インドネシアの決済エラー', 'in'), false);
+  assert.equal(hasExplicitTargetMarker('マインドの解説', 'in'), false);
 
   for (const [label, href] of [
     ['Japanese reference page', '/privacy.html'],
