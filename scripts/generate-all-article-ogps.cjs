@@ -3,6 +3,7 @@
 const { chromium } = require('playwright-core');
 const fs = require('node:fs');
 const path = require('node:path');
+const { cards: festivalCards, renderFestivalArtwork } = require('./festival-2026-artwork.cjs');
 const { VISUAL_CARDS } = require('./ogp-visual-templates.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -270,15 +271,6 @@ const DISTINCT_MAPPING = {
     subtitle: 'ポイント・残高と、国変更の条件を確認',
     points: ['変更間隔は90日以上', 'ポイント引き継ぎ不可', '追加制限の場合も'],
     accentColor: '#dc2626'
-  },
-  '2026-12-07-diamond-valley-2026-guide.html': {
-    image: '2026-12-07-diamond-valley-2026-guide.jpg',
-    title: 'Google Play 大感謝祭2026<br>本編の進め方と景品応募',
-    template: 'diamond-valley-2026-guide',
-    category: '最新イベント攻略',
-    subtitle: 'ダイヤ回収・限定ルーム・応募口数調整',
-    points: ['1/11 8:59でダイヤ失効', '限定ルームは先着50名', 'Samsungハウスも回収'],
-    accentColor: '#818cf8'
   },
   '2026-12-07-au-kantan-kessai-google-play-campaign.html': {
     image: '2026-12-07-au-kantan-kessai-google-play-campaign.jpg',
@@ -697,7 +689,11 @@ async function run() {
     let visualHtml = '';
     let coverTitle = articleTitle;
 
-    if (DISTINCT_MAPPING[file]) {
+    const articleId = file.slice(0, -'.html'.length);
+    const festivalCard = festivalCards[articleId];
+    if (festivalCard) {
+      imgName = articleId + '-scene.jpg';
+    } else if (DISTINCT_MAPPING[file]) {
       const cfg = DISTINCT_MAPPING[file];
       imgName = cfg.image;
       coverTitle = cfg.title || articleTitle;
@@ -747,26 +743,33 @@ async function run() {
       }
     }
 
-    // Render 1200x630 OGP image
-    const cardHtml = buildHtml({
-      category,
-      title: coverTitle,
-      subtitle,
-      points,
-      accentColor,
-      visualHtml
-    });
+    if (festivalCard) {
+      await renderFestivalArtwork(page, articlesDir, articleId);
+    } else {
+      // Render 1200x630 OGP image
+      const cardHtml = buildHtml({
+        category,
+        title: coverTitle,
+        subtitle,
+        points,
+        accentColor,
+        visualHtml
+      });
 
-    await page.setContent(cardHtml);
-    const jpegBuf = await page.screenshot({ type: 'jpeg', quality: 92 });
+      await page.setContent(cardHtml);
+      const jpegBuf = await page.screenshot({ type: 'jpeg', quality: 92 });
 
-    const outPath = path.join(ogpDir, imgName);
-    fs.writeFileSync(outPath, jpegBuf);
-    console.log(`[${i + 1}/${files.length}] Rendered OGP: ${imgName} (${jpegBuf.length} bytes) for ${file}`);
+      const outPath = path.join(ogpDir, imgName);
+      fs.writeFileSync(outPath, jpegBuf);
+      console.log(`[${i + 1}/${files.length}] Rendered OGP: ${imgName} (${jpegBuf.length} bytes) for ${file}`);
+    }
 
     // Update HTML meta tags
     const targetOgUrl = `https://playpoint-sim.com/articles/ogp/${imgName}`;
-    const altText = articleTitle;
+    const altText = festivalCard?.alt || articleTitle;
+    if (festivalCard) {
+      htmlContent = htmlContent.replace(/(<meta name="twitter:image:alt" content=")[^"]*(")/, (_tag, open, close) => open + altText + close);
+    }
 
     // Replace or insert og:image
     htmlContent = htmlContent.replace(
@@ -825,8 +828,8 @@ async function run() {
 
     // Update JSON-LD image property
     htmlContent = htmlContent.replace(
-      /"image":\s*"https:\/\/playpoint-sim\.com\/[^"]+"/g,
-      `"image": "${targetOgUrl}"`
+      /("image":\s*)"https:\/\/playpoint-sim\.com\/[^"]+"/g,
+      (_match, key) => key + JSON.stringify(targetOgUrl)
     );
 
     fs.writeFileSync(filePath, htmlContent, 'utf8');

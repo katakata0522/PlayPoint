@@ -517,13 +517,6 @@ const VISUAL_CARDS = {
     </div>
   `,
 
-  'diamond-valley-2026-guide': `
-    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #818cf8;border-radius:16px;background:rgba(99,102,241,0.16);">
-      <div style="font-size:17px;color:#c7d2fe;font-weight:700;">12/7 9:00〜1/11 8:59</div>
-      <strong style="display:block;font-size:28px;color:#fff;margin:12px 0;">ダイヤ集め・限定ルーム</strong>
-      <div style="font-size:16px;color:#e0e7ff;">先着50名メタルパズル＆抽選応募</div>
-    </div>
-  `,
 
   'au-kantan-kessai-google-play-campaign': `
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb923c;border-radius:16px;background:rgba(249,115,22,0.16);">
