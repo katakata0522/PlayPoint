@@ -3,6 +3,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { cards: festivalCards } = require('./festival-2026-artwork.cjs');
+
 const SITE_ORIGIN = 'https://playpoint-sim.com';
 const JSON_LD_SCRIPT = /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi;
 const ARTICLE_FILE = /^\.\.\/(?:articles\/[^/]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/index\.html)$/;
@@ -143,7 +145,7 @@ function expectedThumbnail(article) {
   if (gameThumbnail) return { thumbnail: gameThumbnail, thumbnailKind: 'app-icon' };
   if (GENERIC_ARTICLE_IDS.has(article.id)) {
     return {
-      thumbnail: `../articles/thumbnails/${article.id}-square-v1.webp`,
+      thumbnail: `../articles/thumbnails/${article.id}${festivalCards[article.id] ? '-scene' : ''}-square-v1.webp`,
       thumbnailKind: 'generic'
     };
   }
