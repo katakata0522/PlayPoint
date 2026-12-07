@@ -34,7 +34,7 @@ const S = {
   phantom: source('https://apps.apple.com/us/app/jujutsu-kaisen-phantom-parade/id6475925341?platform=watch', 'US', 'publisher-ios-listing'),
   reverseUS: source('https://apps.apple.com/us/app/reverse-1999/id1672933190?at=11l9ub', 'US', 'publisher-ios-listing'),
   reverseTW: source('https://re1999.movergames.com/page/new_52629.html', 'TW', 'publisher-notice'),
-  sv: source('https://shadowverse-wb.com/en/news/detail/?id=01M1AVCXPWBBD14K80ME5RPVQF', 'global', 'publisher-notice'),
+  sv: source('https://store.steampowered.com/news/app/2584990/view/1850460852984808', 'global', 'publisher-notice'),
   go: source('https://pokemongo.com/news/go-pass-october-2026?hl=en', 'global', 'publisher-notice'),
   efootball: source('https://www.konami.com/efootball/en-us/page/v5/versioninfo_v5-00', 'global', 'publisher-notice')
 };
@@ -176,13 +176,14 @@ const GAME_EVIDENCE = {
     editions: text('https://honkaiimpact3.hoyoverse.com/global/en-us/', 'https://apps.apple.com/kr/app/%EB%B6%95%EA%B4%B43rd/id1286705196', 'https://apps.apple.com/tw/app/%E5%B4%A9%E5%A3%9E3rd/id1233055283'), offers: empty()
   },
   shadowversewb: {
+    reviewedAt: { en: '2026-12-07', ko: '2026-12-07', tw: '2026-12-07' },
     editions: text('https://shadowverse-wb.com/en/', 'https://shadowverse-wb.com/ko/', 'https://shadowverse-wb.com/cht/'),
     names: text('Shadowverse: Worlds Beyond', '섀도우버스: 월즈 비욘드', '闇影詩章：凌越世界'),
     regionalSources: {
-      ko: [source('https://shadowverse-wb.com/ko/news/detail/?id=01M2EZ5KS4F3A6C0TD5M57VV8F', 'KR', 'publisher-notice')],
-      tw: [source('https://shadowverse-wb.com/cht/news/detail/?id=01M1AVCXPWBBD14K80ME5RPVQF', 'TW', 'publisher-notice')]
+      ko: [source('https://shadowverse-wb.com/ko/news/', 'KR', 'publisher-notice')],
+      tw: [source('https://shadowverse-wb.com/cht/news/', 'TW', 'publisher-notice')]
     },
-    offers: common(offer(text('Premium Pass', '프리미엄 패스', '高級通行證'), text('Season 16 runs from the September 29 maintenance until card set #10. The pass uses in-game Crystals; spending Crystals you already own is not a new Google Play purchase.', '시즌 16은 9월 29일 점검 후부터 10탄 카드팩 출시까지입니다. 패스는 게임 내 크리스탈로 구매하며 이미 가진 크리스탈 사용은 새로운 Google Play 결제가 아닙니다.', 'Season 16自9月29日維護後至第10彈卡包登場為止。通行證以遊戲內水晶購買，花掉原有水晶不是一筆新的Google Play 付款。'), S.sv))
+    offers: common(offer(text('Premium Pass', '프리미엄 패스', '高級通行證'), text('Check the current rewards and end date on the in-game Battle Pass screen or in the official news. Unlocking the Premium Pass with Crystals you already own earns no additional Play Points. Only a new eligible purchase through Google Play earns points.', '이번 시즌의 보상과 종료 일정은 게임 내 배틀 패스 화면이나 공식 공지에서 확인하세요. 보유한 크리스탈로 프리미엄 패스를 구매해도 Play Points는 추가로 적립되지 않습니다. Google Play에서 적립 대상 상품을 새로 결제할 때만 포인트가 적립됩니다.', '本賽季的獎勵和截止時間可在遊戲內的通行證頁面或官方公告查詢。使用已有的水晶解鎖高級通行證不會再獲得 Play Points。只有透過 Google Play 購買符合資格的商品才會累積點數。'), S.sv))
   },
   'prospi-a': {
     editions: text('https://www.konami.com/games/prospi_a/', 'https://www.konami.com/games/prospi_a/', 'https://www.konami.com/games/prospi_a/'), referenceLocales: locales, offers: empty()

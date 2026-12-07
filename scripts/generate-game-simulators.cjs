@@ -1654,7 +1654,7 @@ const GAMES_DATA = [
     },
     faq: {
       ja: [
-        { q: 'メメントモリの課金でPlayポイントは貯まりますか？', a: 'はい！ダイヤ購入やVIPパックなどすべてのアプリ内決済でPlayポイントが獲得できます。' }
+        { q: 'メメントモリの課金でPlayポイントは貯まりますか？', a: 'Google Playでダイヤなどの対象商品を購入するとPlay Pointsが貯まります。盟約特権などの定期購入は原則としてステータスごとの通常レートで、追加ポイントは対象オファーがある場合に付きます。公式Webストアでの購入は対象外です。' }
       ],
       en: [
         { q: 'Can I earn Google Play Points in MementoMori?', a: 'Yes! All in-app diamond and bundle purchases earn Play Points.' }
@@ -1890,9 +1890,9 @@ const GAMES_DATA = [
     shortNames: { ja: 'シャドバWB', en: 'Shadowverse: WB', ko: '섀도우버스 WB', tw: '闇影詩章WB' },
     descs: {
       ja: DESCRIPTIONS['shadowversewb'],
-      en: 'Calculate Google Play Points earned on Crystals, Premium Battle Pass, and Pack Points in Shadowverse: Worlds Beyond.',
-      ko: '섀도우버스 월즈 비욘드의 크리스탈 구매, 프리미엄 패스 및 팩 포인트 결제 시 적립되는 Play Points를 계산합니다.',
-      tw: '計算闇影詩章：凌駕世界購買水晶、尊享通行證及卡包點數保底時可獲得的 Google Play Points。'
+      en: 'Estimate Play Points on eligible Crystal purchases in Shadowverse: Worlds Beyond. Enter only the amount charged through Google Play.',
+      ko: '섀도우버스 월즈 비욘드에서 Google Play로 크리스탈을 구매할 때 적립되는 Play Points를 계산합니다.',
+      tw: '試算在《闇影詩章：凌越世界》中透過 Google Play 購買水晶可獲得的 Play Points。'
     },
     packs: {
       en: [
@@ -1922,19 +1922,19 @@ const GAMES_DATA = [
     },
     presets: {
       en: [
-        { label: 'Battle Pass ($9.99)', amount: 9.99, mult: 1 },
+        { label: 'Crystal purchase example ($9.99)', amount: 9.99, mult: 1 },
         { label: '10 Packs ($16.00)', amount: 16.0, mult: 1 },
         { label: '50 Packs ($80.00)', amount: 80.0, mult: 1 },
         { label: 'Spark Exchange (~$400.00)', amount: 400.0, mult: 1 }
       ],
       ko: [
-        { label: '배틀 패스 (₩12,000)', amount: 12000, mult: 1 },
+        { label: '크리스탈 결제 예시 (₩12,000)', amount: 12000, mult: 1 },
         { label: '10팩 (₩20,000)', amount: 20000, mult: 1 },
         { label: '신규 50팩 (₩99,000)', amount: 99000, mult: 1 },
         { label: '천장 교환 (약 ₩490,000)', amount: 490000, mult: 1 }
       ],
       tw: [
-        { label: '通行證 (NT$330)', amount: 330, mult: 1 },
+        { label: '水晶付款範例（NT$330）', amount: 330, mult: 1 },
         { label: '10包卡包 (NT$540)', amount: 540, mult: 1 },
         { label: '新卡包50包 (NT$2,690)', amount: 2690, mult: 1 },
         { label: '保底兌換 (約 NT$13,000)', amount: 13000, mult: 1 }
@@ -1942,16 +1942,16 @@ const GAMES_DATA = [
     },
     faq: {
       ja: [
-        { q: 'シャドバWBの課金でPlayポイントは貯まりますか？', a: 'はい！クリスタル購入やプレミアムバトルパスの購入でPlayポイントが貯まります。' }
+        { q: 'シャドバWBの課金でPlayポイントは貯まりますか？', a: 'Google Playで対象のクリスタルを購入するとPlay Pointsが貯まります。手持ちのクリスタルでプレミアムパスを解放した場合、追加のPlay Pointsは0です。' }
       ],
       en: [
-        { q: 'Do Shadowverse: WB purchases earn Play Points?', a: 'Yes! Crystal and Battle Pass purchases earn Google Play Points.' }
+        { q: 'Do Shadowverse: WB purchases earn Play Points?', a: 'Eligible Crystal purchases billed through Google Play earn Play Points. Spending Crystals you already own on the Premium Pass earns no additional Play Points.' }
       ],
       ko: [
-        { q: '섀도우버스 WB 결제 시 포인트가 적립되나요?', a: '네! 크리스탈 및 배틀 패스 결제 시 정상 적립됩니다.' }
+        { q: '섀도우버스 WB 결제 시 포인트가 적립되나요?', a: 'Google Play에서 적립 대상 크리스탈을 구매하면 Play Points가 적립됩니다. 보유한 크리스탈로 프리미엄 패스를 구매할 때는 추가 포인트가 적립되지 않습니다.' }
       ],
       tw: [
-        { q: '闇影詩章WB課金可以累積 Play Points 嗎？', a: '可以！購買水晶及尊享通行證均可獲得點數回饋。' }
+        { q: '闇影詩章WB課金可以累積 Play Points 嗎？', a: '透過 Google Play 購買符合資格的水晶可累積 Play Points。使用已有的水晶解鎖通行證時，不會再獲得點數。' }
       ]
     }
   }

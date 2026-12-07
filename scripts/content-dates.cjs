@@ -96,6 +96,8 @@ const GAME_PAGE_CONTENT_DATE_OVERRIDES = Object.freeze({
   ...Object.fromEntries(INTL_GAME_LOCALES.flatMap(locale => ['index', ...Object.keys(GAME_EVIDENCE)].map(id => [`${locale}/games/${id === 'index' ? '' : id + '/'}index.html`, id === 'index' ? INTL_GAME_REVIEWED_AT : getIntlGameReviewedAt(locale, id)]))),
   // 個別改稿の日付は特別商品共通の確認日より優先する。
   'games/fgo/index.html': '2026-10-28',
+  'games/mementomori/index.html': '2026-12-07',
+  'games/shadowversewb/index.html': '2026-12-07',
   // モンストの商品名・同梱品を公式のリニューアル告知に合わせた日。
   'games/monst/index.html': '2026-11-16'
 });

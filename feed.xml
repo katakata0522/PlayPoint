@@ -33,7 +33,7 @@
       <link>https://playpoint-sim.com/articles/2026-12-07-google-play-gift-card-present.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-google-play-gift-card-present.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>クリスマスやお年玉、友人へのプレゼントにGoogle Playギフトカードを贈る方法を解説。コンビニのカードとデジタルギフトの違い、Family Linkの子ども用アカウントにコード登録できない仕様と対処法をまとめます。</description>
+      <description>クリスマスやお年玉にGoogle Playギフトカードを贈る方法を解説。コンビニのカードとデジタルギフトの違い、子どもが使える年齢・国の条件、保護者が購入リクエストを支払う方法を紹介します。</description>
     </item>
     <item>
       <title>PayPay・プリペイド決済でPlay Pointsは貯まる？登録手順と注意点</title>
@@ -47,21 +47,21 @@
       <link>https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Google Playストアで生体認証やパスワードによる購入時の認証を必須にする手順と、「購入確認が設定されていません」と出たときの対処法、Family Linkの購入承認設定までまとめます。</description>
+      <description>AndroidのGoogle Playで購入の確認を「毎回」にする手順、家族の指紋も登録した端末での注意点、子どもの購入を保護者が承認する方法を紹介します。</description>
     </item>
     <item>
       <title>Google Play課金エラーコード対処法｜OR-HDT・OR-CCSEH等の解決順</title>
       <link>https://playpoint-sim.com/articles/2026-12-07-google-play-error-codes-fix.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-google-play-error-codes-fix.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Google Playで決済やギフトカード登録が止まったときに出る「OR-HDT」「OR-CCSEH」「BM-CPE」「DF-DFERH」などのエラーコード別に、原因の傾向と解決の確認順を整理します。</description>
+      <description>Google Playで決済が止まったときはエラーコードを末尾まで確認。OR-HDT-14、OR-CCSEH-21、BM-CPEC-02などの公式手順と、ストアのデータを消去する際の注意点を紹介します。</description>
     </item>
     <item>
       <title>iPhoneからAndroid移行の課金注意点｜有償石とPlay Points</title>
       <link>https://playpoint-sim.com/articles/2026-12-07-iphone-to-android-google-play-points.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-iphone-to-android-google-play-points.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>iPhone（App Store）からAndroid（Google Play）へ機種変更するときの課金チェックリスト。有償石・残高がOS間で引き継げない点、サブスク二重課金の防止、Android初日にPlay Pointsへ登録する手順をまとめます。</description>
+      <description>iPhoneからAndroidへ移るときの課金チェックリスト。有償石はゲームと購入先ごとに確認。Apple請求のサブスクをAndroidから解約する方法と、最初の購入前にPlay Pointsへ登録する手順を紹介します。</description>
     </item>
     <item>
       <title>Google Play領収書・利用明細の確認方法｜注文履歴とインボイス</title>
@@ -75,7 +75,7 @@
       <link>https://playpoint-sim.com/articles/2026-12-07-rakuten-mobile-carrier-billing-play-points.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-rakuten-mobile-carrier-billing-play-points.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>楽天モバイルキャリア決済をGoogle Playで使うと貯まるPlay Pointsと楽天市場SPU+2倍・最大2%還元の仕組みを整理。月2,000円条件、クレカ設定、楽天ギフトコード認定店との使い分けまでわかります。</description>
+      <description>楽天モバイルキャリア決済を月合計税込2,000円以上使うと、楽天市場の対象購入がSPU＋2倍に。Google Playのキャリア決済額に対する最大2％還元、Play Pointsの獲得条件との違いを解説します。</description>
     </item>
     <item>
       <title>Googleアカウント削除でPlay Points・残高・定期購入はどうなる？</title>
@@ -96,28 +96,28 @@
       <link>https://playpoint-sim.com/articles/2026-12-07-umamusume-webstore-vs-google-play.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-umamusume-webstore-vs-google-play.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>ウマ娘の課金ルートを「Cygames WebStore」と「Google Play」で比較。WebStoreの有償ジュエル共有（OS・DMM・Steam間）、Cygames ID連携条件、Google Play Points増量時の使い分けを整理します。</description>
+      <description>ウマ娘のWebStoreで買った有償ジュエルは連携した別OSにも引き継げます。Google Play版からSteam版に移るときの違い、購入回数を共有する商品、Playクレジットの交換条件を整理します。</description>
     </item>
     <item>
       <title>鳴潮課金は公式チャージとGoogle Playどっち？月相観測パス比較</title>
       <link>https://playpoint-sim.com/articles/2026-12-07-wutheringwaves-lunite-subscription-play-points.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-wutheringwaves-lunite-subscription-play-points.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>鳴潮（Wuthering Waves）の課金先をKuro Games公式チャージセンターとGoogle Playで比較。月相観測パスの受け取りルール、大容量パックや外部決済の違い、Google Play Pointsを活用した選び方を整理します。</description>
+      <description>鳴潮の月相観測パスで購入時にもらう月相300と、ログイン日に受け取る星声90を分けて計算。公式チャージセンターの付与タイミングと、Google Playでポイントが付く購入を比較します。</description>
     </item>
     <item>
       <title>シャドバWB課金はWebStoreとGoogle Playどっち？クリスタル比較</title>
       <link>https://playpoint-sim.com/articles/2026-12-07-shadowversewb-webstore-vs-google-play.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-shadowversewb-webstore-vs-google-play.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>『Shadowverse: Worlds Beyond（シャドバWB）』の課金先をCygames WebStoreとGoogle Playで比較。クリスタル購入時のCygames ID連携条件、プレミアムパス（750クリスタル）への回し方、Play Pointsとの使い分けを整理します。</description>
+      <description>シャドバWBのシーズン18は通常750、20レベル分付きは1,500クリスタル。手持ちでパスを解放するときと、Cygames WebStore・Google Playで不足分を買うときの違いを紹介します。</description>
     </item>
     <item>
       <title>メメントモリ課金はWebストアとGoogle Playどっち？月間ブースト比較</title>
       <link>https://playpoint-sim.com/articles/2026-12-07-mementomori-webstore-vs-google-play.html</link>
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-mementomori-webstore-vs-google-play.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
-      <description>『メメントモリ（メメモリ）』の課金方法を公式WebストアとGoogle Playで比較。月間ブースト（ワールド単位有効）と盟約特権（ストア定期購入・VIP対象外注意）の違いや、Google Play Pointsを含めた選び方を整理します。</description>
+      <description>メメントモリの月間ブーストと盟約特権は、購入方法と有効期間が異なります。Google Play、BOI版・DMM版・Steam版での盟約特権の扱いと、Webストアのクリスタル、Play Pointsの違いを紹介します。</description>
     </item>
     <item>
       <title>リバース：1999「咆哮のひと月」と雨の雫｜Play Points課金計画</title>

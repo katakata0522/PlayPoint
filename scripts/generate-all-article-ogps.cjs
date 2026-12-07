@@ -295,7 +295,7 @@ const DISTINCT_MAPPING = {
     template: 'google-play-gift-card-present',
     category: 'ギフトカード活用',
     subtitle: 'コンビニ・デジタルギフトと子ども向け注意',
-    points: ['iPhoneのApp Store不可', '子ども用は直接チャージ不可', 'レシート保管が安心'],
+    points: ['iPhoneのApp Store不可', '子どもの年齢と利用条件', 'レシート保管が安心'],
     accentColor: '#34d399'
   },
   '2026-12-07-paypay-prepaid-card-play-points.html': {
@@ -313,7 +313,7 @@ const DISTINCT_MAPPING = {
     template: 'google-play-purchase-authentication',
     category: 'トラブル予防',
     subtitle: '生体認証・パスワードとFamily Link承認',
-    points: ['毎回認証の設定が安全', '端末ごとの個別設定', '返金時はptも差し引き'],
+    points: ['家族の登録指紋にも注意', '端末ごとの個別設定', '返金時はptも差し引き'],
     accentColor: '#10b981'
   },
   '2026-12-07-google-play-error-codes-fix.html': {
@@ -322,7 +322,7 @@ const DISTINCT_MAPPING = {
     template: 'google-play-error-codes-fix',
     category: 'エラー解決ガイド',
     subtitle: 'OR-HDT・OR-CCSEH・BM-CPE・DF-DFERH',
-    points: ['お支払いセンター住所確認', 'キャッシュ・データ削除', '連打せず2日待つ場合も'],
+    points: ['コードを末尾まで確認', '消去後は保護設定を再確認', '再試行はコード別の案内で'],
     accentColor: '#f87171'
   },
   '2026-12-07-iphone-to-android-google-play-points.html': {
@@ -340,7 +340,7 @@ const DISTINCT_MAPPING = {
     template: 'google-play-receipt-invoice',
     category: '明細・税務確認',
     subtitle: 'メール・注文履歴・お支払いセンターの使い分け',
-    points: ['GPA.の注文番号を確認', 'PDF保存はお支払いセンター', '適格請求書は標準非対応'],
+    points: ['GPA.の注文番号を確認', 'PDF保存はお支払いセンター', '適格請求書は取引ごとに確認'],
     accentColor: '#94a3b8'
   },
   '2026-12-07-rakuten-mobile-carrier-billing-play-points.html': {
@@ -349,7 +349,7 @@ const DISTINCT_MAPPING = {
     template: 'rakuten-mobile-carrier-billing-play-points',
     category: 'キャリア決済攻略',
     subtitle: '月2,000円条件・最大2%内訳・認定店との比較',
-    points: ['要エントリー・Android限定', '口座振替不可・クレカ必須', '2,000円達成で月初へ遡及'],
+    points: ['要エントリー・Android限定', 'クレカ・デビットが対象', '2,000円達成で月初へ遡及'],
     accentColor: '#fb7185'
   },
   '2026-12-07-google-account-delete-play-points.html': {
@@ -358,7 +358,7 @@ const DISTINCT_MAPPING = {
     template: 'google-account-delete-play-points',
     category: 'アカウント・解約準備',
     subtitle: '消す前の5ステップチェックと退会時の注意',
-    points: ['削除前に定期購入を手動解約', '残高・ptは別アカウント移行不可', 'Play Points自体は維持費無料'],
+    points: ['削除前に契約と請求元を確認', '残高・ptは別アカウント移行不可', 'Play Points自体は維持費無料'],
     accentColor: '#fbbf24'
   },
   '2026-12-07-play-points-country-differences.html': {
@@ -385,7 +385,7 @@ const DISTINCT_MAPPING = {
     template: 'wutheringwaves-lunite-subscription-play-points',
     category: '鳴潮課金比較',
     subtitle: '月相観測パスの仕様とPlay Pointsの見比べ方',
-    points: ['パスは即時300＋毎日90星声', '公式はブラウザ＆大容量対応', 'Play Points・クーポンはGP版'],
+    points: ['購入時に月相300・日次は星声90', 'Web購入は反映状況を確認', 'Play Points・クーポンはGP版'],
     accentColor: '#60a5fa'
   },
   '2026-12-07-shadowversewb-webstore-vs-google-play.html': {
@@ -394,7 +394,7 @@ const DISTINCT_MAPPING = {
     template: 'shadowversewb-webstore-vs-google-play',
     category: 'シャドバWB課金比較',
     subtitle: 'クリスタル・プレミアムパスとPlay Pointsの整理',
-    points: ['まずプレミアムパス750を確保', 'WebStore限定セットの有無確認', '残高・増量期間はGoogle Play'],
+    points: ['手持ちのクリスタルから確認', 'WebStore限定セットの有無確認', '残高・増量期間はGoogle Play'],
     accentColor: '#818cf8'
   },
   '2026-12-07-mementomori-webstore-vs-google-play.html': {
@@ -403,7 +403,7 @@ const DISTINCT_MAPPING = {
     template: 'mementomori-webstore-vs-google-play',
     category: 'メメントモリ課金比較',
     subtitle: '月間ブースト・盟約特権とPlay Pointsの使い分け',
-    points: ['盟約特権はストア定期購入限定', '月間ブーストはワールド別有効', 'Web購入はPlay Points対象外'],
+    points: ['盟約特権は購入した版で管理', '月間ブーストは30日間', 'Web購入はPlay Points対象外'],
     accentColor: '#c084fc'
   },
   '2026-12-07-reverse1999-roaring-month-play-points.html': {
@@ -412,7 +412,7 @@ const DISTINCT_MAPPING = {
     template: 'reverse1999-roaring-month-play-points',
     category: 'リバース：1999課金ガイド',
     subtitle: '純雨・雨の雫の違いと召喚日数の逆算',
-    points: ['即時300＋毎日90雨の雫', '開催中ガチャまでの受取数確認', 'PC版Play Games倍率も要チェック'],
+    points: ['購入時に純雨300・日次は雨90', '開催中ガチャまでの受取数確認', '決済画面で対象倍率を確認'],
     accentColor: '#f59e0b'
   }
 };

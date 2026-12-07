@@ -10,7 +10,7 @@
   <meta name="last-modified" content="2026-12-07">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策</title>
-  <meta name="description" content="Google Playストアで生体認証やパスワードによる購入時の認証を必須にする手順と、「購入確認が設定されていません」と出たときの対処法、Family Linkの購入承認設定までまとめます。" />
+  <meta name="description" content="AndroidのGoogle Playで購入の確認を「毎回」にする手順、家族の指紋も登録した端末での注意点、子どもの購入を保護者が承認する方法を紹介します。" />
   <link rel="canonical" href="https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html" />
   <link rel="alternate" hreflang="ja" href="https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html">
   <link rel="alternate" hreflang="x-default" href="https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html">
@@ -20,12 +20,12 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Google Play Points 完全攻略ガイド" />
   <meta property="og:title" content="Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策" />
-  <meta property="og:description" content="Google Playストアで生体認証やパスワードによる購入時の認証を必須にする手順と、「購入確認が設定されていません」と出たときの対処法、Family Linkの購入承認設定までまとめます。" />
+  <meta property="og:description" content="AndroidのGoogle Playで購入の確認を「毎回」にする手順、家族の指紋も登録した端末での注意点、子どもの購入を保護者が承認する方法を紹介します。" />
   <meta property="og:url" content="https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html" />
   <meta property="og:image" content="https://playpoint-sim.com/articles/ogp/2026-12-07-google-play-purchase-authentication.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策" />
-  <meta name="twitter:description" content="Google Playストアで生体認証やパスワードによる購入時の認証を必須にする手順と、「購入確認が設定されていません」と出たときの対処法、Family Linkの購入承認設定までまとめます。" />
+  <meta name="twitter:description" content="AndroidのGoogle Playで購入の確認を「毎回」にする手順、家族の指紋も登録した端末での注意点、子どもの購入を保護者が承認する方法を紹介します。" />
   <meta name="twitter:image" content="https://playpoint-sim.com/articles/ogp/2026-12-07-google-play-purchase-authentication.jpg" />
   <meta name="twitter:image:alt" content="Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策" />
   <meta property="og:image:width" content="1200" />
@@ -43,8 +43,8 @@
   <link rel="stylesheet" href="/articles/guide-editorial.css?v=2c5224e5e0">
   <!-- guide-navigation-assets:end -->
   <meta name="playpoint:anchor-ads" content="collapsed-bottom">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html","inLanguage":"ja"},"headline":"Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策","description":"Google Playストアで生体認証やパスワードによる購入時の認証を必須にする手順と、「購入確認が設定されていません」と出たときの対処法、Family Linkの購入承認設定までまとめます。","inLanguage":"ja","datePublished":"2026-12-07T00:00:00+09:00","dateModified":"2026-12-07T00:00:00+09:00","image":"https://playpoint-sim.com/articles/ogp/2026-12-07-google-play-purchase-authentication.jpg","author":{"@type":"Person","name":"かたかた","url":"https://playpoint-sim.com/author/katakata.html"},"publisher":{"@type":"Organization","name":"Playポイント計算機","url":"https://playpoint-sim.com/","logo":{"@type":"ImageObject","url":"https://playpoint-sim.com/favicon.svg"}}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"一度認証を設定すれば他のAndroid端末やPCにも反映されますか？","acceptedAnswer":{"@type":"Answer","text":"反映されません。Google Playの購入確認設定は端末（デバイス）ごとに保存されるため、機種変更後やサブ端末でもPlayストアの設定画面から個別に有効化する必要があります。"}},{"@type":"Question","name":"生体認証（指紋・顔）をオンにしても、ときどきパスワードを求められるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"端末の再起動直後やセキュリティ確認が必要なタイミングでは、生体認証の代わりにGoogleアカウントのパスワード入力を求められることがあります。パスワードを控えておくと安心です。"}},{"@type":"Question","name":"誤って課金してしまった場合、獲得したPlay Pointsはどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"払い戻しが承認されると、その購入で付与されたPlay Pointsは残高と年間のランク進捗の両方から差し引かれます。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html","inLanguage":"ja"},"headline":"Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策","description":"AndroidのGoogle Playで購入の確認を「毎回」にする手順、家族の指紋も登録した端末での注意点、子どもの購入を保護者が承認する方法を紹介します。","inLanguage":"ja","datePublished":"2026-12-07T00:00:00+09:00","dateModified":"2026-12-07T00:00:00+09:00","image":"https://playpoint-sim.com/articles/ogp/2026-12-07-google-play-purchase-authentication.jpg","author":{"@type":"Person","name":"かたかた","url":"https://playpoint-sim.com/author/katakata.html"},"publisher":{"@type":"Organization","name":"Playポイント計算機","url":"https://playpoint-sim.com/","logo":{"@type":"ImageObject","url":"https://playpoint-sim.com/favicon.svg"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"一度認証を設定すれば他のAndroid端末やPCにも反映されますか？","acceptedAnswer":{"@type":"Answer","text":"端末が変わったら設定を見直してください。生体認証の設定は同じ端末のすべてのGoogleアカウントに適用されます。パスワードを確認に使うかは、端末上のアカウントごとに設定します。"}},{"@type":"Question","name":"生体認証（指紋・顔）をオンにしても、ときどきパスワードを求められるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"セキュリティ確認のため、Googleアカウントのパスワードを求められることがあります。生体認証が使えるときは、端末に登録している家族の指紋や顔でも購入を確認できます。"}},{"@type":"Question","name":"誤って課金してしまった場合、獲得したPlay Pointsはどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"払い戻しが承認されると、その購入で付与されたPlay Pointsは残高と年間のランク進捗の両方から差し引かれます。"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"記事トップ","item":"https://playpoint-sim.com/blog/"},{"@type":"ListItem","position":2,"name":"トラブル・アカウント","item":"https://playpoint-sim.com/blog/?topic=%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%83%BB%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88"},{"@type":"ListItem","position":3,"name":"Google Play購入認証の設定方法：生体認証と子どもの誤課金対策","item":"https://playpoint-sim.com/articles/2026-12-07-google-play-purchase-authentication.html"}]}</script>
 <!-- discovery-assets:start -->
 <script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>
@@ -75,12 +75,12 @@
 <div class="intro"><p>ゲーム画面でうっかり課金ボタンに触れてそのまま決済が進んでしまったり、家族や子どもにスマホを貸しているあいだに意図しない購入が起きてしまったりすると、慌ててしまいますよね。</p>
 <p>Google Playには、購入のたびにパスワードや生体認証（指紋・顔認証）を求める「購入の確認」と、ファミリーグループ向けの「購入の承認」の仕組みが用意されています。トラブルが起きる前に設定を見直しておきましょう。</p></div>
 
-<section class="answer-box" aria-labelledby="quick-answer"><h2 id="quick-answer">「購入の確認」を常に必須にし、子ども端末は承認機能も重ねる</h2><p>Google Play ストアの <strong>プロフィールアイコン ＞「設定」＞「購入の確認」</strong> から、認証頻度として<strong><span class="marker-yellow">「このデバイスでのGoogle Playを通じた購入に常に認証を求める」</span></strong>（または毎回認証）を選び、生体認証やパスワードを設定しておくとワンタップ誤課金を防げます。</p>
-<p>購入確認は<strong>デバイス単位の設定</strong>のため、端末を新しくしたときも忘れずに見直しておくのが安心です。</p></section>
+<section class="answer-box" aria-labelledby="quick-answer"><h2 id="quick-answer">購入の確認を「毎回」に設定。家族と使う端末は登録済みの指紋や顔も確認</h2><p>AndroidのGoogle Play ストアで<strong>プロフィールアイコン →「お支払いと定期購入」→「購入の確認」</strong>を開き、「確認要件」または「確認の頻度」から<strong><span class="marker-yellow">「毎回」</span></strong>を選びます。コンビニ支払いや銀行振込など、一部の支払い方法には例外があります。</p>
+<p>生体認証は端末ごとの設定で、その端末のすべてのGoogleアカウントに適用されます。登録してある家族の指紋や顔でも購入を確認できます。</p></section>
 
 <section class="section"><h2 id="article-section-1">Google Playの「購入の確認」を設定する手順</h2>
-<ol><li>Android端末でGoogle Play ストアアプリを開きます。</li><li>右上のプロフィールアイコンをタップし、<strong>「設定」</strong>を開きます。</li><li><strong>「購入の確認」</strong>（画面によっては「認証」）をタップします。</li><li><strong>「購入確認」の頻度</strong>で「このデバイスでのGoogle Playを通じたすべての購入」を選びます。</li><li>指紋認証・顔認証などの生体認証を使う場合は<strong>「生体認証による購入の確認」</strong>をオンにし、画面の指示に従ってGoogleアカウントのパスワードを入力して有効化します。</li></ol>
-<div class="table-scroll"><table class="reading-responsive-table" role="table"><thead><tr role="row"><th scope="col" role="columnheader">認証頻度の選択肢</th><th scope="col" role="columnheader">仕組み</th><th scope="col" role="columnheader">おすすめの使い方</th></tr></thead><tbody><tr role="row"><th scope="row" role="rowheader" data-column-label="認証頻度の選択肢">購入ごとに毎回（すべての購入）</th><td data-column-label="仕組み" role="cell">1回買うたびに認証を要求する</td><td data-column-label="おすすめの使い方" role="cell">誤タップ防止や子どもに貸す端末で最も安全</td></tr><tr role="row"><th scope="row" role="rowheader" data-column-label="認証頻度の選択肢">30分ごと（非推奨になる場合あり）</th><td data-column-label="仕組み" role="cell">一度認証すると30分間は連続購入時に省略</td><td data-column-label="おすすめの使い方" role="cell">短時間の連続課金には楽だが、端末を人に渡すと危険</td></tr><tr role="row"><th scope="row" role="rowheader" data-column-label="認証頻度の選択肢">確認しない（オフ）</th><td data-column-label="仕組み" role="cell">認証なしで即購入される</td><td data-column-label="おすすめの使い方" role="cell">セキュリティ上・誤課金防止の観点からは非推奨</td></tr></tbody></table></div>
+<ol><li>Android端末でGoogle Play ストアアプリを開きます。</li><li>右上のプロフィールアイコンをタップし、<strong>「お支払いと定期購入」</strong>を開きます。</li><li><strong>「購入の確認」</strong>をタップします。</li><li>「確認要件」または「確認の頻度」を開き、購入のたびに確認したい場合は<strong>「毎回」</strong>を選びます。</li><li>生体認証を使う場合は「購入の確認」で生体認証を有効にし、画面の案内に従います。家族の指紋や顔も登録してある端末では、本人だけが知るパスワードで確認する方法もあります。</li></ol>
+<div class="table-scroll"><table class="reading-responsive-table" role="table"><thead><tr role="row"><th scope="col" role="columnheader">認証頻度の選択肢</th><th scope="col" role="columnheader">仕組み</th><th scope="col" role="columnheader">おすすめの使い方</th></tr></thead><tbody><tr role="row"><th scope="row" role="rowheader" data-column-label="認証頻度の選択肢">購入ごとに毎回（すべての購入）</th><td data-column-label="仕組み" role="cell">対象の購入ごとに確認する</td><td data-column-label="おすすめの使い方" role="cell">端末を貸す前に、誰の指紋や顔で確認できるかも見ておく</td></tr><tr role="row"><th scope="row" role="rowheader" data-column-label="認証頻度の選択肢">30分ごと（非推奨になる場合あり）</th><td data-column-label="仕組み" role="cell">一度認証すると30分間は連続購入時に省略</td><td data-column-label="おすすめの使い方" role="cell">短時間の連続課金には楽だが、端末を人に渡すと危険</td></tr><tr role="row"><th scope="row" role="rowheader" data-column-label="認証頻度の選択肢">確認しない（オフ）</th><td data-column-label="仕組み" role="cell">通常の購入では確認を省略。例外あり</td><td data-column-label="おすすめの使い方" role="cell">セキュリティ上・誤課金防止の観点からは非推奨</td></tr></tbody></table></div>
 </section>
 
 <section class="section"><h2 id="article-section-2">「購入確認が設定されていません」と表示されたとき</h2>
@@ -89,7 +89,7 @@
 </section>
 
 <section class="section"><h2 id="article-section-3">子どもが使う端末はFamily Linkの「購入の承認」も併用する</h2>
-<p>自分のスマホをときどき貸す場合は端末の購入認証だけで防げますが、子ども自身のGoogleアカウント（Family Link）を持たせている場合は<strong>ファミリーグループの「購入の承認」</strong>も設定しておくとさらに安心です。</p>
+<p>自分のスマホを子どもに貸すときは、どの指紋や顔で購入を確認できるかを見ておきましょう。子ども自身のアカウントを使う場合は、<strong>ファミリーグループの「購入の承認」</strong>で保護者が購入内容を確認できます。</p>
 <ol><li>Google Play ストア ＞ 右上のプロフィールアイコン ＞「設定」を開きます。</li><li>「ファミリー」＞「ファミリー メンバーを管理」から対象の子どもを選びます。</li><li><strong>「購入の承認」</strong>を開き、「すべてのコンテンツ」などを選んで保護者側の承認を必須にします。</li></ol>
 <p>これにより、有料アプリやゲーム内アイテムを買おうとした際に保護者側へ通知が届き、内容を確認してから許可できるようになります。</p>
 </section>
@@ -101,7 +101,7 @@
 
 <aside class="official-source-note"><h2 id="official-sources">公式出典（2026年12月7日確認）</h2><ul><li><a href="https://support.google.com/googleplay/answer/1626831?hl=ja" target="_blank" rel="noopener noreferrer">Google Play での購入の確認（日本向けGoogle公式ヘルプ）</a></li><li><a href="https://support.google.com/googleplay/answer/7039872?hl=ja" target="_blank" rel="noopener noreferrer">Google Play での購入の承認（Google公式ヘルプ）</a></li></ul></aside>
 
-<section class="section"><h2 id="faq">よくある質問</h2><div class="faq-item"><h3 id="faq-q1">一度認証を設定すれば他のAndroid端末やPCにも反映されますか？</h3><p>反映されません。Google Playの購入確認設定は端末（デバイス）ごとに保存されるため、機種変更後やサブ端末でもPlayストアの設定画面から個別に有効化する必要があります。</p></div><div class="faq-item"><h3 id="faq-q2">生体認証（指紋・顔）をオンにしても、ときどきパスワードを求められるのはなぜですか？</h3><p>端末の再起動直後やセキュリティ確認が必要なタイミングでは、生体認証の代わりにGoogleアカウントのパスワード入力を求められることがあります。パスワードを控えておくと安心です。</p></div><div class="faq-item"><h3 id="faq-q3">誤って課金してしまった場合、獲得したPlay Pointsはどうなりますか？</h3><p>払い戻しが承認されると、その購入で付与されたPlay Pointsは残高と年間のランク進捗の両方から差し引かれます。</p></div></section>
+<section class="section"><h2 id="faq">よくある質問</h2><div class="faq-item"><h3 id="faq-q1">一度認証を設定すれば他のAndroid端末やPCにも反映されますか？</h3><p>端末が変わったら設定を見直してください。生体認証の設定は同じ端末のすべてのGoogleアカウントに適用されます。パスワードを確認に使うかは、端末上のアカウントごとに設定します。</p></div><div class="faq-item"><h3 id="faq-q2">生体認証（指紋・顔）をオンにしても、ときどきパスワードを求められるのはなぜですか？</h3><p>セキュリティ確認のため、Googleアカウントのパスワードを求められることがあります。生体認証が使えるときは、端末に登録している家族の指紋や顔でも購入を確認できます。</p></div><div class="faq-item"><h3 id="faq-q3">誤って課金してしまった場合、獲得したPlay Pointsはどうなりますか？</h3><p>払い戻しが承認されると、その購入で付与されたPlay Pointsは残高と年間のランク進捗の両方から差し引かれます。</p></div></section>
 
 <div class="author-box"><div class="author-avatar">✍️</div><div class="author-info"><h3 id="author-name">この記事の著者：かたかた</h3><p>Google Play Points 計算機 運営・編集。Google Playの公式ヘルプをもとに、誤課金を防ぐ設定手順と払い戻し時の仕様を整理しています。<a href="/author/katakata.html" rel="author">詳しい検証方針を見る</a></p></div></div>
 

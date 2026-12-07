@@ -101,7 +101,7 @@ const SPECIAL_OFFERS = {
     items: [
       item('monthly-boost', '月間ブースト', '30日間・毎日報酬と特権', '購入時の報酬に加え、30日間専用の毎日報酬と特権が有効に。前日に受け取らなかった報酬はプレゼントボックスへ届きます。', official('https://mementomori.zendesk.com/hc/ja/articles/44102448913049-月間ブーストについて')),
       item('covenant-week', '盟約特権（1週間）', '7日間・自動更新', '全ワールド共通の特権。1か月版と同時加入はできません。VIP経験値やゲーム内チャージイベントの達成には加算されない別契約です。初回購入時は3日間の無料体験があり、無料期間で終える場合は終了24時間以上前の解約が必要です。', official('https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android')),
-      item('covenant-month', '盟約特権（1か月）', '30日間・自動更新', '1週間版より長い契約期間で、同じ期間で自動更新。初回3日無料体験は1週間版でも対象です。無料期間で終える場合は終了24時間以上前の解約が必要です。', official('https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android')),
+      item('covenant-month', '盟約特権（1か月）', '1か月・自動更新', 'モバイル版のゲーム内有効期間は購入日を含む30日間です。次回の更新日時は購入元の定期購入画面で確認できます。継続しない場合は、初回3日間の無料体験も含め、終了の24時間以上前に解約してください。', official('https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android')),
       item('achievement', '達成パック', 'クエスト進行報酬', 'クエストの達成状況に応じて報酬を受け取るタイプ。自分の進行度で、どこまで回収できるかを見て選びましょう。', guide('https://altema.jp/mememori/osusumepack', 'アルテマの商品比較'))
     ]
   },
@@ -150,7 +150,7 @@ const SPECIAL_OFFERS = {
   },
   shadowversewb: {
     lead: 'カードパックを買う前に、バトルパスの有料報酬も見てみましょう。こちらはクリスタルで解放するため、パスの解放と円の支払いは別です。',
-    items: [item('premium', 'バトルパス プレミアムパス', 'シーズン制・クリスタルで解放', '対戦やミッションでパスレベルを上げ、追加報酬を獲得します。手持ちのクリスタルを使うだけなら、新しいGoogle Play課金は発生しません。', guide('https://gamerch.com/shadowverse-wb/927645', 'Gamerchの解説'))],
+    items: [item('premium', 'バトルパス プレミアムパス', 'シーズン制・クリスタルで解放', '対戦やミッションでパスレベルを上げ、追加報酬を獲得します。手持ちのクリスタルを使うだけなら、新しいGoogle Play課金は発生しません。', official('https://shadowverse-wb.com/ja/news/detail/?id=01M728JA8574CV7G2CR6HBP8YM'))],
     officialSource: official('https://shadowverse-wb.com/ja/help/'),
     note: '更新停止中の攻略サイトの旧円価格は採用していません。課金する場合はクリスタル購入の支払額で計算します。'
   },

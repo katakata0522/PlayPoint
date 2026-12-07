@@ -3744,7 +3744,7 @@
       "限定グッズ"
     ],
     "description": "2026年12月7日〜2027年1月11日開催のGoogle Play 大感謝祭2026（DIAMOND VALLEY）本編ガイド。釣り・採掘・討伐での経験値の注意点、Samsungハウス、プラチナ・ダイヤモンド限定ルームの先着50名メタルパズル、応募口数調整のコツを整理します。",
-    "listDescription": "12/7〜1/11開催のDIAMOND VALLEY本編ガイド。経験値上限の注意点、Samsungハウス、先着50名限定ルームや口数調整を整理。",
+    "listDescription": "大感謝祭の応募は同じ景品に複数口でもOK。ダイヤの割り振り方、限定ルームの先着特典、当選連絡と発送の目安を紹介。",
     "file": "../articles/2026-12-07-diamond-valley-2026-guide.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-diamond-valley-2026-guide-square-v1.webp",
     "thumbnailKind": "generic",
@@ -3817,8 +3817,8 @@
       "プレゼント",
       "Family Link"
     ],
-    "description": "クリスマスやお年玉、友人へのプレゼントにGoogle Playギフトカードを贈る方法を解説。コンビニのカードとデジタルギフトの違い、Family Linkの子ども用アカウントにコード登録できない仕様と対処法をまとめます。",
-    "listDescription": "物理カード・デジタルギフトの贈り方と、iPhone不可やFamily Link子どもアカウントの直接チャージ制限など贈る前の注意点を整理。",
+    "description": "クリスマスやお年玉にGoogle Playギフトカードを贈る方法を解説。コンビニのカードとデジタルギフトの違い、子どもが使える年齢・国の条件、保護者が購入リクエストを支払う方法を紹介します。",
+    "listDescription": "物理カードとデジタルギフトの贈り方、相手の年齢・国設定、保護者が購入リクエストに応じて支払える条件を紹介。",
     "file": "../articles/2026-12-07-google-play-gift-card-present.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-google-play-gift-card-present-square-v1.webp",
     "thumbnailKind": "generic",
@@ -3891,8 +3891,8 @@
       "生体認証",
       "誤課金防止"
     ],
-    "description": "Google Playストアで生体認証やパスワードによる購入時の認証を必須にする手順と、「購入確認が設定されていません」と出たときの対処法、Family Linkの購入承認設定までまとめます。",
-    "listDescription": "Google Playで毎回認証を必須にする設定手順、認証未設定エラーの対処、Family Linkの購入承認機能をまとめました。",
+    "description": "AndroidのGoogle Playで購入の確認を「毎回」にする手順、家族の指紋も登録した端末での注意点、子どもの購入を保護者が承認する方法を紹介します。",
+    "listDescription": "購入確認を「毎回」にする手順と例外、登録済みの家族の指紋・顔の扱い、Family Linkの購入承認を紹介。",
     "file": "../articles/2026-12-07-google-play-purchase-authentication.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-google-play-purchase-authentication-square-v1.webp",
     "thumbnailKind": "generic",
@@ -3928,8 +3928,8 @@
       "決済エラー",
       "トラブル解決"
     ],
-    "description": "Google Playで決済やギフトカード登録が止まったときに出る「OR-HDT」「OR-CCSEH」「BM-CPE」「DF-DFERH」などのエラーコード別に、原因の傾向と解決の確認順を整理します。",
-    "listDescription": "OR-HDT・OR-CCSEH・BM-CPE・DF-DFERHなどのGoogle Playエラーコード別に、原因の傾向と復旧の確認順をまとめました。",
+    "description": "Google Playで決済が止まったときはエラーコードを末尾まで確認。OR-HDT-14、OR-CCSEH-21、BM-CPEC-02などの公式手順と、ストアのデータを消去する際の注意点を紹介します。",
+    "listDescription": "OR-HDT-14やOR-CCSEH-21など、コードを末尾まで照合して対処。データを消したあとの保護設定も確認できます。",
     "file": "../articles/2026-12-07-google-play-error-codes-fix.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-google-play-error-codes-fix-square-v1.webp",
     "thumbnailKind": "generic",
@@ -3965,7 +3965,7 @@
       "機種変更",
       "初心者"
     ],
-    "description": "iPhone（App Store）からAndroid（Google Play）へ機種変更するときの課金チェックリスト。有償石・残高がOS間で引き継げない点、サブスク二重課金の防止、Android初日にPlay Pointsへ登録する手順をまとめます。",
+    "description": "iPhoneからAndroidへ移るときの課金チェックリスト。有償石はゲームと購入先ごとに確認。Apple請求のサブスクをAndroidから解約する方法と、最初の購入前にPlay Pointsへ登録する手順を紹介します。",
     "listDescription": "iPhoneからAndroidへの乗り換え時に気をつけたい有償石・サブスクの整理と、課金前にPlay Pointsへ登録する手順を解説。",
     "file": "../articles/2026-12-07-iphone-to-android-google-play-points.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-iphone-to-android-google-play-points-square-v1.webp",
@@ -4040,8 +4040,8 @@
       "Play Points",
       "お支払い方法"
     ],
-    "description": "楽天モバイルキャリア決済をGoogle Playで使うと貯まるPlay Pointsと楽天市場SPU+2倍・最大2%還元の仕組みを整理。月2,000円条件、クレカ設定、楽天ギフトコード認定店との使い分けまでわかります。",
-    "listDescription": "SPU+2倍（月2,000円条件）と最大2%還元の内訳、クレカ必須の注意点、楽天市場認定店との使い分けを解説。",
+    "description": "楽天モバイルキャリア決済を月合計税込2,000円以上使うと、楽天市場の対象購入がSPU＋2倍に。Google Playのキャリア決済額に対する最大2％還元、Play Pointsの獲得条件との違いを解説します。",
+    "listDescription": "月合計税込2,000円以上で楽天市場の対象購入にSPU＋2倍。キャリア決済額への最大2％還元とカード条件を整理。",
     "file": "../articles/2026-12-07-rakuten-mobile-carrier-billing-play-points.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-rakuten-mobile-carrier-billing-play-points-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4079,7 +4079,7 @@
       "退会"
     ],
     "description": "Googleアカウントを削除したりGoogle Play Pointsを退会したりしたときのポイント・Google Play残高・購入済みアプリ・定期購入（サブスク）への影響を整理。消す前の5項目チェックと解約手順をまとめます。",
-    "listDescription": "アカウント削除やPlay Points退会前に確認したい定期購入の手動解約、残高・ポイントの扱い、5ステップ準備チェック。",
+    "listDescription": "アカウントを削除する前に、契約の請求元と残高を確認。Play Pointsだけを退会する手順とポイントの扱いも紹介。",
     "file": "../articles/2026-12-07-google-account-delete-play-points.html",
     "thumbnail": "../articles/thumbnails/2026-12-07-google-account-delete-play-points-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4154,7 +4154,7 @@
       "Webストア",
       "Play Points"
     ],
-    "description": "ウマ娘の課金ルートを「Cygames WebStore」と「Google Play」で比較。WebStoreの有償ジュエル共有（OS・DMM・Steam間）、Cygames ID連携条件、Google Play Points増量時の使い分けを整理します。",
+    "description": "ウマ娘のWebStoreで買った有償ジュエルは連携した別OSにも引き継げます。Google Play版からSteam版に移るときの違い、購入回数を共有する商品、Playクレジットの交換条件を整理します。",
     "listDescription": "OSをまたいで使える有償ジュエル共有（Cygames WebStore）と、Play Points増量・残高活用（Google Play）の選び方を比較。",
     "file": "../articles/2026-12-07-umamusume-webstore-vs-google-play.html",
     "thumbnail": "../images/game-icons/umamusume.webp",
@@ -4194,7 +4194,7 @@
       "Webストア",
       "Play Points"
     ],
-    "description": "鳴潮（Wuthering Waves）の課金先をKuro Games公式チャージセンターとGoogle Playで比較。月相観測パスの受け取りルール、大容量パックや外部決済の違い、Google Play Pointsを活用した選び方を整理します。",
+    "description": "鳴潮の月相観測パスで購入時にもらう月相300と、ログイン日に受け取る星声90を分けて計算。公式チャージセンターの付与タイミングと、Google Playでポイントが付く購入を比較します。",
     "listDescription": "月相観測パスの受取仕様と直前ガチャとの見比べ方、Kuro公式チャージセンターとGoogle Play決済の比較。",
     "file": "../articles/2026-12-07-wutheringwaves-lunite-subscription-play-points.html",
     "thumbnail": "../images/game-icons/wutheringwaves.webp",
@@ -4234,8 +4234,8 @@
       "プレミアムパス",
       "Play Points"
     ],
-    "description": "『Shadowverse: Worlds Beyond（シャドバWB）』の課金先をCygames WebStoreとGoogle Playで比較。クリスタル購入時のCygames ID連携条件、プレミアムパス（750クリスタル）への回し方、Play Pointsとの使い分けを整理します。",
-    "listDescription": "Cygames WebStoreとGoogle Playの単価・決済特典の見比べ方と、プレミアムパス（750クリスタル）優先の予算組みを整理。",
+    "description": "シャドバWBのシーズン18は通常750、20レベル分付きは1,500クリスタル。手持ちでパスを解放するときと、Cygames WebStore・Google Playで不足分を買うときの違いを紹介します。",
+    "listDescription": "シーズン18のパスは750・1,500クリスタル。手持ちと欲しい報酬を確認し、不足分を買うときの決済特典を比較。",
     "file": "../articles/2026-12-07-shadowversewb-webstore-vs-google-play.html",
     "thumbnail": "../images/game-icons/shadowversewb.webp",
     "thumbnail2x": "../images/game-icons/shadowversewb-2x.webp",
@@ -4274,8 +4274,8 @@
       "盟約特権",
       "Play Points"
     ],
-    "description": "『メメントモリ（メメモリ）』の課金方法を公式WebストアとGoogle Playで比較。月間ブースト（ワールド単位有効）と盟約特権（ストア定期購入・VIP対象外注意）の違いや、Google Play Pointsを含めた選び方を整理します。",
-    "listDescription": "月間ブースト（買い切り・ワールド別）と盟約特権（ストア定期購入）の違い、公式Webストアとの使い分けを解説。",
+    "description": "メメントモリの月間ブーストと盟約特権は、購入方法と有効期間が異なります。Google Play、BOI版・DMM版・Steam版での盟約特権の扱いと、Webストアのクリスタル、Play Pointsの違いを紹介します。",
+    "listDescription": "月間ブーストは30日間。盟約特権は購入元で管理する自動更新契約です。Webストアの5％還元とPlay Pointsの違いを解説。",
     "file": "../articles/2026-12-07-mementomori-webstore-vs-google-play.html",
     "thumbnail": "../images/game-icons/mementomori.webp",
     "thumbnail2x": "../images/game-icons/mementomori-2x.webp",
