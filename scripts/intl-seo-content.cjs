@@ -1840,7 +1840,7 @@ const INTL_ARTICLES = [
     return {
       ...article, lang: LOCALES[locale].lang, h1: article.title,
       labels: ARTICLE_LABELS[locale], siteName: LOCALES[locale].siteName, ctaHref: '/' + locale + '/',
-      publishedAt: '2026-11-28', modifiedAt: '2026-11-28'
+      publishedAt: article.publishedAt || '2026-11-28', modifiedAt: article.modifiedAt || '2026-11-28'
     };
   }),
   ...require('./intl-topic-expansion-content.cjs').buildLocalizedTopicArticles(LOCALES, ARTICLE_LABELS),

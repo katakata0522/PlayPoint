@@ -103,6 +103,12 @@
       "copyHash": "df2b8592bf6110e03ce2d338b59ff6d9abe46b2cfe38ac9ca5cc97119e3596e9"
     },
     {
+      "source": "en/articles/google-account-delete-play-points.html",
+      "image": "articles/ogp/en-google-account-delete-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "156d234e07f2145e691f5ffd0660c2892a31b5f0d1ca5622783b79af232de6b3"
+    },
+    {
       "source": "en/articles/google-play-balance-combine-payment.html",
       "image": "articles/ogp/en-google-play-balance-combine-payment.png",
       "generator": "intl-article-ogp",
@@ -121,6 +127,12 @@
       "copyHash": "73cdabda31970064be9eeacdedb02e3b16ed760fc2b5d10b4e48342288a7816c"
     },
     {
+      "source": "en/articles/google-play-error-codes.html",
+      "image": "articles/ogp/en-google-play-error-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7402ca5f0641d5c591fea0547c7dd6927f2da951b0a172b94e892c2ef739f590"
+    },
+    {
       "source": "en/articles/google-play-games-pc-play-points.html",
       "image": "articles/ogp/en-google-play-games-pc-play-points.png",
       "generator": "intl-article-ogp",
@@ -131,6 +143,12 @@
       "image": "articles/ogp/en-google-play-games-vs-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "325a2b6b90e770d32984702c678e433e791eb828ee75810d8ffda726834671a0"
+    },
+    {
+      "source": "en/articles/google-play-gift-card-gifting.html",
+      "image": "articles/ogp/en-google-play-gift-card-gifting.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "aa026cb861f485fb385b275f15c180614e459a07fc30307105bd814cee015465"
     },
     {
       "source": "en/articles/google-play-gift-card-not-working.html",
@@ -355,10 +373,22 @@
       "copyHash": "beaaa1a408e93d5942ecb56b65b421b901a5550612f8e3b4600fc451e3b011ec"
     },
     {
+      "source": "en/articles/google-play-purchase-verification.html",
+      "image": "articles/ogp/en-google-play-purchase-verification.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "b5059addc469211d1754114caf9a8ec0a75caa23a29c61a76d84d07c7386d323"
+    },
+    {
       "source": "en/articles/google-play-quests.html",
       "image": "articles/ogp/en-google-play-quests.png",
       "generator": "intl-article-ogp",
       "copyHash": "4edb631afc794ebb4bceb8d17d71c23c2b50ac56235abf5733c871d5a12f6017"
+    },
+    {
+      "source": "en/articles/google-play-receipts-invoices.html",
+      "image": "articles/ogp/en-google-play-receipts-invoices.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e7ca223001acce963b6d382898ca53f679fd112968d5acebd80ae9fa79b2da3d"
     },
     {
       "source": "en/articles/heaven-burns-red-google-play-vs-web-shop.html",
@@ -385,10 +415,22 @@
       "copyHash": "21cfa05748ee222dd24f29c56bbd37da13c27dc1ea787667d7b603045848dab6"
     },
     {
+      "source": "en/articles/iphone-to-android-play-points.html",
+      "image": "articles/ogp/en-iphone-to-android-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6a654998953ba7eab3ae45ff154d59bd192339742721bff7bccb3be09ae638f8"
+    },
+    {
       "source": "en/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
       "image": "articles/ogp/en-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
       "generator": "intl-article-ogp",
       "copyHash": "e76fe3fc5cd8d9f65b67ff5076675d8e92da916b3c31cc114ade12706e697ca6"
+    },
+    {
+      "source": "en/articles/mementomori-monthly-boost-covenant-play-points.html",
+      "image": "articles/ogp/en-mementomori-monthly-boost-covenant-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2630720a4fb33e96a66c9d5802435756e7b3baba5c94ac3e1c9598efecd7b0f8"
     },
     {
       "source": "en/articles/monster-hunter-now-web-store-vs-google-play.html",
@@ -439,6 +481,18 @@
       "copyHash": "65fc3b01034192070949a8b977f9dfb573be1d02eb6ffc98207acc01c784bf3b"
     },
     {
+      "source": "en/articles/reverse-1999-roaring-month-play-points.html",
+      "image": "articles/ogp/en-reverse-1999-roaring-month-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "852fe687e73ad28514d085322b1a6bdd294023cd57971e8957bb3d5a22a2b240"
+    },
+    {
+      "source": "en/articles/shadowverse-worlds-beyond-webstore-vs-google-play.html",
+      "image": "articles/ogp/en-shadowverse-worlds-beyond-webstore-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "c160efdf3480f579a0fa45eff6ab57246bc6e214436ef7e6a5ff09560c455096"
+    },
+    {
       "source": "en/articles/umamusume-umasuku-google-play-vs-webstore.html",
       "image": "articles/ogp/en-umamusume-umasuku-google-play-vs-webstore.png",
       "generator": "intl-article-ogp",
@@ -449,6 +503,12 @@
       "image": "articles/ogp/en-web-store-external-billing-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "f99117affe9b54fa614946b74ba52d6e457aff779934c3531ef8de02d9a8c696"
+    },
+    {
+      "source": "en/articles/wuthering-waves-lunite-subscription-play-points.html",
+      "image": "articles/ogp/en-wuthering-waves-lunite-subscription-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "cc044b5c4b93107213932ad034d3f9332785995e38ef453475f90632ce0e158e"
     },
     {
       "source": "en/articles/zenless-inter-knot-membership.html",
@@ -931,6 +991,12 @@
       "copyHash": "848d0bbc1f255050f7409a7cdd9d49925dcc4238ba4811c2fdc012807af2aa1d"
     },
     {
+      "source": "ko/articles/google-account-delete-play-points.html",
+      "image": "articles/ogp/ko-google-account-delete-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d234150793e4edcc169d1796435e0733cfe9154d513e8e4f91dac6cd6c98e82a"
+    },
+    {
       "source": "ko/articles/google-play-balance-combine-payment.html",
       "image": "articles/ogp/ko-google-play-balance-combine-payment.png",
       "generator": "intl-article-ogp",
@@ -949,6 +1015,12 @@
       "copyHash": "14eba97b57d48a91306b47615d7049c8ac4374cf56da651989885d95a8caf264"
     },
     {
+      "source": "ko/articles/google-play-error-codes.html",
+      "image": "articles/ogp/ko-google-play-error-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e3d4392f8da468611c2f52bcf7144a2245e25db7966e003b997d56000b4edab9"
+    },
+    {
       "source": "ko/articles/google-play-games-pc-play-points.html",
       "image": "articles/ogp/ko-google-play-games-pc-play-points.png",
       "generator": "intl-article-ogp",
@@ -959,6 +1031,12 @@
       "image": "articles/ogp/ko-google-play-games-vs-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "3d219a09ae29f84d3c9168521a6d13127f91b34a4b0ba51ef0bae2969433925c"
+    },
+    {
+      "source": "ko/articles/google-play-gift-card-gifting.html",
+      "image": "articles/ogp/ko-google-play-gift-card-gifting.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "97608c8028b4280f8a4646dc02f7a82b99af36e2a1651289b4b5382d4e3fb70f"
     },
     {
       "source": "ko/articles/google-play-gift-card-not-working.html",
@@ -1171,10 +1249,22 @@
       "copyHash": "0c4fdede1cb1b483eb39431611c7d0c5d57ff7ca702c69b1118c0f30b899911b"
     },
     {
+      "source": "ko/articles/google-play-purchase-verification.html",
+      "image": "articles/ogp/ko-google-play-purchase-verification.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "571f8c0085c3e2b1b5693760f06779a249830f15c694578d1d28fa836c15ab01"
+    },
+    {
       "source": "ko/articles/google-play-quests.html",
       "image": "articles/ogp/ko-google-play-quests.png",
       "generator": "intl-article-ogp",
       "copyHash": "edbd66033589ea75a53abf525f5cc4291e21db77e7cceda8ff404317afa56ebc"
+    },
+    {
+      "source": "ko/articles/google-play-receipts-invoices.html",
+      "image": "articles/ogp/ko-google-play-receipts-invoices.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "fe0e9e05d1550feded429936e20872d1d1a93a4f99913180a25aae56f7d4453b"
     },
     {
       "source": "ko/articles/heaven-burns-red-google-play-vs-web-shop.html",
@@ -1201,10 +1291,22 @@
       "copyHash": "2fb0c1be8cf47eb5195a72324414e1e452fc8f9ff9f022a5a4057062733e375e"
     },
     {
+      "source": "ko/articles/iphone-to-android-play-points.html",
+      "image": "articles/ogp/ko-iphone-to-android-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "29b904486abb92ff680761601bb21f89982c9a81635ad3ccce0c228c002a9a18"
+    },
+    {
       "source": "ko/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
       "image": "articles/ogp/ko-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
       "generator": "intl-article-ogp",
       "copyHash": "9a6d8bbed6c9ece00ee753fd456fed121b1e0a9f5ddc5bfc0d54c2072470ec71"
+    },
+    {
+      "source": "ko/articles/mementomori-monthly-boost-covenant-play-points.html",
+      "image": "articles/ogp/ko-mementomori-monthly-boost-covenant-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a6bfe4cc5f71bda769731af29cd9a9ed912e1ec14ab3ab1592a848c9c72e2f05"
     },
     {
       "source": "ko/articles/monster-hunter-now-web-store-vs-google-play.html",
@@ -1255,6 +1357,18 @@
       "copyHash": "8cf416a0f0c0d493b848101c76a5b8a03ab9da07479d93b1a9101c9931a31ba0"
     },
     {
+      "source": "ko/articles/reverse-1999-roaring-month-play-points.html",
+      "image": "articles/ogp/ko-reverse-1999-roaring-month-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "0789fa547d511afa75e300ba130e7182216e967f4bccfffda1f73c4ddf7f10d9"
+    },
+    {
+      "source": "ko/articles/shadowverse-worlds-beyond-webstore-vs-google-play.html",
+      "image": "articles/ogp/ko-shadowverse-worlds-beyond-webstore-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8d6566b4652e1d222470dbf038902c5a272386fd9c874ce2786ddedd18131e9b"
+    },
+    {
       "source": "ko/articles/umamusume-umasuku-google-play-vs-webstore.html",
       "image": "articles/ogp/ko-umamusume-umasuku-google-play-vs-webstore.png",
       "generator": "intl-article-ogp",
@@ -1265,6 +1379,12 @@
       "image": "articles/ogp/ko-web-store-external-billing-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "ac76804562e5f7a5c5a9c3b11f6857d2a1aaf885a4d7cefb54551200286ebd25"
+    },
+    {
+      "source": "ko/articles/wuthering-waves-lunite-subscription-play-points.html",
+      "image": "articles/ogp/ko-wuthering-waves-lunite-subscription-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "97fa38037380e5584ebd95477e5498d950f4adac995077170eb7464f4f4637b9"
     },
     {
       "source": "ko/articles/zenless-inter-knot-membership.html",
@@ -1603,6 +1723,12 @@
       "copyHash": "27387a3a50db4986a7dc2c05aed3395dd34849493f50588eca12573e4d0250b1"
     },
     {
+      "source": "tw/articles/google-account-delete-play-points.html",
+      "image": "articles/ogp/tw-google-account-delete-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "28778f378f7a880ae955d2b4211d7dbbbb5240db3155213bcd70791dbecdb005"
+    },
+    {
       "source": "tw/articles/google-play-balance-combine-payment.html",
       "image": "articles/ogp/tw-google-play-balance-combine-payment.png",
       "generator": "intl-article-ogp",
@@ -1619,6 +1745,12 @@
       "image": "articles/ogp/tw-google-play-credit-uses.png",
       "generator": "intl-article-ogp",
       "copyHash": "79f21c9a2333a97559d5b8b37983c1be6371082f480cfd24305ca31059857128"
+    },
+    {
+      "source": "tw/articles/google-play-error-codes.html",
+      "image": "articles/ogp/tw-google-play-error-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7482794ab0026c7a699541a7086f1f1acbcddde5bebb8b289dc513df340d3713"
     },
     {
       "source": "tw/articles/google-play-games-pc-play-points.html",
@@ -1843,10 +1975,22 @@
       "copyHash": "8f10fbe91cf1018c4ee3f22facc32ee5ac7d2f0d1b51331be606d2f1517c03fc"
     },
     {
+      "source": "tw/articles/google-play-purchase-verification.html",
+      "image": "articles/ogp/tw-google-play-purchase-verification.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a1bde741d55ac61ed115ff453f34c0fe4aa0b7b20ac3959cc9e2d56fc95dff63"
+    },
+    {
       "source": "tw/articles/google-play-quests.html",
       "image": "articles/ogp/tw-google-play-quests.png",
       "generator": "intl-article-ogp",
       "copyHash": "02a42194f83984cd33549ba52400385aefe2d7c9332cb08ae3616f370ff02ece"
+    },
+    {
+      "source": "tw/articles/google-play-receipts-invoices.html",
+      "image": "articles/ogp/tw-google-play-receipts-invoices.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ecbd2b4a65b2f8379881442164e766617c7933ea95c771823e81bbb7a0a4eb38"
     },
     {
       "source": "tw/articles/heaven-burns-red-google-play-vs-web-shop.html",
@@ -1873,10 +2017,22 @@
       "copyHash": "51abc1d33f2604498b73c606433ee10840d260b34719b54bc1be61c4c6cbfd0e"
     },
     {
+      "source": "tw/articles/iphone-to-android-play-points.html",
+      "image": "articles/ogp/tw-iphone-to-android-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "214f681898e6fa75a72117d05322cb60ed694520dec4cb69c7df452c679b75be"
+    },
+    {
       "source": "tw/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
       "image": "articles/ogp/tw-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
       "generator": "intl-article-ogp",
       "copyHash": "d1ad18e537f0dcf14d07dc59823e4c1809b5299d1a8b6954827e641be69873e8"
+    },
+    {
+      "source": "tw/articles/mementomori-monthly-boost-covenant-play-points.html",
+      "image": "articles/ogp/tw-mementomori-monthly-boost-covenant-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e2b6e88f7575ee6cc6678aba4646fd4ca6d17e46639cd7ec0c37b59227909726"
     },
     {
       "source": "tw/articles/monster-hunter-now-web-store-vs-google-play.html",
@@ -1927,6 +2083,18 @@
       "copyHash": "112864f9acb48454531cbd410ae9b3044ffbec5df4eba1ed1ee12565cd8809ac"
     },
     {
+      "source": "tw/articles/reverse-1999-roaring-month-play-points.html",
+      "image": "articles/ogp/tw-reverse-1999-roaring-month-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8d2442fc39c4c6c77959ae4b328ab20c98956fcb7a506146e8b024305a4ab7e6"
+    },
+    {
+      "source": "tw/articles/shadowverse-worlds-beyond-webstore-vs-google-play.html",
+      "image": "articles/ogp/tw-shadowverse-worlds-beyond-webstore-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "676ddd16094877971b2b722aa492569bc2a02a2123bc86f746dc45a166dba1e3"
+    },
+    {
       "source": "tw/articles/umamusume-umasuku-google-play-vs-webstore.html",
       "image": "articles/ogp/tw-umamusume-umasuku-google-play-vs-webstore.png",
       "generator": "intl-article-ogp",
@@ -1937,6 +2105,12 @@
       "image": "articles/ogp/tw-web-store-external-billing-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "b354c0e6a7311221f7d9572f787998416f9a9fed24b574d1e2e3d70cce346c49"
+    },
+    {
+      "source": "tw/articles/wuthering-waves-lunite-subscription-play-points.html",
+      "image": "articles/ogp/tw-wuthering-waves-lunite-subscription-play-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "31b6d927dee662fa82afa02b839c07d625f285b718bec5151dea70b550e6b042"
     },
     {
       "source": "tw/articles/zenless-inter-knot-membership.html",

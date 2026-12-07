@@ -87,7 +87,7 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'troubleshooting',
-    test: stem => /(?:not-showing|not-working|not-applied|cannot-join|locked|disappeared|not-received|reflection-timing|coupon-not-applied|promotion-not-applied|google-play-payment-failed|google-play-winning-notice-safety|google-play-purchase-authentication|google-play-error-codes-fix)/.test(stem)
+    test: stem => /(?:not-showing|not-working|not-applied|cannot-join|locked|disappeared|not-received|reflection-timing|coupon-not-applied|promotion-not-applied|google-play-payment-failed|google-play-winning-notice-safety|google-play-purchase-authentication|google-play-error-codes-fix|google-play-error-codes|google-play-purchase-verification)/.test(stem)
   },
   {
     role: 'retention',

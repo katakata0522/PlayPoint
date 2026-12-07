@@ -5,11 +5,74 @@
   <link href="https://playpoint-sim.com/tw/articles/" rel="alternate" type="text/html" />
   <link href="https://playpoint-sim.com/tw/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://playpoint-sim.com/tw/articles/</id>
-  <updated>2026-11-28T12:00:00+09:00</updated>
+  <updated>2026-12-07T12:00:00+09:00</updated>
   <author>
     <name>Katakata</name>
     <uri>https://playpoint-sim.com/tw/author/katakata.html</uri>
   </author>
+  <entry>
+    <title>鳴潮月相觀測卡：官方儲值中心與 Google Play Points 比較</title>
+    <link href="https://playpoint-sim.com/tw/articles/wuthering-waves-lunite-subscription-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/wuthering-waves-lunite-subscription-play-points.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>比較《鳴潮》月相觀測卡 30 天星聲、庫洛官方儲值中心與台灣 Google Play Points 的回饋計算方式。</summary>
+  </entry>
+  <entry>
+    <title>闇影詩章：凌越世界 Cygames WebStore vs Google Play 與通行證</title>
+    <link href="https://playpoint-sim.com/tw/articles/shadowverse-worlds-beyond-webstore-vs-google-play.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/shadowverse-worlds-beyond-webstore-vs-google-play.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>比較《闇影詩章：凌越世界》在 Cygames WebStore 與台灣 Google Play 購買水晶與高級通行證時的差異與點數規則。</summary>
+  </entry>
+  <entry>
+    <title>重返未來：1999 咆哮的一月、粹雨滴與 Google Play Points 比較</title>
+    <link href="https://playpoint-sim.com/tw/articles/reverse-1999-roaring-month-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/reverse-1999-roaring-month-play-points.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>試算《重返未來：1999》咆哮的一月每日純雨滴、粹雨滴用途與卡池截止日，並區分代理網頁儲值中心與台灣 Google Play Points。</summary>
+  </entry>
+  <entry>
+    <title>MementoMori 每月強化組合包 vs 盟約特權與 Play Points</title>
+    <link href="https://playpoint-sim.com/tw/articles/mementomori-monthly-boost-covenant-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/mementomori-monthly-boost-covenant-play-points.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>比較《MementoMori》每月強化組合包與自動續訂的盟約特權差異，並說明日本限定官方 Web 商店與台灣 Google Play Points 規定。</summary>
+  </entry>
+  <entry>
+    <title>iPhone 換機轉 Android 課金攻略：付費石頭與 Play Points 開通</title>
+    <link href="https://playpoint-sim.com/tw/articles/iphone-to-android-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/iphone-to-android-play-points.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>從 iOS 換到 Android 玩手遊，先處理跨系統付費貨幣互通限制與 App Store 訂閱續訂，並記得在新手機第一次結帳前先免費加入 Play Points（不追溯補發）。</summary>
+  </entry>
+  <entry>
+    <title>Google Play 收據、訂單編號(GPA)與台灣電子發票載具查詢教學</title>
+    <link href="https://playpoint-sim.com/tw/articles/google-play-receipts-invoices.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/google-play-receipts-invoices.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>找不到 Google Play 消費紀錄或收據？一次學會從 Gmail、訂單記錄與 Google 付款中心查 GPA 訂單編號，並整理台灣跨境電商雲端電子發票自動寄送與載具歸戶對獎方法。</summary>
+  </entry>
+  <entry>
+    <title>Google Play 購買驗證設定教學：開啟生物辨識與防止誤觸課金</title>
+    <link href="https://playpoint-sim.com/tw/articles/google-play-purchase-verification.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/google-play-purchase-verification.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>教你把 Google Play 商店的「購買驗證」設為每次購買皆需確認，避免一鍵誤刷與家人共用平板時的非預期消費，並整理換機後的注意事項。</summary>
+  </entry>
+  <entry>
+    <title>Google Play 付款錯誤代碼解法：OR-HDT、OR-CCSEH 與 BM-CPE</title>
+    <link href="https://playpoint-sim.com/tw/articles/google-play-error-codes.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/google-play-error-codes.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>遇到 Google Play 課金出現 OR-HDT、OR-CCSEH、BM-CPE 或 DF-DFERH-01 先別連點付款！教你照順序核對訂單紀錄、付款資料與 Play 商店快取，避免重複扣款。</summary>
+  </entry>
+  <entry>
+    <title>刪除 Google 帳號前必看：Play Points、餘額與訂閱會怎樣？</title>
+    <link href="https://playpoint-sim.com/tw/articles/google-account-delete-play-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/google-account-delete-play-points.html</id>
+    <updated>2026-12-07T12:00:00+09:00</updated>
+    <summary>刪除 Google 帳號或退出 Play Points 會讓未兌換點數、會員等級、Google Play 餘額與已購內容永久歸零，且無法移轉給其他帳號。刪除前務必先手動取消所有訂閱。</summary>
+  </entry>
   <entry>
     <title>2027 年 1 月 5 日起，台灣部分 Play 抵用金改為 150 點換 NT$30</title>
     <link href="https://playpoint-sim.com/tw/articles/play-credit-rate-change-2027.html" rel="alternate" type="text/html" />
