@@ -270,6 +270,78 @@ const DISTINCT_MAPPING = {
     subtitle: 'ポイント・残高と、国変更の条件を確認',
     points: ['変更間隔は90日以上', 'ポイント引き継ぎ不可', '追加制限の場合も'],
     accentColor: '#dc2626'
+  },
+  '2026-12-07-diamond-valley-2026-guide.html': {
+    image: '2026-12-07-diamond-valley-2026-guide.jpg',
+    title: 'Google Play 大感謝祭2026<br>本編の進め方と景品応募',
+    template: 'diamond-valley-2026-guide',
+    category: '最新イベント攻略',
+    subtitle: 'ダイヤ回収・限定ルーム・応募口数調整',
+    points: ['1/11 8:59でダイヤ失効', '限定ルームは先着50名', 'Samsungハウスも回収'],
+    accentColor: '#818cf8'
+  },
+  '2026-12-07-au-kantan-kessai-google-play-campaign.html': {
+    image: '2026-12-07-au-kantan-kessai-google-play-campaign.jpg',
+    title: 'auかんたん決済×Google Play<br>2026年冬キャンペーン',
+    template: 'au-kantan-kessai-google-play-campaign',
+    category: 'キャリア決済特典',
+    subtitle: '1,000万Ponta山分け＆最大5,000pt還元',
+    points: ['要エントリー 1/12まで', 'PontaとPlay Points二重取り', '対象額は実決済分のみ'],
+    accentColor: '#fb923c'
+  },
+  '2026-12-07-google-play-gift-card-present.html': {
+    image: '2026-12-07-google-play-gift-card-present.jpg',
+    title: 'Google Playギフトカードを<br>プレゼントで贈る方法',
+    template: 'google-play-gift-card-present',
+    category: 'ギフトカード活用',
+    subtitle: 'コンビニ・デジタルギフトと子ども向け注意',
+    points: ['iPhoneのApp Store不可', '子ども用は直接チャージ不可', 'レシート保管が安心'],
+    accentColor: '#34d399'
+  },
+  '2026-12-07-paypay-prepaid-card-play-points.html': {
+    image: '2026-12-07-paypay-prepaid-card-play-points.jpg',
+    title: 'PayPay・プリペイドカードで<br>Play Pointsは貯まる？',
+    template: 'paypay-prepaid-card-play-points',
+    category: '支払い方法ガイド',
+    subtitle: 'クレカなしの登録手順と弾かれる原因',
+    points: ['PayPay残高・クレジット対応', 'プリペイドも付与率同じ', '住所一致と残高を確認'],
+    accentColor: '#38bdf8'
+  },
+  '2026-12-07-google-play-purchase-authentication.html': {
+    image: '2026-12-07-google-play-purchase-authentication.jpg',
+    title: 'Google Playの購入認証<br>誤課金・勝手課金を防ぐ設定',
+    template: 'google-play-purchase-authentication',
+    category: 'トラブル予防',
+    subtitle: '生体認証・パスワードとFamily Link承認',
+    points: ['毎回認証の設定が安全', '端末ごとの個別設定', '返金時はptも差し引き'],
+    accentColor: '#10b981'
+  },
+  '2026-12-07-google-play-error-codes-fix.html': {
+    image: '2026-12-07-google-play-error-codes-fix.jpg',
+    title: 'Google Playの課金エラー<br>コード別の原因と解決順',
+    template: 'google-play-error-codes-fix',
+    category: 'エラー解決ガイド',
+    subtitle: 'OR-HDT・OR-CCSEH・BM-CPE・DF-DFERH',
+    points: ['お支払いセンター住所確認', 'キャッシュ・データ削除', '連打せず2日待つ場合も'],
+    accentColor: '#f87171'
+  },
+  '2026-12-07-iphone-to-android-google-play-points.html': {
+    image: '2026-12-07-iphone-to-android-google-play-points.jpg',
+    title: 'iPhoneからAndroidへの<br>課金引き継ぎ＆始め方',
+    template: 'iphone-to-android-google-play-points',
+    category: '乗り換え準備',
+    subtitle: '有償石・サブスクとPlay Points初回登録',
+    points: ['OS跨ぎの有償石に注意', 'App Storeサブスク解約', '初日は課金前に参加登録'],
+    accentColor: '#2dd4bf'
+  },
+  '2026-12-07-google-play-receipt-invoice.html': {
+    image: '2026-12-07-google-play-receipt-invoice.jpg',
+    title: 'Google Playの領収書と<br>利用明細・インボイス確認',
+    template: 'google-play-receipt-invoice',
+    category: '明細・税務確認',
+    subtitle: 'メール・注文履歴・お支払いセンターの使い分け',
+    points: ['GPA.の注文番号を確認', 'PDF保存はお支払いセンター', '適格請求書は標準非対応'],
+    accentColor: '#94a3b8'
   }
 };
 

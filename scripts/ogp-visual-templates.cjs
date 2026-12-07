@@ -515,6 +515,70 @@ const VISUAL_CARDS = {
         課金アカウントを1つに集約するのが最得！
       </div>
     </div>
+  `,
+
+  'diamond-valley-2026-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #818cf8;border-radius:16px;background:rgba(99,102,241,0.16);">
+      <div style="font-size:17px;color:#c7d2fe;font-weight:700;">12/7 9:00〜1/11 8:59</div>
+      <strong style="display:block;font-size:28px;color:#fff;margin:12px 0;">ダイヤ集め・限定ルーム</strong>
+      <div style="font-size:16px;color:#e0e7ff;">先着50名メタルパズル＆抽選応募</div>
+    </div>
+  `,
+
+  'au-kantan-kessai-google-play-campaign': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb923c;border-radius:16px;background:rgba(249,115,22,0.16);">
+      <div style="font-size:17px;color:#fed7aa;font-weight:700;">2026/12/1〜2027/1/12</div>
+      <strong style="display:block;font-size:28px;color:#fff;margin:12px 0;">1,000万pt山分け</strong>
+      <div style="font-size:16px;color:#ffedd5;">初・久々は最大5,000Ponta還元</div>
+    </div>
+  `,
+
+  'google-play-gift-card-present': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">クリスマス・お年玉</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">物理カード vs デジタル</strong>
+      <div style="font-size:16px;color:#d1fae5;">子ども端末のコード制限も確認</div>
+    </div>
+  `,
+
+  'paypay-prepaid-card-play-points': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #38bdf8;border-radius:16px;background:rgba(56,189,248,0.16);">
+      <div style="font-size:17px;color:#bae6fd;font-weight:700;">クレカなしの決済</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">PayPay・プリペイド</strong>
+      <div style="font-size:16px;color:#e0f2fe;">Play Pointsも通常どおり付与</div>
+    </div>
+  `,
+
+  'google-play-purchase-authentication': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #10b981;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">誤課金・勝手課金を防止</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">購入ごとに認証必須</strong>
+      <div style="font-size:16px;color:#d1fae5;">生体認証＋Family Link承認</div>
+    </div>
+  `,
+
+  'google-play-error-codes-fix': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #f87171;border-radius:16px;background:rgba(239,68,68,0.16);">
+      <div style="font-size:17px;color:#fecaca;font-weight:700;">OR-HDT / OR-CCSEH / DF-DFERH</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">コード別 切り分け順</strong>
+      <div style="font-size:16px;color:#fee2e2;">連打を避けて住所・キャッシュ確認</div>
+    </div>
+  `,
+
+  'iphone-to-android-google-play-points': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #2dd4bf;border-radius:16px;background:rgba(20,184,166,0.16);">
+      <div style="font-size:17px;color:#99f6e4;font-weight:700;">iOS → Android 機種変更</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">有償石・サブスク整理</strong>
+      <div style="font-size:16px;color:#ccfbf1;">初日は課金前にPlay Points登録</div>
+    </div>
+  `,
+
+  'google-play-receipt-invoice': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #94a3b8;border-radius:16px;background:rgba(148,163,184,0.16);">
+      <div style="font-size:17px;color:#cbd5e1;font-weight:700;">注文番号・PDF保存</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">領収書とインボイス</strong>
+      <div style="font-size:16px;color:#e2e8f0;">お支払いセンターで確認できる</div>
+    </div>
   `
 };
 
