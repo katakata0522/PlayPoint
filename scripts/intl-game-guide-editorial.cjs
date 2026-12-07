@@ -166,6 +166,46 @@ const EDITORIAL = {
       ['Think of them as three completely separate wallets: Coins are your in-game currency, eFootball Points are KONAMI program rewards, and Google Play Points come from eligible Google Play purchases. Seeing which balance your target item actually asks for saves you from buying Coins you do not need.', 'Keep expiry rules straight, too: KONAMI’s claimed eFootball Points expire at the end of the month six months after you claim them, which has nothing to do with Google Play Points rules. Also note that v5.0 replaced the old Match Pass with Campaign Hub, so older Match Pass buying guides no longer reflect current in-game packs.'],
       ['코인은 게임 내 재화, eFootball™ 포인트는 KONAMI 프로그램 보상, Google Play 포인트는 Google의 대상 활동 보상입니다. 얻고자 하는 품목이 어느 잔액을 요구하는지부터 파악하면 불필요하게 코인을 먼저 사는 실수를 막을 수 있습니다.', '만료 규칙 역시 서로 다릅니다. 수령한 KONAMI 포인트는 6개월이 지난 해당 월 말에 만료되므로, 기한 안에 교환하는 일과 Google Play 포인트를 쌓는 일은 별개로 관리해야 합니다. 덧붙여 v5.0 업데이트로 기존 매치 패스가 캠페인 허브로 개편되었으니 예전 매치 패스 기준의 구매 조언을 현재 상품으로 여기지 않는 것이 좋습니다.'],
       ['可以把它們想成三個完全互不相通的錢包：eFootball™ 金幣是遊戲內貨幣，eFootball™ 點數是 KONAMI 官方計劃回饋，Google Play 點數則來自 Google 適用消費。先看清楚目標道具收的是哪一種餘額，才不會白買不需要的金幣包。', '有效期限也各有各的規則：已經領取的 KONAMI 點數會在領取六個月後的該月底到期，這和 Google Play Points 的累積與到期沒有關聯。另外，v5.0 改版後活動中心已經取代了舊的比賽通行證，過去針對舊通行證寫的購買建議已不適用於當期商品。']))]
+  },
+  wutheringwaves: {
+    descriptions: t("Compare Wuthering Waves Lunite Subscription 30-day Astrites against the Kuro Games Top-Up Center and US Google Play Points checkout.", "명조 달빛 관측 카드의 30일 별의 소리 수령량과 Kuro Games 공식 충전 센터, 한국 Google Play Points 적립 조건을 함께 비교합니다.", "比較《鳴潮》月相觀測卡 30 天星聲、庫洛官方儲值中心與台灣 Google Play Points 的回饋計算方式。"),
+    titles: t('Wuthering Waves Lunite Subscription: Top-Up Center vs Google Play Points', '명조: 워더링 웨이브 달빛 관측 카드 vs 공식 충전 센터와 Play Points', '鳴潮月相觀測卡：官方儲值中心與 Google Play Points 比較'),
+    intros: t('Before buying Lunites or renewing your Lunite Subscription in Wuthering Waves, separate what you get for daily logins from what earns Google Play Points. Official Kuro Games Top-Up Center checkouts sit outside Google Play billing.', '명조에서 달빛 관측 카드나 달빛을 충전할 때는 30일 누적 보상과 결제 경로별 포인트 혜택을 나누어 보는 것이 좋습니다. Kuro Games 공식 충전 센터는 편리한 브라우저 상점이지만 Google Play Points는 적립되지 않습니다.', '在《鳴潮》購買月相觀測卡或直接儲值月相前，先把 30 天慢慢領的星聲與不同通路的回饋分開來看。庫洛遊戲官方儲值中心雖然支援瀏覽器結帳，但不會計入 Google Play Points。'),
+    answers: t('Pick the Lunite Subscription when you log in daily ahead of upcoming Resonator banners: it delivers 300 Lunites right away plus 90 Astrites each day for 30 days. Count only the Astrites collectible before your current banner ends, and use Android Google Play checkout whenever you want US Google Play Points or promotional multipliers.', '매일 꾸준히 접속해 다가오는 공명자 픽업을 준비한다면 달빛 관측 카드부터 확인하는 편이 유리합니다. 구매 시 달빛 300개에 30일 로그인 시 매일 별의 소리 90개를 받을 수 있습니다. 다만 이번 픽업 마감 전까지 실제로 받을 수량만 계산에 넣고, Google Play Points 적립이나 잔액 소진이 목적이라면 Android Google Play 결제를 선택해야 합니다.', '如果平常會固定登入、準備迎接接下來的共鳴者卡池，可以先比較月相觀測卡：購買立得 300 月相，之後 30 天每日登入可領取 90 星聲。如果目標卡池快結束了，就只算截止前領得到的數量；想吃台灣 Google Play Points 加倍活動或使用 Play 餘額折抵時，記得從 Android Google Play 結帳。'),
+    chapters: [chapter(t('Daily Astrites vs. instant Lunite bundles', '일일 별의 소리와 즉시 달빛 수량의 계산 기준', '每日領取星聲與即時月相該怎麼分開算'), t(
+      ['Ten daily logins yield 900 Astrites and all thirty logins reach 2,700, separate from the 300 Lunites received at purchase. Missed login days are not saved retroactively inside a 30-day cycle, so plan around days you actually play.', 'When choosing between the Kuro Games Top-Up Center and Google Play checkout, line up any current web-store extras against your live US Google Play earn rate and remaining gift card balance instead of guessing.'],
+      ['10일 로그인 시 일일 별의 소리 900개, 30일을 모두 채우면 2,700개가 쌓이며 구매 시 즉시 받는 달빛 300개와는 별도로 구분해 봅니다. 미접속일 보상은 누적되지 않으므로 실제 플레이 일정에 맞춰 계산하세요.', 'Kuro Games 공식 충전 센터를 이용할지 한국 Google Play로 결제할지 고민될 때는, 현재 웹 상점 혜택과 내 Google 계정의 Play Points 적립률·할인 잔액을 나란히 두고 실부담을 비교하는 것이 정확합니다.'],
+      ['實際登入 10 天能拿到 900 每日星聲，領滿 30 天則是 2,700，不包含購買當下先拿到的 300 月相。沒登入那天不會事後補領，照平常遊玩天數估算最接近實際狀況。', '在比較庫洛官方儲值中心與台灣 Google Play 時，建議先核對網頁商店當期方案，再與自己 Google 帳號目前的積點率、活動加倍或折抵優惠並列比較。']))]
+  },
+  shadowversewb: {
+    descriptions: t("Compare Cygames WebStore and Google Play for Shadowverse: Worlds Beyond Crystals and Premium Battle Pass unlocks with US Play Points.", "섀도우버스: 월즈 비욘드 크리스탈 구매 시 Cygames WebStore와 한국 Google Play 결제를 비교하고 프리미엄 패스·Play Points 조건을 정리합니다.", "比較《闇影詩章：凌越世界》在 Cygames WebStore 與台灣 Google Play 購買水晶與高級通行證時的差異與點數規則。"),
+    titles: t('Shadowverse: Worlds Beyond: Cygames WebStore vs Google Play Points', '섀도우버스: 월즈 비욘드 WebStore vs Google Play·프리미엄 패스', '闇影詩章：凌越世界 Cygames WebStore vs Google Play 與通行證'),
+    intros: t('Choosing between Cygames WebStore and Google Play for Shadowverse: Worlds Beyond comes down to bonus Crystal bundles versus Google Play Points boosts and Play balance.', '섀도우버스: 월즈 비욘드에서 크리스탈이나 한정 세트를 살 때는 공식 Cygames WebStore의 추가 구성과 Google Play의 포인트·결제 혜택을 나누어 비교하는 편이 좋습니다.', '在《闇影詩章：凌越世界》補充水晶或挑限定組合時，主要取捨在於官方 Cygames WebStore 的額外數量與台灣 Google Play Points 積點或餘額折扣。'),
+    answers: t('Check the Cygames WebStore first when your account is linked via Cygames ID and web-exclusive Crystal bonuses beat an unboosted app purchase. Switch to Google Play checkout during active Play Points multipliers, when spending discounted Play gift balance, and keep in mind unlocking the Premium Pass with Crystals you already own does not generate new points.', 'Cygames ID 연동이 되어 있고 WebStore 한정 번들이나 보너스 크리스탈 수량이 더 많다면 공식 Cygames WebStore부터 살펴보는 편이 유리합니다. 반대로 Google Play Points 배율 이벤트 기간이거나 할인 구매한 Play 잔액을 쓸 때는 Android Google Play 결제가 알뜰하며, 이미 보유한 크리스탈로 프리미엄 패스를 여는 것은 새 결제에 포함되지 않습니다.', '已經完成 Cygames ID 綁定且遇到 WebStore 限定禮包或額外水晶較多時，可以先比對 Cygames WebStore；若正逢 Google Play Points 倍率活動或手邊有折抵優惠，走台灣 Google Play 結帳會更順手。要注意的是，消耗既有的水晶解鎖高級通行證並不會額外累積點數。'),
+    chapters: [chapter(t('Crystals bought vs. Crystals spent on the Premium Pass', '크리스탈 결제와 프리미엄 패스 해금의 구분', '購買水晶與花水晶開通高級通行證是兩件事'), t(
+      ['Season Premium Passes are unlocked using Crystals already sitting in your balance. Only the cash transaction where you buy Crystals or bundles on Google Play earns Play Points—never the step where you spend them inside the Battle Pass menu.', 'Link your exact playing profile inside Cygames ID before checking out on the official WebStore so items reach the right account on the first try.'],
+      ['시즌 프리미엄 패스는 게임 안에 있는 크리스탈을 소비해 해금하는 방식입니다. 따라서 패스를 여는 순간이 아니라 Google Play로 크리스탈을 새로 구매하는 결제에만 Play Points가 적용됩니다.', '공식 Cygames WebStore를 처음 쓸 때는 본 계정의 게임 ID와 올바른 Cygames ID가 연결되어 있는지 먼저 확인한 뒤 결제하세요.'],
+      ['賽季高級通行證是在遊戲內使用既有水晶開通，所以真正會產生 Play Points 的時間點是你「透過 Google Play 刷卡買水晶或禮包」的那一刻，而不是花水晶解鎖通行證的當下。', '使用官方 Cygames WebStore 前，務必先在遊戲設定核對綁定的 Cygames ID 是否與主力帳號一致。']))]
+  },
+  mementomori: {
+    descriptions: t("Compare MementoMori Monthly Boost vs auto-renewing Covenant Privilege and clarify why the official Web Store is Japan-only when estimating Play Points.", "메멘토 모리 월간 부스트와 정기 구독형 맹약 특권의 차이를 비교하고, 일본 전용 공식 Web 스토어와 한국 Google Play Points 기준을 정리합니다.", "比較《MementoMori》每月強化組合包與自動續訂的盟約特權差異，並說明日本限定官方 Web 商店與台灣 Google Play Points 規定。"),
+    titles: t('MementoMori Monthly Boost vs Covenant Privilege & Play Points', '메멘토 모리 월간 부스트 vs 맹약 특권과 Google Play Points 비교', 'MementoMori 每月強化組合包 vs 盟約特權與 Play Points'),
+    intros: t('Monthly Boost and Covenant Privilege look similar on a 30-day calendar, yet they follow completely different billing, world, and VIP rules—and Bank of Innovation’s Web Store is limited to Japan.', '메멘토 모리의 월간 부스트와 맹약 특권은 비슷한 혜택 상품처럼 보이지만 갱신 방식, 적용 월드, VIP 경험치 반영 여부가 다릅니다. 공식 Web 스토어 역시 일본 국내 전용입니다.', '《MementoMori》裡的「每月強化組合包」與「盟約特權」雖然都常被拿來當月卡比較，但續訂方式、適用伺服器世界與 VIP 經驗規定完全不同，官方 Web 商店也限日本國內提供。'),
+    answers: t('Use Monthly Boost when you want a one-off 30-day diamond and auto-battle bonus pack tied to your selected world, and pick Covenant Privilege on Google Play only if you specifically want convenience perks and accept auto-renewal with no VIP EXP credit. Do not count Japan-only Web Store crystal offers on global accounts; estimate Play Points strictly on your local Android checkout.', '월드별로 적용되는 30일 단발성 다이아·방치 성장 보너스가 목적이라면 월간 부스트를, 일일 편의 기능 구독이 필요하다면 자동 갱신과 VIP 경험치 미반영 조건을 확인한 뒤 Android에서 맹약 특권을 선택하세요. 공식 Web 스토어는 일본 국내 전용이므로 한국 계정은 Google Play 인앱 결제 금액과 적립률을 기준으로 계산하는 편이 정확합니다.', '想要購買單次生效 30 天、附帶鑽石與放置經驗加成的玩家可先看「每月強化組合包」（依購買所在的世界獨立生效）；「盟約特權」則屬於會自動續訂且不計入 VIP 經驗值的商店訂閱方案。由於官方 Web 商店限日本地區使用，台灣玩家計算回饋時請直接以台灣 Google Play 結帳實付台幣為準。'),
+    chapters: [chapter(t('World lock, unclaimed gifts, and Web Store geography', '월드 적용 범위·선물함 지급과 일본 Web 스토어 안내', '世界生效範圍、補領機制與日本 Web 商店地區限制'), t(
+      ['Per MementoMori support, Monthly Boost activates only in the world where you purchase it, and the previous day’s unclaimed daily rewards are delivered to Presents. Covenant subscriptions auto-renew via Google Play until canceled at least 24 hours ahead.', 'Remember that webstore.mememori-game.com and the BOI edition are designated Japan-only services—if you play US or Global clients on Android, Google Play checkout is your direct route for both passes and Play Points.'],
+      ['메멘토 모리 공식 고객지원 기준 월간 부스트는 구매한 월드에만 적용되며, 전날 미수령 일일 보상은 선물함으로 지급됩니다. 반면 맹약 특권은 전 월드 공통이나 만료 24시간 전까지 직접 해지하지 않으면 자동 갱신됩니다.', '공식 Web 스토어와 BOI 버전은 일본 국내 전용으로 안내되므로, 한국 Google Play 앱에서 결제할 때는 앱 내 원화 결제 금액을 그대로 계산기에 넣어 비교하세요.'],
+      ['依《MementoMori》官方客服說明，每月強化組合包僅在購買當時的遊戲世界生效，前一天忘記領的獎勵會寄到禮物箱；盟約特權雖跨世界通用，但須於到期前 24 小時在 Google Play 訂閱管理手動取消才不會續扣。', '另外官方 Web 商店與 BOI 版本明確限定日本國內服務，台灣繁中帳號應以 Google Play 商店實付金額對照台灣帳號的活動積點率。']))]
+  },
+  reverse1999: {
+    descriptions: t("Plan Reverse: 1999 Roaring Month daily Clear Drops vs banner deadlines and keep external Top-Up portals separate from Google Play Points.", "리버스: 1999 포효의 달과 순수의 빗방울 활용법을 픽업 일정에 맞춰 계산하고, 외부 웹 충전소와 한국 Google Play Points 기준을 분리합니다.", "試算《重返未來：1999》咆哮的一月每日純雨滴、粹雨滴用途與卡池截止日，並區分代理網頁儲值中心與台灣 Google Play Points。"),
+    titles: t('Reverse: 1999 Roaring Month & Crystal Drops: Google Play Points Plan', '리버스: 1999 포효의 달·순수의 빗방울과 Google Play Points 전략', '重返未來：1999 咆哮的一月、粹雨滴與 Google Play Points 比較'),
+    intros: t('Reverse: 1999 separates premium Crystal Drops from summoning Clear Drops while distributing Roaring Month over 30 days—and regional web top-ups do not earn Google Play Points.', '리버스: 1999는 유료 재화인 순수의 빗방울과 소환용 순결의 빗방울 용도가 나뉘어 있고 포효의 달 보상도 30일간 나뉘어 들어옵니다. 공식 웹 충전은 Play Points와 분리해 보아야 합니다.', '《重返未來：1999》把付費取得的粹雨滴與抽卡用純雨滴分開計算，而咆哮的一月也是分 30 天逐步發放；另外各地代理官方網頁儲值都不會計入 Google Play Points。'),
+    answers: t('Start with Roaring Month when you log in daily for upcoming versions: you receive 300 Crystal Drops right away plus 90 Clear Drops per login day for 30 days. Count only drops arriving before a closing summon banner ends, hold Crystal Drops for outfits or level packs first, and check out through Android Google Play or Play Games PC whenever you want Google Play Points.', '다음 버전이나 픽업까지 날짜 여유가 있고 매일 접속한다면 포효의 달부터 챙기는 편이 효율적입니다. 구매 시 순수의 빗방울 300개에 더해 30일간 로그인 시 매일 순결의 빗방울 90개와 캔디를 받을 수 있습니다. 마감 직전 소환에는 종료 전까지 수령할 분량만 넣고, Google Play Points 적립이 필요하면 공식 웹 충전소가 아닌 Android 또는 PC Play Games 결제를 선택하세요.', '距離下次徵集還有時間且會固定登入時，可以先看「咆哮的一月」：立得 300 粹雨滴並於 30 天內每日贈送 90 純雨滴與苦目糖果。面對快結束的卡池時，只算截止前拿得到的份額，粹雨滴也建議保留給衣著或成長禮包；想累積台灣 Play Points 則要從 Android 或 PC 版 Google Play 遊戲結帳。'),
+    chapters: [chapter(t('Banner deadline math & publisher portal rules', '픽업 종료일 역산과 서버별 공식 웹 충전 주의점', '抽卡截止日回推與各區代理網頁儲值規定'), t(
+      ['If a target banner finishes in six days, Roaring Month supplies 300 Crystal Drops immediately plus 540 Clear Drops over those six days (840 total for that banner), leaving the later 24 days as savings for future banners. Also keep expiration dates in mind on daily stamina candy.', 'Regional versions operate under different portals (such as Bluepoch Global, Haoplay Korea, and Mover Games Taiwan). Compare live Android shop pricing for your exact server and do not count web Top-Up Center payments toward Google Play Points.'],
+      ['예를 들어 목표 소환 종료가 6일 남았다면 이번 천장 계산에는 즉시 받는 300개와 6일 치 540개를 합친 840개만 반영하고 나머지 기간 분은 다음 픽업 저축으로 두는 편이 안전합니다. 함께 받는 캔디 아이템은 사용 기한 내 소모하세요.', '글로벌판(Bluepoch)·한국판(Haoplay)·대만판(Mover Games)은 운영사와 결제 포털이 각각 다릅니다. 반드시 본인이 이용 중인 한국판 Android 인앱 결제 금액과 Play Points 배율을 기준으로 비교하세요.'],
+      ['假設目標池只剩六天結束，咆哮的一月當期可算進來的只有立即入帳的 300 粹雨滴加上六天份 540 純雨滴（合計 840），剩下天數要留給下一池。同時每日附贈的苦目糖果也有使用期限，記得適時領用。', '全球版、韓服與台灣 Mover Games 代理版的官方儲值入口各自獨立。估算點數時請以自己台灣帳號在 Google Play 結帳頁面看到的實際台幣價格與當期積點率為準。']))]
   }
 };
 
@@ -428,6 +468,62 @@ const EXTRA_FAQ = {
       ['eFootball™ 點數跟 Google Play Points 的過期時間一樣嗎？', '不一樣。已領取的 KONAMI eFootball™ 點數會在領取六個月後的該月底到期；而 Google Play Points 則是在最後一次獲得或使用點數後一年到期。'],
       ['花掉帳號裡本來就有的 eFootball™ 金幣，也能拿 Play Points 嗎？', '不會。只有透過 Google Play 完成新的適用付款購買金幣包時才會累積 Play Points，消耗既有金幣不計點。']
     ]
+  ),
+  wutheringwaves: t(
+    [
+      ['Can buying Lunites at the Kuro Games Top-Up Center earn US Google Play Points?', 'No. Only eligible real-money purchases processed directly through Google Play billing earn Play Points.'],
+      ['Do missed daily Astrites from Lunite Subscription carry over if I skip a day?', 'No. You receive 300 Lunites at purchase, while daily 90 Astrites are forfeited on days you do not log in during the 30-day cycle.']
+    ],
+    [
+      ['Kuro Games 공식 충전 센터에서 사면 한국 Google Play Points가 쌓이나요?', '아니요. Google Play 결제창을 통해 승인된 적격 구매에만 Play Points가 적립되며, 공식 충전 센터 웹 결제는 제외됩니다.'],
+      ['달빛 관측 카드 기간 중 접속을 하루 빠지면 별의 소리 90개는 어떻게 되나요?', '구매 시 즉시 지급되는 달빛 300개 외에 일일 별의 소리 90개는 해당 날짜에 로그인하지 않으면 받을 수 없으므로 실제 접속 일수로 계산해야 합니다.']
+    ],
+    [
+      ['在庫洛官方儲值中心課金可以累積台灣 Google Play Points 嗎？', '不能。只有經由 Google Play 結帳系統完成的合格交易才會產生 Play Points，官網儲值中心屬於外部金流。'],
+      ['月相觀測卡漏領那一天的 90 星聲之後還能補領嗎？', '不行。購買當下的 300 月相立得以外，每日 90 星聲必須當天登入領取，漏領不會累計保留。']
+    ]
+  ),
+  shadowversewb: t(
+    [
+      ['Does unlocking the Premium Pass with Crystals I already own earn Play Points?', 'No. Unlocking the Battle Pass spends in-game Crystals; only purchasing new Crystal bundles via Google Play earns Play Points.'],
+      ['Do Cygames WebStore bundles grant Google Play Points?', 'No. Cygames WebStore uses external checkout tied to Cygames ID and does not qualify as a Google Play transaction.']
+    ],
+    [
+      ['이미 보유한 크리스탈로 프리미엄 패스를 열어도 Play Points가 오르나요?', '아니요. 보유 크리스탈 소비는 신규 결제가 아니며, Google Play를 통해 크리스탈을 직접 유료 구매할 때만 적립 대상이 됩니다.'],
+      ['Cygames WebStore 결제에도 Google Play Points 배율 이벤트가 적용되나요?', '아니요. Cygames ID로 결제하는 공식 웹 상점은 Google Play 외부 결제이므로 배율 오퍼 대상이 아닙니다.']
+    ],
+    [
+      ['使用本來就有的水晶解鎖高級通行證還會再給 Play Points 嗎？', '不會。消耗現有水晶不算新消費，只有在 Google Play 購買水晶或禮包完成結帳時才會依積點率計點。'],
+      ['在 Cygames WebStore 購買的商品能吃到台灣 Google Play 的加倍活動嗎？', '不能。Cygames WebStore 是獨立的網頁商店結帳，必須改從 Android Google Play 結帳才能參與。']
+    ]
+  ),
+  mementomori: t(
+    [
+      ['Can global or US accounts buy from the MementoMori Web Store?', 'No. Bank of Innovation states that the official Web Store and BOI edition are limited to Japan only.'],
+      ['Does Covenant Privilege advance MementoMori VIP EXP or recharge campaigns?', 'No. Unlike Monthly Boost or direct packs, Covenant subscription billing is excluded from VIP EXP and top-up event milestones.']
+    ],
+    [
+      ['한국 계정도 메멘토 모리 공식 Web 스토어에서 크리스탈을 살 수 있나요?', '아니요. 공식 Web 스토어와 BOI 버전은 일본 국내 전용으로 운영됩니다.'],
+      ['맹약 특권 구독도 VIP 경험치와 누적 다이아 충전 이벤트에 합산되나요?', '아니요. 월간 부스트나 일반 다이아 상품과 달리 맹약 특권 구독 결제는 VIP 경험치와 충전 이벤트 집계에서 제외됩니다.']
+    ],
+    [
+      ['台灣帳號可以使用《MementoMori》官方 Web 商店買月包嗎？', '不行，官方 Web 商店與 BOI 版本明確限日本地區提供，非日本帳號無法當作一般替代儲值入口。'],
+      ['訂閱盟約特權會計入遊戲內的 VIP 經驗值或累充獎勵嗎？', '不會。與每月強化組合包不同，商店自動續訂的盟約特權不包含在 VIP 經驗與累充統計內。']
+    ]
+  ),
+  reverse1999: t(
+    [
+      ['What is the difference between Crystal Drops and Clear Drops in Reverse: 1999?', 'Crystal Drops are paid currency usable for outfits or progression packs (and convertible 1:1 into Clear Drops), whereas Clear Drops go primarily toward Unilogs and stamina.'],
+      ['Do web Top-Up Center recharges for Reverse: 1999 earn Play Points?', 'No. External publisher top-up portals bypass Google Play billing; only Android or Play Games PC Google Play checkouts earn Play Points.']
+    ],
+    [
+      ['리버스: 1999의 순수의 빗방울과 순결의 빗방울은 무엇이 다른가요?', '순수의 빗방울은 유료 의상이나 성장 패키지에 쓰며 1:1로 순결의 빗방울로 바꿀 수 있는 유료 재화이고, 순결의 빗방울은 주로 소환(모노로그 교환)과 활성 회복에 씁니다.'],
+      ['공식 웹 충전소에서 결제해도 한국 Google Play Points가 쌓이나요?', '아니요. Google Play 결제가 아닌 외부 웹 충전은 Play Points 적립과 등급 실적에 들어가지 않습니다.']
+    ],
+    [
+      ['《重返未來：1999》的粹雨滴跟純雨滴差別在哪裡？', '粹雨滴是課金取得、可用來買角色衣著與禮包的付費貨幣（也能 1:1 換成純雨滴），純雨滴則主要用於徵集抽卡與體力。'],
+      ['透過代理商網頁儲值中心購買《重返未來：1999》商品會有 Play Points 嗎？', '沒有。外部代理商網頁結帳不屬於 Google Play 交易，不會累計任何 Play Points。']
+    ]
   )
 };
 
@@ -453,7 +549,12 @@ function enrichGuide(guide) {
       reference: (game.referenceLocales || []).includes(locale)
     }];
   }));
-  return { ...guide, content, modifiedAt: t('2026-10-14', '2026-10-14', '2026-10-14'), verifiedAt: guide.gameId === 'pokepoke' ? '2026-10-08' : REVIEWED_AT };
+  return {
+    ...guide,
+    content,
+    modifiedAt: guide.publishedAt && guide.modifiedAt ? guide.modifiedAt : t('2026-10-14', '2026-10-14', '2026-10-14'),
+    verifiedAt: guide.verifiedAt || (guide.gameId === 'pokepoke' ? '2026-10-08' : REVIEWED_AT)
+  };
 }
 
 module.exports = { EDITORIAL, enrichGuide };

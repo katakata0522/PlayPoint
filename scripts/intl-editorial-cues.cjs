@@ -19,7 +19,11 @@ const GAME_CUES = {
   phantomparade: ['only rewards available before it ends', '글로벌판 구매 혜택으로 합치지 않습니다', '不當成全球版的付款優惠'],
   'prospi-a': ['Keep store bonuses and Google Play Points separate', '상점 추가 혜택과 Google Play 포인트는 별개', '商店回饋與 Play Points分開'],
   'pokemon-go': ['Reward Road is not a Web-only advantage', '리워드 로드를 웹 전용 장점으로 계산하지 않습니다', '獎勵之路不是網頁商店獨有的優勢'],
-  efootball: ['Google Play Points cannot be converted directly into eFootball Points', 'Google Play 포인트를 직접 전환할 수 없으며', 'Google Play 點數不能直接轉成 eFootball™點數']
+  efootball: ['Google Play Points cannot be converted directly into eFootball Points', 'Google Play 포인트를 직접 전환할 수 없으며', 'Google Play 點數不能直接轉成 eFootball™點數'],
+  wutheringwaves: ['Astrites collectible before your current banner ends', '이번 픽업 마감 전까지 실제로 받을 수량만', '吃台灣 Google Play Points 加倍活動或使用 Play 餘額折抵時'],
+  shadowversewb: ['unlocking the Premium Pass with Crystals you already own does not generate new points', '이미 보유한 크리스탈로 프리미엄 패스를 여는 것은 새 결제에 포함되지 않습니다', '消耗既有的水晶解鎖高級通行證並不會額外累積點數'],
+  mementomori: ['Do not count Japan-only Web Store crystal offers on global accounts', '공식 Web 스토어는 일본 국내 전용이므로', '官方 Web 商店限日本地區使用'],
+  reverse1999: ['Count only drops arriving before a closing summon banner ends', '마감 직전 소환에는 종료 전까지 수령할 분량만 넣고', '只算截止前拿得到的份額']
 };
 const CUES = {
   'play-credit-rate-change-2027': {
@@ -260,6 +264,35 @@ const CUES = {
     en:{mark:'cannot earn Google Play Points'},
     ko:{mark:'외부 결제사로 바로 넘어가 결제하는 거래는 Google Play 결제 시스템을 거치지 않습니다'},
     tw:{mark:'這筆交易就沒有走進 Google Play 的計費系統'}
+  },
+  'google-play-purchase-verification': {
+    en:{mark:'purchase verification is stored per device'},
+    ko:{mark:'계정이 아니라 기기 단위로 저장되므로'},
+    tw:{mark:'購買驗證是依照「單一裝置」儲存的'}
+  },
+  'google-play-error-codes': {
+    en:{mark:'check Google Play Order History first'},
+    ko:{mark:'결제 버튼을 연속으로 누르지 말고 먼저 주문 내역에서 승인 여부를 확인하세요'},
+    tw:{mark:'最忌諱連續按付款重試'}
+  },
+  'iphone-to-android-play-points': {
+    en:{mark:'before your very first Android purchase'},
+    ko:{mark:'첫 결제를 하기 전에 Google Play Points에 먼저 무료 가입해 두어야'},
+    tw:{mark:'加入前的歷史消費都不會事後補點數'}
+  },
+  'google-account-delete-play-points': {
+    en:{mark:'cancel every Google Play subscription manually first'},
+    ko:{mark:'정기 구독은 계정이나 앱을 지우기 전에 반드시 직접 해지해야'},
+    tw:{mark:'刪除前請務必先自行取消所有 Google Play 訂閱項目'}
+  },
+  'google-play-receipts-invoices': {
+    en:{mark:'print or save a PDF receipt'},
+    ko:{mark:'별도 현금영수증(자진발급) 등록 대상이 되므로'},
+    tw:{mark:'查到完整的 GPA 訂單編號與雲端電子發票資訊'}
+  },
+  'google-play-gift-card-gifting': {
+    en:{mark:'save the purchase receipt'},
+    ko:{mark:'활성화 영수증을 보관해 두며'}
   }
 };
 function applyEditorialCues(html, file) {

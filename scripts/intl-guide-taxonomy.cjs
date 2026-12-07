@@ -89,7 +89,13 @@ const CATEGORY_OVERRIDES = Object.freeze({
   'google-play-points-play-credit-not-working': 'troubleshooting',
   'google-play-points-not-showing': 'troubleshooting',
   'google-play-games-pc-play-points': 'earn',
-  'web-store-external-billing-play-points': 'earn'
+  'web-store-external-billing-play-points': 'earn',
+  'google-play-purchase-verification': 'account',
+  'google-play-error-codes': 'troubleshooting',
+  'iphone-to-android-play-points': 'account',
+  'google-account-delete-play-points': 'account',
+  'google-play-receipts-invoices': 'account',
+  'google-play-gift-card-gifting': 'earn'
 });
 
 function normalizeGuideSlug(value) {
