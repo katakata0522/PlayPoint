@@ -18,14 +18,14 @@ test('日本語トップは目的別の既存記事へ静的導線を持つ', ()
 
   const drawer = match[1];
   const routes = [
-    ['2025-12-25-diamond-worth-it', 'ダイヤモンド'],
-    ['2026-07-31-google-play-quests', 'クエスト'],
-    ['2025-12-25-best-use', 'ポイント'],
-    ['2026-06-20-discount-gift-cards', 'ギフトコード']
+    ['articles/2025-12-25-diamond-worth-it.html', 'ダイヤモンド'],
+    ['articles/2026-07-31-google-play-quests.html', 'クエスト'],
+    ['articles/2025-12-25-best-use.html', 'ポイント'],
+    ['/campaign/diamond-valley-2026/', '大感謝祭2026']
   ];
 
-  for (const [slug, label] of routes) {
-    assert.match(drawer, new RegExp(`href="articles/${slug}\\.html"`), `${label}の既存記事への静的リンクが必要です`);
+  for (const [href, label] of routes) {
+    assert.ok(drawer.includes(`href="${href}"`), `${label}の既存記事への静的リンクが必要です`);
     assert.match(drawer, new RegExp(label), `${label}であることが利用者に分かるリンク文言が必要です`);
   }
 });

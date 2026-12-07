@@ -332,6 +332,9 @@ function transformArticle(html, article, catalog, root = path.resolve(__dirname,
   const topic = article.browseCategory || categoryFor(article, role);
   const trail = [{ name: '記事トップ', href: '/blog/' },
     { name: topic, href: '/blog/?topic=' + encodeURIComponent(topic) }];
+  if (article.tags?.includes('大感謝祭2026') && article.tags.includes('DIAMOND VALLEY')) {
+    trail.push({ name: '大感謝祭2026特集', href: '/campaign/diamond-valley-2026/' });
+  }
   const label = (article.listTitle || article.title).split('｜').join('：');
   const breadcrumb = `<div class="breadcrumbs-wrapper"><nav aria-label="パンくずリスト">${trail.map(item => `<a href="${item.href}">${escapeHtml(item.name)}</a> <span aria-hidden="true">&gt;</span> `).join('')}<span aria-current="page">この記事</span></nav></div>`;
   after = after.replace(/<div class="breadcrumbs-wrapper">[\s\S]*?<\/div>/, breadcrumb);

@@ -110,7 +110,8 @@ test('日本語見出しは単語の途中で折らず、説明文の途中改�
   assert.match(articles, /ダイヤモンドに<wbr>なるには？/);
   assert.match(articles, /クエストって何？<wbr>どう達成する？/);
   assert.match(articles, /貯まったポイント、<wbr>何に使う？/);
-  assert.match(articles, /Google Playを<wbr>お得に買うには？/);
+  assert.match(articles, /Google Play<wbr> 大感謝祭2026/);
+  assert.match(articles, /クイズの答え・<wbr>宝箱・景品応募/);
 });
 
 test('早見表は数字と円を分けず、狭い画面では表の中だけ横スクロールする', () => {

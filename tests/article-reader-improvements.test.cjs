@@ -55,7 +55,13 @@ test('一覧の全ページはJavaScriptなしでも別の記事へ進め、専�
   assert.deepEqual([...new Set(seen)].sort(), manifest.map(article => new URL(article.file, 'https://playpoint-sim.com/blog/').pathname.replace(/\/index\.html$/, '/')).sort());
 });
 
-test('記事パンくずは表示用7分類と構造化データを一致させる', () => {
+test('記事パンくずは表示用7分類・所属特集と構造化データを一致させる', () => {
+  const feature = '/campaign/diamond-valley-2026/';
+  const featureHtml = read(feature.slice(1) + 'index.html');
+  const featureArticles = new Set([...featureHtml.matchAll(/href="(\/articles\/[^"]+\.html)"/g)].map(match => match[1]));
+  const taggedArticles = manifest.filter(article => article.tags?.includes('大感謝祭2026') && article.tags.includes('DIAMOND VALLEY'));
+  assert.ok(taggedArticles.length > 0);
+  assert.deepEqual([...featureArticles].sort(), taggedArticles.map(article => article.file.slice(2)).sort());
   for (const article of manifest) {
     const html = read(article.file.slice(3)), breadcrumb = html.match(/<div class="breadcrumbs-wrapper">[\s\S]*?<\/div>/)?.[0] || '';
     assert.equal(breadcrumb.includes('?category='), false, article.id);
@@ -64,11 +70,17 @@ test('記事パンくずは表示用7分類と構造化データを一致させ�
     const data = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
     const crumbs = data.flatMap(node => node['@graph'] || [node]).find(node => node['@type'] === 'BreadcrumbList');
     assert.ok(crumbs, article.id + ': パンくずを検索にも伝える');
-    assert.equal(crumbs.itemListElement.length, 3, article.id);
+    const articlePath = article.file.slice(2);
+    const belongsToFeature = featureArticles.has(articlePath);
+    assert.equal(breadcrumb.includes(`href="${feature}"`), belongsToFeature, article.id);
+    if (belongsToFeature) {
+      assert.equal(crumbs.itemListElement[2].item, `https://playpoint-sim.com${feature}`, article.id);
+      assert.ok(breadcrumb.includes(`>${crumbs.itemListElement[2].name}</a>`), article.id);
+    }
     assert.equal(crumbs.itemListElement[1].name, article.browseCategory, article.id);
-    assert.deepEqual(crumbs.itemListElement.map(item => item.position), [1, 2, 3], article.id);
+    assert.deepEqual(crumbs.itemListElement.map(item => item.position), belongsToFeature ? [1, 2, 3, 4] : [1, 2, 3], article.id);
     assert.equal(crumbs.itemListElement[0].item, 'https://playpoint-sim.com/blog/', article.id);
-    assert.equal(crumbs.itemListElement[2].item, new URL(article.file.replace(/index\.html$/, ''), 'https://playpoint-sim.com/blog/').href, article.id);
+    assert.equal(crumbs.itemListElement.at(-1).item, new URL(article.file.replace(/index\.html$/, ''), 'https://playpoint-sim.com/blog/').href, article.id);
     assert.match(html, /name="playpoint:anchor-ads" content="collapsed-bottom"/, article.id + ': 通常アンカーを下部に表示');
   }
   const hubSchemas = [...read('blog/index.html').matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));

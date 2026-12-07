@@ -3,6 +3,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const feature = require('./generate-diamond-valley-feature-ogp.cjs');
+
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://playpoint-sim.com';
 
@@ -38,6 +40,7 @@ function localeForRel(rel) {
 
 function ogpPathForRelativePage(rel) {
   const normalized = String(rel).replaceAll('\\', '/').replace(/^\.\//, '');
+  if (normalized === feature.source) return feature.image;
   if (PROTECTED_DEFAULT_OGP.has(normalized)) return 'ogp.png';
 
   const homeMatch = normalized.match(/^(en|ko|tw|hk|in)\/index\.html$/);
@@ -131,6 +134,10 @@ function extractPageInfo(rootDir, rel) {
   const h1 = decodeHtml(stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || ''));
   const titleTag = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '');
   const desc = decodeHtml(html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i)?.[1] || '');
+  if (rel === feature.source) {
+    const [featureTitle, brand] = titleTag.split('｜');
+    return { rel, loc, title: featureTitle, category: brand, subtitle: feature.subtitle, outRel: feature.image };
+  }
   const title = h1 || titleTag.split(/\s*[|—–]\s*/)[0].trim();
 
   let category = { ja: '計算ツール・比較', en: 'Play Points Tool', ko: '계산·비교 도구', tw: '計算與比較工具', hk: '香港官方規則指南', in: 'Official India Guide' }[loc];
@@ -392,11 +399,11 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArti
 </html>`;
 }
 
-async function generateAll(rootDir = ROOT) {
+async function generateAll(rootDir = ROOT, { onlySources = null } = {}) {
   const { chromium } = require('playwright-core');
   const onlyMissing = process.argv.includes('--only-missing');
   const onlyArg = process.argv.find(arg => arg.startsWith('--only='));
-  const onlyList = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',')) : null;
+  const onlyList = onlySources || (onlyArg ? new Set(onlyArg.slice('--only='.length).split(',')) : null);
   const targets = collectFallbackPages(rootDir).filter(rel => {
     if (onlyList && !onlyList.has(rel)) return false;
     if (!onlyMissing) return true;
@@ -417,7 +424,8 @@ async function generateAll(rootDir = ROOT) {
     let count = 0;
     for (const rel of targets) {
       const info = extractPageInfo(rootDir, rel);
-      const html = buildCardHtml(info);
+      const isFeature = rel === feature.source;
+      const html = isFeature ? feature.buildFeatureHtml(rootDir, info, escapeHtml) : buildCardHtml(info);
       await page.setContent(html, { waitUntil: 'load' });
       await page.evaluate(() => {
         const h1 = document.getElementById('card-title');
@@ -429,7 +437,7 @@ async function generateAll(rootDir = ROOT) {
       });
       const outPath = path.join(rootDir, info.outRel);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
-      await page.screenshot({ path: outPath, type: 'jpeg', quality: 90 });
+      await page.screenshot({ path: outPath, type: 'jpeg', quality: isFeature ? 93 : 90 });
       count += 1;
     }
 
