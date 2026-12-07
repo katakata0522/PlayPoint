@@ -828,8 +828,8 @@ async function run() {
 
     // Update JSON-LD image property
     htmlContent = htmlContent.replace(
-      /"image":\s*"https:\/\/playpoint-sim\.com\/[^"]+"/g,
-      `"image": "${targetOgUrl}"`
+      /("image":\s*)"https:\/\/playpoint-sim\.com\/[^"]+"/g,
+      (_match, key) => key + JSON.stringify(targetOgUrl)
     );
 
     fs.writeFileSync(filePath, htmlContent, 'utf8');
