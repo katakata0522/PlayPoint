@@ -537,7 +537,7 @@ const VISUAL_CARDS = {
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
       <div style="font-size:17px;color:#a7f3d0;font-weight:700;">クリスマス・お年玉</div>
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">物理カード vs デジタル</strong>
-      <div style="font-size:16px;color:#d1fae5;">子ども端末のコード制限も確認</div>
+      <div style="font-size:16px;color:#d1fae5;">贈る相手の年齢と国設定を確認</div>
     </div>
   `,
 
@@ -552,8 +552,8 @@ const VISUAL_CARDS = {
   'google-play-purchase-authentication': `
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #10b981;border-radius:16px;background:rgba(16,185,129,0.16);">
       <div style="font-size:17px;color:#a7f3d0;font-weight:700;">誤課金・勝手課金を防止</div>
-      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">購入ごとに認証必須</strong>
-      <div style="font-size:16px;color:#d1fae5;">生体認証＋Family Link承認</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">購入の確認を「毎回」に</strong>
+      <div style="font-size:16px;color:#d1fae5;">登録した指紋と家族の購入承認</div>
     </div>
   `,
 
@@ -561,7 +561,7 @@ const VISUAL_CARDS = {
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #f87171;border-radius:16px;background:rgba(239,68,68,0.16);">
       <div style="font-size:17px;color:#fecaca;font-weight:700;">OR-HDT / OR-CCSEH / DF-DFERH</div>
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">コード別 切り分け順</strong>
-      <div style="font-size:16px;color:#fee2e2;">連打を避けて住所・キャッシュ確認</div>
+      <div style="font-size:16px;color:#fee2e2;">コードを末尾まで照合</div>
     </div>
   `,
 
@@ -577,7 +577,7 @@ const VISUAL_CARDS = {
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #94a3b8;border-radius:16px;background:rgba(148,163,184,0.16);">
       <div style="font-size:17px;color:#cbd5e1;font-weight:700;">注文番号・PDF保存</div>
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">領収書とインボイス</strong>
-      <div style="font-size:16px;color:#e2e8f0;">お支払いセンターで確認できる</div>
+      <div style="font-size:16px;color:#e2e8f0;">適格請求書は取引ごとに確認</div>
     </div>
   `,
 
@@ -585,7 +585,7 @@ const VISUAL_CARDS = {
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb7185;border-radius:16px;background:rgba(244,63,94,0.16);">
       <div style="font-size:17px;color:#fecdd3;font-weight:700;">月2,000円以上でSPU+2倍</div>
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">楽天キャリア決済</strong>
-      <div style="font-size:16px;color:#ffe4e6;">クレカ設定とPlay Points二重取り</div>
+      <div style="font-size:16px;color:#ffe4e6;">対象の買い物と月の合計額を確認</div>
     </div>
   `,
 
@@ -593,7 +593,7 @@ const VISUAL_CARDS = {
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fbbf24;border-radius:16px;background:rgba(245,158,11,0.16);">
       <div style="font-size:17px;color:#fde68a;font-weight:700;">退会・アカウント削除前</div>
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">残高・定期購入の確認</strong>
-      <div style="font-size:16px;color:#fef3c7;">サブスク手動解約と引き継ぎ必須</div>
+      <div style="font-size:16px;color:#fef3c7;">契約の請求元と更新日を確認</div>
     </div>
   `,
 
@@ -625,7 +625,7 @@ const VISUAL_CARDS = {
     <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #818cf8;border-radius:16px;background:rgba(99,102,241,0.16);">
       <div style="font-size:17px;color:#c7d2fe;font-weight:700;">Cygames WebStore vs GP</div>
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">クリスタル・パス比較</strong>
-      <div style="font-size:16px;color:#e0e7ff;">プレミアムパス750基準とpt還元</div>
+      <div style="font-size:16px;color:#e0e7ff;">解放前に所持数と報酬を確認</div>
     </div>
   `,
 
