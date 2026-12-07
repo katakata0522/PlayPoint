@@ -449,6 +449,7 @@ html[lang="ja"] body.blog-index-compact.reader-initial-filter .reader-spotlight 
 
 /* Spotlight featured pick */
 html[lang="ja"] body.blog-index-compact .reader-spotlight {
+  position:relative;
   display:flex;
   align-items:center;
   gap:14px;
@@ -504,11 +505,18 @@ html[lang="ja"] body.blog-index-compact .hub-spotlight-title a {
   color:var(--hub-text);
   text-decoration:none;
 }
+/* 画像と余白からも、見出しと同じ特集を開けるようにする。 */
+html[lang="ja"] body.blog-index-compact .hub-spotlight-title a::after {
+  position:absolute;
+  inset:0;
+  content:"";
+}
 html[lang="ja"] body.blog-index-compact .hub-spotlight-title a:hover {
   color:var(--hub-accent);
   text-decoration:underline;
 }
 html[lang="ja"] body.blog-index-compact .reader-spotlight-until {
+  white-space:normal;
   display:block;
   font-size:12px;
   color:var(--hub-muted);

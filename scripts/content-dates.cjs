@@ -16,7 +16,7 @@ const { GAME_EVIDENCE, REVIEWED_AT: INTL_GAME_REVIEWED_AT, locales: INTL_GAME_LO
 // Content dates only change when the corresponding page receives a meaningful
 // editorial update. Build timestamps and asset cache versions are kept separate.
 const TOP_PAGE_CONTENT_DATES = Object.freeze({
-  ja: '2026-10-08',
+  ja: '2026-12-08',
   en: '2026-10-08',
   ko: '2026-10-08',
   tw: '2026-10-13'
@@ -140,7 +140,7 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   ...REGIONAL_ARTICLE_DATES,
   'privacy.html': '2026-09-15',
   'terms.html': '2026-09-15',
-  'sitemap.html': '2026-09-15',
+  'sitemap.html': '2026-12-08',
   'embed.html': '2026-10-16',
   // キャンペーン本文の更新日。未再確認の制度説明の公式確認日とは分ける。
   'latest/index.html': '2026-12-06',
@@ -151,6 +151,7 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   'maintenance/platinum/index.html': '2026-11-28',
   'maintenance/diamond/index.html': '2026-11-28',
   'campaign/2x/index.html': '2026-08-21',
+  'campaign/diamond-valley-2026/index.html': '2026-12-08',
   'campaign/3x/index.html': '2026-12-06',
   'campaign/wait/index.html': '2026-08-21',
   'amount/10000/index.html': '2026-12-06',
