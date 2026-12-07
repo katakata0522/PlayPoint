@@ -147,6 +147,8 @@
 .dv-skip:focus { transform: none; }
 .dv-shell a:focus-visible, .dv-skip:focus-visible { outline: 3px solid var(--dv-outline); outline-offset: 3px; }
 .dv-hero .dv-start:focus-visible { outline-color: #fff; }
+html[lang="ja"]:not([data-guide-js="1"]) .dv-feature .guide-header { position: static; }
+html:not([data-guide-js="1"]) .dv-section { scroll-margin-top: 1rem; }
 @media (max-width: 760px) {
   .dv-list { grid-template-columns: 1fr; }
   .dv-hero-copy { padding: 1.5rem; }
