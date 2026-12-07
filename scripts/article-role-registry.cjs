@@ -103,7 +103,7 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'reference',
-    test: stem => /(?:google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points)/.test(stem)
+    test: stem => /(?:google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|iphone-to-android-play-points|google-play-receipt-invoice|google-play-receipts-invoices|google-account-delete-play-points)/.test(stem)
   }
 ]);
 
