@@ -32,7 +32,8 @@ const ARTICLE_JA_ALTERNATES = Object.freeze({
   'google-play-points-levels.html': '/articles/2026-08-05-play-points-levels-guide.html',
   'google-play-points-country-change.html': '/articles/2026-08-05-play-country-change-points.html',
   'google-play-points-promotion-stacking.html': '/articles/2026-08-05-play-points-multiplier-stacking.html',
-  'google-play-points-fastest-silver.html': '/articles/2026-08-05-fastest-silver.html'
+  'google-play-points-fastest-silver.html': '/articles/2026-08-05-fastest-silver.html',
+  'google-play-points-country-differences.html': '/articles/2026-12-07-play-points-country-differences.html'
 });
 const ARTICLE_JA_PARTIAL_ALTERNATES = Object.freeze({
   'google-play-pass-after-cancellation.html': { jaPath: '/articles/2026-11-27-google-play-pass-after-cancellation.html', locales: ['ko', 'tw'] },
