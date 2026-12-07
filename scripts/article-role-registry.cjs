@@ -83,7 +83,7 @@ function stemOf(relativePath) {
 const ROLE_RULES = Object.freeze([
   {
     role: 'game_decision',
-    test: stem => /(?:pad-puzzle-and-dragons|dokkan-battle|umamusume-half-anniversary|umasuku-vs-umaplan|monst-|pokemon-sleep-|gakumas-|gakuen-idolmaster-|bluearchive-|nikke-|suikoden-star-leap-|monster-hunter-now|fgo-new-year-2027|genshin-starrail-year-end|battlecats-webstore-vs-google-play|monster-hunter-outlanders-midasbuy-vs-google-play|pokepoke-poke-gold-paid-free)/.test(stem)
+    test: stem => /(?:pad-puzzle-and-dragons|dokkan-battle|umamusume-half-anniversary|umasuku-vs-umaplan|monst-|pokemon-sleep-|gakumas-|gakuen-idolmaster-|bluearchive-|nikke-|suikoden-star-leap-|monster-hunter-now|fgo-new-year-2027|genshin-starrail-year-end|battlecats-webstore-vs-google-play|monster-hunter-outlanders-midasbuy-vs-google-play|pokepoke-poke-gold-paid-free|umamusume-webstore-vs-google-play|wutheringwaves-lunite-subscription-play-points|shadowversewb-webstore-vs-google-play|mementomori-webstore-vs-google-play|reverse1999-roaring-month-play-points)/.test(stem)
   },
   {
     role: 'troubleshooting',
@@ -99,11 +99,11 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'decision_support',
-    test: stem => /(?:best-use|cash-conversion|gift-card(?!-balance-expiration)|balance-use-up|pass-after-cancellation|play-credit-rate-change|three-billing-routes|discount|promo-code|discounts-promo-codes|promotion-stacking|multiplier-stacking|payment-methods|balance-combine-payment|external-billing|play-pass-worth-it|play-pass-double-points|diamond-play-pass-value|youtube-premium|pixel-discount|play-fest-deals|gold-platinum-worth-it|google-store|earn-play-points-free|points-earn-free|use-coupons|google-play-credit-uses$|google-play-pass-guide$|stamp-card|campaign$|tgs-special-code-year-boundary|au-kantan-kessai-google-play-campaign|google-play-gift-card-present|paypay-prepaid-card-play-points)/.test(stem)
+    test: stem => /(?:best-use|cash-conversion|gift-card(?!-balance-expiration)|balance-use-up|pass-after-cancellation|play-credit-rate-change|three-billing-routes|discount|promo-code|discounts-promo-codes|promotion-stacking|multiplier-stacking|payment-methods|balance-combine-payment|external-billing|play-pass-worth-it|play-pass-double-points|diamond-play-pass-value|youtube-premium|pixel-discount|play-fest-deals|gold-platinum-worth-it|google-store|earn-play-points-free|points-earn-free|use-coupons|google-play-credit-uses$|google-play-pass-guide$|stamp-card|campaign$|tgs-special-code-year-boundary|au-kantan-kessai-google-play-campaign|google-play-gift-card-present|paypay-prepaid-card-play-points|rakuten-mobile-carrier-billing-play-points)/.test(stem)
   },
   {
     role: 'reference',
-    test: stem => /(?:google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice)/.test(stem)
+    test: stem => /(?:google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points)/.test(stem)
   }
 ]);
 

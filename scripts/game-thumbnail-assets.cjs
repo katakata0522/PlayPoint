@@ -151,6 +151,26 @@ const GAME_THUMBNAIL_ASSETS = Object.freeze({
     'suikoden-star-leap', '幻水SP', 'KONAMI',
     'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=jp.konami.suikoden.starleap',
     'https://play-lh.googleusercontent.com/CZqC6kjKA871p5R5tf734xuTrgNd7B2DC9Q2Y1Fj0Bmdg3z2I8PhgV-7JNsOg-g-BV1ZWNLRPqq0frr9byaN=s0-br30'
+  ),
+  '鳴潮': activeAsset(
+    'wutheringwaves', '鳴潮', 'HK KURO GAMES LIMITED',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.kurogame.wutheringwaves.global',
+    'https://play-lh.googleusercontent.com/S4HjezIFmL17FpPu7Z8VzxZvFMABYUjfLkcrDSEKxpjCYIL3tWLQK76_16SDOTiZlVHm_KeoMawvC7BPcyW_=s0-br30', '2026-12-07'
+  ),
+  'シャドバWB': activeAsset(
+    'shadowversewb', 'シャドバWB', 'Cygames, Inc.',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=jp.co.cygames.ShadowverseWorldsBeyond',
+    'https://play-lh.googleusercontent.com/lar367tZF_JA5j4LKOfZ9zZRUXcNJUFPi60iIiZhBt54aOkfUxlXw1vCh6hP3HVN01-ZdWPpgaPFw_NggOpPdrA=s0-br30', '2026-12-07'
+  ),
+  'メメントモリ': activeAsset(
+    'mementomori', 'メメントモリ', 'Bank of Innovation, Inc.',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=jp.boi.mementomori.android',
+    'https://play-lh.googleusercontent.com/HG9W8SRyTeeLPFrrS17a06d5ANgakJbHomr73o3l6I23YAiIFL399Y1_Q-2FDBO_zxqETTkphFhE-uTeuD2nH6w=s0-br30', '2026-12-07'
+  ),
+  'リバース：1999': activeAsset(
+    'reverse1999', 'リバース：1999', 'BLUEPOCH GAMES CO., LIMITED',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.bluepoch.m.jp.reverse1999.and',
+    'https://play-lh.googleusercontent.com/ZFxvoE6tlWVP1yjKPHxlNBLXwliOnezJL4JPfDei3x4wTMghtRueilL6y0BZ1DFKiT9a2ZNGpvgNZJ5J-osaKg=s0-br30', '2026-12-07'
   )
 });
 

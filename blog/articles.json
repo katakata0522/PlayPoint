@@ -4024,5 +4024,314 @@
         "Google Oneで870pt貯まった！Play Pointsが付くサブスクと対象外になる契約"
       ]
     ]
+  },
+  {
+    "id": "2026-12-07-rakuten-mobile-carrier-billing-play-points",
+    "title": "楽天モバイルキャリア決済×Google Play Points攻略｜SPU+2倍と最大2%還元の条件・注意点",
+    "listTitle": "楽天モバイルキャリア決済×Google Play Points攻略｜SPU+2倍と最大2%還元の条件・注意点",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "楽天モバイル",
+      "キャリア決済",
+      "SPU",
+      "Play Points",
+      "お支払い方法"
+    ],
+    "description": "楽天モバイルキャリア決済をGoogle Playで使うと貯まるPlay Pointsと楽天市場SPU+2倍・最大2%還元の仕組みを整理。月2,000円条件、クレカ設定、楽天ギフトコード認定店との使い分けまでわかります。",
+    "listDescription": "SPU+2倍（月2,000円条件）と最大2%還元の内訳、クレカ必須の注意点、楽天市場認定店との使い分けを解説。",
+    "file": "../articles/2026-12-07-rakuten-mobile-carrier-billing-play-points.html",
+    "thumbnail": "../articles/thumbnails/2026-12-07-rakuten-mobile-carrier-billing-play-points-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-07-rakuten-mobile-carrier-billing-play-points.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-16-payment-methods-points.html",
+        "キャリア決済・クレカ・ギフトカードでPlayポイントは貯まる？還元の違い"
+      ],
+      [
+        "/articles/2026-10-23-google-play-gift-card-comparison.html",
+        "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較"
+      ],
+      [
+        "/articles/2026-12-07-au-kantan-kessai-google-play-campaign.html",
+        "auかんたん決済×Google Play 2026年冬キャンペーン｜1,000万Ponta山分け＆最大5,000pt還元と二重取り"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-google-account-delete-play-points",
+    "title": "Googleアカウントを削除するとPlay Points・残高・定期購入はどうなる？消す前の確認チェック",
+    "listTitle": "Googleアカウントを削除するとPlay Points・残高・定期購入はどうなる？消す前の確認チェック",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "トラブル",
+    "browseCategory": "トラブル・アカウント",
+    "tags": [
+      "アカウント削除",
+      "Play Points",
+      "Google Play残高",
+      "定期購入",
+      "退会"
+    ],
+    "description": "Googleアカウントを削除したりGoogle Play Pointsを退会したりしたときのポイント・Google Play残高・購入済みアプリ・定期購入（サブスク）への影響を整理。消す前の5項目チェックと解約手順をまとめます。",
+    "listDescription": "アカウント削除やPlay Points退会前に確認したい定期購入の手動解約、残高・ポイントの扱い、5ステップ準備チェック。",
+    "file": "../articles/2026-12-07-google-account-delete-play-points.html",
+    "thumbnail": "../articles/thumbnails/2026-12-07-google-account-delete-play-points-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-07-google-account-delete-play-points.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-05-play-country-change-points.html",
+        "Google Playの国を変更するとPlay Pointsはどうなる？残高・ランクの注意点"
+      ],
+      [
+        "/articles/2026-11-27-google-play-balance-use-up.html",
+        "Google Play残高を使い切る方法｜余った10円・100円はどう使う？"
+      ],
+      [
+        "/articles/2025-12-25-multiple-accounts.html",
+        "Google Play Pointsは複数アカウントで合算できる？管理の注意点"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-play-points-country-differences",
+    "title": "Google Play Pointsの対象国一覧と海外比較｜日本・米国・韓国・台湾・香港・インドの違い",
+    "listTitle": "Google Play Pointsの対象国一覧と海外比較｜日本・米国・韓国・台湾・香港・インドの違い",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "使い方",
+    "browseCategory": "はじめて・基本",
+    "tags": [
+      "Play Points",
+      "対象国",
+      "海外",
+      "ランク",
+      "国設定"
+    ],
+    "description": "Google Play Pointsが利用できる公式36の国・地域と、日本・アメリカ・韓国・台湾・香港・インドの獲得単位・プラチナ・ダイヤモンド到達ラインを比較。海外プロモが日本で使えない理由や言語変更との違いも整理します。",
+    "listDescription": "公式36か国の対応状況と6地域のランク基準比較、言語設定とPlayの国の違い、国変更時の注意を整理。",
+    "file": "../articles/2026-12-07-play-points-country-differences.html",
+    "thumbnail": "../articles/thumbnails/2026-12-07-play-points-country-differences-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-07-play-points-country-differences.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-05-play-country-change-points.html",
+        "Google Playの国を変更するとPlay Pointsはどうなる？残高・ランクの注意点"
+      ],
+      [
+        "/articles/2026-08-05-play-points-levels-guide.html",
+        "Google Play Pointsのランク一覧｜必要ポイント・購入額の目安・特典"
+      ],
+      [
+        "/attention.html",
+        "地域ごとのPlayポイント計算ルールと注意点（6地域一覧）"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-umamusume-webstore-vs-google-play",
+    "title": "ウマ娘の課金はCygames WebStoreとGoogle Playどっちが得？有償ジュエル共有とPlay Pointsを比較",
+    "listTitle": "ウマ娘の課金はCygames WebStoreとGoogle Playどっちが得？有償ジュエル共有とPlay Pointsを比較",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "ウマ娘",
+      "Cygames WebStore",
+      "有償ジュエル",
+      "Webストア",
+      "Play Points"
+    ],
+    "description": "ウマ娘の課金ルートを「Cygames WebStore」と「Google Play」で比較。WebStoreの有償ジュエル共有（OS・DMM・Steam間）、Cygames ID連携条件、Google Play Points増量時の使い分けを整理します。",
+    "listDescription": "OSをまたいで使える有償ジュエル共有（Cygames WebStore）と、Play Points増量・残高活用（Google Play）の選び方を比較。",
+    "file": "../articles/2026-12-07-umamusume-webstore-vs-google-play.html",
+    "thumbnail": "../images/game-icons/umamusume.webp",
+    "thumbnail2x": "../images/game-icons/umamusume-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-07-umamusume-webstore-vs-google-play.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/umamusume/umasuku-value/",
+        "ウマ娘「ウマスク」の受取仕様とWebStore・Google Playの違い"
+      ],
+      [
+        "/articles/2026-08-24-umamusume-half-anniversary-points.html",
+        "ウマ娘ハーフアニバ商品の選び方｜ジュエル・引換券を過去例から読み解く"
+      ],
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-wutheringwaves-lunite-subscription-play-points",
+    "title": "鳴潮の課金は公式チャージセンターとGoogle Playどっち？月相観測パスとPlay Pointsの比べ方",
+    "listTitle": "鳴潮の課金は公式チャージセンターとGoogle Playどっち？月相観測パスとPlay Pointsの比べ方",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "鳴潮",
+      "月相観測パス",
+      "公式チャージセンター",
+      "Webストア",
+      "Play Points"
+    ],
+    "description": "鳴潮（Wuthering Waves）の課金先をKuro Games公式チャージセンターとGoogle Playで比較。月相観測パスの受け取りルール、大容量パックや外部決済の違い、Google Play Pointsを活用した選び方を整理します。",
+    "listDescription": "月相観測パスの受取仕様と直前ガチャとの見比べ方、Kuro公式チャージセンターとGoogle Play決済の比較。",
+    "file": "../articles/2026-12-07-wutheringwaves-lunite-subscription-play-points.html",
+    "thumbnail": "../images/game-icons/wutheringwaves.webp",
+    "thumbnail2x": "../images/game-icons/wutheringwaves-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-07-wutheringwaves-lunite-subscription-play-points.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-11-28-play-store-pc-webstore-three-billing-routes.html",
+        "スマホ・PC版Google Play Games・ゲーム公式Webストアの課金を比べる方法"
+      ],
+      [
+        "/articles/2026-08-05-play-points-multiplier-stacking.html",
+        "Google Play Pointsの倍率は重複する？ランク・キャンペーンの計算方法"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-shadowversewb-webstore-vs-google-play",
+    "title": "シャドバWBの課金はCygames WebStoreとGoogle Playどっち？クリスタル・プレミアムパスとPlay Points比較",
+    "listTitle": "シャドバWBの課金はCygames WebStoreとGoogle Playどっち？クリスタル・プレミアムパスとPlay Points比較",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "シャドバWB",
+      "シャドウバース ワールズビヨンド",
+      "Cygames WebStore",
+      "プレミアムパス",
+      "Play Points"
+    ],
+    "description": "『Shadowverse: Worlds Beyond（シャドバWB）』の課金先をCygames WebStoreとGoogle Playで比較。クリスタル購入時のCygames ID連携条件、プレミアムパス（750クリスタル）への回し方、Play Pointsとの使い分けを整理します。",
+    "listDescription": "Cygames WebStoreとGoogle Playの単価・決済特典の見比べ方と、プレミアムパス（750クリスタル）優先の予算組みを整理。",
+    "file": "../articles/2026-12-07-shadowversewb-webstore-vs-google-play.html",
+    "thumbnail": "../images/game-icons/shadowversewb.webp",
+    "thumbnail2x": "../images/game-icons/shadowversewb-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-07-shadowversewb-webstore-vs-google-play.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-10-23-google-play-gift-card-comparison.html",
+        "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較"
+      ],
+      [
+        "/articles/2026-08-05-play-points-multiplier-stacking.html",
+        "Google Play Pointsの倍率は重複する？ランク・キャンペーンの計算方法"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-mementomori-webstore-vs-google-play",
+    "title": "メメントモリの課金はWebストアとGoogle Playどっち？月間ブースト・盟約特権とPlay Pointsの整理",
+    "listTitle": "メメントモリの課金はWebストアとGoogle Playどっち？月間ブースト・盟約特権とPlay Pointsの整理",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "メメントモリ",
+      "Webストア",
+      "月間ブースト",
+      "盟約特権",
+      "Play Points"
+    ],
+    "description": "『メメントモリ（メメモリ）』の課金方法を公式WebストアとGoogle Playで比較。月間ブースト（ワールド単位有効）と盟約特権（ストア定期購入・VIP対象外注意）の違いや、Google Play Pointsを含めた選び方を整理します。",
+    "listDescription": "月間ブースト（買い切り・ワールド別）と盟約特権（ストア定期購入）の違い、公式Webストアとの使い分けを解説。",
+    "file": "../articles/2026-12-07-mementomori-webstore-vs-google-play.html",
+    "thumbnail": "../images/game-icons/mementomori.webp",
+    "thumbnail2x": "../images/game-icons/mementomori-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-07-mementomori-webstore-vs-google-play.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2025-12-25-subscription.html",
+        "Google Oneで870pt貯まった！Play Pointsが付くサブスクと対象外になる契約"
+      ],
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-10-23-google-play-gift-card-comparison.html",
+        "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-07-reverse1999-roaring-month-play-points",
+    "title": "リバース：1999「咆哮のひと月」と雨の雫の選び方｜Play Pointsを活かした課金計画",
+    "listTitle": "リバース：1999「咆哮のひと月」と雨の雫の選び方｜Play Pointsを活かした課金計画",
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "リバース：1999",
+      "咆哮のひと月",
+      "雨の雫",
+      "純雨の雫",
+      "Play Points"
+    ],
+    "description": "『リバース：1999』の月パス「咆哮のひと月」でもらえる純雨の雫・雨の雫・苦目キャンディの仕組みを整理。直前の召喚（ガチャ）と将来向け貯蓄の分け方や、Google Play Pointsの倍率・残高を使った課金計画をまとめます。",
+    "listDescription": "咆哮のひと月の雫内訳と純雨・無償枠の分け方、開催中ガチャ日数の逆算、Play Points増量活用の計画法を整理。",
+    "file": "../articles/2026-12-07-reverse1999-roaring-month-play-points.html",
+    "thumbnail": "../images/game-icons/reverse1999.webp",
+    "thumbnail2x": "../images/game-icons/reverse1999-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-07-reverse1999-roaring-month-play-points.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-11-28-play-store-pc-webstore-three-billing-routes.html",
+        "スマホ・PC版Google Play Games・ゲーム公式Webストアの課金を比べる方法"
+      ],
+      [
+        "/articles/2026-08-05-play-points-multiplier-stacking.html",
+        "Google Play Pointsの倍率は重複する？ランク・キャンペーンの計算方法"
+      ],
+      [
+        "/articles/2025-12-25-best-use.html",
+        "Google Play Pointsの交換先おすすめ｜使い道・クーポン・Playクレジットを比較"
+      ]
+    ]
   }
 ]
