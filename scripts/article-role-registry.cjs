@@ -91,7 +91,7 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'retention',
-    test: stem => /(?:super-ticket|super-weekly-reward|weekly-reward|google-play-quests|play-points-day|new-year-campaign|tgs-google-play-vip|calendar-schedule|google-play-fest-2026|diamond-valley-festival-guide|diamond-valley-2026-guide)/.test(stem)
+    test: stem => /(?:super-ticket|super-weekly-reward|weekly-reward|google-play-quests|play-points-day|new-year-campaign|tgs-google-play-vip|calendar-schedule|google-play-fest-2026|diamond-valley-festival-guide|diamond-valley-2026-(?:guide|weekly-chests))/.test(stem)
   },
   {
     role: 'calculator_bridge',
@@ -99,11 +99,11 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'decision_support',
-    test: stem => /(?:best-use|cash-conversion|gift-card(?!-balance-expiration)|balance-use-up|pass-after-cancellation|play-credit-rate-change|three-billing-routes|discount|promo-code|discounts-promo-codes|promotion-stacking|multiplier-stacking|payment-methods|balance-combine-payment|external-billing|play-pass-worth-it|play-pass-double-points|diamond-play-pass-value|youtube-premium|pixel-discount|play-fest-deals|gold-platinum-worth-it|google-store|earn-play-points-free|points-earn-free|use-coupons|google-play-credit-uses$|google-play-pass-guide$|stamp-card|campaign$|tgs-special-code-year-boundary|au-kantan-kessai-google-play-campaign|google-play-gift-card-present|paypay-prepaid-card-play-points|rakuten-mobile-carrier-billing-play-points)/.test(stem)
+    test: stem => /(?:diamond-valley-2026-(?:items|prize-entries)|best-use|cash-conversion|gift-card(?!-balance-expiration)|balance-use-up|pass-after-cancellation|play-credit-rate-change|three-billing-routes|discount|promo-code|discounts-promo-codes|promotion-stacking|multiplier-stacking|payment-methods|balance-combine-payment|external-billing|play-pass-worth-it|play-pass-double-points|diamond-play-pass-value|youtube-premium|pixel-discount|play-fest-deals|gold-platinum-worth-it|google-store|earn-play-points-free|points-earn-free|use-coupons|google-play-credit-uses$|google-play-pass-guide$|stamp-card|campaign$|tgs-special-code-year-boundary|au-kantan-kessai-google-play-campaign|google-play-gift-card-present|paypay-prepaid-card-play-points|rakuten-mobile-carrier-billing-play-points)/.test(stem)
   },
   {
     role: 'reference',
-    test: stem => /(?:google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points)/.test(stem)
+    test: stem => /(?:diamond-valley-2026-(?:quiz|level100|town-map|samsung-house)|google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points)/.test(stem)
   }
 ]);
 
