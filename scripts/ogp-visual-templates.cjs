@@ -579,6 +579,70 @@ const VISUAL_CARDS = {
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">領収書とインボイス</strong>
       <div style="font-size:16px;color:#e2e8f0;">お支払いセンターで確認できる</div>
     </div>
+  `,
+
+  'rakuten-mobile-carrier-billing-play-points': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb7185;border-radius:16px;background:rgba(244,63,94,0.16);">
+      <div style="font-size:17px;color:#fecdd3;font-weight:700;">月2,000円以上でSPU+2倍</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">楽天キャリア決済</strong>
+      <div style="font-size:16px;color:#ffe4e6;">クレカ設定とPlay Points二重取り</div>
+    </div>
+  `,
+
+  'google-account-delete-play-points': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fbbf24;border-radius:16px;background:rgba(245,158,11,0.16);">
+      <div style="font-size:17px;color:#fde68a;font-weight:700;">退会・アカウント削除前</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">残高・定期購入の確認</strong>
+      <div style="font-size:16px;color:#fef3c7;">サブスク手動解約と引き継ぎ必須</div>
+    </div>
+  `,
+
+  'play-points-country-differences': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #38bdf8;border-radius:16px;background:rgba(56,189,248,0.16);">
+      <div style="font-size:17px;color:#bae6fd;font-weight:700;">公式36か国・主要6地域</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">日・米・韓・台・香・印</strong>
+      <div style="font-size:16px;color:#e0f2fe;">言語ではなくPlayの国で決まる</div>
+    </div>
+  `,
+
+  'umamusume-webstore-vs-google-play': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">Cygames WebStore vs GP</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">有償ジュエル OS共有</strong>
+      <div style="font-size:16px;color:#d1fae5;">増量・限定パックとPlay Points比較</div>
+    </div>
+  `,
+
+  'wutheringwaves-lunite-subscription-play-points': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #60a5fa;border-radius:16px;background:rgba(59,130,246,0.16);">
+      <div style="font-size:17px;color:#bfdbfe;font-weight:700;">公式チャージセンター vs GP</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">月相観測パス・星声</strong>
+      <div style="font-size:16px;color:#dbeafe;">日程逆算とPlay Pointsを比較</div>
+    </div>
+  `,
+
+  'shadowversewb-webstore-vs-google-play': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #818cf8;border-radius:16px;background:rgba(99,102,241,0.16);">
+      <div style="font-size:17px;color:#c7d2fe;font-weight:700;">Cygames WebStore vs GP</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">クリスタル・パス比較</strong>
+      <div style="font-size:16px;color:#e0e7ff;">プレミアムパス750基準とpt還元</div>
+    </div>
+  `,
+
+  'mementomori-webstore-vs-google-play': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #c084fc;border-radius:16px;background:rgba(168,85,247,0.16);">
+      <div style="font-size:17px;color:#e9d5ff;font-weight:700;">Webストア vs Google Play</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">月間ブースト・盟約特権</strong>
+      <div style="font-size:16px;color:#f3e8ff;">定期購入の扱いに気をつけて選ぶ</div>
+    </div>
+  `,
+
+  'reverse1999-roaring-month-play-points': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #f59e0b;border-radius:16px;background:rgba(245,158,11,0.16);">
+      <div style="font-size:17px;color:#fde68a;font-weight:700;">咆哮のひと月・純雨の雫</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">雨の雫 貯蓄と課金計画</strong>
+      <div style="font-size:16px;color:#fef3c7;">開催終了日までの受取数で選ぶ</div>
+    </div>
   `
 };
 

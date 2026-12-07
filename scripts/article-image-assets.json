@@ -35,7 +35,12 @@
     "monster-hunter-now-web-store-vs-google-play": "../images/game-icons/monster-hunter-now.webp",
     "2026-11-30-pokepoke-poke-gold-paid-free": "../images/game-icons/pokepoke.webp",
     "2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play": "../images/game-icons/monster-hunter-outlanders.webp",
-    "2026-11-28-battlecats-webstore-vs-google-play": "../images/game-icons/battlecats.webp"
+    "2026-11-28-battlecats-webstore-vs-google-play": "../images/game-icons/battlecats.webp",
+    "2026-12-07-umamusume-webstore-vs-google-play": "../images/game-icons/umamusume.webp",
+    "2026-12-07-wutheringwaves-lunite-subscription-play-points": "../images/game-icons/wutheringwaves.webp",
+    "2026-12-07-shadowversewb-webstore-vs-google-play": "../images/game-icons/shadowversewb.webp",
+    "2026-12-07-mementomori-webstore-vs-google-play": "../images/game-icons/mementomori.webp",
+    "2026-12-07-reverse1999-roaring-month-play-points": "../images/game-icons/reverse1999.webp"
   },
   "genericArticleIds": [
     "play-points-stamp-cards",
@@ -134,7 +139,10 @@
     "2026-12-07-google-play-purchase-authentication",
     "2026-12-07-google-play-error-codes-fix",
     "2026-12-07-iphone-to-android-google-play-points",
-    "2026-12-07-google-play-receipt-invoice"
+    "2026-12-07-google-play-receipt-invoice",
+    "2026-12-07-rakuten-mobile-carrier-billing-play-points",
+    "2026-12-07-google-account-delete-play-points",
+    "2026-12-07-play-points-country-differences"
   ],
   "dedicatedOgpIds": [
     "fgo-pity-cost-2026",

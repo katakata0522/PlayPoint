@@ -342,6 +342,78 @@ const DISTINCT_MAPPING = {
     subtitle: 'メール・注文履歴・お支払いセンターの使い分け',
     points: ['GPA.の注文番号を確認', 'PDF保存はお支払いセンター', '適格請求書は標準非対応'],
     accentColor: '#94a3b8'
+  },
+  '2026-12-07-rakuten-mobile-carrier-billing-play-points.html': {
+    image: '2026-12-07-rakuten-mobile-carrier-billing-play-points.jpg',
+    title: '楽天モバイルキャリア決済<br>SPU+2倍とPlay Points攻略',
+    template: 'rakuten-mobile-carrier-billing-play-points',
+    category: 'キャリア決済攻略',
+    subtitle: '月2,000円条件・最大2%内訳・認定店との比較',
+    points: ['要エントリー・Android限定', '口座振替不可・クレカ必須', '2,000円達成で月初へ遡及'],
+    accentColor: '#fb7185'
+  },
+  '2026-12-07-google-account-delete-play-points.html': {
+    image: '2026-12-07-google-account-delete-play-points.jpg',
+    title: 'Googleアカウント削除で<br>Play Points・残高・定期購入は？',
+    template: 'google-account-delete-play-points',
+    category: 'アカウント・解約準備',
+    subtitle: '消す前の5ステップチェックと退会時の注意',
+    points: ['削除前に定期購入を手動解約', '残高・ptは別アカウント移行不可', 'Play Points自体は維持費無料'],
+    accentColor: '#fbbf24'
+  },
+  '2026-12-07-play-points-country-differences.html': {
+    image: '2026-12-07-play-points-country-differences.jpg',
+    title: 'Play Pointsの対象国一覧と<br>日・米・韓・台・香・印の違い',
+    template: 'play-points-country-differences',
+    category: '対象国・地域比較',
+    subtitle: '公式36地域と6地域の獲得単位・ランク基準',
+    points: ['言語変更では国は変わらない', '海外プロモ・コード流用不可', '国変更でポイント・ランク失効'],
+    accentColor: '#38bdf8'
+  },
+  '2026-12-07-umamusume-webstore-vs-google-play.html': {
+    image: '2026-12-07-umamusume-webstore-vs-google-play.jpg',
+    title: 'ウマ娘の課金ルート比較<br>WebStore vs Google Play',
+    template: 'umamusume-webstore-vs-google-play',
+    category: 'ウマ娘課金比較',
+    subtitle: '有償ジュエルのOS共有とPlay Pointsの使い分け',
+    points: ['WebStore有償石はOS間共有可', 'Cygames ID連携が必要', '増量週・残高利用はGoogle Play'],
+    accentColor: '#34d399'
+  },
+  '2026-12-07-wutheringwaves-lunite-subscription-play-points.html': {
+    image: '2026-12-07-wutheringwaves-lunite-subscription-play-points.jpg',
+    title: '鳴潮の課金ルート比較<br>公式チャージ vs Google Play',
+    template: 'wutheringwaves-lunite-subscription-play-points',
+    category: '鳴潮課金比較',
+    subtitle: '月相観測パスの仕様とPlay Pointsの見比べ方',
+    points: ['パスは即時300＋毎日90星声', '公式はブラウザ＆大容量対応', 'Play Points・クーポンはGP版'],
+    accentColor: '#60a5fa'
+  },
+  '2026-12-07-shadowversewb-webstore-vs-google-play.html': {
+    image: '2026-12-07-shadowversewb-webstore-vs-google-play.jpg',
+    title: 'シャドバWBの課金ルート比較<br>WebStore vs Google Play',
+    template: 'shadowversewb-webstore-vs-google-play',
+    category: 'シャドバWB課金比較',
+    subtitle: 'クリスタル・プレミアムパスとPlay Pointsの整理',
+    points: ['まずプレミアムパス750を確保', 'WebStore限定セットの有無確認', '残高・増量期間はGoogle Play'],
+    accentColor: '#818cf8'
+  },
+  '2026-12-07-mementomori-webstore-vs-google-play.html': {
+    image: '2026-12-07-mementomori-webstore-vs-google-play.jpg',
+    title: 'メメントモリの課金比較<br>Webストア vs Google Play',
+    template: 'mementomori-webstore-vs-google-play',
+    category: 'メメントモリ課金比較',
+    subtitle: '月間ブースト・盟約特権とPlay Pointsの使い分け',
+    points: ['盟約特権はストア定期購入限定', '月間ブーストはワールド別有効', 'Web購入はPlay Points対象外'],
+    accentColor: '#c084fc'
+  },
+  '2026-12-07-reverse1999-roaring-month-play-points.html': {
+    image: '2026-12-07-reverse1999-roaring-month-play-points.jpg',
+    title: 'リバース：1999「咆哮のひと月」<br>雨の雫とPlay Points計画',
+    template: 'reverse1999-roaring-month-play-points',
+    category: 'リバース：1999課金ガイド',
+    subtitle: '純雨・雨の雫の違いと召喚日数の逆算',
+    points: ['即時300＋毎日90雨の雫', '開催中ガチャまでの受取数確認', 'PC版Play Games倍率も要チェック'],
+    accentColor: '#f59e0b'
   }
 };
 
