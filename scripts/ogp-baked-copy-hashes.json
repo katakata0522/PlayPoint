@@ -25,6 +25,12 @@
       "copyHash": "009041bfe2618efd288f9abdd505b6c800cebcbcb4ce9c9f24809b1087edb5e8"
     },
     {
+      "source": "campaign/diamond-valley-2026/index.html",
+      "image": "articles/ogp/diamond-valley-2026-feature.jpg",
+      "generator": "site-ogp-cards",
+      "copyHash": "465c238e164d1d6b267024642d91db8a78c50b82ee30037c76444bc1fdcbccbe"
+    },
+    {
       "source": "campaign/wait/index.html",
       "image": "images/ogp/pages/campaign-wait.jpg",
       "generator": "site-ogp-cards",

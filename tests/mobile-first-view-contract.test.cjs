@@ -338,7 +338,7 @@ test('海外の計算例は地域ルールと実際の計算関数から通貨�
   }
 });
 
-test('トップ下部は機能説明とおすすめ利用場面を分け、目的別の4記事・FAQを残す', () => {
+test('トップ下部は機能説明とおすすめ利用場面を分け、目的別の4つのリンクとFAQを残す', () => {
   const html = read('index.html');
   const css = read('style.css');
   const experience = read('js/home-experience.js');
@@ -379,9 +379,12 @@ test('トップ下部は機能説明とおすすめ利用場面を分け、目�
     "articles/2025-12-25-diamond-worth-it.html",
     "articles/2026-07-31-google-play-quests.html",
     "articles/2025-12-25-best-use.html",
-    "articles/2026-06-20-discount-gift-cards.html"
+    "/campaign/diamond-valley-2026/"
 ]);
-  for (const href of articleHrefs) assert.ok(read(href).includes('<html'), href);
+  for (const href of articleHrefs) {
+    const file = href.endsWith('/') ? path.join(href, 'index.html') : href;
+    assert.ok(read(file).includes('<html'), href);
+  }
   assert.match(articles, /目的から選ぶおすすめ記事/);
 
   assert.equal((faq.match(/<details class="faq-item">/g) || []).length, 3);
