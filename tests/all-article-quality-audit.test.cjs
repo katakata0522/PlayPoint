@@ -9,7 +9,8 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const registry = JSON.parse(read('blog/articles.json'));
 const japanese = registry.map(article => article.file.replace(/^\.\.\//, ''));
-const international = ['en', 'ko', 'tw'].flatMap(locale =>
+const { INTERNATIONAL_LOCALES } = require('../scripts/locale-ids.cjs');
+const international = INTERNATIONAL_LOCALES.flatMap(locale =>
   fs.readdirSync(path.join(root, locale, 'articles'))
     .filter(file => file.endsWith('.html') && file !== 'index.html')
     .map(file => `${locale}/articles/${file}`)

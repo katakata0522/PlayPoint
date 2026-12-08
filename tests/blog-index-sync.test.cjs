@@ -165,6 +165,8 @@ test('PR準備コマンドは実際の生成子プロセスへコミット済み
   assert.equal(build.options.env.PLAYPOINT_ASSET_VERSION,'20260102_3');
   const reachability = calls.findIndex(call=>call.args[0]==='scripts/site-click-depth.cjs');
   assert.ok(reachability > calls.indexOf(build));
+  assert.ok(calls.some(call => call.args[0] === '--test' && call.args.includes('tests/all-article-quality-audit.test.cjs')),
+    '公開準備でもPRと同じ記事本文の公式出典を確認する');
   for (const [badIndex,badWorker] of [['unknown',worker],[index,'unknown']]) {
     const invalidCalls=[];
     assert.throws(()=>execute(badIndex,badWorker,invalidCalls),/exit:1/);
