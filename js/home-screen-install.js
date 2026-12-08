@@ -15,7 +15,10 @@ export function canPromptInstall() {
 
 function updateButton() {
     if (!button) return;
-    button.hidden = !prompting && !canPromptInstall();
+    const offer = canPromptInstall();
+    if (button.hidden && offer && !help.contains(document.activeElement)) help.open = false;
+    if (!offer && !prompting && !installed) help.open = true;
+    button.hidden = !prompting && !offer;
     button.disabled = prompting;
 }
 
@@ -55,7 +58,7 @@ window.addEventListener('appinstalled', () => {
     updateButton();
     document.getElementById('pwa-install-card')?.remove();
     if (status) {
-        status.textContent = '追加しました。次回はアプリのアイコンから開けます。';
+        status.textContent = '次からは、アプリのアイコンで開けます。';
         help.hidden = true;
     }
 });
@@ -78,12 +81,13 @@ if (panel) {
     button.addEventListener('click', async () => {
         const result = await promptCurrentInstall();
         if (result === 'accepted') {
-            status.textContent = '次回はアプリのアイコンから開けます。';
+            status.textContent = '次からは、アプリのアイコンで開けます。';
             help.hidden = true;
         } else if (result === 'dismissed') {
-            status.textContent = '追加をキャンセルしました。';
+            status.textContent = 'また好きなときにアプリにできます。';
         } else {
-            status.textContent = 'ブラウザのメニューから追加できます。';
+            status.textContent = 'お使いのブラウザの手順を下でご覧ください。';
+            help.open = true;
         }
         status.focus({ preventScroll: true });
     });

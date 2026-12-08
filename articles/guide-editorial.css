@@ -1735,13 +1735,18 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-widget--author .sid
 .ja-article-sidebar .sidebar-widget--install p { margin: 0 0 .65rem; line-height: 1.65; }
 .sidebar-install-links { display: grid; gap: .45rem; }
 .ja-article-sidebar .sidebar-install-links a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
   padding: .6rem .8rem;
   border: 1px solid currentColor;
   border-radius: .45rem;
   color: var(--reading-link, #18577d);
   font-weight: 700;
-  text-align: center;
+  text-align: start;
+  line-height: 1.4;
   text-decoration: none;
 }
+.sidebar-install-links img { flex: none; border-radius: 6px; }
+.sidebar-install-links .install-phrase { display: inline-block; max-width: 100%; }
 .ja-article-sidebar .sidebar-install-links a:is(:hover, :focus-visible) { text-decoration: underline; }

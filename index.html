@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
 <script src="/js/ad-url-privacy.js?v=23412c06ee"></script>
-    <link rel="stylesheet" href="/articles/home-screen.css?v=a5547d7e11">
+    <link rel="stylesheet" href="/articles/home-screen.css?v=7c11aaa3ac">
     <meta name="naver-site-verification" content="d805949c8d2494f9c2d57e0cd6d6d8f51daafabe" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -502,13 +502,22 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         </details>
     </section>
     <section class="home-screen-panel" id="install-app" tabindex="-1" aria-labelledby="install-app-title">
-        <h2 id="install-app-title">計算機をホーム画面に追加</h2>
-        <button type="button" data-install-current hidden>この端末に追加する</button>
-        <p data-install-status role="status" tabindex="-1"></p>
-        <div data-install-help>
-            <p>iPhone・iPadでは、Safariの共有メニューで「ホーム画面に追加」を選びます。</p>
-            <p>AndroidではChromeのメニューから「ホーム画面に追加」を選びます。パソコンではChromeやEdgeのアドレスバーにあるインストールアイコンを使えます。</p>
+        <div class="home-screen-app">
+            <img src="/icon-192.png" width="56" height="56" alt="" loading="lazy">
+            <h2 id="install-app-title"><span class="install-phrase">Playポイント計算機</span><wbr><span class="install-phrase">をアプリに</span></h2>
         </div>
+        <p>「この課金で何ポイント？」と思ったら、ホーム画面の電卓アイコンからすぐに計算できます。</p>
+        <button type="button" data-install-current aria-describedby="install-app-confirm" hidden>計算機をアプリにする</button>
+        <p id="install-app-confirm">次の画面で、追加するか選べます。</p>
+        <p data-install-status role="status" tabindex="-1"></p>
+        <details data-install-help open>
+            <summary>ブラウザからアプリにする方法</summary>
+            <ul>
+                <li><strong>iPhone・iPad</strong>　Safariの共有メニューで「ホーム画面に追加」を選びます。</li>
+                <li><strong>Android</strong>　Chromeのメニューで「ホーム画面に追加」を選びます。</li>
+                <li><strong>パソコン</strong>　ChromeやEdgeのアドレスバーにあるインストールアイコンを選びます。</li>
+            </ul>
+        </details>
         <a href="/">計算機に戻る</a>
     </section>
     <!-- FAQ_SECTION_END -->
