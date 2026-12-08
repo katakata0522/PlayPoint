@@ -142,7 +142,17 @@
   text-decoration: none;
 }
 .dv-card img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: .4rem; }
-.dv-card h3 { margin: 0; color: var(--dv-link); font-size: 1.06rem; line-height: 1.45; }
+.dv-card h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  color: var(--dv-link);
+  font-size: 1.06rem;
+  line-height: 1.45;
+}
 .dv-card p { margin: .35em 0 0; color: var(--dv-secondary); font-size: .91rem; line-height: 1.65; }
 .dv-card:hover, .dv-shortcuts a:hover { border-color: var(--dv-link); }
 .dv-card:hover h3, .dv-shortcuts a:hover { text-decoration: underline; text-underline-offset: .18em; }
