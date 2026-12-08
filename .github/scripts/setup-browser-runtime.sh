@@ -47,7 +47,7 @@ if [ -n "${PLAYPOINT_APT_CACHE_DIR:-}" ]; then
   if [ -f "$PLAYPOINT_APT_CACHE_DIR/ready.manifest" ] \
     && [ "$(head -n 1 "$PLAYPOINT_APT_CACHE_DIR/ready.manifest")" = "$apt_cache_stamp" ] \
     && compgen -G "$PLAYPOINT_APT_CACHE_DIR/*.deb" >/dev/null; then
-    if timed "cache/install" sudo dpkg -i --force-same-version "$PLAYPOINT_APT_CACHE_DIR"/*.deb \
+    if timed "cache/install" sudo dpkg -E -i "$PLAYPOINT_APT_CACHE_DIR"/*.deb \
       && node "$cli" install-deps --dry-run chromium >/dev/null 2>&1 \
       && [ "$(dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null || true)" = 'install ok installed' ] \
       && fc-match sans-serif:lang=ja; then
