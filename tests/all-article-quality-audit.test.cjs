@@ -73,10 +73,19 @@ test('registered Japanese and international articles keep structural quality sig
     const body = articleBody(html, file);
     const bodyText = visibleText(body);
     assert.ok(bodyText.length > 0, `${file}: article body is empty`);
-    assert.ok(openingTags(body).filter(node => node.tag === 'p').length >= 1, `${file}: explanatory paragraph is missing`);
-    assert.ok(tags.some(node => {
+    const bodyTags = openingTags(body);
+    assert.ok(bodyTags.some(node => node.tag === 'p'), `${file}: explanatory paragraph is missing`);
+    const festivalGuide = /^articles\/\d{4}-\d{2}-\d{2}-diamond-valley-2026-[a-z0-9-]+\.html$/.test(file);
+    assert.ok(bodyTags.some(node => {
       if (node.tag !== 'a' || !node.attrs.href) return false;
-      try { const url = new URL(node.attrs.href); return url.protocol === 'https:' && ((url.hostname === 'support.google.com' && url.pathname.startsWith('/googleplay/')) || (url.hostname === 'play.google.com' && url.pathname === '/store/apps/editorial')); } catch { return false; }
+      try {
+        const url = new URL(node.attrs.href);
+        if (url.protocol !== 'https:') return false;
+        return (url.hostname === 'support.google.com' && url.pathname.startsWith('/googleplay/'))
+          || (url.hostname === 'play.google.com' && url.pathname === '/store/apps/editorial')
+          || (festivalGuide && url.origin === 'https://diamondvalley.withgoogle.com'
+            && /^\/intl\/ALL_jp\/(?:faq\/|prizes\/|terms\/)?$/.test(url.pathname));
+      } catch { return false; }
     }), file + ': actual Google source anchor');
     assert.ok(tags.some(node => classes(node).includes('related-links-section') || (node.tag === 'nav' && classes(node).includes('article-nav'))), file + ': related navigation');
 

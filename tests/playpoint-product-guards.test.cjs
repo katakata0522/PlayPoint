@@ -215,14 +215,15 @@ test('タブ・補足・復元欄はCSSが失敗してもhidden属性で初期�
   assert.ok(boxes.length > 0); assert.ok(boxes.every(hidden));
 });
 
-test('ブログ初期表示は通信を待たず新着12件の本文とリンクをHTMLで提供する', () => {
+test('ブログ初期表示は固定のおすすめと新着記事の計12件をHTMLで提供する', () => {
   const html = read('blog/index.html');
   const utils = require('../blog/utils.js');
   const listed = JSON.parse(read('blog/articles.json')).map(utils.normalizeArticle).filter(a => a.file !== '#' && a.listed);
-  const expected = utils.sortListedArticles(listed, {mode:'newest'}).slice(0,12);
+  const expected = utils.sortListedArticles(listed, {mode:'newest', pinRecommended:true}).slice(0,12);
   const cards = openingTags(html).filter(node => node.tag === 'a' && node.attrs['data-blog-initial-card'] === 'true');
   assert.equal(cards.length,12);
   assert.deepEqual(cards.map(card => card.attrs.href),expected.map(article => article.file));
+  assert.deepEqual(cards.filter(card => card.attrs['aria-label']?.startsWith('おすすめ、')), [cards[0]]);
   for (const article of expected) {
     assert.ok(elementText(html).includes(article.listTitle));
     assert.ok(elementText(html).includes(article.listDescription));
