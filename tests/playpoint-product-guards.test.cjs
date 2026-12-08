@@ -224,9 +224,10 @@ test('ブログ初期表示は固定のおすすめと新着記事の計12件を
   assert.equal(cards.length,12);
   assert.deepEqual(cards.map(card => card.attrs.href),expected.map(article => article.file));
   assert.deepEqual(cards.filter(card => card.attrs['aria-label']?.startsWith('おすすめ、')), [cards[0]]);
+  const serializedText = elementText(html);
   for (const article of expected) {
-    assert.ok(elementText(html).includes(article.listTitle));
-    assert.ok(elementText(html).includes(article.listDescription));
+    assert.ok(serializedText.includes(utils.escapeHtml(article.listTitle)), article.id + ' title');
+    assert.ok(serializedText.includes(utils.escapeHtml(article.listDescription)), article.id + ' description');
   }
   assert.match(html, /<noscript>[\s\S]*href="noscript\.css\?v=[a-f0-9]+"/);
   assert.match(html, /<noscript>[\s\S]*class="static-article-fallback"[\s\S]*<\/noscript>/);
