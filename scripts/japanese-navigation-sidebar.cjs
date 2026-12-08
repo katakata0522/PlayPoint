@@ -258,6 +258,12 @@ ${renderHubAuthorWidget()}
 </aside>`;
 }
 
+const DIAMOND_VALLEY_FEATURE = '/campaign/diamond-valley-2026/';
+
+function isDiamondValleyArticle(article) {
+  return article.tags?.includes('大感謝祭2026') && article.tags.includes('DIAMOND VALLEY');
+}
+
 function syncGuideHubs(root, catalog, imageCache = new Map()) {
   for (const [file, current] of [['blog/index.html', '/blog/'], ['latest/index.html', '/latest/']]) {
     const absolute = path.join(root, file);
@@ -292,6 +298,17 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
     if (!html.includes('/articles/japanese-shell.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/articles/japanese-shell.css">\n</head>');
     html = navigationAssets(html);
     if (before !== html) fs.writeFileSync(absolute, html);
+  }
+
+  const featureFile = path.join(root, DIAMOND_VALLEY_FEATURE.slice(1), 'index.html');
+  if (fs.existsSync(featureFile)) {
+    const before = fs.readFileSync(featureFile, 'utf8');
+    const feature = { href: DIAMOND_VALLEY_FEATURE, category: 'キャンペーン', browseCategory: '最新情報・イベント' };
+    const related = catalog.filter(isDiamondValleyArticle);
+    const sidebar = renderSidebar(feature, 'reference', related, catalog, root, imageCache);
+    const after = before.replace(/<!-- guide-sidebar:start -->[\s\S]*?<!-- guide-sidebar:end -->/,
+      () => `<!-- guide-sidebar:start -->${sidebar}<!-- guide-sidebar:end -->`);
+    if (before !== after) fs.writeFileSync(featureFile, after);
   }
 }
 
@@ -332,8 +349,8 @@ function transformArticle(html, article, catalog, root = path.resolve(__dirname,
   const topic = article.browseCategory || categoryFor(article, role);
   const trail = [{ name: '記事トップ', href: '/blog/' },
     { name: topic, href: '/blog/?topic=' + encodeURIComponent(topic) }];
-  if (article.tags?.includes('大感謝祭2026') && article.tags.includes('DIAMOND VALLEY')) {
-    trail.push({ name: '大感謝祭2026特集', href: '/campaign/diamond-valley-2026/' });
+  if (isDiamondValleyArticle(article)) {
+    trail.push({ name: '大感謝祭2026特集', href: DIAMOND_VALLEY_FEATURE });
   }
   const label = (article.listTitle || article.title).split('｜').join('：');
   const breadcrumb = `<div class="breadcrumbs-wrapper"><nav aria-label="パンくずリスト">${trail.map(item => `<a href="${item.href}">${escapeHtml(item.name)}</a> <span aria-hidden="true">&gt;</span> `).join('')}<span aria-current="page">この記事</span></nav></div>`;
