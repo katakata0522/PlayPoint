@@ -1,0 +1,42 @@
+.dv-game-capture {
+  max-width: 48rem;
+}
+
+.dv-game-capture .field-photo-link {
+  overflow: visible;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.dv-capture-full-label {
+  display: block;
+  margin-top: .2rem;
+  text-align: right;
+  font-size: .875rem;
+  text-decoration: underline;
+}
+
+.dv-capture-detail {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .dv-capture-detail {
+    display: block;
+    margin-top: .7rem;
+  }
+
+  .dv-capture-detail span {
+    display: block;
+    margin-bottom: .25rem;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+
+  .dv-capture-detail img {
+    width: auto;
+    max-width: 100%;
+    max-height: 12rem;
+    height: auto;
+  }
+}
