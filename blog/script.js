@@ -938,22 +938,22 @@
 
         let filtered = filterArticles();
         // 絞り込み中は検索結果を優先し、解除すると入門案内を戻す。
-        document.body.classList.toggle('blog-is-filtered', Boolean(currentSearch || currentGameTitle || currentBrowseCategory || currentCategory !== 'all'));
+        const filtering = Boolean(currentSearch || currentGameTitle || currentBrowseCategory || currentCategory !== 'all');
+        document.body.classList.toggle('blog-is-filtered', filtering);
         document.body.classList.remove('reader-initial-filter');
         renderSearchDestinations();
 
         updateSortControl();
         syncFilterPanelState();
-        filtered = BlogUtils.sortListedArticles(filtered, { mode: sortMode, search: currentSearch });
+        filtered = BlogUtils.sortListedArticles(filtered, { mode: sortMode, search: currentSearch, pinRecommended: !filtering });
         syncBrowseFacets();
 
         // 全件・絞り込みとも実際の件数を示し、適用中の条件を解除できる。
         if (dom.resultStatus) {
-            const active = Boolean(currentSearch || currentGameTitle || currentBrowseCategory || currentCategory !== 'all');
             const conditions = [currentSearch ? '「' + currentSearch + '」' : '', currentGameTitle, currentBrowseCategory, currentCategory !== 'all' ? currentCategory : ''].filter(Boolean);
-            dom.resultStatus.classList.toggle('visually-hidden', !active);
+            dom.resultStatus.classList.toggle('visually-hidden', !filtering);
             dom.resultStatus.replaceChildren(document.createTextNode((conditions.length ? conditions.join(' / ') + '：' : '') + filtered.length + '件'));
-            if (active) {
+            if (filtering) {
                 const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'filter-reset-inline'; clear.textContent = '条件を解除';
                 clear.addEventListener('click', () => { resetFilters(); dom.searchInput?.focus(); });
                 dom.resultStatus.append(clear);
@@ -972,7 +972,7 @@
 
         // 追加通信が完了しても、同じ初期カードの本文と画像は作り直さない。
         const initialCards = [...dom.grid.querySelectorAll('[data-blog-initial-card]')];
-        if (initialCards.length && !currentSearch && !currentGameTitle && !currentBrowseCategory && currentCategory === 'all' && currentPage === Number(document.body.dataset.blogPage || 1) && sortMode === 'newest'
+        if (initialCards.length && !filtering && currentPage === Number(document.body.dataset.blogPage || 1) && sortMode === 'newest'
             && initialCards.length === pageItems.length && initialCards.every((card, i) => card.dataset.blogInitialSignature === BlogUtils.articleCardIdentity(pageItems[i]))) {
             initialCards.forEach((card, i) => {
                 const article = pageItems[i];
@@ -983,7 +983,7 @@
                     image.onerror = () => BlogUtils.handleImageError(image);
                     if (image.complete && !image.naturalWidth) BlogUtils.handleImageError(image);
                 }
-                if (isNewArticle(article.date)) card.querySelector('.card-topic')?.insertAdjacentHTML('afterend', '<span class="badge-new" title="公開から7日以内">新着</span>');
+                if (!article.recommended && isNewArticle(article.date)) card.querySelector('.card-topic')?.insertAdjacentHTML('afterend', '<span class="badge-new" title="公開から7日以内">新着</span>');
             });
             dom.grid.querySelector('.error-state')?.remove();
             listingAd = createAdElement();
@@ -1046,7 +1046,7 @@
             }
 
             const card = document.createElement('a');
-            card.setAttribute('aria-label', article.title);
+            card.setAttribute('aria-label', BlogUtils.articleCardLabel(article));
             const snippet = window.PlayPointSearch?.excerpt(article, currentSearch, 'ja');
             card.href = new URL(article.file, location.origin + '/blog/').pathname.replace(/\/index\.html$/, '/');
             if (currentSearch && snippet?.id) card.href += '#' + encodeURIComponent(snippet.id);

@@ -9,7 +9,7 @@ const PAGE_SIZE = 12;
 const ORIGIN = 'https://playpoint-sim.com';
 function listed(root) {
   return BlogUtils.sortListedArticles(JSON.parse(fs.readFileSync(path.join(root, 'blog/articles.json'), 'utf8')).map(BlogUtils.normalizeArticle)
-    .filter(article => article.file !== '#' && article.listed !== false && !/side[ -]?fire|サイドfire/i.test(article.title + ' ' + article.description + ' ' + article.tags.join(' '))), { mode: 'newest' });
+    .filter(article => article.file !== '#' && article.listed !== false && !/side[ -]?fire|サイドfire/i.test(article.title + ' ' + article.description + ' ' + article.tags.join(' '))), { mode: 'newest', pinRecommended: true });
 }
 function pagePath(page) { return page === 1 ? '/blog/' : `/blog/page/${page}/`; }
 function staticPageFiles(root) { return Array.from({ length: Math.max(0, Math.ceil(listed(root).length / PAGE_SIZE) - 1) }, (_, index) => `blog/page/${index + 2}/index.html`); }
@@ -35,7 +35,7 @@ function renderStaticPage(template, articles, page, coreVersion = '', privacyVer
   const sampleTitles = items.slice(0, 2).map(article => (article.listTitle || article.title).replace(/｜.*$/, '').slice(0, 28)).join('・');
   const description = `Google Play Pointsの記事一覧（${page}ページ目・全${articles.length}件中${(page - 1) * PAGE_SIZE + 1}〜${Math.min(page * PAGE_SIZE, articles.length)}件）。${sampleTitles}などを掲載。`;
   let html = template.replace(/\s*<!-- static-pagination:start -->[\s\S]*?<!-- static-pagination:end -->/g, '');
-  const cards = items.map((article, i) => `<a class="article-card${article.thumbnailKind !== 'app-icon' ? ' article-card--visual' : ''}" data-blog-initial-card="true" data-blog-initial-signature="${escapeHtml(BlogUtils.articleCardIdentity(article))}" href="${escapeHtml(article.file.replace(/\/index\.html$/, '/'))}" aria-label="${escapeHtml(article.title)}">${BlogUtils.articleCardMarkup(article, { first: i === 0, staticCard: true })}</a>`).join('\n');
+  const cards = items.map((article, i) => `<a class="article-card${article.thumbnailKind !== 'app-icon' ? ' article-card--visual' : ''}" data-blog-initial-card="true" data-blog-initial-signature="${escapeHtml(BlogUtils.articleCardIdentity(article))}" href="${escapeHtml(article.file.replace(/\/index\.html$/, '/'))}" aria-label="${escapeHtml(BlogUtils.articleCardLabel(article))}">${BlogUtils.articleCardMarkup(article, { first: i === 0, staticCard: true })}</a>`).join('\n');
   html = html.replace(/(<div\b[^>]*id="article-grid"[^>]*>)[\s\S]*?(?=<noscript>)/, '$1\n' + cards + '\n');
   html = html.replace(/(<div\b[^>]*id="pagination"[^>]*>)\s*(?:<!-- Populated by JS -->\s*)?(<\/div>)/, '$1' + pagination(page, count) + '$2');
   html = html.replace(/(<p\b[^>]*id="article-page-summary"[^>]*>)[\s\S]*?(<\/p>)/, `$1${(page - 1) * PAGE_SIZE + 1}〜${Math.min(page * PAGE_SIZE, articles.length)}件目 / ${articles.length}件 · ${page} / ${count}ページ$2`);

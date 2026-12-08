@@ -3,6 +3,7 @@
 
     // Constant for placeholder image (centralized)
     const PLACEHOLDER_IMAGE = '/images/article-placeholder.svg';
+    const RECOMMENDED_ARTICLE_ID = '2026-12-08-diamond-valley-2026-quiz';
 
     // 記事一覧のゲーム名絞り込み（articles.json に第5カテゴリを足さない）
     const GAME_TITLE_FILTERS = Object.freeze(['FGO', '原神', 'モンスト', 'スタレ', 'ゼンゼロ', 'ウマ娘', 'プロセカ', 'ポケポケ', 'パズドラ', 'アークナイツ', 'ドッカン', 'ヘブバン', '崩壊3rd', 'ファンパレ', 'プロスピA', 'Pokémon GO', 'eFootball', 'ポケスリ', '学マス', 'ブルアカ', 'NIKKE']);
@@ -131,21 +132,22 @@
         return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value ? value : '';
     }
 
-    function sortListedArticles(articles, { mode = 'newest', search = '' } = {}) {
+    function sortListedArticles(articles, { mode = 'newest', search = '', pinRecommended = false } = {}) {
         const scorer = root.PlayPointSearch || (typeof require === 'function' ? require('../js/article-search.js') : null);
+        const showRecommendation = pinRecommended && mode === 'newest' && !search;
         // 比較関数内で同じ記事の本文評価や日付解析を繰り返さない。順位・同点順は維持する。
         return articles.map((article, index) => {
             const published = validArticleDate(article.date);
             const modified = mode === 'updated' ? validArticleDate(article.modified) : '';
-            return { article, index, date: modified > published ? modified : published,
+            return { article, index, pinned: showRecommendation && article.id === RECOMMENDED_ARTICLE_ID, date: modified > published ? modified : published,
                 score: mode === 'relevance' && search && scorer ? scorer.score(article, search, 'ja') : 0 };
         }).sort((a, b) => {
-            const difference = b.score - a.score;
+            const difference = Number(b.pinned) - Number(a.pinned) || b.score - a.score;
             if (difference) return difference;
             const left = a.date, right = b.date;
             if (!left || !right) return left ? -1 : right ? 1 : a.index - b.index;
             return (mode === 'oldest' ? left.localeCompare(right) : right.localeCompare(left)) || a.index - b.index;
-        }).map(item => item.article);
+        }).map(item => item.pinned ? { ...item.article, recommended: true } : item.article);
     }
 
     // Global Utilities for Katakata Blog
@@ -214,8 +216,12 @@
 
 
     // 静的な初期カードと検索後のカードは同じ正規化・描画経路を使う。
+    function articleCardLabel(article) {
+        return article.recommended ? 'おすすめ、' + article.title : article.title;
+    }
     function articleCardIdentity(article) {
-        return JSON.stringify([article.title, article.listTitle, article.date, article.modified, article.category, article.tags, article.listDescription, article.file, article.thumbnail, article.thumbnailKind, article.thumbnailPosition]);
+        const key = JSON.stringify([article.title, article.listTitle, article.date, article.modified, article.category, article.tags, article.listDescription, article.file, article.thumbnail, article.thumbnailKind, article.thumbnailPosition]);
+        return article.recommended ? 'recommended:' + key : key;
     }
     function articleThumbnailDimensions(article) {
         if (article?.thumbnailKind === 'app-icon') return { width: 96, height: 96 };
@@ -230,7 +236,8 @@
         const safeCategory = BlogUtils.escapeHtml(article.browseCategory || article.category);
         const updated = article.modified && article.modified > article.date ? article.modified : '';
         const dateMarkup = '<time datetime="' + (updated || article.date) + '">' + (updated ? '更新 ' : '公開 ') + BlogUtils.formatDate(updated || article.date) + '</time>';
-        const newBadge = isNew ? '<span class="badge-new" title="公開から7日以内">新着</span>' : '';
+        const badge = article.recommended ? '<span class="badge-recommended">おすすめ</span>'
+            : isNew ? '<span class="badge-new" title="公開から7日以内">新着</span>' : '';
         const kind = article.thumbnailKind, position = article.thumbnailPosition;
         const dimensions = articleThumbnailDimensions(article);
         const deferThumbnail = compact && !first;
@@ -242,7 +249,7 @@
         // 画面外画像はスマホの初回描画と競合させず、PCはnative lazy loadingを使う。
         const thumbnail = staticCard && !first ? '<picture><source media="(max-width:760px)" srcset="' + PLACEHOLDER_IMAGE + '">' + image + '</picture>' : image;
         const showSnippetHeading = Boolean(search && snippet?.heading && snippet.heading.trim() !== article.listTitle.trim() && snippet.heading.trim() !== article.title.trim());
-        return '<div class="card-thumb card-thumb--' + kind + ' card-thumb--focus-' + position + '">' + thumbnail + '</div><div class="card-content"><div class="card-meta"><span class="card-topic">' + safeCategory + '</span>' + newBadge + dateMarkup + '</div><div class="card-main"><h3>' + safeTitle + '</h3>' + (showSnippetHeading ? '<span class="search-snippet-heading">' + BlogUtils.escapeHtml(snippet.heading) + '</span>' : '') + '<p class="card-desc">' + safeDesc + '</p><div class="card-tags">' + article.tags.map(t => '#' + BlogUtils.escapeHtml(t)).join(' ') + '</div></div></div>';
+        return '<div class="card-thumb card-thumb--' + kind + ' card-thumb--focus-' + position + '">' + thumbnail + '</div><div class="card-content"><div class="card-meta"><span class="card-topic">' + safeCategory + '</span>' + badge + dateMarkup + '</div><div class="card-main"><h3>' + safeTitle + '</h3>' + (showSnippetHeading ? '<span class="search-snippet-heading">' + BlogUtils.escapeHtml(snippet.heading) + '</span>' : '') + '<p class="card-desc">' + safeDesc + '</p><div class="card-tags">' + article.tags.map(t => '#' + BlogUtils.escapeHtml(t)).join(' ') + '</div></div></div>';
     }
 
     const BlogUtils = {
@@ -323,7 +330,7 @@
         clampPageJump: clampPageJump,
         filterListedArticles: filterListedArticles,
         GAME_TITLE_FILTERS: GAME_TITLE_FILTERS,
-        validArticleDate, sortListedArticles, gameTitleFilters, resolveGameTitle, gameTitleLabel, relatedGameCalculators, normalizeArticle, articleCardMarkup, articleCardIdentity, articleThumbnailDimensions
+        validArticleDate, sortListedArticles, gameTitleFilters, resolveGameTitle, gameTitleLabel, relatedGameCalculators, normalizeArticle, articleCardMarkup, articleCardLabel, articleCardIdentity, articleThumbnailDimensions
     };
 
     const api = Object.assign({}, BlogUtils, {
@@ -333,7 +340,7 @@
         clampPageJump: clampPageJump,
         filterListedArticles: filterListedArticles,
         GAME_TITLE_FILTERS: GAME_TITLE_FILTERS,
-        validArticleDate, sortListedArticles, gameTitleFilters, resolveGameTitle, gameTitleLabel, relatedGameCalculators, normalizeArticle, articleCardMarkup, articleCardIdentity, articleThumbnailDimensions
+        validArticleDate, sortListedArticles, gameTitleFilters, resolveGameTitle, gameTitleLabel, relatedGameCalculators, normalizeArticle, articleCardMarkup, articleCardLabel, articleCardIdentity, articleThumbnailDimensions
     });
 
     if (typeof module === 'object' && module.exports) {
