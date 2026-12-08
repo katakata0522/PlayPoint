@@ -801,6 +801,11 @@ html[lang="ja"] body.blog-index-compact .article-card .card-category {
   font-weight:700;
 }
 html[lang="ja"] body.blog-index-compact .article-card h3 {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  overflow:hidden;
   margin:2px 0 6px;
   font-size:17px;
   font-weight:700;
