@@ -251,3 +251,20 @@ html[data-ad-requests-paused="true"] :is(.google-auto-placed, ins.adsbygoogle, .
   overflow: hidden !important;
   visibility: hidden !important;
 }
+
+/* 右欄限定の独立した通常広告。広告が埋まった時だけラベルと操作導線からの余白を表示する。 */
+.sidebar-display-ad { min-width: 0; width: 100%; }
+.sidebar-display-ad .sidebar-ad-label { display: none; }
+.sidebar-display-ad:has(ins[data-ad-status="filled"]) { padding-block: 24px; }
+.sidebar-display-ad:has(ins[data-ad-status="filled"]) .sidebar-ad-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--reading-muted, #64748b);
+  font-size: 11px;
+  text-align: center;
+}
+.sidebar-display-ad:has(ins[data-ad-status="unfilled"]),
+html[data-ad-requests-paused="true"] .sidebar-display-ad { display: none; }
+@media (max-width: 950px) {
+  .sidebar-display-ad { display: none; }
+}

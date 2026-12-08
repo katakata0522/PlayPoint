@@ -27,6 +27,8 @@ test('stgの静的アセットでも共通検索と保存コード・実行順�
     const marker="base64_decode('",start=php.indexOf(marker)+marker.length,end=php.indexOf("'",start);
     const {html,assets}=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(php.slice(start,end),'base64')));
     assert.equal(assets.length,4);
+    assert.doesNotMatch(html, /#install-app|id="install-app"|rel="manifest"|service-worker-registration\.js/);
+    assert.ok(!assets.some(asset=>asset.sources.some(name=>/home-screen(?:-install\.js|\.css)$/.test(name))));
     const bodies=new Map(assets.map(asset=>{
       const body=fs.readFileSync(path.join(folder,'assets/wp-catalog',asset.name),'utf8');
       const sha=require('node:crypto').createHash('sha256').update(body).digest('hex');

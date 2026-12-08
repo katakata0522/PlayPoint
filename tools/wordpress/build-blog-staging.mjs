@@ -77,6 +77,9 @@ async function script(name) {
   return s;
 }
 let html=await read('blog/index.html');sources['blog/index.html']=sha(html);
+// ホーム画面への追加とSWは本番オリジン専用。退避版には静的な記事一覧を渡す。
+html=html.replace(/<!-- (install-app-(?:head|panel)):start -->[\s\S]*?<!-- \1:end -->/g,'\n')
+  .replace(/<section class="sidebar-widget sidebar-widget--install">[\s\S]*?<\/section>/g,'\n');
 html=html.replace(/<script type="speculationrules">[\s\S]*?<\/script>/,'<!-- stgでは既存の配信対象外ページを先読みしない。 -->');
 html=html.replace(/<script>\(function\(\)\{var d=document\.documentElement,t='';[\s\S]*?<\/script>\r?\n?/,'');
 const scripts=[],headScripts=[],styles=[],compiledScripts=[];

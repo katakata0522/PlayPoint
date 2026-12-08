@@ -443,3 +443,58 @@
   // 保存リストなど既存の初期化が終わってから移動する。
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', () => queueMicrotask(init)); else queueMicrotask(init);
 })();
+
+/* 記事右欄の広告は、運営者カードまで読み進めたデスクトップだけでリクエストする。 */
+(function () {
+  'use strict';
+  function init() {
+    if (document.documentElement.lang !== 'ja' || !window.IntersectionObserver || !window.matchMedia) return;
+    const sidebar = document.querySelector('aside.ja-article-sidebar');
+    const author = document.querySelector('.sidebar-widget--author');
+    if (!sidebar || !author) return;
+    const desktop = window.matchMedia('(min-width: 951px)');
+    let nearAuthor = false;
+    let requested = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      nearAuthor = entry.isIntersecting;
+      request();
+    }, { rootMargin: '200px 0px' });
+    function request() {
+      if (requested || !nearAuthor || !desktop.matches || author.parentElement !== sidebar) return;
+      if (window.PlayPointConsent?.getAdStatus() !== 'granted') return;
+      const privacy = window.PlayPointAdPrivacy;
+      if (privacy?.protect() !== true || privacy.getState().paused) return;
+      requested = true;
+      observer.disconnect();
+      desktop.removeEventListener('change', request);
+      document.removeEventListener('playpoint:consent-updated', request);
+      document.removeEventListener('playpoint:consent-ready', request);
+      const slot = document.createElement('section');
+      slot.className = 'sidebar-display-ad';
+      slot.setAttribute('aria-label', '広告');
+      const label = document.createElement('span');
+      label.className = 'sidebar-ad-label';
+      label.textContent = '広告';
+      const ad = document.createElement('ins');
+      ad.className = 'adsbygoogle';
+      ad.style.display = 'block';
+      ad.dataset.adClient = 'ca-pub-3845885843809455';
+      ad.dataset.adSlot = '8250492620';
+      ad.dataset.adFormat = 'rectangle';
+      ad.dataset.fullWidthResponsive = 'false';
+      slot.append(label, ad);
+      author.after(slot);
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        slot.remove();
+      }
+    }
+    observer.observe(author);
+    desktop.addEventListener('change', request);
+    document.addEventListener('playpoint:consent-updated', request);
+    document.addEventListener('playpoint:consent-ready', request);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

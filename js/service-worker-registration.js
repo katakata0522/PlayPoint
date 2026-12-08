@@ -1,7 +1,5 @@
 'use strict';
 
-import { isEnglishPath, isKoreanPath, isTaiwanPath } from './region-navigation.js';
-
 function runWhenIdle(callback, timeout = 2000) {
     if ('requestIdleCallback' in window) {
         window.requestIdleCallback(callback, { timeout });
@@ -15,8 +13,7 @@ export function registerServiceWorker() {
 
     const schedule = () => {
         runWhenIdle(() => {
-            const swPath = (isEnglishPath() || isKoreanPath() || isTaiwanPath()) ? '../sw.js' : './sw.js';
-            navigator.serviceWorker.register(swPath, { updateViaCache: 'none' })
+            navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
                 .then((reg) => {
                     console.log('ServiceWorker registered successfully:', reg.scope);
                     void reg.update().catch(err => console.warn('ServiceWorker update check failed:', err));

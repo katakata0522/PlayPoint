@@ -1,0 +1,24 @@
+/* 追加の案内は、サイドバーから選んだときだけ開く。 */
+.home-screen-panel:not(:target):not([data-open]) { display: none; }
+.home-screen-panel {
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 2rem));
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  scroll-margin-top: 5rem;
+}
+.home-screen-panel h2 { margin: 0 0 .85rem; font-size: 1.2rem; }
+.home-screen-panel p { margin: .65rem 0; line-height: 1.65; }
+.home-screen-panel [data-install-status]:empty { display: none; }
+.home-screen-panel button:not([hidden]) {
+  padding: .65rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}

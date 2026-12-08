@@ -197,6 +197,8 @@ function buildLocalizedHtml(indexHtml, langDir, config) {
   output = output.replace(/<!-- FAQ_JSON_LD_START -->[\s\S]*?<!-- FAQ_JSON_LD_END -->/, config.faqJsonLd);
   output = output.replace(/<!-- FAQ_SECTION_START -->[\s\S]*?<!-- FAQ_SECTION_END -->/, config.faqSection);
 
+  output = output.replace(/\s*<link rel="stylesheet" href="\/articles\/home-screen\.css(?:\?[^"]*)?">/, '');
+
   // 9. 多言語版では日本語記事ドロワーを削除
   output = output.replace(/<!-- ARTICLE_DRAWER_START -->[\s\S]*?<!-- ARTICLE_DRAWER_END -->/, '');
 

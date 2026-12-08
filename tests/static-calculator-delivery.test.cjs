@@ -160,8 +160,8 @@ test('多言語生成処理は通常計算専用ラベルを実際のHTMLへ適�
 // 資産URL・実importの主担当はruntime-module-guards。ここでは登録APIの動作を分離する。
 const { runEsmProbe, ORIGIN } = require('./helpers/runtime-esm.cjs');
 
-test('6地域の実登録処理は同じroot SWをHTTP cacheを使わず登録し更新確認する', () => {
-  const paths = ['/', '/en/', '/ko/', '/tw/', '/hk/', '/in/'];
+test('計算機と記事一覧は同じroot SWをHTTP cacheを使わず登録し更新確認する', () => {
+  const paths = ['/', '/en/', '/ko/', '/tw/', '/hk/', '/in/', '/blog/', '/blog/page/2/'];
   const results = runEsmProbe({ kind: 'registration', scenarios: paths.map(pathname => ({ pathname })) });
   for (const [index, result] of results.entries()) {
     assert.deepEqual(result.calls, [{ url: `${ORIGIN}/sw.js`, options: { updateViaCache: 'none' } }], paths[index]);
