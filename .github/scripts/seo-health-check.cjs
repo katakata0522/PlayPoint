@@ -6,7 +6,7 @@ const { findHiddenFaqItems, hasLargeImagePreview } = require('../../scripts/arti
 
 const BASE_URL = 'https://playpoint-sim.com';
 const FETCH_TIMEOUT_MS = 12000;
-const HTTP_CONCURRENCY = 4;
+const HTTP_CONCURRENCY = 8;
 const MAX_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 1500;
 const REPRESENTATIVE_OGP_URL = `${BASE_URL}/articles/ogp/weekly-reward.png`;
@@ -227,51 +227,58 @@ async function runChecks(urls, check, label) {
 }
 
 async function main() {
-  const failures = await runChecks(pageUrls, checkPage, 'page');
-
-  try {
-    const result = await retry(checkLatestHub, {
-      attempts: MAX_ATTEMPTS,
-      delayMs: RETRY_DELAY_MS,
-      onRetry: (error, attempt, attempts) => {
-        console.warn(`Retry ${attempt + 1}/${attempts} - ${error.message}`);
-      }
-    });
-    console.log(`ok - latest hub verified ${result.verificationDate}`);
-  } catch (error) {
-    failures.push(error);
-    console.error(`not ok - ${error.message}`);
-  }
-
+  const failures = [];
   let articleUrls = [];
-  try {
-    articleUrls = await retry(checkSitemap, {
-      attempts: MAX_ATTEMPTS,
-      delayMs: RETRY_DELAY_MS,
-      onRetry: (error, attempt, attempts) => {
-        console.warn(`Retry ${attempt + 1}/${attempts} - ${error.message}`);
+  const [pageFailures] = await Promise.all([
+    runChecks(pageUrls, checkPage, 'page'),
+    (async () => {
+      try {
+        const result = await retry(checkLatestHub, {
+          attempts: MAX_ATTEMPTS,
+          delayMs: RETRY_DELAY_MS,
+          onRetry: (error, attempt, attempts) => {
+            console.warn(`Retry ${attempt + 1}/${attempts} - ${error.message}`);
+          }
+        });
+        console.log(`ok - latest hub verified ${result.verificationDate}`);
+      } catch (error) {
+        failures.push(error);
+        console.error(`not ok - ${error.message}`);
       }
-    });
-    console.log(`ok - sitemap articles (${articleUrls.length})`);
-  } catch (error) {
-    failures.push(error);
-    console.error(`not ok - ${error.message}`);
-  }
-
-  try {
-    await retry(checkOgpMime, {
-      attempts: MAX_ATTEMPTS,
-      delayMs: RETRY_DELAY_MS,
-      onRetry: (error, attempt, attempts) => {
-        console.warn(`Retry ${attempt + 1}/${attempts} - ${error.message}`);
+    })(),
+    (async () => {
+      try {
+        articleUrls = await retry(checkSitemap, {
+          attempts: MAX_ATTEMPTS,
+          delayMs: RETRY_DELAY_MS,
+          onRetry: (error, attempt, attempts) => {
+            console.warn(`Retry ${attempt + 1}/${attempts} - ${error.message}`);
+          }
+        });
+        console.log(`ok - sitemap articles (${articleUrls.length})`);
+      } catch (error) {
+        failures.push(error);
+        console.error(`not ok - ${error.message}`);
       }
-    });
-    console.log(`ok - OGP MIME ${REPRESENTATIVE_OGP_URL} image/jpeg`);
-  } catch (error) {
-    failures.push(error);
-    console.error(`not ok - ${error.message}`);
-  }
+    })(),
+    (async () => {
+      try {
+        await retry(checkOgpMime, {
+          attempts: MAX_ATTEMPTS,
+          delayMs: RETRY_DELAY_MS,
+          onRetry: (error, attempt, attempts) => {
+            console.warn(`Retry ${attempt + 1}/${attempts} - ${error.message}`);
+          }
+        });
+        console.log(`ok - OGP MIME ${REPRESENTATIVE_OGP_URL} image/jpeg`);
+      } catch (error) {
+        failures.push(error);
+        console.error(`not ok - ${error.message}`);
+      }
+    })()
+  ]);
 
+  failures.push(...pageFailures);
   failures.push(...await runChecks(articleUrls, checkArticle, 'article'));
 
   if (failures.length > 0) {

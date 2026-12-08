@@ -19,8 +19,8 @@ defaults:
     shell: bash
 
 jobs:
-  gate:
-    name: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && 'PR Gate' || 'Draft PR Gate' }}
+  preflight:
+    name: PR Preflight
     # Draftイベントは必須名の結果や進行中の実検証を上書きしない。
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
@@ -54,9 +54,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENT_NAME" != "pull_request" ] || ! [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "preflight_scope=full" >> "$GITHUB_OUTPUT"
             echo "browser_required=true" >> "$GITHUB_OUTPUT"
             echo "browser_scope=full" >> "$GITHUB_OUTPUT"
             echo "apache_required=true" >> "$GITHUB_OUTPUT"
+            echo "pages=[]" >> "$GITHUB_OUTPUT"
             echo "PR diff unavailable or manual run; using full verification."
             exit 0
           fi
@@ -69,7 +71,6 @@ jobs:
           echo "browser_required=$(jq -r '.browserRequired' <<< "$impact_json")" >> "$GITHUB_OUTPUT"
           echo "browser_scope=$(jq -r '.browserScope' <<< "$impact_json")" >> "$GITHUB_OUTPUT"
           echo "apache_required=$(jq -r '.apacheRequired' <<< "$impact_json")" >> "$GITHUB_OUTPUT"
-
 
       - name: Verify build refactor output equivalence
         id: verify_build_refactor_output_equivalence
@@ -98,74 +99,15 @@ jobs:
         if: steps.pr_gate_impact.outputs.apache_required == 'true'
         run: node tests/helpers/apache-cache-contract.cjs
 
-      - name: Cache Playwright Chromium binary
-        id: cache_playwright_chromium
-        if: steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/playpoint-browsers
-          key: playpoint-chromium-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
-
-      - name: Cache npm runtime packages
-        id: cache_npm_runtime
-        if: steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.npm
-          key: playpoint-npm-runtime-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
-
-      - name: Install required browser driver
-        id: ci_browser
-        if: steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))
-        run: bash .github/scripts/setup-browser-runtime.sh
-
-      - name: Run required Chromium verification
-        id: run_required_chromium_verification
-        if: steps.pr_gate_impact.outputs.browser_required == 'true'
-        env:
-          BROWSER_SCOPE: ${{ steps.pr_gate_impact.outputs.browser_scope || 'full' }}
-          PLAYPOINT_CHANGED_PAGES: ${{ steps.pr_gate_impact.outputs.pages || '[]' }}
-        run: node .github/scripts/run-pr-browser-checks.cjs --scope "$BROWSER_SCOPE"
-
-      - name: Compare refactored runtime and appearance with the base revision
-        id: compare_refactored_runtime_and_appearance_with_the_base_revision
-        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-')
-        shell: bash
-        env:
-          REFACTOR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          REFACTOR_EVIDENCE_DIR: ${{ github.workspace }}/browser-smoke-artifacts/refactor
-        run: |
-          set -euo pipefail
-          baseline_dir="$(mktemp -d "$RUNNER_TEMP/playpoint-runtime-base-XXXXXX")"
-          trap 'rm -rf "$baseline_dir"' EXIT
-          git archive "$REFACTOR_BASE_SHA" | tar -x -C "$baseline_dir"
-          node .github/scripts/refactor-runtime-compatibility.cjs "$baseline_dir"
-          node .github/scripts/refactor-visual-smoke.cjs "$baseline_dir"
-
-      - name: Preserve runtime refactor source evidence
-        id: preserve_runtime_refactor_source_evidence
-        if: ${{ always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-') }}
-        shell: bash
-        env:
-          REFACTOR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          set -euo pipefail
-          evidence_dir="browser-smoke-artifacts/refactor"
-          mkdir -p "$evidence_dir"
-          git archive --format=tar "$REFACTOR_BASE_SHA" | gzip > "$evidence_dir/base-source.tar.gz"
-          git archive --format=tar HEAD | gzip > "$evidence_dir/candidate-source.tar.gz"
-          printf 'base=%s\ncandidate=%s\ntree=%s\n' "$REFACTOR_BASE_SHA" "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" > "$evidence_dir/source-revisions.txt"
-
-      - name: Preserve required gate verification evidence
+      - name: Preserve preflight verification evidence
         id: preserve_required_gate_verification_evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:
-          name: pr-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          name: pr-gate-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/playpoint-preflight.log
             ${{ runner.temp }}/playpoint-refactor-evidence/
-            browser-smoke-artifacts/
           if-no-files-found: warn
           retention-days: 7
 
@@ -186,4 +128,179 @@ jobs:
           path: ${{ runner.temp }}/playpoint-ci-evidence/
           if-no-files-found: warn
           retention-days: 7
+
+  browser:
+    name: PR Browser (${{ matrix.shard }})
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [core, editorial]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout code
+        id: checkout_code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up pinned CI Node
+        id: ci_node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .github/ci-runtime/node-version
+          package-manager-cache: false
+
+      - name: Record CI environment
+        id: record_ci_environment
+        run: node .github/scripts/ci-evidence.cjs
+
+      - name: Detect PR Gate impact
+        id: pr_gate_impact
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" != "pull_request" ] || ! [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "browser_required=true" >> "$GITHUB_OUTPUT"
+            echo "browser_scope=full" >> "$GITHUB_OUTPUT"
+            echo "pages=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! impact_json="$(node .github/scripts/detect-pr-gate-impact.cjs --base "$BASE_SHA")"; then
+            impact_json='{"browserRequired":true,"browserScope":"full","pages":[]}'
+          fi
+          echo "pages=$(jq -c .pages <<< "$impact_json")" >> "$GITHUB_OUTPUT"
+          echo "browser_required=$(jq -r '.browserRequired' <<< "$impact_json")" >> "$GITHUB_OUTPUT"
+          echo "browser_scope=$(jq -r '.browserScope' <<< "$impact_json")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium binary
+        id: cache_playwright_chromium
+        if: (matrix.shard == 'core' && steps.pr_gate_impact.outputs.browser_required == 'true' && steps.pr_gate_impact.outputs.browser_scope == 'full') || (matrix.shard == 'editorial' && (steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))))
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/playpoint-browsers
+          key: playpoint-chromium-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
+
+      - name: Cache npm runtime packages
+        id: cache_npm_runtime
+        if: (matrix.shard == 'core' && steps.pr_gate_impact.outputs.browser_required == 'true' && steps.pr_gate_impact.outputs.browser_scope == 'full') || (matrix.shard == 'editorial' && (steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))))
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: playpoint-npm-runtime-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
+
+      - name: Cache browser OS packages
+        id: cache_browser_os_packages
+        if: (matrix.shard == 'core' && steps.pr_gate_impact.outputs.browser_required == 'true' && steps.pr_gate_impact.outputs.browser_scope == 'full') || (matrix.shard == 'editorial' && (steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))))
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/playpoint-apt-cache
+          key: playpoint-apt-ubuntu24-v1-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
+
+      - name: Install required browser driver
+        id: ci_browser
+        if: (matrix.shard == 'core' && steps.pr_gate_impact.outputs.browser_required == 'true' && steps.pr_gate_impact.outputs.browser_scope == 'full') || (matrix.shard == 'editorial' && (steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))))
+        env:
+          PLAYPOINT_APT_CACHE_DIR: ${{ runner.temp }}/playpoint-apt-cache
+        run: bash .github/scripts/setup-browser-runtime.sh
+
+      - name: Run required Chromium verification
+        id: run_required_chromium_verification
+        if: (matrix.shard == 'core' && steps.pr_gate_impact.outputs.browser_required == 'true' && steps.pr_gate_impact.outputs.browser_scope == 'full') || (matrix.shard == 'editorial' && steps.pr_gate_impact.outputs.browser_required == 'true')
+        env:
+          BROWSER_SCOPE: ${{ steps.pr_gate_impact.outputs.browser_scope || 'full' }}
+          PLAYPOINT_CHANGED_PAGES: ${{ steps.pr_gate_impact.outputs.pages || '[]' }}
+          SHARD_NAME: ${{ matrix.shard }}
+        run: node .github/scripts/run-pr-browser-checks.cjs --scope "$BROWSER_SCOPE" --shard "$SHARD_NAME"
+
+      - name: Compare refactored runtime and appearance with the base revision
+        id: compare_refactored_runtime_and_appearance_with_the_base_revision
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-')
+        shell: bash
+        env:
+          REFACTOR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REFACTOR_EVIDENCE_DIR: ${{ github.workspace }}/browser-smoke-artifacts/refactor
+          SHARD_NAME: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          if [ "$SHARD_NAME" != "editorial" ]; then exit 0; fi
+          baseline_dir="$(mktemp -d "$RUNNER_TEMP/playpoint-runtime-base-XXXXXX")"
+          trap 'rm -rf "$baseline_dir"' EXIT
+          git archive "$REFACTOR_BASE_SHA" | tar -x -C "$baseline_dir"
+          node .github/scripts/refactor-runtime-compatibility.cjs "$baseline_dir"
+          node .github/scripts/refactor-visual-smoke.cjs "$baseline_dir"
+
+      - name: Preserve runtime refactor source evidence
+        id: preserve_runtime_refactor_source_evidence
+        if: ${{ always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-') }}
+        shell: bash
+        env:
+          REFACTOR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SHARD_NAME: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          if [ "$SHARD_NAME" != "editorial" ]; then exit 0; fi
+          evidence_dir="browser-smoke-artifacts/refactor"
+          mkdir -p "$evidence_dir"
+          git archive --format=tar "$REFACTOR_BASE_SHA" | gzip > "$evidence_dir/base-source.tar.gz"
+          git archive --format=tar HEAD | gzip > "$evidence_dir/candidate-source.tar.gz"
+          printf 'base=%s\ncandidate=%s\ntree=%s\n' "$REFACTOR_BASE_SHA" "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" > "$evidence_dir/source-revisions.txt"
+
+      - name: Preserve required gate verification evidence
+        id: preserve_required_gate_verification_evidence
+        if: ${{ always() && ((matrix.shard == 'core' && steps.pr_gate_impact.outputs.browser_required == 'true' && steps.pr_gate_impact.outputs.browser_scope == 'full') || (matrix.shard == 'editorial' && (steps.pr_gate_impact.outputs.browser_required == 'true' || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-'))))) }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        with:
+          name: pr-gate-browser-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: browser-smoke-artifacts/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Record CI job outcome
+        id: record_ci_job_outcome
+        if: always()
+        env:
+          CI_JOB_STATUS: ${{ job.status }}
+          CI_STEPS_JSON: ${{ toJSON(steps) }}
+        run: node .github/scripts/ci-evidence.cjs finalize
+
+      - name: Preserve CI environment and phase evidence
+        id: preserve_ci_environment_and_phase_evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ci-evidence-${{ github.job }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/playpoint-ci-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+
+  gate:
+    name: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && 'PR Gate' || 'Draft PR Gate' }}
+    # Draftイベントは必須名の結果や進行中の実検証を上書きしない。
+    if: ${{ always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+    needs: [preflight, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify all PR Gate shards succeeded
+        id: verify_pr_gate_shards
+        env:
+          PREFLIGHT_RESULT: ${{ needs.preflight.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: |
+          set -euo pipefail
+          for shard in "preflight:$PREFLIGHT_RESULT" "browser:$BROWSER_RESULT"; do
+            name="${shard%%:*}"
+            status="${shard#*:}"
+            echo "$name=$status"
+            if [ "$status" != "success" ]; then
+              echo "::error::PR Gate shard $name finished with $status."
+              exit 1
+            fi
+          done
 

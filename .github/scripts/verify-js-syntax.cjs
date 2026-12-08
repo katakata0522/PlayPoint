@@ -1,5 +1,7 @@
 const fs = require('fs');
+const Module = require('node:module');
 const path = require('path');
+const vm = require('node:vm');
 const { spawnSync } = require('child_process');
 
 const root = path.resolve(__dirname, '../..');
@@ -46,22 +48,35 @@ for (const requiredFile of requiredFiles) {
   }
 }
 
+const crypto = require('node:crypto');
+
 for (const file of jsFiles.sort()) {
   const name = path.relative(root, file);
+  const source = fs.readFileSync(file);
   if (mode) {
-    hashes[name] = require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    hashes[name] = crypto.createHash('sha256').update(source).digest('hex');
     if (mode === '--changed' && hashes[name] === previous[name]) continue;
   }
   checked++;
-  const result = spawnSync(process.execPath, ['--check', file], {
-    cwd: root,
-    encoding: 'utf8'
-  });
+  let syntaxOk = false;
+  try {
+    const cleanSource = source.toString('utf8').replace(/^\uFEFF/, '').replace(/^#![^\r\n]*/, '');
+    new vm.Script(Module.wrap(cleanSource), { filename: file });
+    syntaxOk = true;
+  } catch {
+    syntaxOk = false;
+  }
+  if (!syntaxOk) {
+    const result = spawnSync(process.execPath, ['--check', file], {
+      cwd: root,
+      encoding: 'utf8'
+    });
 
-  if (result.status !== 0) {
-    failed = true;
-    console.error(`Syntax check failed: ${path.relative(root, file).replace(/\\/g, '/')}`);
-    if (result.stderr) console.error(result.stderr.trim());
+    if (result.status !== 0) {
+      failed = true;
+      console.error(`Syntax check failed: ${path.relative(root, file).replace(/\\/g, '/')}`);
+      if (result.stderr) console.error(result.stderr.trim());
+    }
   }
 }
 
