@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { INTERNATIONAL_LOCALES } = require('./locale-ids.cjs');
 const PICKS = Object.freeze({
-  ja: ['DIAMOND VALLEY', '/campaign/diamond-valley-2026/', 'Google Play 大感謝祭2026 攻略特集', 'クイズ全60問の答え、宝箱の開け方、Samsungハウスの場所を探せます。', null],
+  ja: ['DIAMOND VALLEY', '/campaign/diamond-valley-2026/', 'Google Play 大感謝祭2026 攻略特集', '12月8日に攻略記事を11本追加。クイズ全60問の答えも含め、全19記事を読めます。', null],
   en: ['Before you buy', '/en/articles/google-play-points-promotion-not-applied.html', 'Check whether your Play Points offer applies', 'Eligibility, activation and deadlines', null],
   ko: ['구매 전 확인', '/ko/articles/google-play-points-promotion-not-applied.html', '내 구매에 포인트 프로모션이 적용되는지 확인하기', '대상·활성화·기한 확인', null],
   tw: ['購買前確認', '/tw/articles/google-play-points-promotion-not-applied.html', '確認你的購買是否符合點數優惠條件', '適用資格、啟用方式與期限', null]
@@ -14,7 +14,14 @@ function renderSpotlight(locale) {
   if (locale === 'ja') {
     const thumb = '<div class="hub-spotlight-thumb"><img src="/articles/thumbnails/2026-12-07-diamond-valley-2026-guide-scene-square-v1.webp" alt="" width="108" height="108" loading="eager"></div>';
     const flame = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>';
-    return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}>${thumb}<div class="hub-spotlight-body"><div class="hub-spotlight-kicker">${flame}<span class="reader-spotlight-label">${label}</span></div><h2 class="hub-spotlight-title"><a href="${href}">${title}</a></h2><span class="reader-spotlight-until">${until}</span></div></aside><!-- reader-spotlight:end -->`;
+    const guides = [
+      ['/articles/2026-12-08-diamond-valley-2026-valley-pass.html', 'Valley Passの報酬'],
+      ['/articles/2026-12-08-diamond-valley-2026-free-guide.html', '一般会員の攻略'],
+      ['/articles/2026-12-08-diamond-valley-2026-prizes-list.html', '景品の必要ダイヤ'],
+      [href + '#minigames', '釣り・採掘・討伐']
+    ];
+    const links = guides.map(([url, name]) => `<a href="${url}">${name}</a>`).join('');
+    return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}>${thumb}<div class="hub-spotlight-body"><div class="hub-spotlight-kicker">${flame}<span class="reader-spotlight-label">${label}</span></div><h2 class="hub-spotlight-title"><a href="${href}">${title}</a></h2><span class="reader-spotlight-until">${until}</span><nav class="hub-spotlight-links" aria-label="大感謝祭の攻略記事">${links}</nav></div></aside><!-- reader-spotlight:end -->`;
   }
   return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}><span class="reader-spotlight-label">${label}</span><a href="${href}">${title}</a><span class="reader-spotlight-until">${until}</span></aside><!-- reader-spotlight:end -->`;
 }

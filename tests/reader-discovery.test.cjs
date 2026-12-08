@@ -36,13 +36,30 @@ test('各国のフェス記事は本文で選んだPlay Pass記事へ続き、�
   }
 });
 
-test('注目枠は各地域の実在する確認先1件を表示し、終了企画や人気順位を装わない',()=>{
+test('注目枠は各地域の案内を表示し、日本語では新着攻略記事にも直接移動できる',()=>{
   for(const locale of ['ja','en','ko','tw']) {
     const [,href,,,expires]=PICKS[locale];
     assert.ok(fs.existsSync(path.join(root,href.slice(1),href.endsWith('/')?'index.html':'')));
     assert.equal(expires,null);
     const html=renderSpotlight(locale);
-    assert.equal((html.match(/<a /g)||[]).length,1);
+    const links = [...html.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(links[0], href);
+    if (locale === 'ja') {
+      assert.deepEqual(links.slice(1), [
+        '/articles/2026-12-08-diamond-valley-2026-valley-pass.html',
+        '/articles/2026-12-08-diamond-valley-2026-free-guide.html',
+        '/articles/2026-12-08-diamond-valley-2026-prizes-list.html',
+        href + '#minigames'
+      ]);
+      for (const link of links.slice(1)) {
+        const [url, id] = link.split('#');
+        const target = path.join(root, url.slice(1), url.endsWith('/') ? 'index.html' : '');
+        assert.ok(fs.existsSync(target), link);
+        if (id) assert.ok(fs.readFileSync(target, 'utf8').includes(`id="${id}"`), link);
+      }
+    } else {
+      assert.equal(links.length, 1);
+    }
     assert.doesNotMatch(html,/ hidden>|data-expires=|play-fest/i);
     assert.doesNotMatch(html,/人気1位|most popular|1위|第一名/);
   }

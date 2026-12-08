@@ -522,6 +522,22 @@ html[lang="ja"] body.blog-index-compact .reader-spotlight-until {
   color:var(--hub-muted);
 }
 
+/* 個別記事へのリンクは、カード全体に広がる特集リンクより手前に置く。 */
+.hub-spotlight-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 14px;
+  margin-top:4px;
+}
+.hub-spotlight-links a {
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  font-size:13px;
+}
+
 /* Discovery bar (visible below 900px) */
 html[lang="ja"] body.blog-index-compact .blog-discovery {
   margin:0 0 12px;
