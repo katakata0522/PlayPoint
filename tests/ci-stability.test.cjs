@@ -309,7 +309,7 @@ fi
     const commands = fs.readFileSync(log, 'utf8');
     if (scenario === 'hit') {
       assert.match(result.stdout, /\[browser-runtime\] apt cache hit/);
-      assert.match(commands, /^sudo dpkg -E -i /m);
+      assert.match(commands, /^sudo dpkg -B -E -i /m);
       assert.doesNotMatch(commands, /apt-get/);
     } else {
       assert.doesNotMatch(result.stdout, /\[browser-runtime\] apt cache hit/);
