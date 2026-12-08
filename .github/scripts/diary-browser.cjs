@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { runWithConcurrency } = require('./browser-concurrency.cjs');
 
 // 既存のbrowser-smokeから実行し、日時・遅延読み込み・実際の保存操作をまとめて検証する。
 async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalRequests, artifactDir) {
@@ -12,8 +13,8 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
     { locale: locales[0], date: '2026-10-02T12:00:00+09:00', year: 2026, month: 10, week: 1, width: 390 },
     { locale: locales[0], date: '2026-10-01T12:00:00+09:00', year: 2026, month: 9, week: 4, width: 1440 }
   ];
-  const results = [];
-  for (const scenario of scenarios) {
+  const scenarioResults = new Array(scenarios.length);
+  await runWithConcurrency(scenarios, process.env.SMOKE_BASE_URL ? 2 : 3, async (scenario, index) => {
     const { locale, date, year, month, week, width } = scenario;
     const context = await browser.newContext({
       locale: locale.locale, timezoneId: 'Asia/Tokyo',
@@ -129,7 +130,7 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
         fs.mkdirSync(artifactDir, { recursive: true });
         await page.screenshot({ path: path.join(artifactDir, 'diary-' + date.slice(0, 10) + '-' + width + '.png'), fullPage: true });
       }
-      results.push({ locale: locale.key, date, width, currentWeek: { year, month, week }, saveEditReload: true, otherMonthSave: true, invalidInputPreserved: true });
+      scenarioResults[index] = { locale: locale.key, date, width, currentWeek: { year, month, week }, saveEditReload: true, otherMonthSave: true, invalidInputPreserved: true };
     } catch (error) {
       error.message = locale.key + '/' + date + '/' + width + ': ' + error.message;
       if (artifactDir) {
@@ -142,7 +143,8 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
     } finally {
       await context.close();
     }
-  }
+  });
+  const results = [...scenarioResults.filter(Boolean)];
   // 5週ある月で既存記録を実描画し、二つのグラフの積み上げと色を確認する。
   const chartContext = await browser.newContext({ locale: 'ja-JP', timezoneId: 'Asia/Tokyo', viewport: { width: 320, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   try {

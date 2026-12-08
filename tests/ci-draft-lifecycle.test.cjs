@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 function evaluate(expression, github) {
-  return vm.runInNewContext(expression, { github }, { timeout: 1000 });
+  return vm.runInNewContext(expression, { github, always: () => true }, { timeout: 1000 });
 }
 function expand(value, github) {
   return value.replace(/\$\{\{([\s\S]*?)\}\}/g, (_, expr) => evaluate(expr, github));
@@ -44,3 +44,29 @@ for (const [file, job, requiredName] of [
     }
   });
 }
+
+test('PR Gateは全シャードでDraftを除外し、1シャードでもsuccess以外ならfail-closedで止める', () => {
+  const { execFileSync } = require('node:child_process');
+  const { spawnSync } = require('node:child_process');
+  const source = fs.readFileSync(path.join(__dirname, '../.github/workflows/quality-check.yml'), 'utf8').replace(/\r\n/g, '\n');
+  for (const jobName of ['preflight', 'browser', 'gate']) {
+    const block = source.split(`\n  ${jobName}:\n`)[1].split(/\n  [a-z_]+:\n/)[0];
+    const condition = block.match(/^    if: \$\{\{ (.*?) \}\}$/m)?.[1];
+    assert.ok(condition, `${jobName}: if condition missing`);
+    assert.equal(evaluate(condition, { event_name: 'pull_request', event: { pull_request: { draft: true } } }), false, jobName);
+    assert.equal(evaluate(condition, { event_name: 'pull_request', event: { pull_request: { draft: false } } }), true, jobName);
+  }
+  const gateBlock = source.split('\n  gate:\n')[1];
+  const gateScript = gateBlock.split('run: |\n')[1].replace(/^ {10}/gm, '');
+  const bash = process.platform === 'win32' ? execFileSync('git', ['var', 'GIT_SHELL_PATH'], { encoding: 'utf8' }).trim() : 'bash';
+  assert.equal(spawnSync(bash, ['-s'], {
+    input: gateScript, encoding: 'utf8',
+    env: { ...process.env, PREFLIGHT_RESULT: 'success', BROWSER_RESULT: 'success' }
+  }).status, 0);
+  for (const bad of ['failure', 'cancelled', 'skipped']) {
+    assert.notEqual(spawnSync(bash, ['-s'], {
+      input: gateScript, encoding: 'utf8',
+      env: { ...process.env, PREFLIGHT_RESULT: 'success', BROWSER_RESULT: bad }
+    }).status, 0, bad);
+  }
+});

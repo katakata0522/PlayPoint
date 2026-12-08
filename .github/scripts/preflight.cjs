@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { createPhaseRunner } = require('./ci-phase-runner.cjs');
@@ -77,7 +78,8 @@ function restoreMutableFiles() {
 // 同じテスト実行を端末と保存済み証跡へ出力する。再実行や判定の書換えは行わない。
 // 出力先は公開tree外の既存CI証跡ディレクトリ。失敗時も既存always()保管で取得できる。
 function testArgs(files, reportName) {
-  return ['--test', '--test-reporter=tap', '--test-reporter-destination=stdout',
+  const concurrency = Math.min(8, Math.max(4, (os.availableParallelism ? os.availableParallelism() : 2) * 2));
+  return ['--test', `--test-concurrency=${concurrency}`, '--test-reporter=tap', '--test-reporter-destination=stdout',
     '--test-reporter=tap', '--test-reporter-destination=' + path.join(evidenceDir(), reportName), ...files];
 }
 

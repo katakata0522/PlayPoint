@@ -34,6 +34,17 @@ const ARTICLE_PR_LANES = Object.freeze([
   ]),
 ]);
 
+const EDITORIAL_PR_LANES = Object.freeze([
+  Object.freeze([
+    { script: 'article-design-smoke.cjs', args: [], env: { PLAYPOINT_BROWSER_CONCURRENCY: '2' } },
+    { script: 'article-css-smoke.cjs', args: [], env: {} },
+  ]),
+  Object.freeze([
+    { script: 'browser-revenue-smoke.cjs', args: [], env: { PLAYPOINT_BROWSER_CONCURRENCY: '2' } },
+    { script: 'browser-smoke.cjs', args: ['--blog-only', '--keep-artifacts'], env: {} },
+  ]),
+]);
+
 const PR_BROWSER_CHECKS = Object.freeze(
   FULL_PR_LANES.flat().map(item => item.script)
 );
@@ -42,23 +53,43 @@ const ARTICLE_BROWSER_CHECKS = Object.freeze(
   ARTICLE_PR_LANES.flat().map(item => item.script)
 );
 
+const EDITORIAL_BROWSER_CHECKS = Object.freeze(
+  EDITORIAL_PR_LANES.flat().map(item => item.script)
+);
+
 function parseScope(argv = process.argv.slice(2)) {
   const index = argv.indexOf('--scope');
   if (index === -1) return 'full';
   const value = String(argv[index + 1] || '').trim();
-  if (['full', 'articles', 'pages'].includes(value)) return value;
+  if (['full', 'editorial', 'articles', 'pages'].includes(value)) return value;
   throw new Error(`Unknown browser check scope: ${value || '(empty)'}`);
 }
 
-function resolveLanes(scope = 'full') {
+function parseShard(argv = process.argv.slice(2)) {
+  const index = argv.indexOf('--shard');
+  if (index === -1) return 'all';
+  const value = String(argv[index + 1] || '').trim();
+  if (['all', 'core', 'editorial'].includes(value)) return value;
+  throw new Error(`Unknown browser check shard: ${value || '(empty)'}`);
+}
+
+function resolveLanes(scope = 'full', shard = 'all') {
+  if (shard === 'core') {
+    if (scope !== 'full') return [];
+    return [[{ script: 'browser-smoke.cjs', args: ['--keep-artifacts'], env: { PLAYPOINT_BROWSER_CONCURRENCY: '3' } }]];
+  }
+  if (shard === 'editorial' && scope === 'full') {
+    return FULL_PR_LANES.slice(1);
+  }
   if (scope === 'pages') return [[{ script: 'changed-page-smoke.cjs', args: [], env: {} }]];
+  if (scope === 'editorial') return EDITORIAL_PR_LANES;
   if (scope === 'articles') return ARTICLE_PR_LANES;
   if (scope === 'full') return FULL_PR_LANES;
   throw new Error(`Unsupported browser check scope: ${scope}`);
 }
 
-function resolveChecks(scope = 'full') {
-  return resolveLanes(scope).flat().map(item => item.script);
+function resolveChecks(scope = 'full', shard = 'all') {
+  return resolveLanes(scope, shard).flat().map(item => item.script);
 }
 
 function runScript(script, args = [], extraEnv = {}) {
@@ -79,15 +110,16 @@ function runScript(script, args = [], extraEnv = {}) {
   });
 }
 
-async function runPrChecks({ scope = 'full', directory = evidenceDirectory, run = runScript } = {}) {
-  const lanes = [...resolveLanes(scope)];
-  if (scope === 'articles' && JSON.parse(process.env.PLAYPOINT_CHANGED_PAGES || '[]').length) {
+async function runPrChecks({ scope = 'full', shard = 'all', directory = evidenceDirectory, run = runScript } = {}) {
+  const lanes = [...resolveLanes(scope, shard)];
+  if (shard !== 'core' && ['articles', 'editorial'].includes(scope) && JSON.parse(process.env.PLAYPOINT_CHANGED_PAGES || '[]').length) {
     lanes.push(...resolveLanes('pages'));
   }
   // 並列実行前に一度だけ前回の証跡ディレクトリを初期化する。
   fs.rmSync(directory, { recursive: true, force: true });
   fs.mkdirSync(directory, { recursive: true });
-  console.log(`[pr-browser] scope=${scope}, lanes=${lanes.length}`);
+  console.log(`[pr-browser] scope=${scope}, shard=${shard}, lanes=${lanes.length}`);
+  if (lanes.length === 0) return;
 
   const results = await Promise.allSettled(
     lanes.map(async lane => {
@@ -97,24 +129,27 @@ async function runPrChecks({ scope = 'full', directory = evidenceDirectory, run 
     })
   );
   const errors = results.filter(result => result.status === 'rejected').map(result => result.reason);
-  if (errors.length) throw new AggregateError(errors, `PR browser checks (${scope}) failed`);
+  if (errors.length) throw new AggregateError(errors, `PR browser checks (${scope}/${shard}) failed`);
 }
 
 if (require.main === module) {
   Promise.resolve()
-    .then(() => runPrChecks({ scope: parseScope() }))
+    .then(() => runPrChecks({ scope: parseScope(), shard: parseShard() }))
     .catch(error => {
       console.error(error);
-      process.exitCode = error.message?.startsWith('Unknown browser check scope') ? 2 : 1;
+      process.exitCode = /^Unknown browser check (?:scope|shard)/.test(error.message || '') ? 2 : 1;
     });
 }
 
 module.exports = {
   ARTICLE_BROWSER_CHECKS,
   ARTICLE_PR_LANES,
+  EDITORIAL_BROWSER_CHECKS,
+  EDITORIAL_PR_LANES,
   FULL_PR_LANES,
   PR_BROWSER_CHECKS,
   parseScope,
+  parseShard,
   resolveChecks,
   resolveLanes,
   runPrChecks,

@@ -181,9 +181,19 @@ jobs:
           path: ~/.npm
           key: playpoint-npm-runtime-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
 
+      - name: Cache browser OS packages
+        id: cache_browser_os_packages
+        if: steps.deploy-impact.outputs.deploy_needed == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/playpoint-apt-cache
+          key: playpoint-apt-ubuntu24-v1-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
+
       - name: Install production browser verifier
         id: ci_browser
         if: steps.deploy-impact.outputs.deploy_needed == 'true'
+        env:
+          PLAYPOINT_APT_CACHE_DIR: ${{ runner.temp }}/playpoint-apt-cache
         run: bash .github/scripts/setup-browser-runtime.sh
 
       - name: Setup SSH

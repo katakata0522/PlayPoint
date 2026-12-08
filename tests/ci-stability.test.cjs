@@ -262,6 +262,63 @@ fi
   assert.match(fs.readFileSync(path.join(dir, 'env'), 'utf8'), /CHROME_PATH=.*playpoint-browsers/);
 });
 
+test('PLAYPOINT_APT_CACHE_DIRが一致すればapt通信を省き、不一致時は公式aptへ戻る', t => {
+  if (process.platform === 'win32') return t.skip('shell stubはPOSIXのCIで検証する');
+  const crypto = require('node:crypto');
+  const execFileSync = require('node:child_process').execFileSync;
+  for (const scenario of ['hit', 'stale']) {
+    const dir = temporary(t), bin = path.join(dir, 'bin'), runtime = path.join(dir, '.github/ci-runtime');
+    const aptCache = path.join(dir, 'playpoint-apt-cache');
+    fs.mkdirSync(bin); fs.mkdirSync(runtime, { recursive: true }); fs.mkdirSync(aptCache, { recursive: true });
+    fs.writeFileSync(path.join(runtime, 'package-lock.json'), '{"lockfileVersion":3}');
+    fs.writeFileSync(path.join(runtime, 'node-version'), '22.23.2\n');
+    const osVersion = execFileSync('bash', ['-c', '. /etc/os-release 2>/dev/null && printf "%s" "${VERSION_ID:-unknown}" || printf "unknown"'], { encoding: 'utf8' });
+    const lockSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(runtime, 'package-lock.json'))).digest('hex');
+    fs.writeFileSync(path.join(aptCache, 'ready.manifest'), `${scenario === 'hit' ? osVersion : 'stale'}:${lockSha}\n`);
+    fs.writeFileSync(path.join(aptCache, 'fonts-noto-cjk.deb'), 'deb-stub');
+    const log = path.join(dir, 'commands.txt');
+    for (const name of ['npm', 'fc-match', 'fake-chrome', 'dpkg-query']) {
+      const body = name === 'dpkg-query' ? 'echo "install ok installed"\n' : '';
+      fs.writeFileSync(path.join(bin, name), `#!/bin/bash\nprintf '%s\\n' "${name} $*" >> "$MOCK_LOG"\n${body}exit 0\n`, { mode: 0o755 });
+    }
+    fs.writeFileSync(path.join(bin, 'fake-chrome'), '#!/bin/bash\necho "Chromium 140.0.0.0"\n', { mode: 0o755 });
+    fs.writeFileSync(path.join(bin, 'timeout'), '#!/bin/bash\nshift 2\nexec "$@"\n', { mode: 0o755 });
+    fs.writeFileSync(path.join(bin, 'sudo'), `#!/bin/bash
+printf '%s\\n' "sudo $*" >> "$MOCK_LOG"
+if [ "$1" = dpkg ]; then exit 0; fi
+shift
+[[ $1 == apt-get ]] || exit 99
+exit 0
+`, { mode: 0o755 });
+    fs.writeFileSync(path.join(bin, 'node'), `#!/bin/bash
+printf '%s\\n' "node $*" >> "$MOCK_LOG"
+if [ "$1" = -p ]; then
+  if [[ "$2" == *process.versions.node* ]]; then echo 22.23.2
+  else echo "$MOCK_BIN/fake-chrome"; fi
+fi
+`, { mode: 0o755 });
+    const result = spawnSync('bash', [path.join(root, '.github/scripts/setup-browser-runtime.sh')], {
+      encoding: 'utf8',
+      env: {
+        ...process.env, PATH: bin + path.delimiter + process.env.PATH,
+        MOCK_BIN: bin, MOCK_LOG: log, PLAYPOINT_APT_CACHE_DIR: aptCache,
+        GITHUB_ENV: path.join(dir, 'env'), GITHUB_WORKSPACE: dir, RUNNER_TEMP: dir,
+      },
+    });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const commands = fs.readFileSync(log, 'utf8');
+    if (scenario === 'hit') {
+      assert.match(result.stdout, /\[browser-runtime\] apt cache hit/);
+      assert.match(commands, /^sudo dpkg -i --force-same-version/m);
+      assert.doesNotMatch(commands, /apt-get/);
+    } else {
+      assert.doesNotMatch(result.stdout, /\[browser-runtime\] apt cache hit/);
+      assert.match(commands, /apt-get .* update -qq/);
+    }
+    assert.match(fs.readFileSync(path.join(dir, 'env'), 'utf8'), /CHROME_PATH=.*fake-chrome/);
+  }
+});
+
 test('構文検査は取得したnode_modulesを除外するが正本の壊れたJSは落とす', t => {
   const dir = temporary(t), scripts = path.join(dir, '.github/scripts');
   fs.mkdirSync(scripts, { recursive: true });

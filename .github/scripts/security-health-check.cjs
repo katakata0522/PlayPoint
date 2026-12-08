@@ -7,7 +7,7 @@ const os = require('node:os');
 
 const BASE_URL = 'https://playpoint-sim.com';
 const FETCH_TIMEOUT_MS = 12000;
-const HTTP_CONCURRENCY = 3;
+const HTTP_CONCURRENCY = 5;
 const MAX_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 1500;
 
@@ -155,8 +155,11 @@ async function runChecks(items, check, label) {
 
 async function main() {
   const failures = [];
-  failures.push(...await runChecks(REPRESENTATIVE_PATHS, checkHeaders, 'security headers'));
-  failures.push(...await runChecks(SENSITIVE_PATHS, checkSensitivePath, 'non-public path'));
+  const [headerFailures, sensitiveFailures] = await Promise.all([
+    runChecks(REPRESENTATIVE_PATHS, checkHeaders, 'security headers'),
+    runChecks(SENSITIVE_PATHS, checkSensitivePath, 'non-public path')
+  ]);
+  failures.push(...headerFailures, ...sensitiveFailures);
 
   // 既存security工程に載せ、失敗時は既存の復旧条件をそのまま使う。
   // 非公開変更でmainだけ進んだ場合も考慮し、指定がなければ実配信SHAへ結び付ける。

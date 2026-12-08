@@ -76,9 +76,9 @@ function startLocalServer() {
   });
 }
 
-async function inspect(browser, baseUrl, article, viewport) {
+async function inspectArticle(browser, baseUrl, article) {
   const origin = new URL(baseUrl).origin;
-  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: viewport.width, height: viewport.height } });
+  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: VIEWPORTS[0].width, height: VIEWPORTS[0].height } });
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin === origin) return route.continue();
@@ -86,165 +86,178 @@ async function inspect(browser, baseUrl, article, viewport) {
     return route.fulfill({ status: 204, body: '' });
   });
   const page = await context.newPage();
+  let currentViewport = VIEWPORTS[0];
   try {
     const response = await page.goto(new URL(article.path, baseUrl).href, { waitUntil: 'load', timeout: 45000 });
-    assert(response && response.ok(), article.key + '/' + viewport.key + ': HTTP failure');
+    assert(response && response.ok(), article.key + ': HTTP failure');
     await page.locator('.content').waitFor({ state: 'attached', timeout: 15000 });
-    if (article.posa) {
-      const image = await page.locator('.article-eyecatch-wrap img').evaluate(img => ({ loaded: img.complete && img.naturalWidth === 1200 && img.naturalHeight === 630, width: img.getBoundingClientRect().width }));
-      assert(image.loaded && image.width <= viewport.width, article.key + '/' + viewport.key + ': dedicated image missing or overflowing');
-      const toc = page.locator('.inpage-toc a[href^="#"]').first();
-      const tocDetails = page.locator('details.inpage-toc');
-      if (await tocDetails.count() && await tocDetails.first().getAttribute('open') === null) await tocDetails.first().locator('summary').click();
-      const anchor = await toc.getAttribute('href');
-      await toc.click();
-      assert(new URL(page.url()).hash === anchor, article.key + '/' + viewport.key + ': table of contents navigation failed');
-      assert(await page.locator(anchor).count() === 1, article.key + ': missing table of contents target');
-      await page.evaluate(() => window.scrollTo(0, 0));
-    }
-    const result = await page.evaluate(answerSelector => {
-      const content = document.querySelector('.content');
-      const answer = content?.querySelector(answerSelector || ':scope > .answer-box, :scope > .editorial-answer');
-      const intro = content?.querySelector(':scope > .intro');
-      const summary = content?.querySelector(':scope > .summary-box');
-      const heading = content?.querySelector(':scope > .section > h2');
-      const marker = content?.querySelector(':scope > .intro > strong:first-child');
-      const related = content?.querySelector('.related-links-section > ul, .contextual-guide-links > ul, .article-related-guides > ul');
-      const shared = [...document.querySelectorAll('link[rel="stylesheet"]')].find(link => link.href.includes('article-shared.css'));
-      const style = element => element ? getComputedStyle(element) : null;
-      const rendered = element => Boolean(element && element.getClientRects().length && style(element).visibility !== 'hidden');
-      const answerStyle = style(answer);
-      return {
-        popularCopyWidth: document.querySelector('.sidebar-popular-feature-copy')?.getBoundingClientRect().width || 0,
-        sharedLoaded: Boolean(shared?.sheet),
-        contentBackgroundColor: (() => {
-          for (let element=content; element; element=element.parentElement) {
-            const color=style(element).backgroundColor;
-            if (!['transparent','rgba(0, 0, 0, 0)'].includes(color)) return color;
-          }
-          return 'rgb(255, 255, 255)';
-        })(),
-        fallbackTheme: document.documentElement.dataset.readingTheme,
-        answerPresent: Boolean(answer),
-        headingPresent: Boolean(heading),
-        answer: rendered(answer) ? { borderLeftWidth: answerStyle.borderLeftWidth, borderLeftStyle:answerStyle.borderLeftStyle, borderLeftColor:answerStyle.borderLeftColor, backgroundImage:answerStyle.backgroundImage, backgroundColor:answerStyle.backgroundColor } : null,
-        intro: rendered(intro),
-        summary: rendered(summary),
-        heading: rendered(heading),
-        marker: rendered(marker),
-        related: rendered(related),
-        openingStylesheet: [...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href.includes('article-opening-v2.css')),
-        openingAnswerTextLength: answer?.textContent?.replace(/\\s+/g, ' ').trim().length || 0,
-        compactScopeText: document.querySelector('.article-region-scope')?.textContent?.trim() || '',
-        collapsedToc: Boolean(content?.querySelector(':scope > details.reader-toc--intl > nav.intl-article-toc')),
-        tocToggle: (() => {
-          const summary = content?.querySelector('details.intl-article-toc > summary');
-          if (!summary) return null;
-          const toggle = summary.getBoundingClientRect();
-          const label = summary.querySelector('h2') || summary;
-          const title = label.getBoundingClientRect();
-          return { height: toggle.height, titleOffset: title.top - toggle.top, label:label.textContent.trim() };
-        })(),
-        horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth
-      };
-    }, article.answerSelector);
 
-    if (viewport.width > 860 && result.popularCopyWidth) assert(result.popularCopyWidth >= 80, article.key + ': 人気記事の本文幅が狭すぎる');
-    assert(result.sharedLoaded, article.key + '/' + viewport.key + ': article-shared.css not attached');
-    assert(result.fallbackTheme === 'light', article.key + '/' + viewport.key + ': readable static theme missing without JavaScript');
-    if (!article.allArticle || result.answerPresent) {
-      assert(result.answer, article.key + '/' + viewport.key + ': answer surface missing');
-      const hasFill = result.answer.backgroundColor !== 'rgba(0, 0, 0, 0)' && result.answer.backgroundColor !== 'transparent' && result.answer.backgroundColor !== result.contentBackgroundColor;
-      const hasBorder = parseFloat(result.answer.borderLeftWidth) > 0 && !['none','hidden'].includes(result.answer.borderLeftStyle) && !['transparent','rgba(0, 0, 0, 0)',result.contentBackgroundColor].includes(result.answer.borderLeftColor);
-      assert(hasFill || hasBorder || result.answer.backgroundImage !== 'none', article.key + '/' + viewport.key + ': conclusion must remain distinct from the reading surface');
-    }
-    if (!article.allArticle || result.headingPresent) {
-      assert(result.heading, article.key + '/' + viewport.key + ': section heading missing');
-    }
-    if (article.intro) {
-      assert(result.intro, article.key + '/' + viewport.key + ': intro missing');
-    }
-    if (article.noIntro) assert(!result.intro, article.key + '/' + viewport.key + ': legacy intro must not return');
-    if (article.summary) {
-      assert(result.summary, article.key + '/' + viewport.key + ': summary missing');
-    }
-    if (article.marker) assert(result.marker, article.key + '/' + viewport.key + ': important emphasis missing');
-    if (article.openingV2) {
-      assert(result.openingStylesheet, article.key + '/' + viewport.key + ': opening v2 stylesheet missing');
-      assert(result.openingAnswerTextLength > 0, article.key + '/' + viewport.key + ': first answer must contain the decision');
-    }
-    if (article.compactScope) assert(result.compactScopeText.length > 0 && result.compactScopeText.length <= 20, article.key + '/' + viewport.key + ': region scope is not compact');
-    if (article.collapsedToc) assert(result.collapsedToc, article.key + '/' + viewport.key + ': long article navigation must be optional');
-    if (result.tocToggle) assert(result.tocToggle.label && result.tocToggle.height >= 44 && result.tocToggle.height <= 56 && result.tocToggle.titleOffset <= 16, article.key + '/' + viewport.key + ': TOC marker and title must share a compact, tappable row');
-    if (article.related) {
-      assert(result.related, article.key + '/' + viewport.key + ': related navigation missing');
-    }
-    if (viewport.width <= 860) assert(result.horizontalOverflow <= 1, article.key + '/mobile: horizontal overflow ' + result.horizontalOverflow + 'px');
-    // Mobile article openings may intentionally hide secondary utility links.
-    // Check the first actually rendered content link so the focus contract follows what a keyboard user can reach.
-    const focusTarget = page.locator('.content a:visible').first();
-    assert(await focusTarget.count() === 1, article.key + '/' + viewport.key + ': visible focus target missing');
-    await page.keyboard.press('Tab');
-    await focusTarget.focus();
-    const focus = await focusTarget.evaluate(element => ({ visible: element.matches(':focus-visible'), width: parseFloat(getComputedStyle(element).outlineWidth), style: getComputedStyle(element).outlineStyle }));
-    assert(focus.visible && focus.width >= 2 && focus.style !== 'none', article.key + '/' + viewport.key + ': keyboard focus indicator missing');
-    const relatedTarget = page.locator('.content .related-links-section > ul > li > a, .content .contextual-guide-links > ul > li > a, .content .article-related-guides > ul > li > a').first();
-    if (await relatedTarget.count()) {
-      const visibility = await relatedTarget.evaluate(element => getComputedStyle(element.closest('.related-links-section, .contextual-guide-links, .article-related-guides')).contentVisibility);
-      assert(visibility === 'visible', article.key + '/' + viewport.key + ': related navigation must have stable rendered geometry');
-      await relatedTarget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await page.waitForTimeout(100);
-      await relatedTarget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await relatedTarget.hover();
-      await relatedTarget.click({ trial: true });
-      const motion = await relatedTarget.evaluate(element => ({ transform: getComputedStyle(element).transform, transition: getComputedStyle(element).transitionDuration }));
-      assert(motion.transform === 'none' && motion.transition.split(',').every(value => parseFloat(value) === 0), article.key + '/' + viewport.key + ': reduced motion not respected');
-    }
-    if (article.path.startsWith('articles/') || article.path.startsWith('games/')) {
-      const sidebar = page.locator('.ja-article-sidebar');
-      assert(await sidebar.count() === 1, article.key + ': 日本語サイドバーがありません');
-      assert(await sidebar.locator('.sidebar-next-link').count() === 1, article.key + ': 次行動は1件');
-      const nextRead = sidebar.locator('.reader-next-read .sidebar-related-link');
-      assert(await nextRead.count() === 1, article.key + ': 次の関連記事を1件に絞る');
-      const nextReadHref = new URL(await nextRead.getAttribute('href'), page.url());
-      assert(nextReadHref.origin === origin && nextReadHref.pathname !== new URL(page.url()).pathname, article.key + ': 同じサイトの別記事へ案内する');
-      assert(await nextRead.getAttribute('href') !== await sidebar.locator('.sidebar-next-link').getAttribute('href'), article.key + ': 次行動と同じリンクを重ねない');
-      assert(await relatedTarget.count() > 0, article.key + ': 本文の関連記事を残す');
-      const next = sidebar.locator('.sidebar-next-link');
-      await next.focus();
-      const outline = await next.evaluate(el => ({ width: parseFloat(getComputedStyle(el).outlineWidth), visible: el.matches(':focus-visible') }));
-      assert(outline.visible && outline.width >= 2, article.key + ': サイドバーのフォーカス表示');
-      await next.click({ trial: true });
-      await nextRead.focus();
-      const relatedOutline = await nextRead.evaluate(el => ({ width: parseFloat(getComputedStyle(el).outlineWidth), visible: el.matches(':focus-visible') }));
-      assert(relatedOutline.visible && relatedOutline.width >= 2, article.key + ': 次の関連記事のフォーカス表示');
-      await nextRead.click({ trial: true });
-      const bounds = await sidebar.boundingBox();
-      assert(bounds && bounds.x >= 0 && bounds.x + bounds.width <= viewport.width + 1, article.key + ': サイドバーの横はみ出し');
-    }
-    await page.evaluate(() => window.scrollTo(0, 0));
-    fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
-    const evidenceName = 'article-design-' + article.key + '-' + viewport.key;
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, evidenceName + '.png'), fullPage: true });
-    fs.writeFileSync(path.join(ARTIFACT_DIR, evidenceName + '.json'), JSON.stringify({ article, viewport, result, focus }, null, 2));
-    if (article.key === 'saved-coupon-deletion') {
-      for (const id of ['saved-coupon-deletion', 'remove-checkout-offer', 'coupon-expiration']) {
-        await page.locator('.answer-box a[href="#' + id + '"]').click();
-        assert(new URL(page.url()).hash === '#' + id, article.key + '/' + viewport.key + ': answer link did not reach ' + id);
+    for (const viewport of VIEWPORTS) {
+      currentViewport = viewport;
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        document.querySelectorAll('details.inpage-toc[open]').forEach(d => d.removeAttribute('open'));
+        void document.documentElement.offsetWidth;
+      });
+      if (article.posa) {
+        const image = await page.locator('.article-eyecatch-wrap img').evaluate(img => ({ loaded: img.complete && img.naturalWidth === 1200 && img.naturalHeight === 630, width: img.getBoundingClientRect().width }));
+        assert(image.loaded && image.width <= viewport.width, article.key + '/' + viewport.key + ': dedicated image missing or overflowing');
+        const toc = page.locator('.inpage-toc a[href^="#"]').first();
+        const tocDetails = page.locator('details.inpage-toc');
+        if (await tocDetails.count() && await tocDetails.first().getAttribute('open') === null) await tocDetails.first().locator('summary').click();
+        const anchor = await toc.getAttribute('href');
+        await toc.click();
+        assert(new URL(page.url()).hash === anchor, article.key + '/' + viewport.key + ': table of contents navigation failed');
+        assert(await page.locator(anchor).count() === 1, article.key + ': missing table of contents target');
+        await page.evaluate(() => window.scrollTo(0, 0));
       }
-    }
-    if (article.key === 'retention-super-ticket') {
-      // 遅延描画される追記部分も、画面内へ移動して証跡に残す。
-      for (const id of ['article-section-3', 'save-use-deadlines', 'article-section-5']) {
-        const section = page.locator('.section').filter({ has: page.locator('#' + id) });
-        await section.scrollIntoViewIfNeeded();
-        await section.screenshot({ path: path.join(ARTIFACT_DIR, evidenceName + '-' + id + '.png') });
+      const result = await page.evaluate(answerSelector => {
+        const content = document.querySelector('.content');
+        const answer = content?.querySelector(answerSelector || ':scope > .answer-box, :scope > .editorial-answer');
+        const intro = content?.querySelector(':scope > .intro');
+        const summary = content?.querySelector(':scope > .summary-box');
+        const heading = content?.querySelector(':scope > .section > h2');
+        const marker = content?.querySelector(':scope > .intro > strong:first-child');
+        const related = content?.querySelector('.related-links-section > ul, .contextual-guide-links > ul, .article-related-guides > ul');
+        const shared = [...document.querySelectorAll('link[rel="stylesheet"]')].find(link => link.href.includes('article-shared.css'));
+        const style = element => element ? getComputedStyle(element) : null;
+        const rendered = element => Boolean(element && element.getClientRects().length && style(element).visibility !== 'hidden');
+        const answerStyle = style(answer);
+        return {
+          popularCopyWidth: document.querySelector('.sidebar-popular-feature-copy')?.getBoundingClientRect().width || 0,
+          sharedLoaded: Boolean(shared?.sheet),
+          contentBackgroundColor: (() => {
+            for (let element=content; element; element=element.parentElement) {
+              const color=style(element).backgroundColor;
+              if (!['transparent','rgba(0, 0, 0, 0)'].includes(color)) return color;
+            }
+            return 'rgb(255, 255, 255)';
+          })(),
+          fallbackTheme: document.documentElement.dataset.readingTheme,
+          answerPresent: Boolean(answer),
+          headingPresent: Boolean(heading),
+          answer: rendered(answer) ? { borderLeftWidth: answerStyle.borderLeftWidth, borderLeftStyle:answerStyle.borderLeftStyle, borderLeftColor:answerStyle.borderLeftColor, backgroundImage:answerStyle.backgroundImage, backgroundColor:answerStyle.backgroundColor } : null,
+          intro: rendered(intro),
+          summary: rendered(summary),
+          heading: rendered(heading),
+          marker: rendered(marker),
+          related: rendered(related),
+          openingStylesheet: [...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href.includes('article-opening-v2.css')),
+          openingAnswerTextLength: answer?.textContent?.replace(/\\s+/g, ' ').trim().length || 0,
+          compactScopeText: document.querySelector('.article-region-scope')?.textContent?.trim() || '',
+          collapsedToc: Boolean(content?.querySelector(':scope > details.reader-toc--intl > nav.intl-article-toc')),
+          tocToggle: (() => {
+            const summary = content?.querySelector('details.intl-article-toc > summary');
+            if (!summary) return null;
+            const toggle = summary.getBoundingClientRect();
+            const label = summary.querySelector('h2') || summary;
+            const title = label.getBoundingClientRect();
+            return { height: toggle.height, titleOffset: title.top - toggle.top, label:label.textContent.trim() };
+          })(),
+          horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      }, article.answerSelector);
+
+      if (viewport.width > 860 && result.popularCopyWidth) assert(result.popularCopyWidth >= 80, article.key + ': 人気記事の本文幅が狭すぎる');
+      assert(result.sharedLoaded, article.key + '/' + viewport.key + ': article-shared.css not attached');
+      assert(result.fallbackTheme === 'light', article.key + '/' + viewport.key + ': readable static theme missing without JavaScript');
+      if (!article.allArticle || result.answerPresent) {
+        assert(result.answer, article.key + '/' + viewport.key + ': answer surface missing');
+        const hasFill = result.answer.backgroundColor !== 'rgba(0, 0, 0, 0)' && result.answer.backgroundColor !== 'transparent' && result.answer.backgroundColor !== result.contentBackgroundColor;
+        const hasBorder = parseFloat(result.answer.borderLeftWidth) > 0 && !['none','hidden'].includes(result.answer.borderLeftStyle) && !['transparent','rgba(0, 0, 0, 0)',result.contentBackgroundColor].includes(result.answer.borderLeftColor);
+        assert(hasFill || hasBorder || result.answer.backgroundImage !== 'none', article.key + '/' + viewport.key + ': conclusion must remain distinct from the reading surface');
       }
+      if (!article.allArticle || result.headingPresent) {
+        assert(result.heading, article.key + '/' + viewport.key + ': section heading missing');
+      }
+      if (article.intro) {
+        assert(result.intro, article.key + '/' + viewport.key + ': intro missing');
+      }
+      if (article.noIntro) assert(!result.intro, article.key + '/' + viewport.key + ': legacy intro must not return');
+      if (article.summary) {
+        assert(result.summary, article.key + '/' + viewport.key + ': summary missing');
+      }
+      if (article.marker) assert(result.marker, article.key + '/' + viewport.key + ': important emphasis missing');
+      if (article.openingV2) {
+        assert(result.openingStylesheet, article.key + '/' + viewport.key + ': opening v2 stylesheet missing');
+        assert(result.openingAnswerTextLength > 0, article.key + '/' + viewport.key + ': first answer must contain the decision');
+      }
+      if (article.compactScope) assert(result.compactScopeText.length > 0 && result.compactScopeText.length <= 20, article.key + '/' + viewport.key + ': region scope is not compact');
+      if (article.collapsedToc) assert(result.collapsedToc, article.key + '/' + viewport.key + ': long article navigation must be optional');
+      if (result.tocToggle) assert(result.tocToggle.label && result.tocToggle.height >= 44 && result.tocToggle.height <= 56 && result.tocToggle.titleOffset <= 16, article.key + '/' + viewport.key + ': TOC marker and title must share a compact, tappable row');
+      if (article.related) {
+        assert(result.related, article.key + '/' + viewport.key + ': related navigation missing');
+      }
+      if (viewport.width <= 860) assert(result.horizontalOverflow <= 1, article.key + '/mobile: horizontal overflow ' + result.horizontalOverflow + 'px');
+      const focusTarget = page.locator('.content a:visible').first();
+      assert(await focusTarget.count() === 1, article.key + '/' + viewport.key + ': visible focus target missing');
+      await page.keyboard.press('Tab');
+      await focusTarget.focus();
+      const focus = await focusTarget.evaluate(element => ({ visible: element.matches(':focus-visible'), width: parseFloat(getComputedStyle(element).outlineWidth), style: getComputedStyle(element).outlineStyle }));
+      assert(focus.visible && focus.width >= 2 && focus.style !== 'none', article.key + '/' + viewport.key + ': keyboard focus indicator missing');
+      const relatedTarget = page.locator('.content .related-links-section > ul > li > a, .content .contextual-guide-links > ul > li > a, .content .article-related-guides > ul > li > a').first();
+      if (await relatedTarget.count()) {
+        const visibility = await relatedTarget.evaluate(element => getComputedStyle(element.closest('.related-links-section, .contextual-guide-links, .article-related-guides')).contentVisibility);
+        assert(visibility === 'visible', article.key + '/' + viewport.key + ': related navigation must have stable rendered geometry');
+        await relatedTarget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.evaluate(() => { void document.documentElement.offsetWidth; });
+        await relatedTarget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await relatedTarget.hover();
+        await relatedTarget.click({ trial: true });
+        const motion = await relatedTarget.evaluate(element => ({ transform: getComputedStyle(element).transform, transition: getComputedStyle(element).transitionDuration }));
+        assert(motion.transform === 'none' && motion.transition.split(',').every(value => parseFloat(value) === 0), article.key + '/' + viewport.key + ': reduced motion not respected');
+      }
+      if (article.path.startsWith('articles/') || article.path.startsWith('games/')) {
+        const sidebar = page.locator('.ja-article-sidebar');
+        assert(await sidebar.count() === 1, article.key + ': 日本語サイドバーがありません');
+        assert(await sidebar.locator('.sidebar-next-link').count() === 1, article.key + ': 次行動は1件');
+        const nextRead = sidebar.locator('.reader-next-read .sidebar-related-link');
+        assert(await nextRead.count() === 1, article.key + ': 次の関連記事を1件に絞る');
+        const nextReadHref = new URL(await nextRead.getAttribute('href'), page.url());
+        assert(nextReadHref.origin === origin && nextReadHref.pathname !== new URL(page.url()).pathname, article.key + ': 同じサイトの別記事へ案内する');
+        assert(await nextRead.getAttribute('href') !== await sidebar.locator('.sidebar-next-link').getAttribute('href'), article.key + ': 次行動と同じリンクを重ねない');
+        assert(await relatedTarget.count() > 0, article.key + ': 本文の関連記事を残す');
+        const next = sidebar.locator('.sidebar-next-link');
+        await next.focus();
+        const outline = await next.evaluate(el => ({ width: parseFloat(getComputedStyle(el).outlineWidth), visible: el.matches(':focus-visible') }));
+        assert(outline.visible && outline.width >= 2, article.key + ': サイドバーのフォーカス表示');
+        await next.click({ trial: true });
+        await nextRead.focus();
+        const relatedOutline = await nextRead.evaluate(el => ({ width: parseFloat(getComputedStyle(el).outlineWidth), visible: el.matches(':focus-visible') }));
+        assert(relatedOutline.visible && relatedOutline.width >= 2, article.key + ': 次の関連記事のフォーカス表示');
+        await nextRead.click({ trial: true });
+        const bounds = await sidebar.boundingBox();
+        assert(bounds && bounds.x >= 0 && bounds.x + bounds.width <= viewport.width + 1, article.key + ': サイドバーの横はみ出し');
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
+      const evidenceName = 'article-design-' + article.key + '-' + viewport.key;
+      if (process.env.ARTICLE_FULL_SCREENSHOTS === '1') {
+        await page.screenshot({ path: path.join(ARTIFACT_DIR, evidenceName + '.png'), fullPage: true });
+      }
+      fs.writeFileSync(path.join(ARTIFACT_DIR, evidenceName + '.json'), JSON.stringify({ article, viewport, result, focus }, null, 2));
+      if (article.key === 'saved-coupon-deletion') {
+        for (const id of ['saved-coupon-deletion', 'remove-checkout-offer', 'coupon-expiration']) {
+          await page.locator('.answer-box a[href="#' + id + '"]').click();
+          assert(new URL(page.url()).hash === '#' + id, article.key + '/' + viewport.key + ': answer link did not reach ' + id);
+        }
+      }
+      if (article.key === 'retention-super-ticket') {
+        for (const id of ['article-section-3', 'save-use-deadlines', 'article-section-5']) {
+          const section = page.locator('.section').filter({ has: page.locator('#' + id) });
+          await section.scrollIntoViewIfNeeded();
+          if (process.env.ARTICLE_FULL_SCREENSHOTS === '1') {
+            await section.screenshot({ path: path.join(ARTIFACT_DIR, evidenceName + '-' + id + '.png') });
+          }
+        }
+      }
+      console.log('[article-design-smoke] ' + article.key + '/' + viewport.key + ': OK');
     }
-    console.log('[article-design-smoke] ' + article.key + '/' + viewport.key + ': OK');
   } catch (error) {
     fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
-    try { await page.screenshot({ path: path.join(ARTIFACT_DIR, 'article-design-' + article.key + '-' + viewport.key + '.png'), fullPage: true }); } catch {}
+    try { await page.screenshot({ path: path.join(ARTIFACT_DIR, 'article-design-' + article.key + '-' + currentViewport.key + '.png'), fullPage: true }); } catch {}
     throw error;
   } finally {
     await context.close();
@@ -285,15 +298,15 @@ async function inspectGameReading(browser, baseUrl) {
 }
 
 // 既存suiteで海外記事の検索・保存・小画面・テーマを一続きに確認する。
-async function inspectIntlReading(browser, baseUrl) {
-  const cases = [
-    { locale: 'en', width: 1280, query: 'quests' },
-    { locale: 'en', width: 320, query: 'quests' },
-    { locale: 'ko', width: 390, query: '퀘스트' },
-    { locale: 'tw', width: 320, query: '任務' }
-  ];
+const INTL_READING_CASES = [
+  { locale: 'en', width: 1280, query: 'quests' },
+  { locale: 'en', width: 320, query: 'quests' },
+  { locale: 'ko', width: 390, query: '퀘스트' },
+  { locale: 'tw', width: 320, query: '任務' }
+];
+async function inspectIntlReadingCase(browser, baseUrl, item) {
   const origin = new URL(baseUrl).origin;
-  for (const item of cases) {
+  {
     const context = await browser.newContext({ viewport: { width: item.width, height: 900 }, reducedMotion: 'reduce' });
     await context.route('**/*', route => new URL(route.request().url()).origin === origin
       ? route.continue() : route.fulfill({ status: 204, body: '' }));
@@ -530,10 +543,10 @@ async function main() {
   const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true });
   try {
     const tasks = [
-      ...CASES.flatMap(article => VIEWPORTS.map(viewport => () => inspect(browser, baseUrl, article, viewport))),
+      ...INTL_READING_CASES.map(item => () => inspectIntlReadingCase(browser, baseUrl, item)),
       () => inspectGameReading(browser, baseUrl),
-      () => inspectIntlReading(browser, baseUrl),
-      () => inspectMarkerThemes(browser, baseUrl)
+      () => inspectMarkerThemes(browser, baseUrl),
+      ...CASES.map(article => () => inspectArticle(browser, baseUrl, article))
     ];
     await runWithConcurrency(tasks, resolveBrowserConcurrency(Boolean(REQUESTED_BASE_URL)), task => task());
   } finally {
