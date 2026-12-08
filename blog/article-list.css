@@ -809,6 +809,18 @@ html[lang="ja"] body.blog-index-compact .badge-new {
   letter-spacing:0;
 }
 
+html[lang="ja"] body.blog-index-compact .badge-recommended {
+  display:inline-block;
+  padding:1px 7px;
+  border:1px solid var(--hub-gold-border);
+  border-radius:6px;
+  background:var(--hub-gold-bg);
+  color:var(--hub-gold);
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
 /* Mobile inline popular top-3 */
 html[lang="ja"] body.blog-index-compact .hub-mobile-popular {
   margin:22px 0 18px;

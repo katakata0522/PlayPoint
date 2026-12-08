@@ -206,6 +206,28 @@ test('search sorting uses the selected meaning, stays stable, and leaves source 
   assert.deepEqual(blogUtils.sortListedArticles([{id:'a',date:'2026-01-01'},{id:'b',date:'2026-01-01'}],{mode:'newest'}).map(a=>a.id), ['a','b']);
 });
 
+test('新着一覧だけでクイズを1枚目に固定し、検索と別の並び順は通常カードに戻す', () => {
+  const quiz = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-08-diamond-valley-2026-quiz', title: '5作品のクイズ', date: '2026-12-08' }));
+  const newer = Array.from({ length: 14 }, (_, index) => ({ id: 'new-' + index, date: '2026-12-09' }));
+  const registry = Object.freeze([...newer, quiz]);
+  const pinned = blogUtils.sortListedArticles(registry, { pinRecommended: true });
+  assert.deepEqual(pinned.map(article => article.id), [quiz.id, ...newer.map(article => article.id)]);
+  assert.equal(pinned.slice(12).some(article => article.id === quiz.id), false);
+  assert.equal(blogUtils.articleCardLabel(pinned[0]), 'おすすめ、5作品のクイズ');
+  assert.match(blogUtils.articleCardMarkup(pinned[0], { isNew: true }), /class="badge-recommended">おすすめ</);
+  assert.doesNotMatch(blogUtils.articleCardMarkup(pinned[0], { isNew: true }), /class="badge-new"/);
+  assert.notEqual(blogUtils.articleCardIdentity(pinned[0]), blogUtils.articleCardIdentity(quiz));
+  for (const state of [{}, { mode: 'oldest' }, { mode: 'updated' }, { search: 'クイズ' }]) {
+    const options = Object.keys(state).length ? { pinRecommended: true, ...state } : {};
+    const ordinary = blogUtils.sortListedArticles(registry, options);
+    assert.deepEqual(ordinary, blogUtils.sortListedArticles(registry, state));
+    const quizCard = ordinary.find(article => article.id === quiz.id);
+    assert.doesNotMatch(blogUtils.articleCardMarkup(quizCard), /badge-recommended/);
+    assert.equal(blogUtils.articleCardLabel(quizCard), quiz.title);
+  }
+  assert.equal(quiz.recommended, undefined);
+});
+
 test('URL and page-input normalization rejects fractional, negative and malformed input', () => {
   for (const input of [-1,0,'-2','2.7','1e2','2junk','',NaN,Infinity,'9999999999999999999999']) assert.equal(clampPageJump(input,13),1,String(input));
   assert.equal(clampPageJump(' ３ ',13),3);
