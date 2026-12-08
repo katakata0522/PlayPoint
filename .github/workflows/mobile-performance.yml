@@ -140,8 +140,24 @@ jobs:
           path: ${{ runner.temp }}/playpoint-browsers
           key: playpoint-chromium-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
 
+      - name: Cache npm runtime packages
+        id: cache_npm_runtime
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: playpoint-npm-runtime-ubuntu24-${{ hashFiles('.github/ci-runtime/package-lock.json', '.github/ci-runtime/lighthouse/package-lock.json') }}
+
+      - name: Cache browser OS packages
+        id: cache_browser_os_packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/playpoint-apt-cache
+          key: playpoint-apt-ubuntu24-v1-${{ hashFiles('.github/ci-runtime/package-lock.json') }}
+
       - name: Install performance browser runtime
         id: ci_browser
+        env:
+          PLAYPOINT_APT_CACHE_DIR: ${{ runner.temp }}/playpoint-apt-cache
         run: bash .github/scripts/setup-browser-runtime.sh --performance
 
       - name: Audit calculator, hubs and representative articles

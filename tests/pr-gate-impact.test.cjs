@@ -8,9 +8,12 @@ const test = require('node:test');
 const { classifyPrGateImpact } = require('../.github/scripts/detect-pr-gate-impact.cjs');
 const {
   ARTICLE_BROWSER_CHECKS,
+  EDITORIAL_BROWSER_CHECKS,
   PR_BROWSER_CHECKS,
   parseScope,
+  parseShard,
   resolveChecks,
+  resolveLanes,
   runPrChecks,
 } = require('../.github/scripts/run-pr-browser-checks.cjs');
 
@@ -151,4 +154,59 @@ test('PRブラウザランナーは全8本を3レーン並列またはarticles s
   });
   assert.equal(fs.existsSync(path.join(artifactsDir, 'stale.txt')), false);
   assert.deepEqual(started.map(item => item.script).sort(), [...PR_BROWSER_CHECKS].sort());
+});
+
+test('記事+一覧更新はeditorial scopeへ分類し、全8本をcore/editorialシャードへ分割できる', async t => {
+  const editorial = classifyPrGateImpact([
+    'articles/2026-10-23-seven-eleven-gift-card-lottery.html',
+    'articles/styles/2026-10-23-seven-eleven-gift-card-lottery.css',
+    'articles/ogp/2026-10-23-seven-eleven-gift-card-lottery.png',
+    'blog/articles.json',
+    'blog/article-search-index.json',
+    'blog/index.html',
+    'blog/page/2/index.html',
+    'latest/index.html',
+    'campaign/diamond-valley-2026/index.html',
+    'feed.xml',
+    'atom.xml',
+    'sitemap.xml',
+  ]);
+  assert.equal(editorial.browserRequired, true);
+  assert.equal(editorial.browserScope, 'editorial');
+  assert.deepEqual(editorial.pages, [
+    'articles/2026-10-23-seven-eleven-gift-card-lottery.html',
+    'latest/index.html',
+    'campaign/diamond-valley-2026/index.html',
+  ]);
+
+  assert.equal(classifyPrGateImpact([
+    'articles/2026-10-23-seven-eleven-gift-card-lottery.html',
+    'articles/article-shared.css',
+    'blog/index.html',
+  ]).browserScope, 'full');
+
+  assert.equal(parseScope(['--scope', 'editorial']), 'editorial');
+  assert.equal(parseShard([]), 'all');
+  assert.equal(parseShard(['--shard', 'core']), 'core');
+  assert.equal(parseShard(['--shard', 'editorial']), 'editorial');
+  assert.throws(() => parseShard(['--shard', 'unknown']), /Unknown browser check shard/);
+
+  assert.deepEqual(resolveChecks('editorial'), EDITORIAL_BROWSER_CHECKS);
+  assert.deepEqual(resolveChecks('full', 'core'), ['browser-smoke.cjs']);
+  assert.deepEqual(resolveChecks('editorial', 'core'), []);
+  assert.deepEqual(
+    [...resolveChecks('full', 'core'), ...resolveChecks('full', 'editorial')].sort(),
+    [...PR_BROWSER_CHECKS].sort()
+  );
+
+  const artifactsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'playpoint-pr-shard-'));
+  t.after(() => fs.rmSync(artifactsDir, { recursive: true, force: true }));
+  const executed = [];
+  await runPrChecks({
+    scope: 'editorial',
+    shard: 'core',
+    directory: artifactsDir,
+    async run(script, args) { executed.push({ script, args }); }
+  });
+  assert.deepEqual(executed, []);
 });

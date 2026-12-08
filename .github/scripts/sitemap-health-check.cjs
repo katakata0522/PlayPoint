@@ -4,7 +4,7 @@ const { mapWithConcurrency, retry } = require('./http-check-utils.cjs');
 
 const BASE_URL = 'https://playpoint-sim.com';
 const FETCH_TIMEOUT_MS = 12000;
-const HTTP_CONCURRENCY = 4;
+const HTTP_CONCURRENCY = 8;
 const MAX_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 1500;
 

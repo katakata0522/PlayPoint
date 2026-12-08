@@ -5,6 +5,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require('playwright-core');
 const { measureTextContrast } = require('./accessibility-browser.cjs');
+const { resolveBrowserConcurrency, runWithConcurrency } = require('./browser-concurrency.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const ARTIFACT_DIR = path.join(ROOT, 'browser-smoke-artifacts');
@@ -448,7 +449,8 @@ async function main() {
   });
 
   try {
-    for (const locale of LOCALES) {
+    report.locales = new Array(LOCALES.length);
+    await runWithConcurrency(LOCALES, resolveBrowserConcurrency(Boolean(REQUESTED_BASE_URL)), async (locale, index) => {
       const result = { locale: locale.key, passed: false };
       try {
         result.layouts = await verifyLocale(browser, baseUrl, locale);
@@ -457,8 +459,8 @@ async function main() {
         result.error = error.message;
         console.error(`not ok - ${locale.key} mobile region layout: ${error.message}`);
       }
-      report.locales.push(result);
-    }
+      report.locales[index] = result;
+    });
     report.passed = report.locales.every(result => result.passed);
   } finally {
     await browser.close();

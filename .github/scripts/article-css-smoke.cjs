@@ -167,96 +167,101 @@ async function waitForArticleStylesReady(page, article, viewport) {
   throw new Error(`${article.key}/${viewport.key}: article styles not ready ${JSON.stringify(readiness)}`);
 }
 
-async function inspectArticle(browser, baseUrl, article, viewport) {
+async function inspectArticle(browser, baseUrl, article) {
   const origin = new URL(baseUrl).origin;
   const context = await browser.newContext({
     javaScriptEnabled: false,
     locale: 'ja-JP',
-    viewport: { width: viewport.width, height: viewport.height }
+    viewport: { width: VIEWPORTS[0].width, height: VIEWPORTS[0].height }
   });
   await blockExternalRequests(context, origin);
   const page = await context.newPage();
+  let currentViewport = VIEWPORTS[0];
 
   try {
     const response = await page.goto(new URL(article.path, baseUrl).href, {
       waitUntil: 'commit',
       timeout: 45_000
     });
-    assert(response && response.ok(), `${article.key}/${viewport.key}: HTTP ${response?.status() || 'no response'}`);
+    assert(response && response.ok(), `${article.key}: HTTP ${response?.status() || 'no response'}`);
     await page.locator('.main-content-column .hero').waitFor({ state: 'attached', timeout: 15_000 });
-    await waitForArticleStylesReady(page, article, viewport);
+    await waitForArticleStylesReady(page, article, currentViewport);
 
-    const result = await page.evaluate(({ compatibility }) => {
-      const hero = document.querySelector('.main-content-column .hero');
-      const title = hero?.querySelector('h1');
-      const main = document.querySelector('.main-content-column');
-      const heroStyle = hero ? getComputedStyle(hero) : null;
-      const titleStyle = title ? getComputedStyle(title) : null;
-      const mainStyle = main ? getComputedStyle(main) : null;
-      // Resolve the heading token on the same reading surface as the title.
-      // A valid token match alone is insufficient: contrast is checked below too.
-      const probe = document.createElement('span');
-      probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--cocoon-heading)';
-      (main || document.body).append(probe);
-      const semanticHeadingColor = getComputedStyle(probe).color;
-      probe.remove();
-      const stylesheetLinks = [...document.querySelectorAll('link[rel="stylesheet"]')];
-      const compatibilityLink = stylesheetLinks.find(link => link.href.includes(compatibility));
-      const sharedLink = stylesheetLinks.find(link => link.href.includes('article-shared.css'));
-      return {
-        hero: heroStyle ? {
-          backgroundColor: heroStyle.backgroundColor,
-          backgroundImage: heroStyle.backgroundImage,
-          paddingTop: heroStyle.paddingTop,
-          paddingRight: heroStyle.paddingRight,
-          paddingBottom: heroStyle.paddingBottom,
-          paddingLeft: heroStyle.paddingLeft,
-          textAlign: heroStyle.textAlign
-        } : null,
-        title: titleStyle ? {
-          color: titleStyle.color,
-          textShadow: titleStyle.textShadow,
-          maxWidth: titleStyle.maxWidth
-        } : null,
-        mainBackground: mainStyle?.backgroundColor || '',
-        semanticHeadingColor,
-        headingToken: getComputedStyle(document.body).getPropertyValue('--cocoon-heading').trim(),
-        hasCompatibility: Boolean(compatibilityLink),
-        compatibilityLoaded: Boolean(compatibilityLink?.sheet),
-        hasShared: Boolean(sharedLink),
-        sharedLoaded: Boolean(sharedLink?.sheet),
-        horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth
-      };
-    }, { compatibility: article.compatibility });
+    for (const viewport of VIEWPORTS) {
+      currentViewport = viewport;
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
-    assert(result.hero, `${article.key}/${viewport.key}: hero not found`);
-    assert(result.title, `${article.key}/${viewport.key}: title not found`);
-    assert(result.hasCompatibility, `${article.key}/${viewport.key}: ${article.compatibility} link missing`);
-    assert(result.compatibilityLoaded, `${article.key}/${viewport.key}: ${article.compatibility} not attached to CSSOM`);
-    assert(result.hasShared, `${article.key}/${viewport.key}: article-shared.css link missing`);
-    assert(result.sharedLoaded, `${article.key}/${viewport.key}: article-shared.css not attached to CSSOM`);
-    assert(['rgba(0, 0, 0, 0)', 'transparent'].includes(result.hero.backgroundColor), `${article.key}/${viewport.key}: hero background ${result.hero.backgroundColor}`);
-    assert(result.hero.backgroundImage === 'none', `${article.key}/${viewport.key}: hero background image ${result.hero.backgroundImage}`);
-    assert([
-      result.hero.paddingTop,
-      result.hero.paddingRight,
-      result.hero.paddingBottom,
-      result.hero.paddingLeft
-    ].every(value => value === '0px'), `${article.key}/${viewport.key}: hero padding ${JSON.stringify(result.hero)}`);
-    assert(result.hero.textAlign === 'left' || result.hero.textAlign === 'start', `${article.key}/${viewport.key}: hero text-align ${result.hero.textAlign}`);
-    assert(result.headingToken, `${article.key}/${viewport.key}: heading token missing`);
-    assert(result.title.color === result.semanticHeadingColor, `${article.key}/${viewport.key}: title color ${result.title.color} differs from heading token ${result.semanticHeadingColor}`);
-    assert(contrastRatio(result.title.color, result.mainBackground) >= 4.5, `${article.key}/${viewport.key}: insufficient title contrast (${result.title.color} on ${result.mainBackground})`);
-    assert(result.title.textShadow === 'none', `${article.key}/${viewport.key}: title shadow ${result.title.textShadow}`);
-    assert(result.title.maxWidth === 'none', `${article.key}/${viewport.key}: title max-width ${result.title.maxWidth}`);
-    assert(result.mainBackground === 'rgb(255, 255, 255)', `${article.key}/${viewport.key}: main background ${result.mainBackground}`);
-    if (viewport.key === 'mobile') {
-      assert(result.horizontalOverflow <= 1, `${article.key}/${viewport.key}: horizontal overflow ${result.horizontalOverflow}px`);
+      const result = await page.evaluate(({ compatibility }) => {
+        const hero = document.querySelector('.main-content-column .hero');
+        const title = hero?.querySelector('h1');
+        const main = document.querySelector('.main-content-column');
+        const heroStyle = hero ? getComputedStyle(hero) : null;
+        const titleStyle = title ? getComputedStyle(title) : null;
+        const mainStyle = main ? getComputedStyle(main) : null;
+        const probe = document.createElement('span');
+        probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--cocoon-heading)';
+        (main || document.body).append(probe);
+        const semanticHeadingColor = getComputedStyle(probe).color;
+        probe.remove();
+        const stylesheetLinks = [...document.querySelectorAll('link[rel="stylesheet"]')];
+        const compatibilityLink = stylesheetLinks.find(link => link.href.includes(compatibility));
+        const sharedLink = stylesheetLinks.find(link => link.href.includes('article-shared.css'));
+        return {
+          hero: heroStyle ? {
+            backgroundColor: heroStyle.backgroundColor,
+            backgroundImage: heroStyle.backgroundImage,
+            paddingTop: heroStyle.paddingTop,
+            paddingRight: heroStyle.paddingRight,
+            paddingBottom: heroStyle.paddingBottom,
+            paddingLeft: heroStyle.paddingLeft,
+            textAlign: heroStyle.textAlign
+          } : null,
+          title: titleStyle ? {
+            color: titleStyle.color,
+            textShadow: titleStyle.textShadow,
+            maxWidth: titleStyle.maxWidth
+          } : null,
+          mainBackground: mainStyle?.backgroundColor || '',
+          semanticHeadingColor,
+          headingToken: getComputedStyle(document.body).getPropertyValue('--cocoon-heading').trim(),
+          hasCompatibility: Boolean(compatibilityLink),
+          compatibilityLoaded: Boolean(compatibilityLink?.sheet),
+          hasShared: Boolean(sharedLink),
+          sharedLoaded: Boolean(sharedLink?.sheet),
+          horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      }, { compatibility: article.compatibility });
+
+      assert(result.hero, `${article.key}/${viewport.key}: hero not found`);
+      assert(result.title, `${article.key}/${viewport.key}: title not found`);
+      assert(result.hasCompatibility, `${article.key}/${viewport.key}: ${article.compatibility} link missing`);
+      assert(result.compatibilityLoaded, `${article.key}/${viewport.key}: ${article.compatibility} not attached to CSSOM`);
+      assert(result.hasShared, `${article.key}/${viewport.key}: article-shared.css link missing`);
+      assert(result.sharedLoaded, `${article.key}/${viewport.key}: article-shared.css not attached to CSSOM`);
+      assert(['rgba(0, 0, 0, 0)', 'transparent'].includes(result.hero.backgroundColor), `${article.key}/${viewport.key}: hero background ${result.hero.backgroundColor}`);
+      assert(result.hero.backgroundImage === 'none', `${article.key}/${viewport.key}: hero background image ${result.hero.backgroundImage}`);
+      assert([
+        result.hero.paddingTop,
+        result.hero.paddingRight,
+        result.hero.paddingBottom,
+        result.hero.paddingLeft
+      ].every(value => value === '0px'), `${article.key}/${viewport.key}: hero padding ${JSON.stringify(result.hero)}`);
+      assert(result.hero.textAlign === 'left' || result.hero.textAlign === 'start', `${article.key}/${viewport.key}: hero text-align ${result.hero.textAlign}`);
+      assert(result.headingToken, `${article.key}/${viewport.key}: heading token missing`);
+      assert(result.title.color === result.semanticHeadingColor, `${article.key}/${viewport.key}: title color ${result.title.color} differs from heading token ${result.semanticHeadingColor}`);
+      assert(contrastRatio(result.title.color, result.mainBackground) >= 4.5, `${article.key}/${viewport.key}: insufficient title contrast (${result.title.color} on ${result.mainBackground})`);
+      assert(result.title.textShadow === 'none', `${article.key}/${viewport.key}: title shadow ${result.title.textShadow}`);
+      assert(result.title.maxWidth === 'none', `${article.key}/${viewport.key}: title max-width ${result.title.maxWidth}`);
+      assert(result.mainBackground === 'rgb(255, 255, 255)', `${article.key}/${viewport.key}: main background ${result.mainBackground}`);
+      if (viewport.key === 'mobile') {
+        assert(result.horizontalOverflow <= 1, `${article.key}/${viewport.key}: horizontal overflow ${result.horizontalOverflow}px`);
+      }
+
+      console.log(`[article-css-smoke] ${article.key}/${viewport.key}: OK`);
     }
-
-    console.log(`[article-css-smoke] ${article.key}/${viewport.key}: OK`);
   } catch (error) {
-    await saveScreenshot(page, `article-css-${article.key}-${viewport.key}.png`);
+    await saveScreenshot(page, `article-css-${article.key}-${currentViewport.key}.png`);
     throw error;
   } finally {
     await context.close();
@@ -272,11 +277,7 @@ async function main() {
   const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true });
 
   try {
-    for (const article of ARTICLE_CASES) {
-      for (const viewport of VIEWPORTS) {
-        await inspectArticle(browser, baseUrl, article, viewport);
-      }
-    }
+    await Promise.all(ARTICLE_CASES.map(article => inspectArticle(browser, baseUrl, article)));
   } finally {
     await browser.close();
     if (local) await local.close();

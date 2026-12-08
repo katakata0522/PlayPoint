@@ -3,7 +3,7 @@
 const { mapWithConcurrency, retry } = require('./http-check-utils.cjs');
 
 const expectedDeployRevision = process.env.EXPECTED_DEPLOY_REVISION;
-const HTTP_CONCURRENCY = 4;
+const HTTP_CONCURRENCY = 8;
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 1500;
 

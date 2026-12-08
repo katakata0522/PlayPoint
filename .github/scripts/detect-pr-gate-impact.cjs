@@ -62,7 +62,40 @@ const APACHE_GATE_INPUTS = Object.freeze([
   'tests/http-cache-contract.test.cjs',
 ]);
 
-const GUIDE_PAGES = new Set(['attention.html', 'hk/google-play-points-guide.html', 'in/google-play-points-guide.html']);
+const GUIDE_PAGES = new Set([
+  'attention.html',
+  'changelog.html',
+  'privacy.html',
+  'terms.html',
+  'about-playpoints.html',
+  'hk/google-play-points-guide.html',
+  'in/google-play-points-guide.html',
+]);
+const CORE_CAMPAIGN_PAGES = new Set(['campaign/2x/index.html', 'campaign/3x/index.html', 'campaign/wait/index.html']);
+const EDITORIAL_CATALOG_FILES = new Set([
+  'blog/articles.json',
+  'blog/article-search-index.json',
+  'blog/index.html',
+  'feed.xml',
+  'atom.xml',
+  'sitemap.xml',
+  'sitemap-ja.xml',
+  'sitemap-intl.xml',
+]);
+
+function isEditorialContentPage(file) {
+  return isStandaloneNonFixtureArticle(file)
+    || file === 'latest/index.html'
+    || (/^campaign\/[a-z0-9-]+\/index\.html$/.test(file) && !CORE_CAMPAIGN_PAGES.has(file));
+}
+
+function isEditorialCatalogCompanion(file) {
+  return EDITORIAL_CATALOG_FILES.has(file)
+    || /^blog\/page\/\d+\/index\.html$/.test(file)
+    || /^articles\/styles\/[^/]+\.css$/.test(file)
+    || /^articles\/ogp\/[^/]+\.(?:png|jpe?g|webp)$/.test(file)
+    || /^images\/articles\/.+\.(?:png|jpe?g|webp|svg)$/.test(file);
+}
 const ANALYTICS_SCRIPTS = new Set([
   'gsc-nonoverlap-28d', 'playpoint-ad-change-monitor', 'playpoint-analytics-feature-usage',
   'playpoint-analytics-growth-review', 'playpoint-analytics-maintenance', 'playpoint-analytics-p1p2',
@@ -97,7 +130,7 @@ function onlyPageDates(file, before, after, pages) {
   return mask(before) === mask(after);
 }
 
-function classifyPrGateImpact(changedPaths, { regular = true, datesVerified = false, analyticsRegular = regular } = {}) {
+function classifyPrGateImpact(changedPaths, { regular = true, editorialRegular = regular, datesVerified = false, analyticsRegular = regular } = {}) {
   if (!Array.isArray(changedPaths)) throw new TypeError('変更パスは配列で指定してください');
   const normalized = changedPaths.map(normalizeRepositoryPath).filter(Boolean);
   const deployImpact = detectDeployImpact(normalized);
@@ -115,13 +148,24 @@ function classifyPrGateImpact(changedPaths, { regular = true, datesVerified = fa
       ? 'articles'
       : 'full';
 
-  const pages = normalized.filter(isFocusedPage);
+  let pages = normalized.filter(isFocusedPage);
   const companions = new Set(['scripts/content-dates.cjs', 'sitemap.xml']);
   if (pages.length && !datesVerified && normalized.some(file => companions.has(file))) browserScope = 'full';
   if (regular && pages.length && normalized.every(file => isFocusedPage(file) || (datesVerified && companions.has(file)))) {
     browserScope = pages.some(isStandaloneNonFixtureArticle) ? 'articles' : 'pages';
   }
-  if (!regular && uniqueBrowserPaths.length) browserScope = 'full';
+  if (
+    browserScope === 'full'
+    && editorialRegular
+    && uniqueBrowserPaths.some(isEditorialContentPage)
+    && uniqueBrowserPaths.every(file => isEditorialContentPage(file) || isEditorialCatalogCompanion(file))
+    && (!normalized.includes('scripts/content-dates.cjs') || datesVerified)
+  ) {
+    browserScope = 'editorial';
+    pages = [...new Set(normalized.filter(file => isFocusedPage(file) || isEditorialContentPage(file)))];
+  } else if (!regular && uniqueBrowserPaths.length && browserScope !== 'editorial') {
+    browserScope = 'full';
+  }
   const analytics = analyticsRegular && normalized.some(file => ANALYTICS_SCRIPTS.has(file))
     && normalized.every(file => ANALYTICS_INPUTS.has(file));
   return {
@@ -144,13 +188,14 @@ function fromRevision(base, head = 'HEAD') {
   const paths = [], headers = [];
   for (let i = 0; i < raw.length; i += 2) { headers.push(raw[i]); paths.push(raw[i + 1]); }
   const regular = headers.length > 0 && headers.every(value => /^:100644 100644 [0-9a-f]+ [0-9a-f]+ M$/.test(value));
+  const editorialRegular = headers.length > 0 && headers.every(value => /^:(?:100644 100644 [0-9a-f]+ [0-9a-f]+ M|000000 100644 0+ [0-9a-f]+ A)$/.test(value));
   const pages = paths.filter(isFocusedPage);
   const datesVerified = regular && pages.length > 0 && ['sitemap.xml', 'scripts/content-dates.cjs']
     .filter(file => paths.includes(file))
     .every(file => onlyPageDates(file, git('show', base + ':' + file), git('show', head + ':' + file), pages));
   const analyticsRegular = headers.every((header, index) => /^:100644 100644 [0-9a-f]+ [0-9a-f]+ M$/.test(header)
     || (/^:000000 100644 0+ [0-9a-f]+ A$/.test(header) && paths[index].startsWith('docs/') && ANALYTICS_INPUTS.has(paths[index])));
-  return classifyPrGateImpact(paths, { regular, datesVerified, analyticsRegular });
+  return classifyPrGateImpact(paths, { regular, editorialRegular, datesVerified, analyticsRegular });
 }
 
 if (require.main === module) {
@@ -166,6 +211,7 @@ if (require.main === module) {
 
 module.exports = {
   ANALYTICS_SCRIPTS, ANALYTICS_TESTS, onlyPageDates, fromRevision, isFocusedPage,
+  isEditorialContentPage, isEditorialCatalogCompanion,
   APACHE_GATE_INPUTS,
   BROWSER_GATE_INPUTS,
   classifyPrGateImpact,
