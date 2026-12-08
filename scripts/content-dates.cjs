@@ -132,8 +132,8 @@ const REGIONAL_ARTICLE_DATES = Object.freeze({
 const CONTENT_DATE_OVERRIDES = Object.freeze({
   'author/katakata.html': '2026-10-08',
   'about-playpoints.html': '2026-10-14',
-  'info.html': '2026-12-08',
-  'changelog.html': '2026-12-08',
+  'info.html': '2026-12-09',
+  'changelog.html': '2026-12-09',
   'attention.html': '2026-11-21',
   'hk/google-play-points-guide.html': '2026-11-28',
   'in/google-play-points-guide.html': '2026-11-28',
