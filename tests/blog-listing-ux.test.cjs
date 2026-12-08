@@ -238,9 +238,18 @@ test('URL and page-input normalization rejects fractional, negative and malforme
 });
 
 test('broken thumbnails use same-origin fallback and cannot loop or replace the article link', () => {
-  const image = { src:'../images/game-icons/fgo.webp', alt:'FGO', onerror:()=>{}, classList:{add(){}} };
+  const responsiveAttributes = new Set(['srcset', 'data-src', 'data-srcset']);
+  let pictureSourceRemoved = false;
+  const source = { remove() { pictureSourceRemoved = true; } };
+  const image = {
+    src:'../images/game-icons/fgo.webp', alt:'FGO', onerror:()=>{},
+    removeAttribute(name) { responsiveAttributes.delete(name); },
+    closest(selector) { return selector === 'picture' ? { querySelectorAll: () => [source] } : null; }
+  };
   blogUtils.handleImageError(image);
   assert.equal(image.onerror,null);
+  assert.equal(responsiveAttributes.size, 0);
+  assert.ok(pictureSourceRemoved);
   assert.equal(image.src, '/images/article-placeholder.svg');
   assert.equal(image.alt,'');
   assert.ok(fs.existsSync(path.join(root,image.src)));

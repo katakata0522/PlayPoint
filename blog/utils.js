@@ -296,6 +296,10 @@
          */
         handleImageError: function (img) {
             img.onerror = null; // Prevent infinite loop
+            img.removeAttribute('srcset');
+            img.removeAttribute('data-src');
+            img.removeAttribute('data-srcset');
+            img.closest('picture')?.querySelectorAll('source').forEach(source => source.remove());
             img.src = PLACEHOLDER_IMAGE;
             img.alt = '';
             img.closest?.('.card-thumb')?.classList.add('card-thumb--fallback');

@@ -681,10 +681,16 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       });
       let indexAllowed=false,indexAttempts=0;
       await f.route('**/blog/article-search-index.json*',async route=>{indexAttempts++;if(!indexAllowed)return route.fulfill({status:503,body:'temporarily unavailable'});return route.continue();});
-      await f.route('**/images/game-icons/fgo.webp*',route=>route.fulfill({status:404,body:'fixture image failure'}));
+      await f.route(/\/images\/game-icons\/fgo(?:-2x)?\.webp(?:\?.*)?$/,route=>route.fulfill({status:404,body:'fixture image failure'}));
       const fault=await f.newPage(),faultErrors=[];fault.on('pageerror',e=>faultErrors.push(e.message));
       await goto(fault,'blog/?game=FGO');await cards(fault);
-      await fault.waitForFunction(()=>document.querySelector('.article-card[href*="fgo/pity-cost"] .card-thumb img')?.src.endsWith('/images/article-placeholder.svg'));
+      const faultImageSelector = '.article-card[href*="fgo/pity-cost"] .card-thumb img';
+      // 記事が増えて表示順が変わっても、読者が対象カードまでスクロールした場合を確認する。
+      await fault.locator(faultImageSelector).scrollIntoViewIfNeeded();
+      await fault.waitForFunction(selector => {
+        const image = document.querySelector(selector);
+        return image?.currentSrc.endsWith('/images/article-placeholder.svg') && image.complete && image.naturalWidth > 0;
+      }, faultImageSelector);
       await fault.locator('#search-input').fill('329回以内');
       await fault.locator('#body-search-notice button').waitFor({state:'visible'});
       indexAllowed=true; await fault.locator('#body-search-notice button').click();

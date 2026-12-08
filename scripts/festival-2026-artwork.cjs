@@ -39,8 +39,9 @@ const cards = {
   '2026-12-08-diamond-valley-2026-winner-notice': {
     title: '当選連絡と景品発送はいつ？', theme: '#334438', paper: '#f2dcb3',
     alt: 'ダイヤ形の封をした手紙、卓上カレンダー、ひもで結んだ小包を描いた挿絵',
-    square: [photo('winner-notice-illustration.webp', [426, 166, 822, 822])],
-    wide: [photo('winner-notice-illustration.webp', [72, 256, 1440, 561], [0, 0, 1200, 428])]
+    sourceDirectory: path.join(__dirname, 'ogp-templates'),
+    square: [{ file: 'dv26-winner-notice-illustration.webp', crop: [426, 166, 822, 822] }],
+    wide: [{ file: 'dv26-winner-notice-illustration.webp', crop: [72, 256, 1440, 561], box: [0, 0, 1200, 428] }]
   },
   '2026-12-08-diamond-valley-2026-winning-points-rank': {
     title: '当選ポイントと翌年のランク', theme: '#334166', paper: '#eaf3fc',
@@ -143,10 +144,11 @@ const cards = {
 
 async function renderFestivalArtwork(page, articlesDir, id) {
   const card = cards[id];
+  const sourceDirectory = card.sourceDirectory || path.join(articlesDir, 'field-photos');
   const sources = {};
   for (const { file } of [...card.square, ...card.wide]) {
     if (sources[file]) continue;
-    const data = fs.readFileSync(path.join(articlesDir, 'field-photos', file));
+    const data = fs.readFileSync(path.join(sourceDirectory, file));
     const mime = file.endsWith('.jpg') ? 'image/jpeg' : 'image/webp';
     sources[file] = 'data:' + mime + ';base64,' + data.toString('base64');
   }
