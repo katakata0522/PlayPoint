@@ -99,7 +99,7 @@ async function inspectArticle(browser, baseUrl, article) {
         window.scrollTo(0, 0);
         if (location.hash) history.replaceState(null, '', location.pathname + location.search);
         document.querySelectorAll('details.inpage-toc[open]').forEach(d => d.removeAttribute('open'));
-        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        void document.documentElement.offsetWidth;
       });
       if (article.posa) {
         const image = await page.locator('.article-eyecatch-wrap img').evaluate(img => ({ loaded: img.complete && img.naturalWidth === 1200 && img.naturalHeight === 630, width: img.getBoundingClientRect().width }));
@@ -202,7 +202,7 @@ async function inspectArticle(browser, baseUrl, article) {
         const visibility = await relatedTarget.evaluate(element => getComputedStyle(element.closest('.related-links-section, .contextual-guide-links, .article-related-guides')).contentVisibility);
         assert(visibility === 'visible', article.key + '/' + viewport.key + ': related navigation must have stable rendered geometry');
         await relatedTarget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.evaluate(() => { void document.documentElement.offsetWidth; });
         await relatedTarget.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await relatedTarget.hover();
         await relatedTarget.click({ trial: true });

@@ -22,7 +22,7 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
   }
   assert.ok(pages.length > 0, 'ゲーム描画の検査対象が0件です');
   const origin = new URL(baseUrl).origin;
-  const workerCount = Math.min(pages.length, process.env.SMOKE_BASE_URL ? 2 : 3);
+  const workerCount = Math.min(pages.length, 2);
   const report = { checkedAt: new Date().toISOString(), scenario: 'external-ad-and-analytics-requests-blocked', widths: WIDTHS, pages: new Array(pages.length), passed: false };
   async function readyCalculator(page) {
     await page.locator('#sim-eligible-amount').waitFor({ state: 'attached' });
@@ -108,7 +108,7 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
             }
             for (const width of WIDTHS) {
               await page.setViewportSize({ width, height: 844 });
-              await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+              await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
               const geometry = await page.evaluate(() => {
                 const selectors = '.game-main-content, .game-portal-card, .game-offers, .game-offer-card, .game-offer-action, .game-sim-card, .game-result-container, .input-field input, .input-field select, .result-stat-box, .game-giftcard-cta-btn';
                 const out = [...document.querySelectorAll(selectors)].filter(el => el.getClientRects().length).map(el => {

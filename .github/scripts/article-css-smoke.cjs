@@ -190,7 +190,7 @@ async function inspectArticle(browser, baseUrl, article) {
     for (const viewport of VIEWPORTS) {
       currentViewport = viewport;
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await page.evaluate(() => { void document.documentElement.offsetWidth; });
 
       const result = await page.evaluate(({ compatibility }) => {
         const hero = document.querySelector('.main-content-column .hero');

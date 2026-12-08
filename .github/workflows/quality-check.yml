@@ -220,13 +220,15 @@ jobs:
 
       - name: Compare refactored runtime and appearance with the base revision
         id: compare_refactored_runtime_and_appearance_with_the_base_revision
-        if: matrix.shard == 'editorial' && github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-')
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-')
         shell: bash
         env:
           REFACTOR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           REFACTOR_EVIDENCE_DIR: ${{ github.workspace }}/browser-smoke-artifacts/refactor
+          SHARD_NAME: ${{ matrix.shard }}
         run: |
           set -euo pipefail
+          if [ "$SHARD_NAME" != "editorial" ]; then exit 0; fi
           baseline_dir="$(mktemp -d "$RUNNER_TEMP/playpoint-runtime-base-XXXXXX")"
           trap 'rm -rf "$baseline_dir"' EXIT
           git archive "$REFACTOR_BASE_SHA" | tar -x -C "$baseline_dir"
@@ -235,12 +237,14 @@ jobs:
 
       - name: Preserve runtime refactor source evidence
         id: preserve_runtime_refactor_source_evidence
-        if: ${{ always() && matrix.shard == 'editorial' && github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-') }}
+        if: ${{ always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'refactor/runtime-') }}
         shell: bash
         env:
           REFACTOR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SHARD_NAME: ${{ matrix.shard }}
         run: |
           set -euo pipefail
+          if [ "$SHARD_NAME" != "editorial" ]; then exit 0; fi
           evidence_dir="browser-smoke-artifacts/refactor"
           mkdir -p "$evidence_dir"
           git archive --format=tar "$REFACTOR_BASE_SHA" | gzip > "$evidence_dir/base-source.tar.gz"
