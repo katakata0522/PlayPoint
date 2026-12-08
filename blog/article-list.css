@@ -800,12 +800,15 @@ html[lang="ja"] body.blog-index-compact .article-card .card-category {
   font-size:11.5px;
   font-weight:700;
 }
-html[lang="ja"] body.blog-index-compact .article-card h3 {
+html[lang="ja"] body.blog-index-compact .article-card .card-content h3 {
   display:-webkit-box;
   -webkit-box-orient:vertical;
   -webkit-line-clamp:2;
   line-clamp:2;
   overflow:hidden;
+  text-wrap:wrap;
+}
+html[lang="ja"] body.blog-index-compact .article-card h3 {
   margin:2px 0 6px;
   font-size:17px;
   font-weight:700;
