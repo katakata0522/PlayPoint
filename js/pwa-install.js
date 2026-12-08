@@ -7,9 +7,9 @@ import { canPromptInstall, promptCurrentInstall } from './home-screen-install.js
 function getInstallCopy() {
     const copy = {
         JP: {
-            title: '次回もすぐ日記を開けます',
-            body: 'この端末のホーム画面に追加すると、金曜の記録をすぐ始められます。',
-            button: 'ホーム画面に追加'
+            title: '次の金曜も、リワードを記録しよう',
+            body: '計算機をアプリにすると、次はホーム画面の電卓アイコンから開けます。',
+            button: '計算機をアプリにする'
         },
         US: {
             title: 'Open your diary faster next time',

@@ -199,7 +199,12 @@ function renderHubGamesWidget(catalog = []) {
 }
 
 function renderInstallWidget() {
-  return '  <section class="sidebar-widget sidebar-widget--install"><h2 class="sidebar-widget-title">ホーム画面に追加</h2><div class="sidebar-widget-body"><p>よく使う方をアイコンにして、次回はそこから開けます。</p><div class="sidebar-install-links"><a href="/blog/#install-app">記事一覧を追加</a><a href="/#install-app">計算機を追加</a></div></div></section>';
+  return `  <section class="sidebar-widget sidebar-widget--install"><h2 class="sidebar-widget-title">このサイトをアプリに</h2><div class="sidebar-widget-body">
+    <p>ホーム画面に置きたい方を選ぶと、追加の手順が開きます。</p>
+    <div class="sidebar-install-links">
+      <a href="/blog/#install-app"><img src="/blog/icon-192.png" width="32" height="32" loading="lazy" alt=""><span><span class="install-phrase">Play Points</span> <wbr><span class="install-phrase">まとめニュース</span><wbr><span class="install-phrase">をアプリに</span></span></a>
+      <a href="/#install-app"><img src="/icon-192.png" width="32" height="32" loading="lazy" alt=""><span><span class="install-phrase">Playポイント計算機</span><wbr><span class="install-phrase">をアプリに</span></span></a>
+    </div></div></section>`;
 }
 
 function renderHubAuthorWidget() {
