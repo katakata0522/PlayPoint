@@ -2,7 +2,7 @@
 
 import { STATE, ANALYTICS } from './config.js';
 
-let deferredInstallPrompt = null;
+import { canPromptInstall, promptCurrentInstall } from './home-screen-install.js';
 
 function getInstallCopy() {
     const copy = {
@@ -31,7 +31,7 @@ function getInstallCopy() {
 }
 
 function showInstallPromptAfterDiarySave() {
-    if (!deferredInstallPrompt || !STATE.dom.diaryMode) return;
+    if (!canPromptInstall() || !STATE.dom.diaryMode) return;
     if (document.getElementById('pwa-install-card')) return;
 
     const copy = getInstallCopy();
@@ -52,12 +52,8 @@ function showInstallPromptAfterDiarySave() {
     STATE.dom.diaryMode.appendChild(card);
 
     button.addEventListener('click', async () => {
-        const promptEvent = deferredInstallPrompt;
-        deferredInstallPrompt = null;
         card.remove();
-        await promptEvent.prompt();
-        const choice = await promptEvent.userChoice;
-        if (choice.outcome === 'accepted') {
+        if (await promptCurrentInstall() === 'accepted') {
             ANALYTICS.track('pwa_install_accepted', {
                 region: STATE.currentRegion,
                 install_surface: 'after_diary_save'
@@ -67,10 +63,5 @@ function showInstallPromptAfterDiarySave() {
 }
 
 export function initPwaInstallPrompt() {
-    window.addEventListener('beforeinstallprompt', (event) => {
-        event.preventDefault();
-        deferredInstallPrompt = event;
-    });
-
     document.addEventListener('playpoint:diary-saved', showInstallPromptAfterDiarySave);
 }

@@ -2,6 +2,7 @@
   "name": "Playポイント計算機",
   "short_name": "PlayPoint",
   "description": "Google Play Points の課金額シミュレーター & ウィークリーリワード記録日記",
+  "id": "/pwa-launch.html",
   "start_url": "/pwa-launch.html",
   "scope": "/",
   "display": "standalone",

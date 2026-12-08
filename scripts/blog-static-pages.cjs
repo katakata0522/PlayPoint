@@ -41,6 +41,7 @@ function renderStaticPage(template, articles, page, coreVersion = '', privacyVer
   html = html.replace(/(<p\b[^>]*id="article-page-summary"[^>]*>)[\s\S]*?(<\/p>)/, `$1${(page - 1) * PAGE_SIZE + 1}〜${Math.min(page * PAGE_SIZE, articles.length)}件目 / ${articles.length}件 · ${page} / ${count}ページ$2`);
   html = html.replace(/<body\b[^>]*>/, tag => tag.replace(/\sdata-blog-page="\d+"/, '').replace(/>$/, ` data-blog-page="${page}">`));
   if (page > 1) html = html.replace(/<!-- reader-hub-entry:start -->[\s\S]*?<!-- reader-hub-entry:end -->\s*/g, '')
+    .replace(/<!-- install-app-panel:start -->[\s\S]*?<!-- install-app-panel:end -->\s*/g, '')
     .replace(/<!-- reader-spotlight:start -->[\s\S]*?<!-- reader-spotlight:end -->\s*/g, '')
     .replace(/(<h2\b[^>]*id="article-list-title"[^>]*>)[\s\S]*?(<\/h2>)/, `$1記事一覧（${page}ページ目）$2`)
     .replace(/\s*<link\b(?=[^>]*\bhreflang=)[^>]*>/g, '').replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (whole, start, json, end) => {

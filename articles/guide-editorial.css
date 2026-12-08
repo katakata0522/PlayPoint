@@ -1731,3 +1731,17 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-widget--author .sid
   padding:10px 0 0;
   border-top:1px solid var(--hub-border);
 }
+
+.ja-article-sidebar .sidebar-widget--install p { margin: 0 0 .65rem; line-height: 1.65; }
+.sidebar-install-links { display: grid; gap: .45rem; }
+.ja-article-sidebar .sidebar-install-links a {
+  display: block;
+  padding: .6rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  color: var(--reading-link, #18577d);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.ja-article-sidebar .sidebar-install-links a:is(:hover, :focus-visible) { text-decoration: underline; }

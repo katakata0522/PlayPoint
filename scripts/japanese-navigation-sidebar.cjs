@@ -198,8 +198,12 @@ function renderHubGamesWidget(catalog = []) {
   return `  <div class="sidebar-widget sidebar-widget--games"><details id="sidebar-games-accordion" class="sidebar-accordion"><summary class="sidebar-accordion-summary"><span>ゲーム別に探す</span>${CHEVRON_ICON_SVG}</summary><div class="sidebar-widget-body"><ul class="sidebar-game-list">${games.map(name => `<li><a href="/blog/?game=${encodeURIComponent(name)}" data-game="${escapeHtml(name)}">${escapeHtml(name === 'ポケモンスリープ' ? 'ポケスリ' : name)}</a></li>`).join('')}</ul><a class="sidebar-games-calc-link" href="/games/">ゲーム別の計算機を見る →</a></div></details></div>`;
 }
 
+function renderInstallWidget() {
+  return '  <section class="sidebar-widget sidebar-widget--install"><h2 class="sidebar-widget-title">ホーム画面に追加</h2><div class="sidebar-widget-body"><p>よく使う方をアイコンにして、次回はそこから開けます。</p><div class="sidebar-install-links"><a href="/blog/#install-app">記事一覧を追加</a><a href="/#install-app">計算機を追加</a></div></div></section>';
+}
+
 function renderHubAuthorWidget() {
-  return `  <section class="sidebar-widget sidebar-widget--author"><h2 class="sidebar-widget-title">運営者情報</h2><div class="sidebar-widget-body"><div class="sidebar-author-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="sidebar-author-name">かたかた</p><p class="sidebar-author-copy">2026年9月にGoogle Play Pointsのダイヤモンドに到達。お得なゲーム課金やGoogle Playまわりの仕様を、実体験と一次情報をもとに調べて発信しています。</p><div class="author-links sidebar-author-links"><a href="/author/katakata.html">運営者・検証方針</a><a href="https://katakatalab.com/" target="_blank" rel="noopener noreferrer">KatakataLab</a></div></div></section>`;
+  return `  <section class="sidebar-widget sidebar-widget--author"><h2 class="sidebar-widget-title">運営者情報</h2><div class="sidebar-widget-body"><div class="sidebar-author-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="sidebar-author-name">かたかた</p><p class="sidebar-author-copy">2026年9月、ついにGoogle Play Pointsのダイヤモンドに到達しました。いちばんびっくりしたのは私です。今週のリワードは何ポイント？ このゲーム、どこで課金するとお得？ 気になったことを自分で試して書いています。</p><div class="author-links sidebar-author-links"><a href="/author/katakata.html">運営者・検証方針</a><a href="https://katakatalab.com/" target="_blank" rel="noopener noreferrer">KatakataLab</a></div></div></section>`;
 }
 
 // 一覧・本文・最新情報で同じ入口と見た目を使う。
@@ -254,6 +258,7 @@ ${renderPopularWidget({ href: current }, catalog, root, imageCache, { thumbsTop:
 ${renderHubBrowseWidget(catalog, { includeAll: isBlog })}
 ${renderHubGamesWidget(catalog)}
   <section class="sidebar-widget sidebar-widget--calc"><h2 class="sidebar-widget-title">必要額を計算する</h2><div class="sidebar-widget-body"><div class="sidebar-calc-card"><p>目標ランクまであといくら必要か、現在のステータスとポイントからすぐ逆算できます。</p><a class="sidebar-next-link sidebar-calc-cta" href="/">${CALC_ICON_SVG}<span>Playポイント計算機へ</span></a></div></div></section>
+${renderInstallWidget()}
 ${renderHubAuthorWidget()}
 </aside>`;
 }
@@ -324,6 +329,7 @@ ${renderHubSearchWidget()}
 ${renderPopularWidget(article, catalog, root, imageCache, { thumbsTop: 3 })}
 ${renderHubBrowseWidget(catalog, { currentArticle: article, includeAll: false })}
 ${renderHubGamesWidget(catalog)}
+${renderInstallWidget()}
 ${renderHubAuthorWidget()}
 </aside>`;
 }
