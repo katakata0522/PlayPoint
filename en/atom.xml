@@ -5,11 +5,32 @@
   <link href="https://playpoint-sim.com/en/articles/" rel="alternate" type="text/html" />
   <link href="https://playpoint-sim.com/en/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://playpoint-sim.com/en/articles/</id>
-  <updated>2026-11-28T12:00:00+09:00</updated>
+  <updated>2026-12-09T12:00:00+09:00</updated>
   <author>
     <name>Katakata</name>
     <uri>https://playpoint-sim.com/en/author/katakata.html</uri>
   </author>
+  <entry>
+    <title>Can Google Play Points be shared with family?</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-points-family-sharing.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-points-family-sharing.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>Google Play Points cannot be transferred or combined with family members. Learn who earns points and how Family Library and family payments differ.</summary>
+  </entry>
+  <entry>
+    <title>Do Google Play Points Expire? One-Year Rule &amp; How to Check</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-points-expiration.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-points-expiration.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>Google Play Points expire one year after the last time you earn or use points. Learn what resets the date and how to check the exact expiry shown in Play.</summary>
+  </entry>
+  <entry>
+    <title>How to earn Google Play Points without a new purchase</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-points-earn-free.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-points-earn-free.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>Find no-purchase Play Points offers on US accounts: eligible weekly prizes, free-app installs and quests. Play Pass and purchase bonuses have separate costs.</summary>
+  </entry>
   <entry>
     <title>US Play Points exchange rates change on January 5, 2027</title>
     <link href="https://playpoint-sim.com/en/articles/play-credit-rate-change-2027.html" rel="alternate" type="text/html" />
@@ -79,13 +100,6 @@
     <id>https://playpoint-sim.com/en/articles/google-play-points-multiple-accounts.html</id>
     <updated>2026-11-26T12:00:00+09:00</updated>
     <summary>Google Play Points cannot be transferred or combined between accounts. Learn how account switching, family payments and country changes affect your points.</summary>
-  </entry>
-  <entry>
-    <title>Do Google Play Points Expire? One-Year Rule &amp; How to Check</title>
-    <link href="https://playpoint-sim.com/en/articles/google-play-points-expiration.html" rel="alternate" type="text/html" />
-    <id>https://playpoint-sim.com/en/articles/google-play-points-expiration.html</id>
-    <updated>2026-11-26T12:00:00+09:00</updated>
-    <summary>Google Play Points expire one year after the last time you earn or use points. Learn what resets the date and how to check the exact expiry shown in Play.</summary>
   </entry>
   <entry>
     <title>Google Play Points Available Countries: Full List and 6-Region Comparison</title>
@@ -389,13 +403,6 @@
     <summary>Compare Arknights Monthly Card daily rewards with an Originite Prime pack before a Limited Headhunting banner, plus US Google Play Points.</summary>
   </entry>
   <entry>
-    <title>How to earn Google Play Points without a new purchase</title>
-    <link href="https://playpoint-sim.com/en/articles/google-play-points-earn-free.html" rel="alternate" type="text/html" />
-    <id>https://playpoint-sim.com/en/articles/google-play-points-earn-free.html</id>
-    <updated>2026-10-13T12:00:00+09:00</updated>
-    <summary>Find no-purchase Play Points offers on US accounts: eligible weekly prizes, free-app installs and quests. Play Pass and purchase bonuses have separate costs.</summary>
-  </entry>
-  <entry>
     <title>How much spending is needed for 500 or 1,000 Google Play Points?</title>
     <link href="https://playpoint-sim.com/en/articles/google-play-points-500-1000-cost.html" rel="alternate" type="text/html" />
     <id>https://playpoint-sim.com/en/articles/google-play-points-500-1000-cost.html</id>
@@ -471,12 +478,5 @@
     <id>https://playpoint-sim.com/en/articles/google-play-points-refund.html</id>
     <updated>2026-07-24T12:00:00+09:00</updated>
     <summary>See how Google Play refunds affect earned points, balance, and tier progress, plus separate rules for redeemed rewards and coupon orders.</summary>
-  </entry>
-  <entry>
-    <title>Can Google Play Points be shared with family?</title>
-    <link href="https://playpoint-sim.com/en/articles/google-play-points-family-sharing.html" rel="alternate" type="text/html" />
-    <id>https://playpoint-sim.com/en/articles/google-play-points-family-sharing.html</id>
-    <updated>2026-07-24T12:00:00+09:00</updated>
-    <summary>Google Play Points cannot be transferred or combined with family members. Learn who earns points and how Family Library and family payments differ.</summary>
   </entry>
 </feed>

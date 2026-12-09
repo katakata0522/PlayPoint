@@ -232,7 +232,7 @@ const CUES = {
     tw:{mark:'只要完成指定次數的合格購買就能拿獎勵'}
   },
   'google-play-points-family-sharing': {
-    en:{mark:'The Google Account that makes the eligible purchase earns the points'},
+    en:{mark:'Only the enrolled account making the eligible purchase earns points'},
     ko:{mark:'구매를 실제로 진행한 Google 계정'},
     tw:{mark:'沒辦法轉贈、轉移或合併成共用點數'}
   },
