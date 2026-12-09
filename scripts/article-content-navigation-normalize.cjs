@@ -163,8 +163,8 @@ const SCOPE_NOTES = {
     html: 'この記事は、<strong>500・1,000ポイントの必要額をランク別・倍率別にまとめて比較する早見表</strong>です。100ポイント単体の獲得額と交換価値を確認したい場合は、<a href="./2026-07-24-play-points-100-value.html">100ポイントはいくらかの解説</a>をご覧ください。'
   },
   'en/articles/google-play-points-family-sharing.html': {
-    label: 'Scope of this guide',
-    html: 'This guide focuses on <strong>Google family groups, Family Library, and family payment methods</strong>. If one person uses several Google Accounts and needs to identify which account owns the points or purchase history, see <a href="./google-play-points-multiple-accounts.html">Play Points with multiple accounts</a>.'
+    label: 'Two accounts on one phone',
+    html: 'If you bought something under a different email address, see <a href="./google-play-points-multiple-accounts.html">Play Points with multiple accounts</a>.'
   },
   'en/articles/google-play-points-multiple-accounts.html': {
     label: 'Scope of this guide',
