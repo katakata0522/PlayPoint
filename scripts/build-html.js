@@ -58,6 +58,7 @@ const { syncGameSeoWave5RegionalRates } = require('./game-seo-wave5-regional-syn
 const { syncGameGuideArticleHub } = require('./game-guide-article-hub-sync.cjs');
 const { syncArticleImageRoles } = require('./article-image-assets.cjs');
 const { syncArticleAuthorSemantics } = require('./article-author-semantics.cjs');
+const { syncJapaneseArticleVoice } = require('./japanese-article-voice-sync.cjs');
 const { syncArticleTableOverflow, syncScrollableRegions } = require('./article-table-overflow-sync.cjs');
 
 const rootDir = path.join(__dirname, '..');
@@ -188,6 +189,8 @@ console.log(`[build-html] synchronized article intent/navigation: ${articleNavig
 const { syncArticleDiscovery } = require('./article-discovery-sync.cjs');
 // 説明・次の確認先を先に確定し、検索索引に最終本文を含める。
 syncReaderFoundations(rootDir);
+const jaVoiceSummary = syncJapaneseArticleVoice(rootDir);
+console.log(`[build-html] synchronized Japanese article voice: ${jaVoiceSummary.changed}/${jaVoiceSummary.checked} updated`);
 console.log('[build-html] synchronized article search and reading tools:', syncArticleDiscovery(rootDir));
 
 // Game SEO and later article finalizers run after the first hreflang pass.

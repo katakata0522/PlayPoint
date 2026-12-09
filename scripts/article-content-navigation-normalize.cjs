@@ -24,7 +24,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-campaign.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2025-12-25-new-year-campaign.html', '年末年始キャンペーンの確認方法'],
       ['./2026-08-05-play-points-multiplier-stacking.html', 'ランクとキャンペーン倍率が重複するか確認'],
@@ -33,7 +33,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-diamond-worth-it.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2025-12-25-diamond-vip.html', 'ダイヤモンド固有・共通特典を確認'],
       ['./2026-08-05-play-points-levels-guide.html', '全ランクの条件・必要額・特典を比較'],
@@ -42,7 +42,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-playpoints-rank-maintenance.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-08-05-play-points-levels-guide.html', '全ランクの条件と必要ポイントを比較'],
       ['./2025-12-25-diamond-worth-it.html', 'ダイヤモンドを目指す費用と特典を比較'],
@@ -51,7 +51,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-getting-started.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-08-05-play-points-levels-guide.html', 'ランク・獲得率・必要ポイントの全体像'],
       ['./2025-12-25-check-balance.html', '残高・履歴・有効期限の確認方法'],
@@ -60,7 +60,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-gift-card.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-06-20-discount-gift-cards.html', 'ギフトコードをお得に買う前の確認事項'],
       ['./2025-12-25-promo-code.html', 'プロモコード・割引時のポイント条件'],
@@ -68,7 +68,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-multiple-accounts.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2025-12-25-family-sharing.html', '家族利用とファミリーライブラリの注意点'],
       ['./2026-08-03-play-points-device-change.html', '機種変更後にポイントが見えない時の確認'],
@@ -76,7 +76,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2025-12-25-promo-code.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2025-12-25-campaign.html', 'ポイント増量キャンペーンの確認方法'],
       ['./2025-12-25-gift-card.html', 'ギフトカード利用時のポイント条件'],
@@ -84,7 +84,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-08-17-diamond-valley-festival-guide.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2025-12-25-diamond-vip.html', 'ダイヤモンド会員の公式特典を確認'],
       ['./2025-12-25-playpoints-rank-maintenance.html', 'ランクの維持期間と年末条件を確認'],
@@ -92,7 +92,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-08-17-tgs-google-play-vip.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-10-01-black-diamond-diamond-vip.html', 'TGSで見えた上位招待層と未発表ステータスを検証'],
       ['./2025-12-25-diamond-vip.html', 'プラチナ・ダイヤモンドの公式特典を確認'],
@@ -101,7 +101,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-10-01-black-diamond-diamond-vip.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-08-05-play-points-levels-guide.html', '現在の公式5ランクと必要ポイントを確認'],
       ['./2025-12-25-diamond-vip.html', '現在のダイヤモンド特典を公式情報で確認'],
@@ -110,7 +110,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-08-24-umamusume-half-anniversary-points.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-06-20-discount-gift-cards.html', 'ギフトコードをお得に買う前の確認事項'],
       ['./2026-08-16-fastest-gold.html', 'ゴールド到達の必要ポイントを確認'],
@@ -118,7 +118,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-08-25-dokkan-battle-dragon-ball-play-points.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-08-25-pad-puzzle-and-dragons-play-points.html', 'パズドラ課金とPlay Pointsの確認'],
       ['./2026-08-24-umamusume-half-anniversary-points.html', 'ウマ娘ハーフアニバ課金とPlay Pointsの確認'],
@@ -127,7 +127,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-08-25-pad-puzzle-and-dragons-play-points.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-08-25-dokkan-battle-dragon-ball-play-points.html', 'ドッカンバトル課金とPlay Pointsの確認'],
       ['./2026-08-24-umamusume-half-anniversary-points.html', 'ウマ娘ハーフアニバ課金とPlay Pointsの確認'],
@@ -136,7 +136,7 @@ const RELATED_SECTIONS = {
     ]
   },
   'articles/2026-07-24-play-points-1-value.html': {
-    heading: '次に確認したい関連記事',
+    heading: 'こちらの記事もおすすめ',
     links: [
       ['./2026-07-24-play-points-100-value.html', '100ポイントを貯める金額と使う価値を確認'],
       ['./2026-07-24-play-points-500-1000-value.html', '500・1,000ポイントの必要額を早見表で比較'],
