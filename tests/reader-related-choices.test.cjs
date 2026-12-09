@@ -22,7 +22,7 @@ test('言語切替を残し、aside形式にも対応する', () => {
     const html = '<article><' + tag + ' class="related-links-section"><h2>他の言語で読む</h2><a href="/en/">English</a></' + tag + '></article>';
     const next = improveReaderLinks(html, article, byId);
     assert.match(next, /href="\/en\/"/);
-    assert.equal((next.match(/あわせて読みたい/g) || []).length, 1);
+    assert.equal((next.match(/こちらの記事もおすすめ/g) || []).length, 1);
     assert.equal(improveReaderLinks(next, article, byId), next);
   }
   assert.equal(Object.values(GUIDE_RETURNS).flat().length, 26);

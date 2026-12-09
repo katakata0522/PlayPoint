@@ -101,7 +101,7 @@ function improveReaderLinks(html, article, byId) {
       return '<li><a href="/' + escape(target.file.slice(3).replace(/\/index\.html$/, '/')) + '">' + escape(target.listTitle || target.title) + '</a></li>';
     }).join('');
     const className = article.id === 'points-value-1' ? 'section contextual-guide-links related-links-section' : 'section related-links-section';
-    const section = '<section class="' + className + '"><h2 id="' + headingId + '">あわせて読みたい</h2><ul>' + links + '</ul></section>';
+    const section = '<section class="' + className + '"><h2 id="' + headingId + '">こちらの記事もおすすめ</h2><ul>' + links + '</ul></section>';
     html = html.replace(previous, section + (languageSection ? '\n' + previous.replace('related-links-section', 'article-language-links') : ''));
   }
   html = html.replace(/<!-- reader-topic-return:start -->[\s\S]*?<!-- reader-topic-return:end -->\s*/g, '');

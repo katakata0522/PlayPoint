@@ -9,6 +9,7 @@ const {
   syncGameGuideArticleManifest
 } = require('./game-guide-article-catalog.cjs');
 const { getGameThumbnailAsset } = require('./game-thumbnail-assets.cjs');
+const { buildWarmAuthorParagraph } = require('./japanese-article-voice-sync.cjs');
 
 const JSON_LD_SCRIPT = /<script\b([^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*)>([\s\S]*?)<\/script>/gi;
 
@@ -202,11 +203,11 @@ function renderFaqSection(pairs) {
 
 function renderRelatedSection(article) {
   const links = Array.isArray(article.related) ? article.related : [];
-  return `\n<section class="section related-links-section"${article.editorialNext ? ' data-editorial-next="true"' : ''}><h2>あわせて読みたい</h2><ul>${links.map(([href, label]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join('')}</ul></section>`;
+  return `\n<section class="section related-links-section"${article.editorialNext ? ' data-editorial-next="true"' : ''}><h2>こちらの記事もおすすめ</h2><ul>${links.map(([href, label]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join('')}</ul></section>`;
 }
 
 function renderAuthor() {
-  return `\n<div class="author-profile-box"><div class="author-avatar">✍️</div><div class="author-info"><p class="author-profile-title">この記事の著者：<a href="/author/katakata.html" rel="author">かたかた</a></p><p>Google Play Points 計算機 運営・編集。ゲーム内課金とGoogle Play Pointsを、公式情報と現在の購入経路を分けて検証しています。<a href="/author/katakata.html" rel="author">詳しい検証方針を見る</a></p></div></div>`;
+  return `\n<div class="author-profile-box"><div class="author-avatar">✍️</div><div class="author-info"><p class="author-profile-title">この記事の著者：<a href="/author/katakata.html" rel="author">かたかた</a></p><p>${buildWarmAuthorParagraph('/author/katakata.html')}</p></div></div>`;
 }
 
 function renderArticleAd() {
