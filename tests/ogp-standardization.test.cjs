@@ -182,7 +182,13 @@ test('海外の全個別記事も専用画像・地域メタ・Article画像が�
     const hash = createHash('sha256').update(fs.readFileSync(localPathForPublicUrl(image))).digest('hex');
     assert.ok(!hashes.has(hash), page.file); hashes.add(hash);
     assert.equal(value(html, 'twitter:image'), image);
-    assert.equal(value(html, 'og:locale'), locales[page.locale]);
+    const regionalLocale = {
+      'en/articles/diamond-valley-uk-2026-prize-results.html': 'en_GB',
+      'en/articles/google-play-points-uk-levels.html': 'en_GB',
+      'en/articles/google-play-super-tickets-uk.html': 'en_GB',
+      'en/articles/google-play-points-australia-levels.html': 'en_AU'
+    };
+    assert.equal(value(html, 'og:locale'), regionalLocale[page.file] || locales[page.locale], page.file);
     assert.equal(value(html, 'og:image:type'), 'image/jpeg');
     assert.equal(value(html, 'og:image:width'), '1200');
     assert.equal(value(html, 'og:image:height'), '630');

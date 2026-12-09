@@ -1,0 +1,34 @@
+.regional-reading-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.region-card .regional-reading-list a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  color: var(--reading-text);
+  background: var(--reading-surface);
+  border: 1px solid var(--reading-border);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: .96rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.regional-reading-list img {
+  display: block;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 9px;
+  object-fit: contain;
+}
+.region-card .regional-reading-list a:is(:hover, :focus-visible) {
+  color: var(--reading-link);
+  border-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

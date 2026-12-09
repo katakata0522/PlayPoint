@@ -85,6 +85,12 @@
       "copyHash": "422ff28ee15167c20e9132e9b418f53bbbec7b7ce1b62d54502bdc5a6a627e74"
     },
     {
+      "source": "en/articles/diamond-valley-uk-2026-prize-results.html",
+      "image": "articles/ogp/en-diamond-valley-uk-2026-prize-results.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6dcea28a2d0e17cd001b5b19c2d75d5af2bd0d26c42248bdd60f7811a6006223"
+    },
+    {
       "source": "en/articles/dokkan-google-play-vs-web-store.html",
       "image": "articles/ogp/en-dokkan-google-play-vs-web-store.png",
       "generator": "intl-article-ogp",
@@ -179,6 +185,18 @@
       "image": "articles/ogp/en-google-play-points-apps-books-purchases.png",
       "generator": "intl-article-ogp",
       "copyHash": "dbb0be7d86bc09b4a5a667e13e08a37f2207df6c0e453681625deb4daba53b68"
+    },
+    {
+      "source": "en/articles/google-play-points-at-checkout.html",
+      "image": "articles/ogp/en-google-play-points-at-checkout.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "fa3152315d03637f79ebc144d498f1a3ab02ca2aaff3f42a9bc947faa611cf90"
+    },
+    {
+      "source": "en/articles/google-play-points-australia-levels.html",
+      "image": "articles/ogp/en-google-play-points-australia-levels.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "54a960d2fa6a90e8d9b4457356c0af8bb0eae8291818338b4d56515e344e904e"
     },
     {
       "source": "en/articles/google-play-points-balance-history-progress.html",
@@ -349,6 +367,12 @@
       "copyHash": "9ad4ca4bd71b4d1e85e013457e789e36fce0a8b225aae1da7cc56cb29481edf0"
     },
     {
+      "source": "en/articles/google-play-points-uk-levels.html",
+      "image": "articles/ogp/en-google-play-points-uk-levels.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "4ebcc3c576f4a45e8a9aa057ffaadecbe799b6b01dc4c7e131dd3e4579c2e30b"
+    },
+    {
       "source": "en/articles/google-play-points-use-coupons.html",
       "image": "articles/ogp/en-google-play-points-use-coupons.png",
       "generator": "intl-article-ogp",
@@ -365,6 +389,12 @@
       "image": "articles/ogp/en-google-play-quests.png",
       "generator": "intl-article-ogp",
       "copyHash": "4edb631afc794ebb4bceb8d17d71c23c2b50ac56235abf5733c871d5a12f6017"
+    },
+    {
+      "source": "en/articles/google-play-super-tickets-uk.html",
+      "image": "articles/ogp/en-google-play-super-tickets-uk.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "afbd4de6416b40d15389b000a16212c0063ec02ee1f524960392c6e7da24f214"
     },
     {
       "source": "en/articles/heaven-burns-red-google-play-vs-web-shop.html",
@@ -388,7 +418,7 @@
       "source": "en/articles/index.html",
       "image": "images/ogp/pages/en-articles-hub.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "21cfa05748ee222dd24f29c56bbd37da13c27dc1ea787667d7b603045848dab6"
+      "copyHash": "13bb4eca82deb08300c4e349d50083ee8bb1c0099854bfc1f3c21fd061d65b7a"
     },
     {
       "source": "en/articles/jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.html",
@@ -985,6 +1015,12 @@
       "copyHash": "e1c4917fb9e4d3542505e518d86926c7f43bfd9e4b56edcf834ca5b49467081e"
     },
     {
+      "source": "ko/articles/google-play-payment-methods-points.html",
+      "image": "articles/ogp/ko-google-play-payment-methods-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "544fae8d760bf125b6a3bc149512e381fa7b0c251e591bfdc54059869a144c3a"
+    },
+    {
       "source": "ko/articles/google-play-points-100-value.html",
       "image": "articles/ogp/ko-google-play-points-100-value.png",
       "generator": "intl-article-ogp",
@@ -1001,6 +1037,12 @@
       "image": "articles/ogp/ko-google-play-points-apps-books-purchases.png",
       "generator": "intl-article-ogp",
       "copyHash": "056117090d34394ecd1711693e690a900776542a6d459cb4588a4d8bd204ca2f"
+    },
+    {
+      "source": "ko/articles/google-play-points-at-checkout.html",
+      "image": "articles/ogp/ko-google-play-points-at-checkout.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "73572c1ea2581c34edfca3d96a25ee62125f5d7ce0dae4839744a022fb1e0a4a"
     },
     {
       "source": "ko/articles/google-play-points-balance-history-progress.html",
@@ -1615,6 +1657,12 @@
       "copyHash": "cd9643847d5d2e4322e668000607558833c132ce235a327a473eb998defc64b7"
     },
     {
+      "source": "tw/articles/google-play-carrier-billing-points.html",
+      "image": "articles/ogp/tw-google-play-carrier-billing-points.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "87df82e0d065089fcb28779dae7bc694e41b748b3c4413d23822f1ba57f0e95d"
+    },
+    {
       "source": "tw/articles/google-play-credit-subscriptions.html",
       "image": "articles/ogp/tw-google-play-credit-subscriptions.png",
       "generator": "intl-article-ogp",
@@ -1667,6 +1715,12 @@
       "image": "articles/ogp/tw-google-play-points-apps-books-purchases.png",
       "generator": "intl-article-ogp",
       "copyHash": "2d809c60823583f50e268bd0e7fcd1a2c365e782ea5ea0afe4b6140b79ffb19f"
+    },
+    {
+      "source": "tw/articles/google-play-points-at-checkout.html",
+      "image": "articles/ogp/tw-google-play-points-at-checkout.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "9f1bf7115637dc4949b2e03f358fe4e6c885ba6b82b6bf00220d487c22d34ef6"
     },
     {
       "source": "tw/articles/google-play-points-balance-history-progress.html",

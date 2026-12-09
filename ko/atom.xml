@@ -5,11 +5,25 @@
   <link href="https://playpoint-sim.com/ko/articles/" rel="alternate" type="text/html" />
   <link href="https://playpoint-sim.com/ko/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://playpoint-sim.com/ko/articles/</id>
-  <updated>2026-11-28T12:00:00+09:00</updated>
+  <updated>2026-12-09T12:00:00+09:00</updated>
   <author>
     <name>Katakata</name>
     <uri>https://playpoint-sim.com/ko/author/katakata.html</uri>
   </author>
+  <entry>
+    <title>구글 플레이 포인트 결제할 때 바로 쓰는 방법과 할인 비교</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-points-at-checkout.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-points-at-checkout.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>게임 결제창에서 Play Points로 바로 할인받는 방법을 알아보세요. 150포인트일 때 확인할 조건, 쿠폰과 할인액 비교, 결제 실패 후 포인트 반환 기간을 다룹니다.</summary>
+  </entry>
+  <entry>
+    <title>카카오페이, 네이버페이, 토스로 구글 플레이 결제하면 포인트가 쌓일까?</title>
+    <link href="https://playpoint-sim.com/ko/articles/google-play-payment-methods-points.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/google-play-payment-methods-points.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>같은 네이버페이로 결제해도 게임 안과 웹숍에서 포인트가 다르게 쌓이는 이유와 카카오페이·토스 결제 시 등급별 적립 예시를 확인하세요.</summary>
+  </entry>
   <entry>
     <title>2027년 1월 5일, 한국 Play 크레딧 교환율이 바뀝니다</title>
     <link href="https://playpoint-sim.com/ko/articles/play-credit-rate-change-2027.html" rel="alternate" type="text/html" />

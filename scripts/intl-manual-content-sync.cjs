@@ -7,7 +7,7 @@ const { getLocalizedGameGuideLinks, ALL_GUIDES } = require('./intl-game-guide-ex
 const HUB_CONTENT = {
   en: {
     modifiedAt: '2026-10-12',
-    description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
+    description: 'Explore Google Play Points guides for the US, UK, Australia and India. Compare local levels, game purchases and rewards, or find help with a payment.',
     links: [
       ['/en/articles/google-play-points-super-weekly-reward.html', 'Super Weekly Prize eligibility, prize stock and Super Tickets'],
       ['/en/articles/google-play-quests.html', 'Google Play quest not working? Check progress and purchase rules']

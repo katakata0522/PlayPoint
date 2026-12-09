@@ -10,6 +10,8 @@ const HREFLANG_TO_OG_LOCALE = Object.freeze({
   ja: 'ja_JP',
   en: 'en_US',
   'en-us': 'en_US',
+  'en-gb': 'en_GB',
+  'en-au': 'en_AU',
   ko: 'ko_KR',
   'ko-kr': 'ko_KR',
   'zh-tw': 'zh_TW',

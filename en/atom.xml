@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Google Play Points Guides &amp; Updates</title>
-  <subtitle>Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.</subtitle>
+  <subtitle>Explore Google Play Points guides for the US, UK, Australia and India. Compare local levels, game purchases and rewards, or find help with a payment.</subtitle>
   <link href="https://playpoint-sim.com/en/articles/" rel="alternate" type="text/html" />
   <link href="https://playpoint-sim.com/en/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://playpoint-sim.com/en/articles/</id>
@@ -10,6 +10,20 @@
     <name>Katakata</name>
     <uri>https://playpoint-sim.com/en/author/katakata.html</uri>
   </author>
+  <entry>
+    <title>Google Play Super Tickets UK: When to Save One and When to Try Again</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-super-tickets-uk.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-super-tickets-uk.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>Check Tuesday and Thursday ticket eligibility in the UK, how to save a Super Ticket within 48 hours and what you give up when you choose Try again.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points UK: How Many Points Do You Need for Each Level?</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-points-uk-levels.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-points-uk-levels.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>Find UK thresholds from Silver to Diamond, check how close you are to the next level and see why four £5 purchases can earn more points than one £20 bundle.</summary>
+  </entry>
   <entry>
     <title>Can Google Play Points be shared with family?</title>
     <link href="https://playpoint-sim.com/en/articles/google-play-points-family-sharing.html" rel="alternate" type="text/html" />
@@ -30,6 +44,27 @@
     <id>https://playpoint-sim.com/en/articles/google-play-points-earn-free.html</id>
     <updated>2026-12-09T12:00:00+09:00</updated>
     <summary>Find no-purchase Play Points offers on US accounts: eligible weekly prizes, free-app installs and quests. Play Pass and purchase bonuses have separate costs.</summary>
+  </entry>
+  <entry>
+    <title>Google Play Points Australia: How to Reach Platinum and What You’ll Earn</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-points-australia-levels.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-points-australia-levels.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>See the Australian Play Points levels, compare the points an A$25 game earns and work out how far you are from Platinum after using your points.</summary>
+  </entry>
+  <entry>
+    <title>How to Use Google Play Points at Checkout in the US</title>
+    <link href="https://playpoint-sim.com/en/articles/google-play-points-at-checkout.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/google-play-points-at-checkout.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>See when you can use Play Points directly on a US in-app purchase, why 150 points can fall short and how to compare a checkout discount with a coupon.</summary>
+  </entry>
+  <entry>
+    <title>Diamond Valley UK 2026: Where to check your prize results</title>
+    <link href="https://playpoint-sim.com/en/articles/diamond-valley-uk-2026-prize-results.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/en/articles/diamond-valley-uk-2026-prize-results.html</id>
+    <updated>2026-12-09T12:00:00+09:00</updated>
+    <summary>Check UK Diamond Valley 2026 prize results, find the right inbox for winner emails and see when to expect Valley Pass rewards, codes and parcels.</summary>
   </entry>
   <entry>
     <title>US Play Points exchange rates change on January 5, 2027</title>

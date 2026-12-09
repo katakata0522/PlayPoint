@@ -336,6 +336,27 @@ function getArticleAlternates(article) {
   return alternates;
 }
 
+// 編集済みの本文は、表・手順・出典の位置を原稿どおりに保つ。
+function renderMarketGuide(article) {
+  const [lead, ...opening] = article.openingHtml;
+  const sections = article.sections.map(([heading, blocks], index) => (
+    '<section class="section">\n' +
+    '  <h2 id="' + articleSectionId(index) + '">' + escapeHtml(heading) + '</h2>\n' +
+    blocks.join('\n') + '\n</section>'
+  ));
+  const sources = article.sourceHtml
+    ? '<aside class="official-source-note"><h2>' + escapeHtml(article.sourceTitle) + '</h2>\n' +
+      article.sourceHtml.join('\n') + '\n</aside>'
+    : '';
+  return [
+    '<div class="answer-box">' + lead + '</div>',
+    ...opening,
+    renderArticleToc(article),
+    ...sections,
+    sources
+  ].filter(Boolean).join('\n        ');
+}
+
 function renderArticle(article, assetVersions) {
   const canonical = `https://playpoint-sim.com/${article.file}`;
   const publishedAt = article.publishedAt;
@@ -417,7 +438,7 @@ ${jsonLd(faqSchema)}
     </div>
 
     <article class="content">
-        <div class="answer-box">
+        ${article.openingHtml ? renderMarketGuide(article) : `<div class="answer-box">
             <h2>${escapeHtml(labels.quickAnswer || 'Quick answer')}</h2>
             <p>${escapeHtml(article.intro || article.lead)}</p>
         </div>
@@ -445,7 +466,7 @@ ${jsonLd(faqSchema)}
         <section class="section">
             <h2>${escapeHtml(labels.faq)}</h2>
             ${article.faq.map(([question, answer]) => `<h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p>`).join('\n            ')}
-        </section>
+        </section>`}
 
         <section class="section related-links-section">
             <h2>${escapeHtml(labels.nextStep)}</h2>

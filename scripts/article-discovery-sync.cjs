@@ -47,6 +47,9 @@ const scopeCopy = {
 };
 // 表示言語と商品の販売地域が異なる記事は、地域条件を明示したまま同期する。
 const articleScopeCopy = {
+  ...Object.fromEntries(require('./intl-market-guides.json')
+    .filter(article => article.scope)
+    .map(article => [article.file, article.scope])),
   'tw/articles/gakuen-idolmaster-japan-google-play-vs-web-shop.html': '日本版商品／日圓（JPY）。Play Points 條件依實際 Google Play 國家／地區與帳號而定。'
 };
 const compactScopeCopy = {
