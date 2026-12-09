@@ -1773,6 +1773,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `intl-status-campaign-earn-rate.test.cjs` | 地域・翻訳 | international status pages describe final special earn rates instead of multiplying tier rates |
 | `intl-topic-pages.test.cjs` | 地域・翻訳 | ${cluster.name}記事は3言語でSEO公開要件を満たす |
 | `japanese-article-css-contract.test.cjs` | UI・導線 | legacy and modern compatibility CSS yield the published hero shell to shared CSS |
+| `japanese-article-voice-sync.test.cjs` | 生成・再現性 | 日本語全記事の関連記事見出しと温かい著者欄の共通生成・冪等性を保証する |
 | `japanese-guide-brand.test.cjs` | UI・導線 | 日本語記事ハブは「Google Play Points 完全攻略ガイド」を正本にする |
 | `japanese-navigation-sidebar.test.cjs` | UI・導線 | 日本語の全公開記事は次行動1件・関連記事3件を持ち、自己リンクと非公開記事を除外する |
 | `jp-cash-conversion-intent.test.cjs` | 内容・事実・対象範囲 | JP cash-conversion owns cash/PayPay intent instead of generic recommendation intent |
