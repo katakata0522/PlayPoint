@@ -188,7 +188,7 @@ const SCOPE_NOTES = {
   }
 };
 
-const RELATED_HEADING_PATTERN = /(関連記事|あわせて読みたい|次に確認したい|Related guides|Related articles|Read next|관련|함께 읽|相關|延伸閱讀)/i;
+const RELATED_HEADING_PATTERN = /(関連記事|あわせて読みたい|こちらの記事もおすすめ|こちらの攻略記事もおすすめ|次に確認したい|Related guides|Related articles|Read next|관련|함께 읽|相關|延伸閱讀)/i;
 
 function listArticleFiles(root) {
   const files = [...getJapaneseArticleRepoPaths(root)];
