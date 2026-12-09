@@ -166,7 +166,7 @@ function extractPageInfo(rootDir, rel) {
   } else if (/\/campaign\/|^campaign\//.test(rel)) {
     category = { ja: 'キャンペーン倍率比較', en: 'Promotion Multiplier Calculator', ko: '프로모션 배율 비교', tw: '加碼活動倍率比較' }[loc];
   } else if (/articles\/index\.html$/.test(rel)) {
-    category = { ja: '公式情報ガイド', en: 'US Guides & Billing Hub', ko: '한국 가이드 · 공략 허브', tw: '台灣指南與攻略總覽' }[loc];
+    category = { ja: '公式情報ガイド', en: 'Rewards & Billing Guides', ko: '한국 가이드 · 공략 허브', tw: '台灣指南與攻略總覽' }[loc];
   } else if (/author\/katakata\.html$/.test(rel)) {
     category = { ja: '運営者・検証方針', en: 'Editorial Verification Standards', ko: '운영자·검증 원칙', tw: '營運者與查證標準' }[loc];
   }
@@ -197,7 +197,7 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArti
         : '"Segoe UI","Inter",system-ui,sans-serif';
 
   if (isArticleHub) {
-    const regionPill = { en: 'UNITED STATES · EN', ko: '대한민국 · 한국어', tw: '台灣 · 繁體中文' }[loc] || theme.domainLabel;
+    const regionPill = { en: 'US · UK · AU · IN', ko: '대한민국 · 한국어', tw: '台灣 · 繁體中文' }[loc] || theme.domainLabel;
     return `<!doctype html>
 <html>
 <head>

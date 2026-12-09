@@ -85,16 +85,24 @@ function resolveTarget(localeKey, target) {
   return '/' + localeKey + '/articles/';
 }
 
-function renderRegionSwitcher(localeKey, copy, variant) {
+const ENGLISH_MARKETS = {
+  'en-GB': { code: 'GB', name: 'United Kingdom' },
+  'en-AU': { code: 'AU', name: 'Australia' }
+};
+
+function renderRegionSwitcher(localeKey, copy, variant, market) {
+  const regionName = market?.name || copy.regionNames[localeKey];
+  const regionCode = market?.code || ({ en: 'US', ko: 'KR', tw: 'TW' })[localeKey];
   const paths = variant === 'hub' ? HUB_REGION_PATHS : REGION_PATHS;
   const options = Object.entries(paths).map(([key, href]) => {
     const label = copy.regionNames[key];
-    if (key === localeKey) return '        <span class="site-region-current" aria-current="true">' + escapeHtml(label) + '</span>';
+    if (key === localeKey && !market) return '        <span class="site-region-current" aria-current="true">' + escapeHtml(label) + '</span>';
     return '        <a href="' + href + '">' + escapeHtml(label) + '</a>';
   });
+  if (market) options.unshift('        <span class="site-region-current" aria-current="true">' + escapeHtml(regionName) + '</span>');
   return [
     '    <details class="site-region-switcher">',
-    '      <summary data-region-code="' + ({ en: 'US', ko: 'KR', tw: 'TW' })[localeKey] + '" aria-label="' + escapeHtml(copy.regionLabel + ': ' + copy.regionNames[localeKey]) + '"><span aria-hidden="true">🌐</span><span>' + escapeHtml(copy.regionNames[localeKey]) + '</span></summary>',
+    '      <summary data-region-code="' + regionCode + '" aria-label="' + escapeHtml(copy.regionLabel + ': ' + regionName) + '"><span aria-hidden="true">🌐</span><span>' + escapeHtml(regionName) + '</span></summary>',
     '      <div class="site-region-menu">',
     '        <p class="site-region-menu-label">' + escapeHtml(copy.regionLabel) + '</p>',
     ...options,
@@ -173,14 +181,14 @@ function upsertBreadcrumbSchema(html, localeKey, title, section, variant, relati
   return String(html).replace(/<\/head>/i, rendered + newline + '</head>');
 }
 
-function renderChrome(localeKey, title, section, variant, newline) {
+function renderChrome(localeKey, title, section, variant, newline, market) {
   const locale = LOCALES[localeKey];
   const copy = COPY[localeKey];
   const homeHref = '/' + localeKey + '/';
   const guidesHref = homeHref + 'articles/';
   const policyHref = homeHref + 'author/katakata.html';
   const navLinks = {
-    home: [homeHref, locale.home, copy.navSub.home],
+    home: [homeHref, market ? 'US calculator' : locale.home, copy.navSub.home],
     guides: [guidesHref, locale.blog, copy.navSub.guides],
     troubleshooting: [categoryHref(localeKey, 'troubleshooting'), copy.nav.troubleshooting, copy.navSub.troubleshooting],
     earn: [categoryHref(localeKey, 'earn'), copy.nav.earn, copy.navSub.earn],
@@ -197,7 +205,7 @@ function renderChrome(localeKey, title, section, variant, newline) {
     '    <a class="site-logo" href="' + guidesHref + '"><span class="guide-brand-full"><span class="guide-wordmark">Play Points<span class="guide-brand-points" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="guide-brand-caption">' + escapeHtml(copy.brandCaption) + '</span></span><span class="guide-brand-short">Play Points<span>' + escapeHtml(copy.brandShortSub || locale.blog) + '</span></span></a>',
     '    <div class="site-header-links site-header-tools">',
     '      <a class="site-about-link" href="' + policyHref + '">' + escapeHtml(copy.about) + '</a>',
-    ...renderRegionSwitcher(localeKey, copy, variant),
+    ...renderRegionSwitcher(localeKey, copy, variant, market),
     '      <details class="intl-mobile-menu"><summary>' + ({ en: 'Menu', ko: '메뉴', tw: '選單' })[localeKey] + '</summary><nav aria-label="' + escapeHtml(copy.primary) + '">',
     ...SECTION_ORDER.map(key => '        <a href="' + navLinks[key][0] + '">' + escapeHtml(navLinks[key][1]) + '</a>'),
     '        <a href="#reader-popular" data-reader-popular>' + escapeHtml(copy.popularTitle) + '</a>',
@@ -460,7 +468,8 @@ function syncPage({ rootDir, localeKey, relativePath, section, role = null, rela
   const newline = before.includes('\r\n') ? '\r\n' : '\n';
   const title = extractTitle(before, relativePath);
   let after = ensureStylesheet(before, newline);
-  after = replaceChrome(after, renderChrome(localeKey, title, section, variant, newline));
+  const language = before.match(/<html\b[^>]*\blang="([^"]+)"/i)?.[1];
+  after = replaceChrome(after, renderChrome(localeKey, title, section, variant, newline, ENGLISH_MARKETS[language]));
   after = upsertBreadcrumbSchema(after, localeKey, title, section, variant, relativePath, newline);
   after = replaceSidebar(after, renderSidebar(localeKey, relativePath, section, role, relatedArticles, variant, catalog, rootDir, newline));
   after = upsertSiteFooter(after, renderSiteFooter(localeKey, newline), newline);

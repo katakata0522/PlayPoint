@@ -15,7 +15,7 @@ const COPY = Object.freeze({
     authorTitle: 'Who runs PlayPoint?', authorRole: 'PlayPoint operator & editor',
     authorTrust: "Reached Diamond tier in September 2026 myself! I run this calculator and edit guides using hands-on mobile game spending experience alongside Google's official rules.",
     authorCta: 'About Katakata', labCta: 'KatakataLab ↗', browseTitle: 'Browse guides', reading: 'Reading now',
-    searchTitle: 'Find a guide', searchLabel: 'Search guides', searchPlaceholder: 'Search guides...', searchButton: 'Search', allGuides: 'See all guides', countUnit: 'guides', themeLabel: 'Switch theme', brandCaption: 'US Guides & News', brandShortSub: 'Guides & News',
+    searchTitle: 'Find a guide', searchLabel: 'Search guides', searchPlaceholder: 'Search guides...', searchButton: 'Search', allGuides: 'See all guides', countUnit: 'guides', themeLabel: 'Switch theme', brandCaption: 'Guides & News', brandShortSub: 'Guides & News',
     libraryAria: 'Saved articles & reading history', libraryTitle: 'Saved & history', libraryHint: 'Read later & recently viewed', libraryMenu: 'Saved articles & reading history',
     footerLinks: Object.freeze({ calc: 'Calculator', guides: 'Guides', about: 'About Katakata', privacy: 'Privacy Policy', terms: 'Terms of Service' }),
     footerDisclaimer: 'PlayPoint is an unofficial Google Play Points guide & calculator.',

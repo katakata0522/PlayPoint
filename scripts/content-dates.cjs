@@ -126,7 +126,13 @@ const gameContentDateOverrides = Object.fromEntries(
 
 const REGIONAL_ARTICLE_DATES = Object.freeze({
   'hk/google-play-payment-failed.html': '2026-11-28',
-  'in/google-play-payment-failed.html': '2026-11-28'
+  'in/google-play-payment-failed.html': '2026-11-28',
+  'hk/google-play-balance-uses.html': '2026-12-09',
+  'hk/google-play-points-negative-balance.html': '2026-12-09',
+  'hk/octopus-alipay-google-play-points.html': '2026-12-09',
+  'in/google-play-balance-uses.html': '2026-12-09',
+  'in/google-play-points-negative-balance.html': '2026-12-09',
+  'in/upi-google-play-points.html': '2026-12-09'
 });
 
 const CONTENT_DATE_OVERRIDES = Object.freeze({
@@ -135,8 +141,8 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   'info.html': '2026-12-09',
   'changelog.html': '2026-12-09',
   'attention.html': '2026-11-21',
-  'hk/google-play-points-guide.html': '2026-11-28',
-  'in/google-play-points-guide.html': '2026-11-28',
+  'hk/google-play-points-guide.html': '2026-12-09',
+  'in/google-play-points-guide.html': '2026-12-09',
   ...REGIONAL_ARTICLE_DATES,
   'privacy.html': '2026-09-15',
   'terms.html': '2026-09-15',

@@ -34,7 +34,7 @@ const HUB_COPY = Object.freeze({
     paginationAria: 'Guide pagination',
     updatedPrefix: 'Updated ',
     publishedPrefix: 'Published ',
-    regionNoticeHtml: '<p class="intl-hub-region-note" role="note" data-intl-hub-region-note>Guides on this page use US (USD) rules. Reading from India? Open the <a href="/in/" hreflang="en-IN">India (INR) calculator</a> or <a href="/in/google-play-points-guide.html" hreflang="en-IN">India ₹5 &amp; levels guide</a>.</p>',
+    regionNoticeHtml: '<p class="intl-hub-region-note" role="note" data-intl-hub-region-note>Guides use US rules unless the title names another country. Reading from India? Open the <a href="/in/" hreflang="en-IN">India (INR) calculator</a> or <a href="/in/google-play-points-guide.html" hreflang="en-IN">India ₹5 &amp; levels guide</a>.</p>',
     empty: 'No guides match this search. Try another keyword or category.'
   },
   ko: {
@@ -204,6 +204,11 @@ function extractHubLinks(articleHtml) {
 }
 
 function resolveCardThumbnail(rootDir, href, category, sourceHtml, blogThumbByFile = new Map()) {
+  const market = href.match(/^\/(en|ko|tw|hk|in)\/(?:articles\/)?([\w-]+)\.html$/);
+  if (market) {
+    const src = '/articles/thumbnails/' + market[1] + '-' + market[2] + '-square-v1.webp';
+    if (fs.existsSync(path.join(rootDir, src))) return { src, kind: 'visual' };
+  }
   const game = gameMetadata(href);
   const gameId = game?.id || (/bluearchive-recruitment-stack-update-2026\.html$/i.test(href) ? 'bluearchive' : (/gakuen-idolmaster-/i.test(href) ? 'gakumas' : ''));
   if (gameId === 'dokkan') {

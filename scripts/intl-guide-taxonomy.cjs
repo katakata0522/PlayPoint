@@ -68,6 +68,10 @@ const START_HERE_SLUGS = Object.freeze({
 });
 
 const CATEGORY_OVERRIDES = Object.freeze({
+  'google-play-super-tickets-uk': 'levels',
+  'diamond-valley-uk-2026-prize-results': 'levels',
+  'google-play-points-negative-balance': 'troubleshooting',
+  'google-play-balance-uses': 'earn',
   'google-play-payment-failed': 'troubleshooting',
   'google-play-points-basics': 'account',
   'google-play-credit-subscriptions': 'earn',

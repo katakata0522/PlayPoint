@@ -7,12 +7,14 @@ const {
   sitemapFilesFromRobots, sitemapUrls, urlToLocalHtml
 } = require('./seo-head-audit.cjs');
 
-const LOCALES = { ja: 'ja_JP', en: 'en_US', 'en-us': 'en_US', ko: 'ko_KR', 'ko-kr': 'ko_KR', 'zh-tw': 'zh_TW', 'zh-hant': 'zh_TW', 'zh-hk': 'zh_HK', 'en-in': 'en_IN' };
-const BCP47_BY_LANG = { ja: 'ja', en: 'en', ko: 'ko', 'zh-tw': 'zh-TW', 'zh-hant': 'zh-TW', 'zh-hk': 'zh-HK', 'en-in': 'en-IN' };
+const LOCALES = { ja: 'ja_JP', en: 'en_US', 'en-us': 'en_US', 'en-gb': 'en_GB', 'en-au': 'en_AU', ko: 'ko_KR', 'ko-kr': 'ko_KR', 'zh-tw': 'zh_TW', 'zh-hant': 'zh_TW', 'zh-hk': 'zh_HK', 'en-in': 'en_IN' };
+const BCP47_BY_LANG = { ja: 'ja', en: 'en', 'en-gb': 'en-GB', 'en-au': 'en-AU', ko: 'ko', 'zh-tw': 'zh-TW', 'zh-hant': 'zh-TW', 'zh-hk': 'zh-HK', 'en-in': 'en-IN' };
 const SITE_NAME_BY_LANG = {
   ja: 'Playポイント計算機',
   en: 'Google Play Points Calculator',
   'en-in': 'Google Play Points Calculator',
+  'en-gb': 'Google Play Points Calculator',
+  'en-au': 'Google Play Points Calculator',
   ko: 'Google Play Points 계산기',
   'zh-tw': 'Google Play Points 計算器',
   'zh-hant': 'Google Play Points 計算器',

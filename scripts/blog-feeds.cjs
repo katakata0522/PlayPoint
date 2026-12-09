@@ -254,7 +254,7 @@ const INTL_FEED_CONFIG = Object.freeze({
   en: {
     language: 'en-US',
     title: 'Google Play Points Guides & Updates',
-    description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
+    description: 'Explore Google Play Points guides for the US, UK, Australia and India. Compare local levels, game purchases and rewards, or find help with a payment.',
     author: 'Katakata'
   },
   ko: {

@@ -1835,6 +1835,18 @@ const MANUAL_FEST_ARTICLES = [
 ];
 
 const INTL_ARTICLES = [
+  ...require('./intl-market-guides.json').map(article => {
+    const locale = article.file.split('/')[0];
+    return {
+      ...article,
+      lang: article.lang || LOCALES[locale].lang,
+      h1: article.title,
+      labels: ARTICLE_LABELS[locale],
+      siteName: LOCALES[locale].siteName,
+      publishedAt: '2026-12-09',
+      modifiedAt: '2026-12-09'
+    };
+  }),
   ...require('./intl-purchase-guides.json').map(article => {
     const locale = article.file.split('/')[0];
     return {
@@ -1865,9 +1877,9 @@ const INTL_ARTICLES = [
 const ARTICLE_HUB_CONTENT = {
   en: {
     title: 'Google Play Points Guides & Updates',
-    titleTag: 'Google Play Points Guides | US Levels, Promos & Game Billing',
-    description: 'Region-checked US Google Play Points guides covering levels, earning rates, promotions, account troubleshooting, and game billing comparisons.',
-    eyebrow: 'US Guides & Billing Hub',
+    titleTag: 'Google Play Points Guides | Levels, Rewards & Game Billing',
+    description: 'Explore Google Play Points guides for the US, UK, Australia and India. Compare local levels, game purchases and rewards, or find help with a payment.',
+    eyebrow: 'English guides',
     intro: 'Choose the guide or calculation that matches your goal. Each article puts the answer first and notes what to check in Google Play.',
     priorityArticles: [
       ['/en/articles/google-play-points-cash-conversion.html', 'Can you cash out Google Play Points?'],

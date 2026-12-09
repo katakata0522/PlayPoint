@@ -87,7 +87,7 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'troubleshooting',
-    test: stem => /(?:not-showing|not-working|not-applied|cannot-join|locked|disappeared|not-received|reflection-timing|coupon-not-applied|promotion-not-applied|google-play-payment-failed|google-play-winning-notice-safety|google-play-purchase-authentication|google-play-error-codes-fix)/.test(stem)
+    test: stem => /(?:google-play-points-negative-balance|not-showing|not-working|not-applied|cannot-join|locked|disappeared|not-received|reflection-timing|coupon-not-applied|promotion-not-applied|google-play-payment-failed|google-play-winning-notice-safety|google-play-purchase-authentication|google-play-error-codes-fix)/.test(stem)
   },
   {
     role: 'retention',
@@ -99,11 +99,11 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'decision_support',
-    test: stem => /(?:diamond-valley-2026-(?:items|prize-entries|free-guide|collab-goods|prizes-list|winning-points-rank)|best-use|cash-conversion|gift-card(?!-balance-expiration)|balance-use-up|pass-after-cancellation|play-credit-rate-change|three-billing-routes|discount|promo-code|discounts-promo-codes|promotion-stacking|multiplier-stacking|payment-methods|balance-combine-payment|external-billing|play-pass-worth-it|play-pass-double-points|diamond-play-pass-value|youtube-premium|pixel-discount|play-fest-deals|gold-platinum-worth-it|google-store|earn-play-points-free|points-earn-free|use-coupons|google-play-credit-uses$|google-play-pass-guide$|stamp-card|campaign$|tgs-special-code-year-boundary|au-kantan-kessai-google-play-campaign|google-play-gift-card-present|paypay-prepaid-card-play-points|rakuten-mobile-carrier-billing-play-points)/.test(stem)
+    test: stem => /(?:points-at-checkout|carrier-billing-points|upi-google-play-points|octopus-alipay-google-play-points|google-play-balance-uses|diamond-valley-2026-(?:items|prize-entries|free-guide|collab-goods|prizes-list|winning-points-rank)|best-use|cash-conversion|gift-card(?!-balance-expiration)|balance-use-up|pass-after-cancellation|play-credit-rate-change|three-billing-routes|discount|promo-code|discounts-promo-codes|promotion-stacking|multiplier-stacking|payment-methods|balance-combine-payment|external-billing|play-pass-worth-it|play-pass-double-points|diamond-play-pass-value|youtube-premium|pixel-discount|play-fest-deals|gold-platinum-worth-it|google-store|earn-play-points-free|points-earn-free|use-coupons|google-play-credit-uses$|google-play-pass-guide$|stamp-card|campaign$|tgs-special-code-year-boundary|au-kantan-kessai-google-play-campaign|google-play-gift-card-present|paypay-prepaid-card-play-points|rakuten-mobile-carrier-billing-play-points)/.test(stem)
   },
   {
     role: 'reference',
-    test: stem => /(?:diamond-valley-2026-(?:quiz|level100|town-map|samsung-house|gameplay-faq|winner-notice|fishing-guide|mining-guide|battle-guide|useful-tips)|google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points)/.test(stem)
+    test: stem => /(?:diamond-valley-uk-2026-prize-results|diamond-valley-2026-(?:quiz|level100|town-map|samsung-house|gameplay-faq|winner-notice|fishing-guide|mining-guide|battle-guide|useful-tips)|google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points)/.test(stem)
   }
 ]);
 

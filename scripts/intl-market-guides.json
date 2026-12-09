@@ -1,0 +1,503 @@
+[
+  {
+    "file": "en/articles/diamond-valley-uk-2026-prize-results.html",
+    "title": "Diamond Valley UK 2026: Where to check your prize results",
+    "seoTitle": "Diamond Valley UK 2026 Results: Prize Page and Winner Emails",
+    "description": "Check UK Diamond Valley 2026 prize results, find the right inbox for winner emails and see when to expect Valley Pass rewards, codes and parcels.",
+    "badge": "UK Diamond Valley",
+    "lang": "en-GB",
+    "scope": "United Kingdom · 2026 event. Entries closed on 22 November.",
+    "openingHtml": [
+      "<p>The <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/prizes/\">UK prize page</a> says draw results are due <strong class=\"marker-yellow\">around mid-December 2026</strong>. Google expects to email winners <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/terms/\">around 21 December</a>, so you may see your result online first.</p>"
+    ],
+    "sections": [
+      [
+        "I earned Play Points in the game. Do I have to win a draw?",
+        [
+          "<p><strong>If you unlocked them on the Valley Pass, they’re yours even if you didn’t win a draw.</strong> Open the <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/prizes/\">UK prize page</a> and choose the tab that matches how you played.</p>",
+          "<ul><li><strong>Valley pass</strong> shows rewards you earned by reaching milestones.</li><li><strong>Sweepstakes</strong> is where to check a draw you entered with diamonds, whether you went for a Pixel or Play Points.</li></ul>",
+          "<p>Google verifies earned Valley Pass and Loyalty Rewards before sending them out. Your confirmation email for those rewards may come after 21 December. <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/faq/\">How guaranteed rewards work</a></p>"
+        ]
+      ],
+      [
+        "I played with one email address and entered another. Which inbox should I check?",
+        [
+          "<p>Check <strong>the address you put on the entry form</strong>, including its spam folder. If you used a different address to sign in to the game, it’s easy to spend December refreshing the wrong inbox. <a href=\"https://www.reddit.com/r/DiamondValley/comments/1y8n41o/how_to_find_out_if_won/\">One player raised exactly this question on Reddit.</a></p>",
+          "<p>Follow the instructions in the winner’s email. Google may choose someone else if you don’t respond within <strong>60 days of the email being sent</strong>. The clock starts when Google sends it, even if you spot it later. <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/terms/\">UK draw terms, sections 6.1 and 6.5</a></p>"
+        ]
+      ],
+      [
+        "When should my code or parcel arrive?",
+        [
+          "<p>Google gives two estimates, each with a different starting date.</p>",
+          "<ul><li>The <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/faq/\">UK FAQ</a> allows <strong>30 days from the day you win</strong> for codes and physical prizes.</li><li>The <a href=\"https://diamondvalley.withgoogle.com/intl/ALL_gb/terms/\">UK draw terms, section 5.3</a> count six weeks from the end of the event on 22 November and put delivery at <strong>around 4 January 2027</strong>.</li></ul>",
+          "<p>Google says it will contact you directly if delivery takes longer. If you’ve moved since you entered, contact the organisers through <a href=\"https://support.google.com/googleplay/?hl=en-GB\">Google Play Help</a> to update your delivery address.</p>"
+        ]
+      ]
+    ],
+    "nextLinks": [
+      [
+        "/en/articles/google-play-points-uk-levels.html",
+        "UK Play Points levels and weekly prizes"
+      ],
+      [
+        "/en/articles/google-play-super-tickets-uk.html",
+        "How to use UK Super Tickets"
+      ],
+      [
+        "/en/articles/google-play-points-country-differences.html",
+        "How Play Points differ by country"
+      ]
+    ]
+  },
+  {
+    "file": "en/articles/google-play-points-at-checkout.html",
+    "title": "How to Use Google Play Points at Checkout in the US",
+    "seoTitle": "How to Use Google Play Points at Checkout in the US",
+    "description": "See when you can use Play Points directly on a US in-app purchase, why 150 points can fall short and how to compare a checkout discount with a coupon.",
+    "badge": "US checkout",
+    "openingHtml": [
+      "<p>You can use Play Points right at checkout on eligible in-app purchases. There’s no need to convert them to Play credit first.</p>",
+      "<ol><li>Open the item you want in your game and look for a points discount in Google Play checkout.</li><li>If it’s available, select it to see <strong>how many points you’ll spend</strong>.</li><li>Check <strong>the final price</strong> before you buy. If you also have a game coupon, compare the two offers first.</li></ol>"
+    ],
+    "sections": [
+      [
+        "Same $2 off. Which offer would you pick?",
+        [
+          "<p>Say a checkout discount and a game coupon both work on the bundle you want. Here’s how two sample offers compare.</p>",
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">Offer</th><th scope=\"col\">Points</th><th scope=\"col\">You save</th><th scope=\"col\">Per point</th></tr></thead><tbody><tr><td>Checkout</td><td>200</td><td>$2</td><td>1¢</td></tr><tr><td>Game coupon</td><td>300</td><td>$2</td><td>About 0.67¢</td></tr></tbody></table></div>",
+          "<p>In this example, choosing the checkout discount leaves you <strong class=\"marker-yellow\">100 points ahead</strong>. If the coupon costs fewer points on your screen, go with the coupon for the same savings. You can only apply one offer to the purchase.</p>",
+          "<p>Saving up for a different game? Before redeeming Play credit, check the point cost, the expiration date and whether you can use it for what you want. On January 5, 2027, <strong>some US Play credit</strong> will cost 150 points per $1. The discount at checkout has its own price in points. <a href=\"/en/articles/play-credit-rate-change-2027.html\">Which Play credit amounts are changing?</a></p>"
+        ]
+      ],
+      [
+        "I have 150 points. Why can’t I use them at checkout?",
+        [
+          "<p>Google’s US Android help requires a balance of <strong>more than 150 points</strong>. Exactly 150 falls short. Once you clear that threshold, the offer itself tells you how many points you’ll spend.</p>",
+          "<p>If you’re over 150 and still don’t see the option, check these first.</p>",
+          "<ul><li><strong>What are you buying?</strong> This discount applies to eligible in-app purchases. Subscriptions and books are excluded.</li><li><strong>Is another deal already applied?</strong> A points discount can’t be combined with another offer on the same purchase.</li></ul>",
+          "<p>Google is rolling the feature out gradually, so availability can also depend on your account. You can leave checkout and open <strong>Play Points → Use</strong> to see whether a coupon covers your item.</p>"
+        ]
+      ],
+      [
+        "My payment failed. Where did my points go?",
+        [
+          "<p>Google deducts the points when the transaction starts. If the payment fails, they should return within <strong>one to seven days</strong>, depending on the payment method.</p>",
+          "<p>Before trying again, check the order in Google Payments and compare it with <strong>Points history</strong>. The return window above applies to failed payments. A reward you’ve already redeemed has separate refund rules.</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "Official sources",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/9079840?co=GENIE.Platform%3DAndroid&amp;hl=en\">Google Play Help: use your points (Android)</a></li><li><a href=\"https://play.google.com/store/apps/editorial?id=mc_games_play_credit_auto_offer_gtm_nov_2026_fcp\">Google Play: US rewards rollout and Play credit changes</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/en/articles/play-credit-rate-change-2027.html",
+        "US Play credit exchange rates in January 2027"
+      ],
+      [
+        "/en/articles/google-play-points-use-coupons.html",
+        "How to use game coupons"
+      ],
+      [
+        "/en/articles/google-play-payment-failed.html",
+        "Check a failed Google Play payment"
+      ]
+    ]
+  },
+  {
+    "file": "en/articles/google-play-points-uk-levels.html",
+    "title": "Google Play Points UK: How Many Points Do You Need for Each Level?",
+    "seoTitle": "Google Play Points UK: Levels and Points per £1",
+    "description": "Find UK thresholds from Silver to Diamond, check how close you are to the next level and see why four £5 purchases can earn more points than one £20 bundle.",
+    "badge": "UK levels",
+    "lang": "en-GB",
+    "scope": "United Kingdom · GBP. The calculator on this site uses US rates.",
+    "openingHtml": [
+      "<p>In the UK, you reach <strong class=\"marker-yellow\">Silver at 150 points, Gold at 600, Platinum at 3,000 and Diamond at 10,000</strong>. Spent some points on a game voucher? They still count towards your level.</p>",
+      "<p>To see how far you’ve got to go, tap your profile picture in the Play Store, then <strong>Play Points → More → Level benefits</strong>. Look for the number of points you still need for the next level.</p>"
+    ],
+    "sections": [
+      [
+        "What does £20 earn at each level?",
+        [
+          "<p>Here’s what the same £20 game bundle earns at each level. The examples use eligible prices before tax and the usual UK rates, without bonuses.</p>",
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">Level</th><th scope=\"col\">Yearly points</th><th scope=\"col\">Per £1</th><th scope=\"col\">On £20</th></tr></thead><tbody><tr><td>Bronze</td><td>0–149</td><td>1</td><td>20</td></tr><tr><td>Silver</td><td>150–599</td><td>1.1</td><td>22</td></tr><tr><td>Gold</td><td>600–2,999</td><td>1.2</td><td>24</td></tr><tr><td>Platinum</td><td>3,000–9,999</td><td>1.4</td><td>28</td></tr><tr><td>Diamond</td><td>10,000+</td><td>1.6</td><td>32</td></tr></tbody></table></div>",
+          "<p>Your rate goes up as you move through the levels. That’s why you can’t put a fixed £10,000 price tag on Diamond.</p>"
+        ]
+      ],
+      [
+        "Why did four £5 purchases earn more than one £20 bundle?",
+        [
+          "<p>At Silver, the £20 bundle earns <strong>22 points</strong>. But say you bought four £5 packs over the course of a month and stayed at Silver throughout. You’d see <strong>24 points</strong> in your history. Where did the extra two come from?</p>",
+          "<p>Google rounds each purchase separately. A £5 pack earns 5 × 1.1 = 5.5 points, which rounds up to 6. Four lots of 6 make 24. If your monthly total looks a couple of points out, try adding up the individual entries.</p>"
+        ]
+      ],
+      [
+        "I’m 120 points short of Platinum. How close am I?",
+        [
+          "<p>Say you’ve earned 2,880 points this year. You’re on Gold, so the remaining 120 points would take <strong>£100</strong> in a single eligible purchase at 1.2 points per pound.</p>",
+          "<p>If you’ve already got a purchase in mind, check for an active promotion before doing the sums. A higher rate can narrow the gap faster.</p>"
+        ]
+      ],
+      [
+        "If I level up in December, what happens in January?",
+        [
+          "<p>Reach a new level in December 2026 and you’ll normally keep it through <strong>31 December 2027</strong>. At the start of each year Google uses the previous calendar year’s earnings to review your level.</p>",
+          "<p>Once you’re at Silver, open <strong>Play Points → Perks</strong> for your weekly prize. Gold, Platinum and Diamond get the Super Weekly Prize, and Platinum and Diamond also get premium support.</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "Official Google sources",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DGB&amp;hl=en-GB\">UK levels and benefits</a></li><li><a href=\"https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3DGB&amp;hl=en-GB\">Earn Play Points in the UK</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/en/articles/google-play-super-tickets-uk.html",
+        "How to save a UK Super Ticket"
+      ],
+      [
+        "/en/articles/diamond-valley-uk-2026-prize-results.html",
+        "Check your Diamond Valley UK rewards"
+      ],
+      [
+        "/en/articles/google-play-points-country-differences.html",
+        "Compare Play Points rules by country"
+      ]
+    ]
+  },
+  {
+    "file": "en/articles/google-play-super-tickets-uk.html",
+    "title": "Google Play Super Tickets UK: When to Save One and When to Try Again",
+    "seoTitle": "Google Play Super Tickets UK: How to Save and Use Them",
+    "description": "Check Tuesday and Thursday ticket eligibility in the UK, how to save a Super Ticket within 48 hours and what you give up when you choose Try again.",
+    "badge": "UK rewards",
+    "lang": "en-GB",
+    "scope": "United Kingdom · Super Weekly Prize and Play Pass.",
+    "openingHtml": [
+      "<p>Found a Super Ticket in <strong>Play Points → Perks</strong>? Tap <strong class=\"marker-yellow\">See details → Save</strong> within 48 hours of it appearing. You can keep the ticket for a later week.</p>",
+      "<p>It’s <strong>Try again</strong> that costs you the prize you’ve just drawn. If you like what you’ve won, tap <strong>Keep prize</strong> and hang on to your ticket.</p>"
+    ],
+    "sections": [
+      [
+        "Is a second draw worth it?",
+        [
+          "<p>Imagine you’ve just won enough Play Points for a reward you’ve been saving for. Would you give those points up for another draw?</p>",
+          "<p>That’s the choice you get after you tap <strong>Claim</strong> under <strong>Super Weekly Prize</strong>.</p>",
+          "<ul><li><strong>Keep prize</strong> gives you the reward on screen. Your ticket stays available until it expires.</li><li><strong>Try again</strong> uses a saved ticket and gives up the current prize. The next one could be worth more or less. You can’t go back and choose the better of the two.</li></ul>",
+          "<p>If you’d be disappointed to lose today’s prize, that’s a good reason to keep it.</p>"
+        ]
+      ],
+      [
+        "Should I check on Tuesday or Thursday?",
+        [
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">UK level</th><th scope=\"col\">Without Play Pass</th><th scope=\"col\">With Play Pass</th></tr></thead><tbody><tr><td>Gold</td><td>No weekly ticket</td><td>Thursday</td></tr><tr><td>Platinum</td><td>Tuesday</td><td>Tuesday and Thursday</td></tr><tr><td>Diamond</td><td>Tuesday</td><td>Tuesday and Thursday</td></tr></tbody></table></div>",
+          "<p>That’s one ticket on each day listed. If you’re on Platinum with Play Pass, <strong>save Tuesday’s ticket when it appears</strong>. By the time you look for Thursday’s ticket, the first one’s 48 hours could already be up.</p>"
+        ]
+      ],
+      [
+        "Where are my saved tickets, and when do they expire?",
+        [
+          "<ol><li>In the Play Store, tap your profile picture, then <strong>Play Points → Perks</strong>.</li><li>For a new ticket, open the Super Ticket card and tap <strong>See details → Save</strong>.</li><li>Open <strong>Super Weekly Prize</strong> to see the tickets you’ve saved.</li></ol>",
+          "<p>A saved ticket expires on the <strong>first Thursday after eight weeks</strong>. Count from the day Google made it available. Waiting until the second day to save it won’t buy you an extra day to use it.</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "Official Google source",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DGB&amp;hl=en-GB\">Google Play Points levels and benefits: UK</a> — Super Tickets and Super Weekly Prize section.</li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/en/articles/google-play-points-uk-levels.html",
+        "UK Play Points levels and benefits"
+      ],
+      [
+        "/en/articles/diamond-valley-uk-2026-prize-results.html",
+        "Diamond Valley UK prize results"
+      ],
+      [
+        "/en/articles/google-play-points-country-differences.html",
+        "Compare Play Points rules by country"
+      ]
+    ]
+  },
+  {
+    "file": "en/articles/google-play-points-australia-levels.html",
+    "title": "Google Play Points Australia: How to Reach Platinum and What You’ll Earn",
+    "seoTitle": "Google Play Points Australia: Levels and Points per A$1",
+    "description": "See the Australian Play Points levels, compare the points an A$25 game earns and work out how far you are from Platinum after using your points.",
+    "badge": "Australian levels",
+    "lang": "en-AU",
+    "scope": "Australia · AUD. Platinum is the highest Australian level.",
+    "openingHtml": [
+      "<p>Looking for Diamond in the Australian Play Store? <strong class=\"marker-yellow\">Platinum is the top level in Australia.</strong> You reach it by earning 3,000 points in a calendar year.</p>",
+      "<p>If you’ve already spent some of those points, you might be closer than your balance suggests. Tap your profile picture in the Play Store, then <strong>Play Points → More → Level benefits</strong> to see how many more you need.</p>"
+    ],
+    "sections": [
+      [
+        "I’ve earned 2,940 points and spent some. Am I still close?",
+        [
+          "<p>Yes. If you’re on Gold and you’ve earned 2,940 points this year, <strong>you’re 60 points away from Platinum</strong>. You could spend every one of those points on rewards today and still be just as close.</p>",
+          "<p>At Gold’s usual rate, one eligible A$50 purchase before tax earns 60 points. Two A$25 purchases earn 30 each. So if you’ve already got a couple of games on your wishlist, you can check what they’d earn together.</p>",
+          "<p>If you get a refund on one of those games, Google can take back the points it earned. That can widen the gap again.</p>"
+        ]
+      ],
+      [
+        "How many points does an A$25 game earn?",
+        [
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">Level</th><th scope=\"col\">Yearly points</th><th scope=\"col\">Per A$1</th><th scope=\"col\">On A$25</th></tr></thead><tbody><tr><td>Bronze</td><td>0–149</td><td>1</td><td>25</td></tr><tr><td>Silver</td><td>150–599</td><td>1.1</td><td>28</td></tr><tr><td>Gold</td><td>600–2,999</td><td>1.2</td><td>30</td></tr><tr><td>Platinum</td><td>3,000+</td><td>1.4</td><td>35</td></tr></tbody></table></div>",
+          "<p>These are the usual rates for an eligible purchase before tax. At Silver, A$25 × 1.1 gives you 27.5 points, which Google rounds up to 28. Google rounds each purchase separately, so smaller purchases can add up differently. A promotion can change the rate, too.</p>",
+          "<p>Once you’re on Platinum, that same A$25 game earns <strong>five more points</strong> than it did on Gold. Those points go towards a future reward. You’ll still pay the price shown at checkout.</p>"
+        ]
+      ],
+      [
+        "Will I keep Platinum in January?",
+        [
+          "<p>Reach Platinum in December 2026 and you’ll normally keep it through <strong>31 December 2027</strong>. Google reviews your level each January using the points you earned in the previous calendar year. The points you can spend have their own expiry date.</p>",
+          "<p>Silver, Gold and Platinum all come with weekly prizes in Australia. Platinum also includes premium support. If you’ve read about Super Tickets in an overseas guide, you can see which perks apply to you under <strong>Level benefits</strong> in your Australian account.</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "Official Google sources",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DAU&amp;hl=en-AU\">Australia levels and benefits</a></li><li><a href=\"https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3DAU&amp;hl=en\">Earn Play Points in Australia</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/en/articles/google-play-points-country-differences.html",
+        "Compare Play Points rules by country"
+      ],
+      [
+        "/en/articles/google-play-points-uk-levels.html",
+        "How the UK levels differ"
+      ],
+      [
+        "/en/articles/google-play-points-balance-history-progress.html",
+        "Balance and level progress in the US"
+      ]
+    ]
+  },
+  {
+    "file": "ko/articles/google-play-payment-methods-points.html",
+    "title": "카카오페이, 네이버페이, 토스로 구글 플레이 결제하면 포인트가 쌓일까?",
+    "seoTitle": "카카오페이·네이버페이·토스 결제 시 구글 플레이 포인트 적립 방법",
+    "description": "같은 네이버페이로 결제해도 게임 안과 웹숍에서 포인트가 다르게 쌓이는 이유와 카카오페이·토스 결제 시 등급별 적립 예시를 확인하세요.",
+    "badge": "간편결제",
+    "openingHtml": [
+      "<p><strong>Google Play 적립 대상 상품이라면 세 가지 결제 수단 모두 포인트가 쌓입니다.</strong> 한국에서는 앱이나 게임 아이템을 살 때 카카오페이, 네이버페이, 토스 중 편한 걸 고르세요.</p>",
+      "<p>그런데 같은 게임에서 같은 아이템을 네이버페이로 샀는데도 한쪽에만 포인트가 쌓일 수 있어요. 어디서 결제했는지에 따라 달라지거든요.</p>"
+    ],
+    "sections": [
+      [
+        "게임 안에서 살까, 게임사 웹숍에서 살까?",
+        [
+          "<p>게임 안에서 <strong>Google Play 결제창</strong>이 뜨면 Play Points에 가입한 Google 계정이 맞는지 먼저 보세요. 게임사 웹숍에서 게임사에 직접 결제하면 같은 네이버페이를 써도 Google Play 포인트가 쌓이지 않습니다.</p>",
+          "<p>같은 가격의 패키지라도 한쪽은 보너스 아이템을 더 줄 수 있어요. 패키지에 든 아이템 수와 보너스까지 같다면 그때 실제 결제액과 받을 포인트를 비교해 보세요. 카카오페이, 네이버페이, 토스의 자체 할인이나 적립 혜택은 내 계정과 이번 결제가 행사 대상일 때만 계산에 넣으세요.</p>"
+        ]
+      ],
+      [
+        "실버 회원이 5,000원을 쓰면 왜 6포인트일까요?",
+        [
+          "<p>세금을 뺀 상품 가격이 5,000원이고 별도 적립 행사가 없다면 <strong class=\"marker-yellow\">브론즈는 5포인트, 실버는 6포인트</strong>를 받아요. 한국에서는 1,000원당 브론즈는 1포인트, 실버는 1.10포인트가 쌓입니다. 실버는 5 × 1.10 = 5.5가 나오는데, 구매 건마다 반올림해서 6포인트가 되는 거죠.</p>",
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">상품 가격(세금 제외)</th><th scope=\"col\">브론즈</th><th scope=\"col\">실버</th></tr></thead><tbody><tr><td>5,000원</td><td>5</td><td>6</td></tr><tr><td>10,000원</td><td>10</td><td>11</td></tr><tr><td>30,000원</td><td>30</td><td>33</td></tr></tbody></table></div>",
+          "<p>표의 11포인트는 실버 회원이 <strong>세전 10,000원짜리 상품 하나</strong>를 샀을 때의 예시입니다. 네이버페이에서 빠져나간 10,000원에 세금이 포함돼 있다면 적립액이 달라질 수 있어요. 게임별 적립 행사가 있다면 Play 스토어의 <strong>Play Points → 적립</strong>에서 해당 게임의 적립률을 확인하세요. <a href=\"/ko/points-cost/\">한국 Play Points 계산기</a></p>"
+        ]
+      ],
+      [
+        "돈은 빠져나갔는데 포인트가 안 보여요",
+        [
+          "<p>주문이 완료됐다면 결제한 Google 계정으로 Play 스토어를 열고 <strong>프로필 → Play Points → 더보기 → 포인트 내역</strong>에서 적립 내역을 찾아보세요. 아직 주문이 끝나지 않았다면 한 번 더 결제하기 전에 <a href=\"/ko/articles/google-play-payment-failed.html\">Google Play 결제 실패 안내</a>를 참고하세요.</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "공식 자료",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/2651410?co=GENIE.CountryCode%3DKR&amp;hl=ko\">Google Play 고객센터: 대한민국 결제 수단</a></li><li><a href=\"https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DKR&amp;hl=ko\">Google Play 고객센터: 포인트 적립 및 추적</a></li><li><a href=\"https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3DKR&amp;hl=ko\">Google Play 고객센터: 한국 등급별 포인트 적립 예시</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/ko/articles/google-play-points-at-checkout.html",
+        "게임 결제에 포인트 바로 쓰기"
+      ],
+      [
+        "/ko/articles/google-play-points-not-showing.html",
+        "구매한 뒤 포인트가 안 보일 때"
+      ],
+      [
+        "/ko/articles/google-play-payment-failed.html",
+        "결제 오류와 주문 상태 확인"
+      ]
+    ]
+  },
+  {
+    "file": "ko/articles/google-play-points-at-checkout.html",
+    "title": "구글 플레이 포인트 결제할 때 바로 쓰는 방법과 할인 비교",
+    "seoTitle": "구글 플레이 포인트 결제 할인 방법과 150포인트 조건",
+    "description": "게임 결제창에서 Play Points로 바로 할인받는 방법을 알아보세요. 150포인트일 때 확인할 조건, 쿠폰과 할인액 비교, 결제 실패 후 포인트 반환 기간을 다룹니다.",
+    "badge": "포인트 사용",
+    "openingHtml": [
+      "<p>게임 아이템을 사려는데 결제창에 포인트 할인이 떴나요? <strong>Google Play 결제창에서 포인트 할인을 선택하면 Play 크레딧으로 미리 바꿀 필요가 없습니다.</strong> 결제를 확정하기 전에 차감되는 포인트와 실제로 내는 금액을 같이 보세요.</p>"
+    ],
+    "sections": [
+      [
+        "같은 2,000원 할인인데 100포인트를 아낄 수 있다면?",
+        [
+          "<p>사려던 아이템에 아래 두 혜택 중 하나를 쓸 수 있다고 가정해 볼게요.</p>",
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">쓸 포인트</th><th scope=\"col\">할인 금액</th><th scope=\"col\">1포인트당 할인액</th></tr></thead><tbody><tr><td>200포인트</td><td>2,000원</td><td>10원</td></tr><tr><td>300포인트</td><td>2,000원</td><td>약 6.67원</td></tr></tbody></table></div>",
+          "<p>어느 쪽을 골라도 결제 금액은 같아요. 이럴 땐 <strong class=\"marker-yellow\">200포인트짜리 혜택을 고르면 100포인트를 아낄 수 있겠죠.</strong> 직접 비교할 때는 결제창에 표시된 할인 금액을 차감 포인트로 나누면 됩니다.</p>",
+          "<p>게임 전용 쿠폰이 있다면 지금 사려는 아이템에도 쓸 수 있는지 먼저 보세요. 살 게 아직 정해지지 않았다면 여러 상품에 나눠 쓸 수 있는 Play 크레딧도 선택지입니다.</p>",
+          "<p><strong>2027년 1월 5일부터 일부 Play 크레딧의 교환율이 바뀝니다.</strong> 이때 바뀌는 건 크레딧으로 교환할 때 필요한 포인트예요. 포인트를 바로 쓸 때의 할인액은 상품을 결제할 때 따로 확인하세요. <a href=\"/ko/articles/play-credit-rate-change-2027.html\">한국 Play 크레딧 교환율 안내</a></p>"
+        ]
+      ],
+      [
+        "150포인트가 있는데 왜 할인 옵션이 안 보일까요?",
+        [
+          "<p>딱 150포인트가 있다면 한국 계정의 결제창에 할인 옵션이 뜨는지 먼저 보세요. 한국어 도움말은 <strong>150포인트 이상</strong>, 영어 도움말은 <strong>150포인트 초과</strong>로 안내합니다.</p>",
+          "<p>잔액이 충분하다면 다음 두 가지를 살펴보세요.</p>",
+          "<ul><li><strong>어떤 상품인가요?</strong> 지원 국가의 대상 인앱 상품에 쓸 수 있습니다. 정기 결제와 도서 등은 제외됩니다.</li><li><strong>이미 할인을 받았나요?</strong> 같은 구매에 다른 혜택이나 할인이 적용돼 있으면 포인트 할인을 함께 쓸 수 없습니다.</li></ul>",
+          "<p>기능이 순차적으로 제공돼 계정에 따라 이용 시점이 달라질 수 있습니다. 할인을 기대했다면 최종 금액에 반영됐을 때만 결제를 진행하세요.</p>"
+        ]
+      ],
+      [
+        "결제에 실패했는데 포인트만 빠졌어요",
+        [
+          "<p>Google은 거래가 시작될 때 포인트를 차감합니다. 결제에 실패했다면 결제 수단에 따라 <strong>1~7일 이내</strong>에 포인트가 돌아옵니다. 다시 결제하기 전에 포인트 내역에서 차감된 포인트를, Google 결제 센터에서 주문 상태를 확인하세요. 이미 교환한 리워드를 취소하려는 경우에는 별도의 교환 규정이 적용됩니다.</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "공식 자료",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/9079840?co=GENIE.Platform%3DAndroid&amp;hl=ko\">Google Play 고객센터: 포인트 잔액 사용하기</a></li><li><a href=\"https://support.google.com/googleplay/answer/9079840?co=GENIE.Platform%3DAndroid&amp;hl=en\">Google Play Help: checkout conditions in English</a></li><li><a href=\"https://play.google.com/store/apps/editorial?gl=KR&amp;hl=ko&amp;id=mc_games_play_credit_auto_offer_gtm_nov_2026_fcp\">Google Play 한국: 결제 시 포인트 사용 및 일부 크레딧 교환율 변경</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/ko/articles/google-play-payment-methods-points.html",
+        "간편결제 수단별 적립 예시"
+      ],
+      [
+        "/ko/articles/play-credit-rate-change-2027.html",
+        "Play 크레딧 교환율 변경 안내"
+      ],
+      [
+        "/ko/articles/google-play-points-use-coupons.html",
+        "게임 쿠폰 교환과 사용 방법"
+      ]
+    ]
+  },
+  {
+    "file": "tw/articles/google-play-carrier-billing-points.html",
+    "title": "Google Play 電信代扣有點數嗎？台灣電信帳單怎麼算 Play Points",
+    "seoTitle": "Google Play 電信代扣有點數嗎？台灣帳單積點計算",
+    "description": "用電信代扣買遊戲道具，銀級同樣花 NT$300，怎麼會拿到 12 點或 13 點？用帳單實例看每筆點數怎麼算，以及找不到代扣時怎麼辦。",
+    "badge": "台灣電信代扣",
+    "openingHtml": [
+      "<p><strong>可以累積。</strong> 只要你已加入 Play Points，用同一個 Google 帳戶在 Google Play 購買符合資格的商品，選電信代扣也能賺點數。</p>",
+      "<p>拿到電信帳單後，該用哪個金額算？先找出那筆 Google Play 訂單。月租費、通話費和其他消費都不用算進去。即使遊戲官網儲值也能併入同一張帳單，仍要看那筆交易是否透過 Google Play 結帳。</p>"
+    ],
+    "sections": [
+      [
+        "同樣買 NT$300，為什麼有人拿 13 點，有人只拿 12 點？",
+        [
+          "<p>假設你是台灣銀級會員，買的都是符合資格的遊戲道具，以下金額均為未稅價，也沒有額外加碼。銀級每消費 NT$30 可得 1.25 點，Google Play 會把<strong class=\"marker-yellow\">每筆訂單的點數分開四捨五入</strong>。</p>",
+          "<ul><li><strong>一筆 NT$300</strong>，NT$300 ÷ NT$30 × 1.25 = 12.5 點，四捨五入後拿到 <strong>13 點</strong>。</li><li><strong>兩筆各 NT$150</strong>，每筆是 6.25 點，各拿 6 點，合計 <strong>12 點</strong>。</li></ul>",
+          "<p>月底看到的帳單總額一樣，點數卻差了 1 點。想對帳時，照著 Google Play 的訂單一筆一筆算，就能看出差別。</p>",
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">單筆符合資格的未稅金額</th><th scope=\"col\">銅級</th><th scope=\"col\">銀級</th></tr></thead><tbody><tr><td>NT$150</td><td>5 點</td><td>6 點</td></tr><tr><td>NT$300</td><td>10 點</td><td>13 點</td></tr><tr><td>NT$600</td><td>20 點</td><td>25 點</td></tr></tbody></table></div>",
+          "<p>銅級每 NT$30 得 1 點。碰上加碼活動，依該次活動規則計算，不要把不同活動的倍率相乘。電信業者的回饋則另外看門號方案和活動期限。<a href=\"/tw/\">用台灣積點計算器試算</a></p>"
+        ]
+      ],
+      [
+        "結帳時找不到電信代扣？",
+        [
+          "<ol><li><strong>先回 Google Play 商店 App。</strong> 電腦和手機瀏覽器上的 Google Play 網站都不提供電信代扣。</li><li>在 App 內仍找不到，向電信業者確認門號和方案是否支援。預付卡或訂閱付款可能另有限制。</li><li>如果之前可以用，這次卻無法付款，也可以查詢是否已達每月代收上限。</li></ol>"
+        ]
+      ],
+      [
+        "帳單已經扣款，點數卻沒出現",
+        [
+          "<p>先查看 Google Play 訂單是否完成，再用購買時的帳戶核對點數記錄。訂單還沒完成，先別重買同一件道具，可以參考<a href=\"/tw/articles/google-play-payment-failed.html\">Google Play 付款失敗時的處理方式</a>。</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "官方資料",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://support.google.com/googleplay/answer/2651410?co=GENIE.CountryCode%3DTW&amp;hl=zh-Hant\">Google Play 台灣：接受的付款方式</a></li><li><a href=\"https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3DTW&amp;hl=zh-Hant\">Google Play 台灣：賺取 Google Play 點數</a></li><li><a href=\"https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DTW&amp;hl=zh-Hant\">Google Play 台灣：點數等級與福利</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/tw/articles/google-play-points-at-checkout.html",
+        "結帳時直接折抵點數"
+      ],
+      [
+        "/tw/articles/google-play-points-not-showing.html",
+        "消費後找不到點數怎麼辦？"
+      ],
+      [
+        "/tw/articles/google-play-payment-failed.html",
+        "電信代扣失敗的處理方式"
+      ]
+    ]
+  },
+  {
+    "file": "tw/articles/google-play-points-at-checkout.html",
+    "title": "Google Play 點數怎麼在結帳時直接折抵？台灣適用條件與優惠比較",
+    "seoTitle": "Google Play 點數怎麼直接折抵？台灣 150 點門檻與優惠比較",
+    "description": "買遊戲道具怎麼在 Google Play 結帳時使用點數？了解超過 150 點的條件、如何比較優惠券與直接折抵，以及付款失敗後點數多久退回。",
+    "badge": "點數折抵",
+    "openingHtml": [
+      "<p>買遊戲道具時，Google Play 結帳畫面如果有點數折抵選項，就能直接用點數省下部分費用，<strong class=\"marker-yellow\">不用先換 Play 抵用金</strong>。按下購買前，先看看要扣幾點、最後還要付多少錢。</p>"
+    ],
+    "sections": [
+      [
+        "剛好有 150 點，為什麼還不能折抵？",
+        [
+          "<p>結帳直接折抵的門檻是帳戶餘額<strong>超過 150 點</strong>。剛好 150 點還差 1 點。至於這筆交易實際會扣幾點，要看結帳畫面。</p>",
+          "<p>直接折抵只在適用的國家和地區提供。台灣已公布這項功能，實際開放時間可能因人而異。點數夠了卻找不到選項，先看這兩件事。</p>",
+          "<ul><li><strong>買的是什麼？</strong> 遊戲內購要符合折抵資格，訂閱、電子書等項目不適用。</li><li><strong>已經有其他折扣嗎？</strong> 同一筆交易不能再疊加其他優惠或折扣。</li></ul>",
+          "<p>如果這筆內購沒有直接折抵選項，可以先回 Play Points 的「使用」分頁，找找這款遊戲有沒有適用的優惠券。</p>"
+        ]
+      ],
+      [
+        "同樣折 NT$60，選哪個能多留 100 點？",
+        [
+          "<p>假設你要買的道具有兩種優惠，兩個都能折 NT$60，只能擇一。</p>",
+          "<div class=\"table-wrap\"><table class=\"comparison-table\"><thead><tr><th scope=\"col\">要花的點數</th><th scope=\"col\">折抵金額</th><th scope=\"col\">每點能折多少</th></tr></thead><tbody><tr><td>200 點</td><td>NT$60</td><td>NT$0.3</td></tr><tr><td>300 點</td><td>NT$60</td><td>NT$0.2</td></tr></tbody></table></div>",
+          "<p>這次兩種方案最後付的錢一樣，<strong>選 200 點的方案，還能多留 100 點給下次用</strong>。表中的金額是試算範例。遇到折抵金額不同的優惠，就用「折抵金額 ÷ 要花的點數」比較每點能省多少，再看看哪個方案適合這筆消費。</p>"
+        ]
+      ],
+      [
+        "直接折抵、換優惠券，還是先換抵用金？",
+        [
+          "<ul><li><strong>直接折抵</strong>適合現在就要買的道具。結帳時確認要扣幾點、能折多少錢，以及最後要付多少。</li><li><strong>遊戲優惠券</strong>要先看適用的遊戲和消費條件，確定這筆能用再換。</li><li><strong>Play 抵用金</strong>可以留著之後用。兌換前先看想買的內容是否接受抵用金，以及當下的兌換比率。</li></ul>",
+          "<p>從 2027 年 1 月 5 日起，台灣部分 Play 抵用金將改為每 150 點兌換 NT$30。這裡的 150 點是兌換抵用金要花的點數。若想知道買道具時直接折抵能省多少，仍要看那筆交易的結帳畫面。<a href=\"/tw/articles/play-credit-rate-change-2027.html\">抵用金改制說明</a></p>"
+        ]
+      ],
+      [
+        "付款失敗了，扣掉的點數多久會回來？",
+        [
+          "<p>Google 會在交易開始時扣點。如果交易失敗，點數會依付款方式在 <strong>1 至 7 天內</strong>退回。準備再買一次之前，先到點數記錄和 Google 付款中心查看交易狀態，以免重複購買。</p>"
+        ]
+      ]
+    ],
+    "sourceTitle": "官方資料",
+    "sourceHtml": [
+      "<ul><li><a href=\"https://play.google.com/store/apps/editorial?gl=TW&amp;hl=zh_TW&amp;id=mc_games_play_credit_auto_offer_gtm_nov_2026_fcp\">Google Play 台灣：Play Points 全面升級</a></li><li><a href=\"https://support.google.com/googleplay/answer/9079840?co=GENIE.Platform%3DAndroid&amp;hl=zh-Hant\">Google Play 說明：在 Android 結帳時使用點數</a></li></ul>"
+    ],
+    "nextLinks": [
+      [
+        "/tw/articles/google-play-carrier-billing-points.html",
+        "電信代扣怎麼累積點數？"
+      ],
+      [
+        "/tw/articles/play-credit-rate-change-2027.html",
+        "台灣 Play 抵用金兌換比率調整"
+      ],
+      [
+        "/tw/articles/google-play-points-use-coupons.html",
+        "遊戲優惠券的兌換與使用"
+      ]
+    ]
+  }
+]
