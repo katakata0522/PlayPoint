@@ -76,7 +76,7 @@ test('audited English answer headings stay compact', () => {
   const expectations = new Map([
     ['en/articles/google-play-games-vs-play-points.html', 'Answer: Play Games XP and Play Points are separate systems'],
     ['en/articles/google-play-points-apps-books-purchases.html', 'Answer: eligible Google Play purchases can earn Play Points'],
-    ['en/articles/google-play-points-earn-free.html', 'Answer: check account benefits before adding a purchase']
+    ['en/articles/google-play-points-earn-free.html', 'Where to look for free points']
   ]);
   for (const [file, heading] of expectations) {
     const html = read(file);

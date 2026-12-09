@@ -87,7 +87,7 @@ const CUES = {
     tw: {mark: '實際用來付款的那支 Google 帳號所設定的 Google Play 國家／地區'}
   },
   'google-play-points-earn-free': {
-    en: {mark: 'pick up Google Play Points without spending money'},
+    en: {mark: 'Some days there’s no free offer.'},
     ko: {mark: '이미 실버 이상이라면 주간 특별 혜택이 매주 열리고'},
     tw: {mark: '銀級以上每週五的每週獎勵'}
   },
@@ -217,7 +217,7 @@ const CUES = {
     tw:{mark:'必須實際位於新的國家／地區，並且在帳號裡新增該地區核發的當地付款方式'}
   },
   'google-play-points-expiration': {
-    en:{mark:'should not be treated as a reset'},
+    en:{mark:'When you earn or use points, your remaining balance gets another year.'},
     ko:{mark:'가장 최근에 포인트를 적립하거나 사용한 날을 기준으로 보유 잔액 전체의 소멸일이 표시돼요'},
     tw:{mark:'Google Play 追蹤的是整筆點數餘額的「最後一次活動時間」'}
   },
