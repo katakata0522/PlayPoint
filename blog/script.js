@@ -241,14 +241,6 @@
 
     function observeDeferredThumbnail(image) {
         if (!image?.dataset?.src) return;
-        if (image.isConnected) {
-            const rect = image.getBoundingClientRect();
-            const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 900;
-            if (rect.top <= viewportHeight + 160 && rect.bottom >= -160) {
-                loadDeferredThumbnail(image);
-                return;
-            }
-        }
         const observer = getCompactThumbnailObserver();
         if (!observer) {
             loadDeferredThumbnail(image);

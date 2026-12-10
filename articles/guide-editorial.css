@@ -85,7 +85,7 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column .reading-tool
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column .reading-tools button::after {
   content:"";
   position:absolute;
-  inset:-7px -4px;
+  inset:-7px 0;
 }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column .reading-tools button .reading-bookmark-icon {
   width:14px;
@@ -191,10 +191,15 @@ html[lang] body :is(.main-content-column,.main-card) .content :is(.answer-box,.e
 .reader-source { font-size:13px; line-height:1.6; color:var(--reading-muted); margin-top:10px; }
 html[lang="ja"] body .main-content-column .article-header-meta { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 12px; margin:8px 0 12px; }
 html[lang="ja"] body .article-header-meta .reading-metadata { min-width:0; margin:0; }
-html[lang="ja"] body .article-header-meta .reading-metadata summary { min-height:44px; box-sizing:border-box; padding:11px 0; font-size:13px; line-height:22px; cursor:pointer; }
+html[lang="ja"] body .article-header-meta .reading-metadata summary { position:relative; min-height:32px; box-sizing:border-box; padding:5px 0; font-size:13px; line-height:22px; cursor:pointer; }
+html[lang="ja"] body .article-header-meta .reading-metadata summary::after { content:""; position:absolute; inset:-6px 0; }
 html[lang="ja"] body .article-header-meta .reading-metadata summary > span { display:none; }
 html[lang="ja"] body .article-header-meta .reading-metadata .hero-meta { margin:4px 0 8px; font-size:12px; line-height:1.7; }
 html[lang="ja"] body .article-header-meta .reading-tools { margin:0; gap:6px; justify-content:flex-end; max-width:none; flex-wrap:nowrap; align-items:center; }
+@media(max-width:380px) {
+  html[lang="ja"] body .main-content-column .article-header-meta { gap:4px 8px; }
+  html[lang="ja"] body:not(.blog-index-compact) .main-content-column .reading-tools button { padding:4px 8px; gap:4px; font-size:12px; }
+}
 html[lang="ja"] body .article-header-meta .reading-tools > a { display:none; }
 html[lang="ja"] body .article-header-meta .reading-tools > [role="status"] { font-size:12px; line-height:1.6; }
 html[lang="ja"] body .article-header-meta .reading-tools > [role="status"]:empty { display:none; }
