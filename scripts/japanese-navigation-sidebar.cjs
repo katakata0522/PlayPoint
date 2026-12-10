@@ -211,12 +211,38 @@ function renderHubAuthorWidget() {
   return `  <section class="sidebar-widget sidebar-widget--author"><h2 class="sidebar-widget-title">運営者情報</h2><div class="sidebar-widget-body"><div class="sidebar-author-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="sidebar-author-name">かたかた</p><p class="sidebar-author-copy">2026年9月、ついにGoogle Play Pointsのダイヤモンドに到達しました。いちばんびっくりしたのは私です。今週のリワードは何ポイント？ このゲーム、どこで課金するとお得？ 気になったことを自分で試して書いています。</p><div class="author-links sidebar-author-links"><a href="/author/katakata.html">運営者・検証方針</a><a href="https://katakatalab.com/" target="_blank" rel="noopener noreferrer">KatakataLab</a></div></div></section>`;
 }
 
-// 一覧・本文・最新情報で同じ入口と見た目を使う。
+// 一覧・本文・最新情報・著者ページで同じ入口と見た目を使う。
 function renderHeader(isBlog = false, current = '/blog/') {
   const brandHtml = isBlog
     ? `<h1 class="brand-heading"><a href="/blog/" class="brand">${renderGuideBrand(true)}</a></h1>`
     : `<div class="brand-heading"><a href="/blog/" class="site-logo">${renderGuideBrand(false)}</a></div>`;
   return `<header class="site-header guide-header"><div class="site-header-inner">${brandHtml}${renderNavigation(current, { blogMasthead: true })}<div class="site-header-links"><button type="button" class="header-library-btn" data-open-reading-library aria-label="保存した記事・閲覧履歴" title="保存した記事・閲覧履歴">${BOOKMARK_ICON_SVG}<span class="saved-badge header-saved-badge" data-saved-count hidden>0</span></button><button type="button" id="theme-toggle" class="reading-theme-toggle" aria-label="テーマ切替">${SUN_ICON_SVG}</button></div></div></header>`;
+}
+
+const FOOTER_LINK_ITEMS = Object.freeze([
+  ['/', 'トップ計算機'],
+  ['/games/', 'ゲーム計算機'],
+  ['/blog/', '記事トップ'],
+  ['/author/katakata.html', '運営者・検証方針'],
+  ['/privacy.html', 'プライバシーポリシー'],
+  ['/terms.html', '利用規約']
+]);
+
+function renderJapaneseArticleFooter({ footerClass = 'site-footer' } = {}) {
+  const safeClass = escapeHtml(footerClass);
+  const linksHtml = FOOTER_LINK_ITEMS
+    .map(([href, label]) => `    <a href="${href}">${escapeHtml(label)}</a>`)
+    .join('\n    <span class="footer-separator" aria-hidden="true">|</span>\n');
+  return `<footer class="${safeClass}">\n  <p class="footer-nav-links">\n${linksHtml}\n  </p>\n  <p class="copyright">© 2026 Play Points まとめニュース / Playポイント計算機 All Rights Reserved.</p>\n  <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>\n</footer>`;
+}
+
+function syncFooterHtml(html, footerClass = 'site-footer') {
+  const rendered = renderJapaneseArticleFooter({ footerClass });
+  const pattern = new RegExp(`<footer\\b[^>]*class=["'][^"']*\\b${escapeHtml(footerClass)}\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/footer>`, 'i');
+  if (pattern.test(html)) {
+    return html.replace(pattern, () => rendered);
+  }
+  return html;
 }
 
 function navigationAssets(html) {
@@ -307,6 +333,7 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
     }
     if (!html.includes('/articles/japanese-shell.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/articles/japanese-shell.css">\n</head>');
     html = navigationAssets(html);
+    html = syncFooterHtml(html, 'page-footer');
     if (before !== html) fs.writeFileSync(absolute, html);
   }
 
@@ -316,9 +343,25 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
     const feature = { href: DIAMOND_VALLEY_FEATURE, category: 'キャンペーン', browseCategory: '最新情報・イベント' };
     const related = catalog.filter(isDiamondValleyArticle);
     const sidebar = renderSidebar(feature, 'reference', related, catalog, root, imageCache);
-    const after = before.replace(/<!-- guide-sidebar:start -->[\s\S]*?<!-- guide-sidebar:end -->/,
+    let after = before;
+    if (after.includes('<!-- guide-header:start -->')) {
+      after = after.replace(/<!-- guide-header:start -->[\s\S]*?<!-- guide-header:end -->/, `<!-- guide-header:start -->${renderHeader(false, DIAMOND_VALLEY_FEATURE)}<!-- guide-header:end -->`);
+    }
+    after = after.replace(/<!-- guide-sidebar:start -->[\s\S]*?<!-- guide-sidebar:end -->/,
       () => `<!-- guide-sidebar:start -->${sidebar}<!-- guide-sidebar:end -->`);
+    after = syncFooterHtml(after, 'site-footer');
     if (before !== after) fs.writeFileSync(featureFile, after);
+  }
+
+  const authorFile = path.join(root, 'author', 'katakata.html');
+  if (fs.existsSync(authorFile)) {
+    const before = fs.readFileSync(authorFile, 'utf8');
+    let after = before;
+    if (after.includes('<!-- guide-header:start -->')) {
+      after = after.replace(/<!-- guide-header:start -->[\s\S]*?<!-- guide-header:end -->/, `<!-- guide-header:start -->${renderHeader(false, '/author/katakata.html')}<!-- guide-header:end -->`);
+    }
+    after = syncFooterHtml(after, 'site-footer');
+    if (before !== after) fs.writeFileSync(authorFile, after);
   }
 }
 
@@ -393,6 +436,7 @@ function transformArticle(html, article, catalog, root = path.resolve(__dirname,
     after = after.slice(0, end + 10) + '\n' + sidebar + after.slice(end + 10);
   }
   if (!after.includes('/articles/japanese-shell.css')) after = after.replace('</head>', '<link rel="stylesheet" href="/articles/japanese-shell.css">\n</head>');
+  after = syncFooterHtml(after, 'site-footer');
   return navigationAssets(after);
 }
 
@@ -418,4 +462,4 @@ function syncJapaneseNavigation(root) {
   if (homeAfter !== homeBefore) fs.writeFileSync(home, homeAfter);
   return { checked: catalog.length, changed };
 }
-module.exports = { publicThumbnail, isSquareThumbnail, BROWSE_CATEGORIES, NAV, relatedFor, nextFor, renderBrowseWidget, renderSidebar, renderHeader, renderNavigation, syncGuideHubs, transformArticle, syncJapaneseNavigation };
+module.exports = { publicThumbnail, isSquareThumbnail, BROWSE_CATEGORIES, NAV, relatedFor, nextFor, renderBrowseWidget, renderSidebar, renderHeader, renderJapaneseArticleFooter, renderNavigation, syncGuideHubs, transformArticle, syncJapaneseNavigation };

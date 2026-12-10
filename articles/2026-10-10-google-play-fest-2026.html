@@ -21,14 +21,14 @@
 <!-- guide-navigation-assets:start -->
 <link rel="stylesheet" href="/articles/guide-navigation.css?v=8a2d3a6889">
 <script src="/js/guide-navigation.js?v=1fc8a6155f" defer data-search-module="/js/article-search.js?v=e7bda042ed"></script>
-<link rel="stylesheet" href="/articles/guide-editorial.css?v=a1f6f9a0b4">
+<link rel="stylesheet" href="/articles/guide-editorial.css?v=58f6bed2f9">
 <!-- guide-navigation-assets:end -->
 <!-- discovery-assets:start -->
 <script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>
 <script defer src="/js/reading-theme.js?v=98e6f62abf"></script>
 <link rel="stylesheet" href="/articles/article-discovery.css?v=407afd857e">
 <link rel="stylesheet" href="/articles/reading-theme.css?v=7890b2c88c">
-<script defer src="/js/reading-library.js?v=673c41496e"></script>
+<script defer src="/js/reading-library.js?v=d62088da23"></script>
 <script defer src="/js/reading-experience.js?v=f2307d2dc9"></script>
 <!-- discovery-assets:end -->
 </head>
@@ -55,7 +55,7 @@
 <p>私のPlayストアで案内されていた特典の一部がこちら。</p>
 <ul><li>Google Play VIPパーティー招待券</li><li>Razer Boomslang 20th Anniversary Edition、Razer Huntsman Signature Edition</li><li>IMA KYOTO 抹茶 Premium</li><li>FHG HOTELSの20,000円分クーポン</li><li>スターバックスの5,000円分ギフトカード</li></ul>
 <p>この交換特典とは別に、ビアードパパ、anatae、Uber Eatsなどの<strong>デジタルギフトカードをお得に購入する企画</strong>も案内されていました。こちらはポイントを使って交換する枠ではなく、ギフトカード自体を買う企画です。同じフェスの中に、ポイントの使い道と買い物の特典が並んでいたわけですね。</p>
-<p>あとは、<strong>何ポイントで交換できるのか</strong>。ここが分かると選びやすいのですが、事前画面には必要ポイント数や在庫、利用条件がなく、10月16日の公開ページでも品ごとの交換条件までは分かりませんでした。在庫がなくなり次第終了という案内もあり、一覧に載っているだけで交換できると決まったわけではありません。</p>
+<p>あとは、<strong>何ポイントで交換できるのか</strong>。ここが分かると選びやすいのですが、事前画面には必要ポイント数や在庫、利用条件がなく、10月16日の公開ページでも品ごとの必要ポイントや在庫数はアプリ側の特典画面で都度確認する形でした。在庫がなくなり次第終了という案内もあり、一覧に載っているだけで交換できると決まったわけではありません。</p>
 <p>それでも、ゲームの中で使うものから、飲み物やホテルのクーポンまで候補が並ぶと、ポイントの見え方も変わります。貯めた約1万9,000ポイントをどこに使おうか。そうやって迷えるところが、このラインナップの面白さだと思います。</p>
 <figure class="field-photo"><a class="field-photo-link" href="/articles/field-photos/2026-10/play-fest-2026-countdown.webp" aria-label="Google Playフェス2026の予告画面。開催期間10月13〜19日、限定交換品の案内を拡大して開く"><img src="/articles/field-photos/2026-10/play-fest-2026-countdown.webp" width="650" height="975" alt="Google Playフェス2026の予告画面。開催期間10月13〜19日、限定交換品の案内" loading="lazy" decoding="async"></a><figcaption>本人撮影。カウントダウンは撮影時点の表示です。</figcaption></figure>
 <details class="field-photo-extra"><summary>当時のポイント交換品の一覧画面も見る</summary><figure class="field-photo"><a class="field-photo-link" href="/articles/field-photos/2026-10/play-fest-2026-exchange-items.webp" aria-label="VIP招待券・Razer製品・FHGクーポンなどの交換特典の公式案内を拡大して開く"><img src="/articles/field-photos/2026-10/play-fest-2026-exchange-items.webp" width="375" height="1350" alt="VIP招待券・Razer製品・FHGクーポンなどの交換特典の公式案内" loading="lazy" decoding="async"></a><figcaption>開催前に撮影した交換品の案内。必要ポイント数や在庫は、この画面には表示されていません。</figcaption></figure></details>
@@ -110,14 +110,20 @@
 </div>
 
 <footer class="site-footer">
-  <div class="site-footer-links">
-    <a href="../">計算機トップ</a> ｜
-    <a href="../blog/">記事トップ</a> ｜
-    <a href="../privacy.html">プライバシーポリシー</a> ｜
-    <a href="../terms.html">利用規約</a> ｜
-    <a href="../author/katakata.html">運営者情報</a>
-  </div>
-  <p>© 2026 Playポイント計算機 All Rights Reserved.</p>
+  <p class="footer-nav-links">
+    <a href="/">トップ計算機</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/games/">ゲーム計算機</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/blog/">記事トップ</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/author/katakata.html">運営者・検証方針</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/terms.html">利用規約</a>
+  </p>
+  <p class="copyright">© 2026 Play Points まとめニュース / Playポイント計算機 All Rights Reserved.</p>
   <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>
 </footer>
 <script src="/js/analytics-core.js?v=8c30c353a7" defer></script>

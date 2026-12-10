@@ -40,18 +40,18 @@
   <!-- guide-navigation-assets:start -->
   <link rel="stylesheet" href="/articles/guide-navigation.css?v=8a2d3a6889">
   <script src="/js/guide-navigation.js?v=1fc8a6155f" defer data-search-module="/js/article-search.js?v=e7bda042ed"></script>
-  <link rel="stylesheet" href="/articles/guide-editorial.css?v=a1f6f9a0b4">
+  <link rel="stylesheet" href="/articles/guide-editorial.css?v=58f6bed2f9">
   <!-- guide-navigation-assets:end -->
   <meta name="playpoint:anchor-ads" content="collapsed-bottom">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://playpoint-sim.com/articles/2026-12-07-google-play-receipt-invoice.html","inLanguage":"ja"},"headline":"Google Play領収書・利用明細の確認方法｜注文履歴とインボイス","description":"Google Playで購入したアプリ・サブスク・課金の領収書や利用明細を確認する3つの場所と、日本のインボイス制度（適格請求書）の扱い、GPAから始まる注文番号の確認方法をまとめます。","inLanguage":"ja","datePublished":"2026-12-07T00:00:00+09:00","dateModified":"2026-12-07T00:00:00+09:00","image":"https://playpoint-sim.com/articles/ogp/2026-12-07-google-play-receipt-invoice.jpg","author":{"@type":"Person","name":"かたかた","url":"https://playpoint-sim.com/author/katakata.html"},"publisher":{"@type":"Organization","name":"Playポイント計算機","url":"https://playpoint-sim.com/","logo":{"@type":"ImageObject","url":"https://playpoint-sim.com/favicon.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"注文確認メールを削除してしまった場合、領収書は再発行できますか？","acceptedAnswer":{"@type":"Answer","text":"注文メール自体の再送はできない場合が多いものの、Google Playの注文履歴やGoogleお支払いセンター（payments.google.com）から取引履歴・注文番号・支払額を確認して印刷やPDF保存ができます。"}},{"@type":"Question","name":"Play PointsのクーポンやPlayクレジットで支払った分も明細に載りますか？","acceptedAnswer":{"@type":"Answer","text":"購入自体は注文履歴に残ります。割引クーポン適用時は割引後の金額やクレジット利用額が記載されるため、キャンペーン応募や経費確認では実際の支払内訳を確認してください。"}},{"@type":"Question","name":"Google Playの領収書は日本のインボイス（適格請求書）に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"購入先と取引ごとに確認します。注文履歴を印刷したPDFは購入の控えです。適格請求書として使う場合は、その取引の書類に発行者・登録番号、取引日・内容、税率別の金額など必要な項目が記載されているかを確かめます。"}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"記事トップ","item":"https://playpoint-sim.com/blog/"},{"@type":"ListItem","position":2,"name":"トラブル・アカウント","item":"https://playpoint-sim.com/blog/?topic=%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%83%BB%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88"},{"@type":"ListItem","position":3,"name":"Google Play領収書・利用明細の確認方法：注文履歴とインボイス","item":"https://playpoint-sim.com/articles/2026-12-07-google-play-receipt-invoice.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"記事トップ","item":"https://playpoint-sim.com/blog/"},{"@type":"ListItem","position":2,"name":"トラブル・アカウント","item":"https://playpoint-sim.com/blog/?topic=%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%83%BB%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88"},{"@type":"ListItem","position":3,"name":"領収書・利用明細の確認方法：注文履歴とインボイス","item":"https://playpoint-sim.com/articles/2026-12-07-google-play-receipt-invoice.html"}]}</script>
 <!-- discovery-assets:start -->
 <script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>
 <script defer src="/js/reading-theme.js?v=98e6f62abf"></script>
 <link rel="stylesheet" href="/articles/article-discovery.css?v=407afd857e">
 <link rel="stylesheet" href="/articles/reading-theme.css?v=7890b2c88c">
-<script defer src="/js/reading-library.js?v=673c41496e"></script>
+<script defer src="/js/reading-library.js?v=d62088da23"></script>
 <script defer src="/js/reading-experience.js?v=f2307d2dc9"></script>
 <!-- discovery-assets:end -->
 </head>
@@ -130,14 +130,20 @@
 </div>
 
 <footer class="site-footer">
-  <div class="site-footer-links">
-    <a href="../">計算機トップ</a> ｜
-    <a href="../blog/">記事トップ</a> ｜
-    <a href="../privacy.html">プライバシーポリシー</a> ｜
-    <a href="../terms.html">利用規約</a> ｜
-    <a href="../author/katakata.html">運営者情報</a>
-  </div>
-  <p>© 2026 Playポイント計算機 All Rights Reserved.</p>
+  <p class="footer-nav-links">
+    <a href="/">トップ計算機</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/games/">ゲーム計算機</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/blog/">記事トップ</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/author/katakata.html">運営者・検証方針</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/terms.html">利用規約</a>
+  </p>
+  <p class="copyright">© 2026 Play Points まとめニュース / Playポイント計算機 All Rights Reserved.</p>
   <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>
 </footer>
 <script src="/js/analytics-core.js?v=8c30c353a7" defer></script>
