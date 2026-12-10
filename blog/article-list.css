@@ -1579,39 +1579,55 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
 
 /* Mobile Layout (<= 760px) */
 @media(max-width:760px) {
-  /* Compact first view so first article starts < 650px */
+  /* Compact first view so first article starts higher on mobile */
   html[lang="ja"] body.blog-index-compact .guide-hub-layout {
-    margin:10px auto 28px;
+    margin:8px auto 28px;
   }
   html[lang="ja"] body.blog-index-compact .guide-search-label,
   html[lang="ja"] body.blog-index-compact .browse-filter-label {
     display:none;
   }
   html[lang="ja"] body.blog-index-compact .hub-purpose-strip {
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
     gap:6px;
     margin:0 0 8px;
   }
+  html[lang="ja"] body.blog-index-compact .hub-purpose-strip::-webkit-scrollbar {
+    display:none;
+  }
   html[lang="ja"] body.blog-index-compact .hub-purpose-link {
+    flex:0 0 auto;
     min-height:44px;
-    padding:7px 9px;
+    padding:6px 10px;
     font-size:12.5px;
     border-radius:8px;
   }
+  html[lang="ja"] body.blog-index-compact .hub-purpose-chevron {
+    display:none;
+  }
   html[lang="ja"] body.blog-index-compact .reader-spotlight {
+    align-items:flex-start;
     gap:10px;
-    margin:0 0 10px;
-    padding:9px 11px;
+    margin:0 0 8px;
+    padding:8px 10px;
     border-radius:10px;
   }
   html[lang="ja"] body.blog-index-compact .hub-spotlight-thumb {
-    width:54px;
-    height:54px;
-    flex:0 0 54px;
+    width:48px;
+    height:48px;
+    flex:0 0 48px;
+  }
+  html[lang="ja"] body.blog-index-compact .hub-spotlight-kicker {
+    margin-bottom:1px;
   }
   html[lang="ja"] body.blog-index-compact .hub-spotlight-title {
     font-size:13.5px;
-    line-height:1.4;
+    line-height:1.38;
     margin:0 0 2px;
     display:-webkit-box;
     -webkit-line-clamp:2;
@@ -1620,11 +1636,35 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
   }
   html[lang="ja"] body.blog-index-compact .reader-spotlight-until {
     font-size:11px;
+    display:-webkit-box;
+    -webkit-line-clamp:1;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  html[lang="ja"] body.blog-index-compact .hub-spotlight-links {
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    gap:10px;
+    margin-top:3px;
+  }
+  html[lang="ja"] body.blog-index-compact .hub-spotlight-links::-webkit-scrollbar {
+    display:none;
+  }
+  html[lang="ja"] body.blog-index-compact .hub-spotlight-links a {
+    flex:0 0 auto;
+    white-space:nowrap;
+    font-size:12.5px;
+  }
+  html[lang="ja"] body.blog-index-compact .blog-discovery {
+    margin:0 0 8px;
   }
   html[lang="ja"] body.blog-index-compact .hub-search-controls {
     grid-template-columns:minmax(0,1fr) 136px;
     gap:8px;
-    margin:0 0 10px;
+    margin:0;
   }
   html[lang="ja"] body.blog-index-compact #search-input {
     font-size:16px;
@@ -1637,21 +1677,23 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     text-overflow:ellipsis;
   }
   html[lang="ja"] body.blog-index-compact .hub-result-toolbar {
-    align-items:flex-start;
-    padding-bottom:8px;
+    align-items:center;
+    padding-bottom:6px;
   }
   html[lang="ja"] body.blog-index-compact #article-list-title {
     font-size:17px;
   }
   html[lang="ja"] body.blog-index-compact .hub-result-toolbar .sort-container {
-    display:block;
-  }
-  html[lang="ja"] body.blog-index-compact .hub-result-toolbar label {
-    display:block;
-    margin-bottom:2px;
+    display:flex;
+    align-items:center;
+    gap:6px;
   }
   html[lang="ja"] body.blog-index-compact #sort-toggle {
-    width:116px;
+    width:112px;
+  }
+  html[lang="ja"] body.blog-index-compact .article-page-summary {
+    margin:5px 0 0;
+    font-size:12px;
   }
 
   /* Mobile card geometry preserving thumbnail-headline alignment */

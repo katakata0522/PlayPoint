@@ -1120,6 +1120,39 @@ html[lang="ja"] body :is(.site-footer,.page-footer) a {
   text-decoration:none;
 }
 html[lang="ja"] body :is(.site-footer,.page-footer) a:hover { text-decoration:underline; }
+html[lang="ja"] body :is(.site-footer,.page-footer) .footer-nav-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:2px 10px;
+  margin:0 0 10px;
+}
+html[lang="ja"] body :is(.site-footer,.page-footer) .footer-nav-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 4px;
+  font-weight:600;
+}
+html[lang="ja"] body :is(.site-footer,.page-footer) .footer-separator {
+  color:var(--hub-muted);
+  user-select:none;
+}
+html[lang="ja"] body :is(.site-footer,.page-footer) .site-footer-trademark {
+  width:auto;
+  max-width:800px;
+  box-sizing:border-box;
+  margin:10px auto 4px;
+  font-size:12px;
+  line-height:1.65;
+  color:var(--hub-muted);
+}
+html[lang="ja"] body :is(.site-footer,.page-footer) .copyright {
+  margin:6px 0 4px;
+  font-size:12.5px;
+  color:var(--hub-muted);
+}
 
 /* Article Readability & Visual De-clutter (excluding .article-opening-v2) */
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column {

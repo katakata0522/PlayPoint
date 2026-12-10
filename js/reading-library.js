@@ -227,9 +227,9 @@
     if (!panel.isConnected) {
       const intlDialogBody = locale !== 'ja' ? document.getElementById('intl-library-dialog-body') : null;
       const intlLibrarySlot = document.querySelector('[data-intl-reading-library-slot]');
+      const sidebar = (!isHub && localLibrary && locale === 'ja') ? document.querySelector('aside.ja-article-sidebar') : null;
       if (intlDialogBody) intlDialogBody.append(panel);
-      else if (!isHub && localLibrary && locale === 'ja') {
-        const sidebar = document.querySelector('aside.ja-article-sidebar');
+      else if (sidebar) {
         // 保存・閲覧履歴を追従見出しの前に置き、スクロール中の重なりを防ぐ。
         sidebar.insertBefore(panel, sidebar.querySelector('.reader-follow'));
       } else if (intlLibrarySlot) intlLibrarySlot.append(panel);

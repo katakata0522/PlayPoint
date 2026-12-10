@@ -40,18 +40,18 @@
   <!-- guide-navigation-assets:start -->
   <link rel="stylesheet" href="/articles/guide-navigation.css?v=8a2d3a6889">
   <script src="/js/guide-navigation.js?v=1fc8a6155f" defer data-search-module="/js/article-search.js?v=e7bda042ed"></script>
-  <link rel="stylesheet" href="/articles/guide-editorial.css?v=a1f6f9a0b4">
+  <link rel="stylesheet" href="/articles/guide-editorial.css?v=4bf6e5944f">
   <!-- guide-navigation-assets:end -->
   <meta name="playpoint:anchor-ads" content="collapsed-bottom">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://playpoint-sim.com/articles/2026-12-07-google-play-error-codes-fix.html","inLanguage":"ja"},"headline":"Google Play課金エラーコード対処法｜OR-HDT・OR-CCSEH等の解決順","description":"Google Playで決済が止まったときはエラーコードを末尾まで確認。OR-HDT-14、OR-CCSEH-21、BM-CPEC-02などの公式手順と、ストアのデータを消去する際の注意点を紹介します。","inLanguage":"ja","datePublished":"2026-12-07T00:00:00+09:00","dateModified":"2026-12-07T00:00:00+09:00","image":"https://playpoint-sim.com/articles/ogp/2026-12-07-google-play-error-codes-fix.jpg","author":{"@type":"Person","name":"かたかた","url":"https://playpoint-sim.com/author/katakata.html"},"publisher":{"@type":"Organization","name":"Playポイント計算機","url":"https://playpoint-sim.com/","logo":{"@type":"ImageObject","url":"https://playpoint-sim.com/favicon.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"エラーが出たあと何度も決済を押し直しても大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"注文履歴で支払いが完了していないかを確認し、表示されたコードの対処を済ませてから再試行します。2日待つよう指定されているコードなら、その期間を置きましょう。"}},{"@type":"Question","name":"Google Play ストアの「データを削除」をすると購入したアプリや残高は消えますか？","acceptedAnswer":{"@type":"Answer","text":"購入済みアプリ、Play残高、Play PointsはGoogleアカウントに残ります。一方、ストアの保護者による使用制限やパスワード保護が消える場合があるため、消去後に設定し直してください。"}},{"@type":"Question","name":"エラーコードの修正後に2日ほど待つように案内された場合はどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"OR-HDT-16、OR-CCSEH-05、OR-CCSEH-21には2日待って再試行する案内があります。その後も解決しなければ、コード全体をGoogleサポートに伝えてください。"}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"記事トップ","item":"https://playpoint-sim.com/blog/"},{"@type":"ListItem","position":2,"name":"トラブル・アカウント","item":"https://playpoint-sim.com/blog/?topic=%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%83%BB%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88"},{"@type":"ListItem","position":3,"name":"Google Play課金エラーコード対処法：OR-HDT・OR-CCSEH等の解決順","item":"https://playpoint-sim.com/articles/2026-12-07-google-play-error-codes-fix.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"記事トップ","item":"https://playpoint-sim.com/blog/"},{"@type":"ListItem","position":2,"name":"トラブル・アカウント","item":"https://playpoint-sim.com/blog/?topic=%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%83%BB%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88"},{"@type":"ListItem","position":3,"name":"課金エラーコード対処法：OR-HDT・OR-CCSEH等の解決順","item":"https://playpoint-sim.com/articles/2026-12-07-google-play-error-codes-fix.html"}]}</script>
 <!-- discovery-assets:start -->
 <script>(function(){var d=document.documentElement,t='';d.dataset.guideJs='1';try{var s=JSON.parse(localStorage.getItem('katakata_blog_settings')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&!(s.version>1)&&(s.theme==='light'||s.theme==='dark'))t=s.theme;}catch(e){}d.dataset.readingTheme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})()</script>
 <script defer src="/js/reading-theme.js?v=98e6f62abf"></script>
 <link rel="stylesheet" href="/articles/article-discovery.css?v=407afd857e">
 <link rel="stylesheet" href="/articles/reading-theme.css?v=7890b2c88c">
-<script defer src="/js/reading-library.js?v=673c41496e"></script>
+<script defer src="/js/reading-library.js?v=d62088da23"></script>
 <script defer src="/js/reading-experience.js?v=f2307d2dc9"></script>
 <!-- discovery-assets:end -->
 </head>
@@ -123,14 +123,20 @@
 </div>
 
 <footer class="site-footer">
-  <div class="site-footer-links">
-    <a href="../">計算機トップ</a> ｜
-    <a href="../blog/">記事トップ</a> ｜
-    <a href="../privacy.html">プライバシーポリシー</a> ｜
-    <a href="../terms.html">利用規約</a> ｜
-    <a href="../author/katakata.html">運営者情報</a>
-  </div>
-  <p>© 2026 Playポイント計算機 All Rights Reserved.</p>
+  <p class="footer-nav-links">
+    <a href="/">トップ計算機</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/games/">ゲーム計算機</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/blog/">記事トップ</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/author/katakata.html">運営者・検証方針</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <a href="/terms.html">利用規約</a>
+  </p>
+  <p class="copyright">© 2026 Play Points まとめニュース / Playポイント計算機 All Rights Reserved.</p>
   <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>
 </footer>
 <script src="/js/analytics-core.js?v=8c30c353a7" defer></script>
