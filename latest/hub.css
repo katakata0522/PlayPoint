@@ -408,21 +408,46 @@ text-decoration: underline;
 font-weight: 600;
 }
 .lp-ad-container {
-margin: 20px 0;
+margin: 0;
 text-align: center;
-background: #f8fafc;
-border-radius: 8px;
-border: 1px dashed #cbd5e1;
-padding: 12px;
-overflow: hidden;
+min-height: 0;
+background: transparent;
+border-radius: 0;
+border: 0;
+padding: 0;
+overflow-x: auto;
+max-width: 100%;
+box-sizing: border-box;
+}
+.lp-ad-container > ins.adsbygoogle {
+display: block;
+width: 100%;
+height: 0;
+min-height: 0;
 }
 .lp-ad-label {
 font-size: 0.72rem;
 color: #475569;
 letter-spacing: 0.05em;
-display: block;
+display: none;
 margin-bottom: 6px;
 text-transform: uppercase;
+}
+.lp-ad-container:has(> ins.adsbygoogle[data-ad-status="filled"]),
+.lp-ad-container:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)) {
+margin: 20px 0;
+background: #f8fafc;
+border-radius: 8px;
+border: 1px dashed #cbd5e1;
+padding: 12px;
+}
+.lp-ad-container:has(> ins.adsbygoogle[data-ad-status="filled"]) > .lp-ad-label,
+.lp-ad-container:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)) > .lp-ad-label {
+display: block;
+}
+.lp-ad-container:has(> ins.adsbygoogle[data-ad-status="filled"]) > ins.adsbygoogle,
+.lp-ad-container:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)) > ins.adsbygoogle {
+height: auto;
 }
 .site-footer-trademark {
 font-size: 0.76rem;

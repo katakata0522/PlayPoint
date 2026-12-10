@@ -431,23 +431,43 @@ transition: color 0.15s ease;
 color: #b45309;
 }
 .game-ad-container {
-margin: 28px 0;
+margin: 0;
 text-align: center;
-min-height: 100px;
-background: #f8fafc;
-border-radius: 8px;
-border: 1px dashed #cbd5e1;
-padding: 12px;
+min-height: 0;
+background: transparent;
+border-radius: 0;
+border: 0;
+padding: 0;
 overflow-x: auto;
+max-width: 100%;
+box-sizing: border-box;
 }
-.game-ad-container > ins.adsbygoogle { display:block; width:100%; height:100px; }
+.game-ad-container > ins.adsbygoogle { display:block; width:100%; height:0; min-height:0; }
 .game-ad-label {
 font-size: 0.72rem;
 color: #475569;
 letter-spacing: 0.05em;
 margin-bottom: 6px;
-display: block;
+display: none;
 text-transform: uppercase;
+}
+.game-ad-container:has(> ins.adsbygoogle[data-ad-status="filled"]),
+.game-ad-container:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)) {
+margin: 28px 0;
+min-height: 100px;
+background: #f8fafc;
+border-radius: 8px;
+border: 1px dashed #cbd5e1;
+padding: 12px;
+}
+.game-ad-container:has(> ins.adsbygoogle[data-ad-status="filled"]) > .game-ad-label,
+.game-ad-container:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)) > .game-ad-label {
+display: block;
+}
+.game-ad-container:has(> ins.adsbygoogle[data-ad-status="filled"]) > ins.adsbygoogle,
+.game-ad-container:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)) > ins.adsbygoogle {
+height: auto;
+min-height: 100px;
 }
 .pack-table-wrap {
 overflow-x: auto;
