@@ -135,7 +135,7 @@ function isSquareThumbnail(value) {
 
 const isEndedPopularGuide = item => /【(?:開催|会場|応募(?:・抽選)?)?終了】/.test(item && item.title || '');
 
-function renderPopularWidget(article, catalog = [], root = path.resolve(__dirname, '..'), imageCache = new Map(), { thumbsTop = 3, compact = false, idAttr = '' } = {}) {
+function renderPopularWidget(article, catalog = [], root = path.resolve(__dirname, '..'), imageCache = new Map(), { thumbsTop = 5, compact = false, idAttr = '' } = {}) {
   const popularAll = getJapanesePopularGuides(article.href, 5)
     .slice()
     .sort((a, b) => Number(isEndedPopularGuide(a)) - Number(isEndedPopularGuide(b)));
@@ -165,7 +165,7 @@ function renderPopularWidget(article, catalog = [], root = path.resolve(__dirnam
   if (compact) {
     return `<section class="hub-mobile-popular" aria-label="よく読まれている記事"><h2 class="hub-mobile-popular-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><span>よく読まれている記事</span></h2><ol class="sidebar-popular-list">${itemsHtml}</ol></section>`;
   }
-  return `  <section${idAttr ? ` id="${idAttr}"` : ''} class="sidebar-widget sidebar-widget--popular" data-popular-snapshot="${escapeHtml(POPULAR_GUIDES_SNAPSHOT)}"><h2 class="sidebar-widget-title">よく読まれている記事</h2><div class="sidebar-widget-body"><p class="sidebar-widget-note">集計期間 ${escapeHtml(POPULAR_GUIDES_WINDOW)}</p><ol class="sidebar-popular-list">${itemsHtml}</ol></div></section>`;
+  return `  <section${idAttr ? ` id="${idAttr}"` : ''} class="sidebar-widget sidebar-widget--popular google-anno-skip" data-popular-snapshot="${escapeHtml(POPULAR_GUIDES_SNAPSHOT)}"><h2 class="sidebar-widget-title">よく読まれている記事</h2><div class="sidebar-widget-body"><p class="sidebar-widget-note">集計期間 ${escapeHtml(POPULAR_GUIDES_WINDOW)}</p><ol class="sidebar-popular-list">${itemsHtml}</ol></div></section>`;
 }
 
 function renderAuthorWidget() {
@@ -259,7 +259,7 @@ function renderHubSidebar(current, catalog = [], root = path.resolve(__dirname, 
   const isBlog = current === '/blog/';
   return `<aside class="sidebar-column ja-article-sidebar guide-hub-sidebar" aria-label="検索・お気に入り・人気記事・カテゴリーと運営者情報">
 ${renderHubSearchWidget()}
-${renderPopularWidget({ href: current }, catalog, root, imageCache, { thumbsTop: 3 })}
+${renderPopularWidget({ href: current }, catalog, root, imageCache, { thumbsTop: 5 })}
 ${renderHubBrowseWidget(catalog, { includeAll: isBlog })}
 ${renderHubGamesWidget(catalog)}
   <section class="sidebar-widget sidebar-widget--calc"><h2 class="sidebar-widget-title">必要額を計算する</h2><div class="sidebar-widget-body"><div class="sidebar-calc-card"><p>目標ランクまであといくら必要か、現在のステータスとポイントからすぐ逆算できます。</p><a class="sidebar-next-link sidebar-calc-cta" href="/">${CALC_ICON_SVG}<span>Playポイント計算機へ</span></a></div></div></section>
@@ -330,8 +330,8 @@ function renderSidebar(article, role, related, catalog = [], root = path.resolve
   const nextReadHref = nextRead ? canonical(nextRead.href) : '';
   return `<aside class="sidebar-column ja-article-sidebar" aria-label="記事検索・カテゴリー・人気記事・次の行動" data-article-role="${role}" data-article-category="${categoryFor(article, role)}">
 ${renderHubSearchWidget()}
-  <section class="sidebar-widget sidebar-widget--next sidebar-widget--role-${role}"><h2 class="sidebar-widget-title">次にやること</h2><div class="sidebar-widget-body"><a class="sidebar-next-link" href="${escapeHtml(href)}">${escapeHtml(label)}</a>${nextRead ? '<p class="reader-next-read"><a class="sidebar-related-link" href="' + escapeHtml(nextReadHref) + '">' + escapeHtml(nextRead.label) + '</a></p>' : ''}</div></section>
-${renderPopularWidget(article, catalog, root, imageCache, { thumbsTop: 3 })}
+  <section class="sidebar-widget sidebar-widget--next sidebar-widget--role-${role} google-anno-skip"><h2 class="sidebar-widget-title">次にやること</h2><div class="sidebar-widget-body"><a class="sidebar-next-link" href="${escapeHtml(href)}">${escapeHtml(label)}</a>${nextRead ? '<p class="reader-next-read"><a class="sidebar-related-link" href="' + escapeHtml(nextReadHref) + '">' + escapeHtml(nextRead.label) + '</a></p>' : ''}</div></section>
+${renderPopularWidget(article, catalog, root, imageCache, { thumbsTop: 5 })}
 ${renderHubBrowseWidget(catalog, { currentArticle: article, includeAll: false })}
 ${renderHubGamesWidget(catalog)}
 ${renderInstallWidget()}
@@ -364,8 +364,8 @@ function transformArticle(html, article, catalog, root = path.resolve(__dirname,
     trail.push({ name: '大感謝祭2026特集', href: DIAMOND_VALLEY_FEATURE });
   }
   const label = (article.listTitle || article.title).split('｜').join('：');
-  const breadcrumb = `<div class="breadcrumbs-wrapper"><nav aria-label="パンくずリスト">${trail.map(item => `<a href="${item.href}">${escapeHtml(item.name)}</a> <span aria-hidden="true">&gt;</span> `).join('')}<span aria-current="page">この記事</span></nav></div>`;
-  after = after.replace(/<div class="breadcrumbs-wrapper">[\s\S]*?<\/div>/, breadcrumb);
+  const breadcrumb = `<div class="breadcrumbs-wrapper"><nav class="google-anno-skip" aria-label="パンくずリスト">${trail.map(item => `<a href="${item.href}">${escapeHtml(item.name)}</a> <span aria-hidden="true">&gt;</span> `).join('')}<span aria-current="page">この記事</span></nav></div>`;
+  after = after.replace(/<div class="breadcrumbs-wrapper(?:\s+google-anno-skip)?">[\s\S]*?<\/div>/, breadcrumb);
   const canonicalHref = article.href.replace(/\/index\.html$/, '/');
   const breadcrumbItems = [...trail, { name: label, href: canonicalHref }]
     .map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: 'https://playpoint-sim.com' + item.href }));

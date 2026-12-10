@@ -70,9 +70,10 @@ function withoutReadingMount(html) {
 function readingMount(html, locale, isHub) {
   const copy = readingCopy[locale], hub = locale === 'ja' ? '/blog/' : '/' + locale + '/articles/';
   html = withoutReadingMount(html);
+  const bookmarkIcon = '<svg class="reading-bookmark-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>';
   const inner = isHub
     ? '<details id="reading-library" class="reading-library"><summary>' + copy[2] + '</summary><p>' + copy[8] + '</p></details>'
-    : '<div class="reading-tools" data-reading-tools><button type="button" disabled aria-pressed="false">' + copy[0] + '</button><a data-reading-library-link href="' + hub + '#reading-library">' + copy[2] + '</a><span role="status"></span></div>';
+    : '<div class="reading-tools" data-reading-tools><button type="button" disabled aria-pressed="false">' + bookmarkIcon + '<span class="reading-bookmark-label">' + copy[0] + '</span></button><a data-reading-library-link href="' + hub + '#reading-library">' + copy[2] + '</a><span role="status"></span></div>';
   const block = '\n<!-- reading-tools:start -->' + inner + '<!-- reading-tools:end -->\n';
   if (isHub && locale === 'ja') return html.includes('<!-- hub-library-mount -->') ? html.replace('<!-- hub-library-mount -->', '<!-- hub-library-mount -->' + block) : html.replace(/(<div\b[^>]*id="pagination"[^>]*>[\s\S]*?<\/div>)/i, '$1' + block);
   // 初期HTMLにも読書UIがあるため、JSだけでなく静的生成時に配置を揃える。

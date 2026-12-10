@@ -180,11 +180,31 @@
     function attempt(action) { try { if (!store) throw storeError || Error('No storage'); action(); } catch (error) { status.textContent = describeError(error); if (buttonStatus) buttonStatus.textContent = status.textContent; } }
     let button, current, updateButton;
     const localLibrary = Boolean(document.querySelector('.guide-header'));
+    const BOOKMARK_NS = 'http://www.w3.org/2000/svg';
+    function createBookmarkIcon() {
+      const svg = document.createElementNS(BOOKMARK_NS, 'svg');
+      svg.setAttribute('class', 'reading-bookmark-icon');
+      svg.setAttribute('width', '14');
+      svg.setAttribute('height', '14');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const iconPath = document.createElementNS(BOOKMARK_NS, 'path');
+      iconPath.setAttribute('d', 'M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z');
+      svg.append(iconPath);
+      return svg;
+    }
     if (canSaveCurrent) {
       current = { path: pathname, title: h1.textContent.trim() };
       const tools = document.querySelector('[data-reading-tools]') || element('div'); tools.className = 'reading-tools';
-      button = element('button', copy[0]); button.type = 'button'; button.setAttribute('aria-pressed', 'false');
-      updateButton = () => { const saved = store.read().saved.some(item => item.path === pathname); button.textContent = copy[saved ? 1 : 0]; button.setAttribute('aria-pressed', String(saved)); };
+      button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-pressed', 'false');
+      const buttonLabel = element('span', copy[0]); buttonLabel.className = 'reading-bookmark-label';
+      button.append(createBookmarkIcon(), buttonLabel);
+      updateButton = () => { const saved = store.read().saved.some(item => item.path === pathname); buttonLabel.textContent = copy[saved ? 1 : 0]; button.setAttribute('aria-pressed', String(saved)); };
       buttonStatus = element('span'); buttonStatus.setAttribute('role', 'status');
       button.addEventListener('click', () => attempt(() => { store.toggle(current); updateButton(); buttonStatus.textContent = copy[button.getAttribute('aria-pressed') === 'true' ? 11 : 12]; if (localLibrary) render(); }));
       const link = element('a', copy[2]); link.href = (localLibrary ? '' : hub) + '#reading-library';

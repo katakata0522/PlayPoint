@@ -1060,15 +1060,15 @@
                 ['srcset', 'data-srcset'].forEach(attr => { const value = node.getAttribute(attr); if (value) node.setAttribute(attr, value.replace(/\.\.\//g, '/')); });
             });
 
-            // Attach error handler
+            // Attach error handler and observe deferred thumbnails after DOM insertion
             const img = card.querySelector('img');
             if (img) {
                 img.onerror = () => BlogUtils.handleImageError(img);
-                if (img.dataset.src) observeDeferredThumbnail(img);
             }
 
             if (listingAd?.isConnected && idx < CONFIG.adInterval) dom.grid.insertBefore(card, listingAd);
             else dom.grid.appendChild(card);
+            if (img?.dataset.src) observeDeferredThumbnail(img);
             articleIndex++;
         });
 
