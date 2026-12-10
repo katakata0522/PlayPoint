@@ -1,5 +1,8 @@
 .reading-tools, .search-recovery { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin:1rem 0; }
 .reading-tools button, .reading-library button, .search-recovery button { font:inherit; padding:.55rem .85rem; border:1px solid currentColor; border-radius:.5rem; background:transparent; color:inherit; cursor:pointer; min-height:44px; }
+.reading-tools button { display:inline-flex; align-items:center; gap:5px; }
+.reading-tools button .reading-bookmark-icon { width:14px; height:14px; flex:none; }
+.reading-tools button[aria-pressed="true"] .reading-bookmark-icon path { fill:currentColor; }
 .reading-tools button[aria-pressed="true"] { background:#164e63; color:#fff; }
 .reading-tools a, .reading-library a { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
 .reading-library { margin:1.5rem 0; padding:1rem; border:1px solid #94a3b8; border-radius:.65rem; }

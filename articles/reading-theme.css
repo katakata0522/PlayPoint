@@ -15,7 +15,7 @@ html[data-reading-theme="dark"] {
 --reading-brand:#99d9e7; --reading-brand-text:#99d9e7; --reading-link:#9bc6ff;
 --reading-action:#a0ddb6; --reading-on-action:#132e1d;
 --reading-note-bg:#203549; --reading-warning-bg:#3c3120; --reading-warning:#f4ce8d;
---reading-marker-yellow:#625119; --reading-marker-blue:#234e70; --reading-marker-red:#723b4b;
+--reading-marker-yellow:rgba(250, 204, 21, 0.45); --reading-marker-blue:rgba(56, 189, 248, 0.42); --reading-marker-red:rgba(251, 113, 133, 0.42);
 --reading-selected:#9bc6ff; --reading-on-selected:#112840;
 color-scheme:dark;
 }
