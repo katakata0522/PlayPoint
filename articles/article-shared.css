@@ -1690,6 +1690,15 @@ html[data-ad-requests-paused="true"] :is(.google-auto-placed, ins.adsbygoogle, .
     padding: 16px;
     margin-top: 32px;
     border-radius: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .author-profile-box > :not(.author-avatar),
+  .author-box > :not(.author-avatar),
+  .author-info {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .author-avatar {
     width: 44px;
