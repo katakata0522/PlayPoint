@@ -1136,11 +1136,13 @@ html[lang="ja"] body :is(.site-footer,.page-footer) .footer-nav-links a {
   font-weight:600;
 }
 html[lang="ja"] body :is(.site-footer,.page-footer) .footer-separator {
-  color:var(--hub-border);
+  color:var(--hub-muted);
   user-select:none;
 }
 html[lang="ja"] body :is(.site-footer,.page-footer) .site-footer-trademark {
-  width:min(800px,100%);
+  width:auto;
+  max-width:800px;
+  box-sizing:border-box;
   margin:10px auto 4px;
   font-size:12px;
   line-height:1.65;
