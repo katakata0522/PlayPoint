@@ -349,7 +349,7 @@ background: #0369a1;
 transform: translateY(-2px);
 box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
 }
-.sidebar-nav--simple{display:grid;gap:.35rem;padding:1rem}.sidebar-nav--simple a{display:flex;align-items:center;min-height:44px;padding:.65rem .8rem;border-radius:8px;color:var(--text-main);text-decoration:none}.empty-state{text-align:center;padding:2rem 1rem}.blog-bottom-ad{min-height:120px;max-width:800px;margin:2rem auto;padding:0 1rem}
+.sidebar-nav--simple{display:grid;gap:.35rem;padding:1rem}.sidebar-nav--simple a{display:flex;align-items:center;min-height:44px;padding:.65rem .8rem;border-radius:8px;color:var(--text-main);text-decoration:none}.empty-state{text-align:center;padding:2rem 1rem}.blog-bottom-ad{min-height:0;max-width:800px;margin:0 auto;padding:0}.blog-bottom-ad>ins.adsbygoogle{display:block;width:100%;min-height:0;height:0}.blog-bottom-ad:has(> ins.adsbygoogle[data-ad-status="filled"]),.blog-bottom-ad:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty)){margin:2rem auto;padding:0 1rem}.blog-bottom-ad:has(> ins.adsbygoogle[data-ad-status="filled"])>ins.adsbygoogle,.blog-bottom-ad:has(> ins.adsbygoogle:not([data-ad-status="unfilled"]):not(:empty))>ins.adsbygoogle{height:auto}
 body.blog-index-compact .pagination {
 display: flex;
 align-items: center;

@@ -65,7 +65,7 @@ html[lang] body .main-content-column :is(.answer-box,.editorial-answer) h2 { pad
 html[lang] body .main-content-column .reading-tools { margin:12px 0 24px; gap:12px; }
 html[lang] body .main-content-column .reading-tools button { border-radius:5px; padding:8px 12px; font-size:13px; min-height:44px; }
 html[lang] body .main-content-column :is(h2,h3)[id] { scroll-margin-top:90px; }
-html[lang] body .main-content-column img { max-width:100%; }
+html[lang] body .main-content-column img { max-width:100%; height:auto; }
 html[lang] body .ja-article-sidebar .sidebar-widget { margin:0 0 28px; border:0; border-radius:0; background:none; }
 html[lang] body .ja-article-sidebar .sidebar-widget-title { padding:0 0 12px; border-bottom:2px solid var(--reading-text); background:none; font-size:15px; letter-spacing:.02em; }
 html[lang] body .ja-article-sidebar .sidebar-widget-body { padding:12px 0 0; }
@@ -1078,6 +1078,17 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column {
     background:var(--hub-surface);
   }
 }
+@media(max-width:600px) {
+  html[lang="ja"] body:not(.blog-index-compact) :is(.layout-container,.guide-hub-layout) {
+    width:calc(100% - 16px);
+  }
+  html[lang="ja"] body:not(.blog-index-compact) .breadcrumbs-wrapper {
+    width:calc(100% - 16px);
+  }
+  html[lang="ja"] body:not(.blog-index-compact) .main-content-column {
+    padding:18px 14px;
+  }
+}
 html[lang="ja"] body:not(.blog-index-compact) main.reader-guide > .hero {
   border:0;
   border-left:0;
@@ -1137,21 +1148,26 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column .answer-box .
 }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc {
   margin:20px 0 28px;
-  padding:0;
-  border:0;
-  border-block:1px solid var(--hub-border);
-  border-radius:0;
-  background:none;
+  padding:0 14px;
+  border:1px solid var(--hub-border);
+  border-radius:10px;
+  background:var(--hub-surface-2);
   box-shadow:none;
 }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc > summary {
-  padding:12px 4px;
+  margin:0!important;
+  padding:12px 0!important;
+  border-bottom:0!important;
   font-size:14.5px;
   font-weight:700;
   color:var(--hub-text);
   cursor:pointer;
 }
-html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc nav { padding:0 4px 14px; }
+html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc[open] > summary {
+  margin-bottom:10px!important;
+  border-bottom:1px solid var(--hub-border)!important;
+}
+html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc nav { padding:0 0 14px; }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc nav ol { margin:0; padding-left:1.35em; display:grid; gap:6px; }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc li { margin:0; font-size:14px; line-height:1.65; }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column details.reader-toc a { color:var(--hub-accent); text-decoration:none; }
@@ -1164,12 +1180,11 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column .content > h2
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column > h2 {
   display:block!important;
   margin:40px 0 18px!important;
-  padding:0 0 10px!important;
-  background:none!important;
-  border:0!important;
-  border-left:0!important;
-  border-bottom:2px solid var(--hub-border)!important;
-  border-radius:0!important;
+  padding:10px 14px!important;
+  background:var(--hub-surface-2)!important;
+  border:1px solid var(--hub-border)!important;
+  border-left:4px solid var(--hub-accent)!important;
+  border-radius:8px!important;
   box-shadow:none!important;
   color:var(--hub-text)!important;
   font-size:21px!important;
@@ -1182,8 +1197,8 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column > h2 {
   html[lang="ja"] body:not(.blog-index-compact) :is(.main-content-column,.reader-guide) :is(.section,.content,.related-links-section,.contextual-guide-links,.article-related-guides,.faq-section) > h2,
   html[lang="ja"] body:not(.blog-index-compact) .main-content-column .content > h2,
   html[lang="ja"] body:not(.blog-index-compact) .main-content-column > h2 {
-    margin:30px 0 14px!important;
-    padding:0 0 8px!important;
+    margin:26px 0 14px!important;
+    padding:9px 12px!important;
     font-size:19px!important;
   }
 }
