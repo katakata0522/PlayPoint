@@ -1,8 +1,8 @@
 .dv-quiz-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
-  margin: 1rem 0;
+  gap: .45rem;
+  margin: .5rem 0 .85rem;
 }
 .dv-quiz-nav a {
   display: inline-flex;

@@ -253,7 +253,7 @@
     // ===========================================
     function generateTableOfContents() {
         const content = document.querySelector('.content, .main-content-column');
-        if (!content || content.querySelector('.toc-box, .inpage-toc, .intl-article-toc, .toc-container, .article-toc, [aria-label*="目次"], [aria-label*="Table of contents"]')) return;
+        if (!content || content.hasAttribute('data-no-auto-toc') || content.closest('[data-no-auto-toc]') || content.querySelector('[data-no-auto-toc]') || content.querySelector('.toc-box, .inpage-toc, .intl-article-toc, .toc-container, .article-toc, [aria-label*="目次"], [aria-label*="Table of contents"]')) return;
 
         // 主題となるセクションだけに絞り、CTAや補足見出しで目次を膨らませない
         const headings = Array.from(content.querySelectorAll('.section > h2, article > section > h2'))

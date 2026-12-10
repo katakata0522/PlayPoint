@@ -107,6 +107,7 @@
     const el = (tag, className, text) => {
       const node = doc.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node;
     };
+    initBackToTop(doc, el, locale);
     const inner = header.querySelector('.site-header-inner');
     if (!inner.querySelector('.guide-brand-short, .guide-brand-news')) {
       const brand = inner.querySelector('.brand,.site-logo'), full = el('span', 'guide-brand-full', brand.textContent), short = el('span', 'guide-brand-short', 'PlayPoint');
@@ -262,7 +263,7 @@
     const settingsGroup = moveLater(settings, '表示設定・運営者情報');
     moveLater(sidebar?.querySelector('.sidebar-widget--author'), null, settingsGroup);
 
-    if (article) {
+    if (article && !article.hasAttribute('data-no-auto-toc')) {
       const headings = [...article.querySelectorAll('h2[id]')].filter(h => !h.closest('.author-profile-box,.related-links-section,.article-ad-container,.faq,.contextual-guide-links,.article-calculator-prompt,.article-next-step-cta'));
       if (headings.length) {
           let details = article.querySelector('.reader-toc, .inpage-toc');
@@ -439,6 +440,99 @@
     retry.addEventListener('click', load);
     search.dialog.addEventListener('close', () => { if (trigger.getClientRects().length) trigger.focus(); });
     return search;
+  }
+  function initBackToTop(doc, el, locale) {
+    if (doc.getElementById('back-to-top') || doc.querySelector('.guide-back-to-top')) return;
+    const label = { ja: 'ページの先頭へ戻る', en: 'Back to top', ko: '맨 위로 이동', tw: '回到頂部' }[locale] || 'Back to top';
+    const btn = el('button', 'guide-back-to-top');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    btn.dataset.visible = 'false';
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+    doc.body.append(btn);
+
+    btn.addEventListener('click', () => {
+      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+
+    const getAnchorOffset = () => {
+      const vh = window.innerHeight || 0;
+      if (!vh) return 0;
+      let maxHeight = 0;
+      const candidates = doc.querySelectorAll('ins.adsbygoogle, [data-anchor-status], body > div[style*="position: fixed"]');
+      for (const node of candidates) {
+        if (node === btn || node.closest('.guide-dialog, .guide-header')) continue;
+        const container = node.closest('ins.adsbygoogle, body > div') || node;
+        const rect = container.getBoundingClientRect();
+        if (rect.height < 36 || rect.height > 220) continue;
+        if (rect.bottom < vh - 12 || rect.top < vh * 0.5) continue;
+        const style = getComputedStyle(container);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+        if (style.position === 'fixed' || node.dataset.anchorStatus === 'displayed') {
+          if (rect.height > maxHeight) maxHeight = rect.height;
+        }
+      }
+      return maxHeight > 0 ? Math.ceil(maxHeight) + 14 : 0;
+    };
+
+    let lastAnchorOffset = -1;
+    const update = () => {
+      const threshold = Math.max(420, window.innerHeight * 0.6);
+      const nextVisible = window.scrollY > threshold ? 'true' : 'false';
+      if (btn.dataset.visible !== nextVisible) btn.dataset.visible = nextVisible;
+      const anchorOffset = getAnchorOffset();
+      if (anchorOffset !== lastAnchorOffset) {
+        lastAnchorOffset = anchorOffset;
+        if (anchorOffset > 0) btn.style.setProperty('--guide-btt-offset', anchorOffset + 'px');
+        else btn.style.removeProperty('--guide-btt-offset');
+      }
+    };
+
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        update();
+      });
+    };
+
+    let observer = null;
+    const observeAds = () => {
+      if (observer || typeof MutationObserver !== 'function') return;
+      observer = new MutationObserver(records => {
+        if (records.every(r => r.target === btn)) return;
+        scheduleUpdate();
+      });
+      observer.observe(doc.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'class', 'data-anchor-status', 'hidden']
+      });
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    observeAds();
+    update();
+
+    window.addEventListener('pagehide', () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      observer?.disconnect();
+      observer = null;
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        observeAds();
+        scheduleUpdate();
+      }
+    });
   }
   // 保存リストなど既存の初期化が終わってから移動する。
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', () => queueMicrotask(init)); else queueMicrotask(init);
