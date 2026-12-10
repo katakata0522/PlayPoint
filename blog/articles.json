@@ -4213,16 +4213,61 @@
     "listed": true,
     "related": [
       [
+        "/articles/2026-12-10-diamond-valley-2026-vip-quiz.html",
+        "VIP限定部屋の謎解き全5問の答えと解き方"
+      ],
+      [
         "/articles/2026-12-08-diamond-valley-2026-town-map.html",
         "街マップ｜巨大な湖・謎多き神殿・GPP交換所の場所"
       ],
       [
         "/articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
         "初週の宝箱とマスターキーの入手方法"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-10-diamond-valley-2026-vip-quiz",
+    "title": "Google Play 大感謝祭2026 VIP限定部屋の謎解き全5問の答え｜メタルパズルと解き方",
+    "listTitle": "VIP限定部屋の謎解き全5問の答えと解き方",
+    "date": "2026-12-10",
+    "modified": "2026-12-10",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "Play Points",
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "VIP",
+      "クイズ",
+      "謎解き",
+      "メタルパズル",
+      "原神",
+      "ウマ娘",
+      "学マス",
+      "FGO",
+      "モンスト"
+    ],
+    "description": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のVIP限定部屋の謎解き全5問の答えを左から順に掲載。FGO・モンスト・ウマ娘・学マス・原神の問題画像と解説、メタルパズルの先着枠、テイワットの入力時の注意点を紹介します。",
+    "listDescription": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のVIP限定部屋の謎解き全5問の答えを左から順に掲載。FGO・モンスト・ウマ娘・学マス・原神の問題画像と解説、メタルパズルの先着枠、テイワットの入力時の注意点を紹介します。",
+    "file": "../articles/2026-12-10-diamond-valley-2026-vip-quiz.html",
+    "thumbnail": "../articles/thumbnails/2026-12-10-diamond-valley-2026-vip-quiz-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-10-diamond-valley-2026-vip-quiz-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-08-diamond-valley-2026-quiz.html",
+        "5作品のクイズ全60問の答えと解き方"
       ],
       [
-        "/articles/2026-12-07-diamond-valley-2026-guide.html",
-        "Google Play 大感謝祭2026 本編の進め方"
+        "/articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
+        "初週の宝箱とマスターキーの入手方法"
+      ],
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集"
       ]
     ]
   },
