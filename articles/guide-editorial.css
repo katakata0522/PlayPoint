@@ -1385,7 +1385,7 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column td {
   color:var(--hub-text);
 }
 @media(max-width:600px) {
-  html[lang="ja"] body :is(.table-scroll,.table-wrap,.table-card,.table-wrapper):has(>table.reading-responsive-table) {
+  html[lang="ja"] body :is(.table-scroll,.table-wrap,.table-card,.table-wrapper):has(>table.reading-responsive-table:not(.reading-table-keep-grid)) {
     overflow:visible;
     border:0;
     background:transparent;
