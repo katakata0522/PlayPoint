@@ -983,7 +983,6 @@
                     image.onerror = () => BlogUtils.handleImageError(image);
                     if (image.complete && !image.naturalWidth) BlogUtils.handleImageError(image);
                 }
-                if (!article.recommended && isNewArticle(article.date)) card.querySelector('.card-topic')?.insertAdjacentHTML('afterend', '<span class="badge-new" title="公開から7日以内">新着</span>');
             });
             dom.grid.querySelector('.error-state')?.remove();
             listingAd = createAdElement();
@@ -1054,7 +1053,7 @@
             card.classList.toggle('article-card--visual', article.thumbnailKind !== 'app-icon');
             card.addEventListener('click', () => Analytics.trackArticleClick(article.title, article.category));
             const compact = isCompactArticleList();
-            card.innerHTML = BlogUtils.articleCardMarkup(article, { search: currentSearch, snippet, isNew: isNewArticle(article.date), compact, first: compact && compactThumbnailIndex++ === 0 });
+            card.innerHTML = BlogUtils.articleCardMarkup(article, { search: currentSearch, snippet, isNew: false, compact, first: compact && compactThumbnailIndex++ === 0 });
             card.querySelectorAll('img, source').forEach(node => {
                 ['src', 'data-src'].forEach(attr => { const value = node.getAttribute(attr); if (value?.startsWith('../')) node.setAttribute(attr, new URL(value, location.origin + '/blog/').pathname); });
                 ['srcset', 'data-srcset'].forEach(attr => { const value = node.getAttribute(attr); if (value) node.setAttribute(attr, value.replace(/\.\.\//g, '/')); });

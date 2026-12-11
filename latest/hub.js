@@ -61,8 +61,8 @@
     upcoming: '開始日時が確認できた新しい企画は、現在掲載していません。',
     ended: '掲載中の情報に、終了した企画はありません。'
   };
-  // 古い種類別リンクは全件へ、終了間近は開催中へ引き継ぐ。
-  const initial = /(?:^|[?&])filter=(all|active|ended|points|gift|soon|upcoming|other)(?:&|$)/.exec(window.location?.search || '')?.[1] || 'all';
+  // 古い種類別リンクは全件へ、終了間近・無指定時は開催中へ引き継ぐ。
+  const initial = /(?:^|[?&])filter=(all|active|ended|points|gift|soon|upcoming|other)(?:&|$)/.exec(window.location?.search || '')?.[1] || 'active';
   let selected = initial === 'soon' ? 'active' : ['points', 'gift', 'other'].includes(initial) ? 'all' : initial;
   let lastRender = '';
   function render(filter, focus = false) {

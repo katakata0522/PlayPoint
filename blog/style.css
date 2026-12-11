@@ -342,8 +342,11 @@ border-color: var(--accent);
 box-shadow: 0 0 0 3px var(--accent-glow);
 }
 .pagination-page-input {
-width: 2.4rem;
-min-height: 32px;
+width: 44px;
+min-width: 44px;
+min-height: 44px;
+height: 44px;
+box-sizing: border-box;
 padding: 0 2px;
 border: 1px solid transparent;
 border-radius: 6px;

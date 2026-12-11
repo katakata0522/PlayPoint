@@ -15,10 +15,10 @@ function renderSpotlight(locale) {
     const thumb = '<div class="hub-spotlight-thumb"><img src="/articles/thumbnails/2026-12-07-diamond-valley-2026-guide-scene-square-v1.webp" alt="" width="108" height="108" loading="eager"></div>';
     const flame = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>';
     const guides = [
-      ['/articles/2026-12-08-diamond-valley-2026-valley-pass.html', 'Valley Passの報酬'],
-      ['/articles/2026-12-08-diamond-valley-2026-free-guide.html', '一般会員の攻略'],
+      ['/articles/2026-12-08-diamond-valley-2026-quiz.html', 'クイズ全60問の答え'],
+      ['/articles/2026-12-10-diamond-valley-2026-vip-quiz.html', 'VIP限定部屋5問'],
       ['/articles/2026-12-08-diamond-valley-2026-prizes-list.html', '景品の必要ダイヤ'],
-      [href + '#minigames', '釣り・採掘・討伐']
+      ['/articles/2026-12-08-diamond-valley-2026-valley-pass.html', 'Valley Passの報酬']
     ];
     const links = guides.map(([url, name]) => `<a href="${url}">${name}</a>`).join('');
     return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}>${thumb}<div class="hub-spotlight-body"><div class="hub-spotlight-kicker">${flame}<span class="reader-spotlight-label">${label}</span></div><h2 class="hub-spotlight-title"><a href="${href}">${title}</a></h2><span class="reader-spotlight-until">${until}</span><nav class="hub-spotlight-links" aria-label="大感謝祭の攻略記事">${links}</nav></div></aside><!-- reader-spotlight:end -->`;

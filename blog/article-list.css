@@ -40,7 +40,8 @@ html[lang] body.blog-index-compact .article-card .card-tags { display:none; }
 html[lang] body.blog-index-compact .article-card:hover { background:none; box-shadow:none; }
 html[lang] body.blog-index-compact .article-card:hover h3 { color:var(--reading-link); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
 html[lang] body.blog-index-compact .article-card:focus-visible { outline:3px solid var(--reading-link); outline-offset:4px; }
-html[lang] body.blog-index-compact .badge-new { padding:2px 5px; background:var(--reading-soft); color:var(--reading-link); border-radius:3px; font-size:10px; font-weight:700; }
+html[lang] body.blog-index-compact .badge-new,
+html[lang] body.blog-index-compact .badge-featured { padding:2px 5px; background:var(--reading-soft); color:var(--reading-link); border-radius:3px; font-size:10px; font-weight:700; }
 @media(max-width:1000px) {
 html[lang] body.blog-index-compact .article-card.article-card--visual { grid-template-columns:160px minmax(0,1fr); gap:18px; }
 }
@@ -844,6 +845,17 @@ html[lang="ja"] body.blog-index-compact .badge-recommended {
   font-weight:700;
   white-space:nowrap;
 }
+html[lang="ja"] body.blog-index-compact .badge-featured {
+  display:inline-block;
+  padding:1px 7px;
+  border:1px solid var(--hub-border);
+  border-radius:6px;
+  background:var(--hub-accent-soft);
+  color:var(--hub-accent);
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
 
 /* Mobile inline popular top-3 */
 html[lang="ja"] body.blog-index-compact .hub-mobile-popular {
@@ -1487,10 +1499,10 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:6px;
-    width:auto;
+    gap:0;
+    width:44px;
     min-height:44px;
-    padding:0 12px;
+    padding:0;
     border:0;
     border-radius:8px;
     background:transparent;

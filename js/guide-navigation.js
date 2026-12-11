@@ -69,7 +69,7 @@
     const nav = doc.createElement('nav'); nav.className = 'reader-follow'; nav.setAttribute('aria-label', labels[0]);
     const title = doc.createElement('p'); title.className = 'reader-follow-title'; title.textContent = labels[0]; nav.append(title);
     const list = doc.createElement('ol');
-    for (const [index, heading] of headings.slice(0, 5).entries()) {
+    for (const [index, heading] of headings.slice(0, 12).entries()) {
       if (!heading.id) {
         let id = 'reader-section-' + (index + 1);
         while (doc.getElementById(id)) id += '-toc';
@@ -116,7 +116,9 @@
     const button = (text, id) => {
       const node = el('button', 'guide-nav-button', text); node.type = 'button'; node.setAttribute('aria-controls', id); node.setAttribute('aria-expanded', 'false'); node.setAttribute('aria-haspopup', 'dialog'); return node;
     };
-    const menuButton = button('メニュー', 'guide-menu');
+    const menuButton = button('', 'guide-menu');
+    menuButton.setAttribute('aria-label', 'メニュー');
+    menuButton.title = 'メニュー';
     if (!intl) {
       menuButton.prepend(el('span', 'guide-menu-icon')); menuButton.firstChild.setAttribute('aria-hidden', 'true');
       inner.append(menuButton);
