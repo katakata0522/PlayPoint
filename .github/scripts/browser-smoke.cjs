@@ -641,7 +641,8 @@ async function verifyBlogPage(browser, baseUrl) {
     await page.locator('.benefit-tabs:not([hidden])').waitFor();
     const firstBenefit = await page.locator('#benefit-panel [data-benefit-id]:not([hidden])').first().boundingBox();
     assert(firstBenefit && firstBenefit.y < 500, '最新情報の特典がスマホ初期画面に現れない');
-    const allBenefits = await page.locator('#benefit-panel [data-benefit-id]:not([hidden])').count();
+    assert(await page.getByRole('tab', { name: '開催中', exact: true }).getAttribute('aria-selected') === 'true', '初期表示は開催中タブを開く');
+    const allBenefits = await page.locator('#benefit-panel [data-benefit-id]').count();
     await page.getByRole('tab', { name: '開催中', exact: true }).click();
     assert(await page.locator('#benefit-panel [data-benefit-id]:not([hidden])').count() > 0, '開催中の特典を表示する');
     assert(await page.locator('[data-benefit-id="pixel"]').isHidden(), '期限不明の配布報告を開催中と断定しない');

@@ -46,10 +46,10 @@ test('注目枠は各地域の案内を表示し、日本語では新着攻略�
     assert.equal(links[0], href);
     if (locale === 'ja') {
       assert.deepEqual(links.slice(1), [
-        '/articles/2026-12-08-diamond-valley-2026-valley-pass.html',
-        '/articles/2026-12-08-diamond-valley-2026-free-guide.html',
+        '/articles/2026-12-08-diamond-valley-2026-quiz.html',
+        '/articles/2026-12-10-diamond-valley-2026-vip-quiz.html',
         '/articles/2026-12-08-diamond-valley-2026-prizes-list.html',
-        href + '#minigames'
+        '/articles/2026-12-08-diamond-valley-2026-valley-pass.html'
       ]);
       for (const link of links.slice(1)) {
         const [url, id] = link.split('#');

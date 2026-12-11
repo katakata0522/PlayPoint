@@ -4,6 +4,12 @@
     // Constant for placeholder image (centralized)
     const PLACEHOLDER_IMAGE = '/images/article-placeholder.svg';
     const RECOMMENDED_ARTICLE_ID = '2026-12-08-diamond-valley-2026-quiz';
+    const FEATURED_BADGE_IDS = new Set([
+        '2026-12-10-diamond-valley-2026-vip-quiz',
+        '2026-12-08-diamond-valley-2026-prizes-list',
+        '2026-12-07-diamond-valley-2026-guide',
+        '2025-12-25-best-use'
+    ]);
 
     // 記事一覧のゲーム名絞り込み（articles.json に第5カテゴリを足さない）
     const GAME_TITLE_FILTERS = Object.freeze(['FGO', '原神', 'モンスト', 'スタレ', 'ゼンゼロ', 'ウマ娘', 'プロセカ', 'ポケポケ', 'パズドラ', 'アークナイツ', 'ドッカン', 'ヘブバン', '崩壊3rd', 'ファンパレ', 'プロスピA', 'Pokémon GO', 'eFootball', 'ポケスリ', '学マス', 'ブルアカ', 'NIKKE']);
@@ -237,6 +243,7 @@
         const updated = article.modified && article.modified > article.date ? article.modified : '';
         const dateMarkup = '<time datetime="' + (updated || article.date) + '">' + (updated ? '更新 ' : '公開 ') + BlogUtils.formatDate(updated || article.date) + '</time>';
         const badge = article.recommended ? '<span class="badge-recommended">おすすめ</span>'
+            : FEATURED_BADGE_IDS.has(article.id) ? '<span class="badge-featured">注目</span>'
             : isNew ? '<span class="badge-new" title="公開から7日以内">新着</span>' : '';
         const kind = article.thumbnailKind, position = article.thumbnailPosition;
         const dimensions = articleThumbnailDimensions(article);
