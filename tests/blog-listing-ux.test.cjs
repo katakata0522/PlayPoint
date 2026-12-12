@@ -206,26 +206,35 @@ test('search sorting uses the selected meaning, stays stable, and leaves source 
   assert.deepEqual(blogUtils.sortListedArticles([{id:'a',date:'2026-01-01'},{id:'b',date:'2026-01-01'}],{mode:'newest'}).map(a=>a.id), ['a','b']);
 });
 
-test('新着一覧だけでクイズを1枚目に固定し、検索と別の並び順は通常カードに戻す', () => {
+test('新着一覧だけで固定3記事を1〜3枚目に固定し、検索と別の並び順は通常カードに戻す', () => {
   const quiz = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-08-diamond-valley-2026-quiz', title: '5作品のクイズ', date: '2026-12-08' }));
-  const newer = Array.from({ length: 14 }, (_, index) => ({ id: 'new-' + index, date: '2026-12-09' }));
-  const registry = Object.freeze([...newer, quiz]);
+  const vipQuiz = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-10-diamond-valley-2026-vip-quiz', title: 'VIP限定部屋の謎解き', date: '2026-12-10' }));
+  const valleyPass = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-08-diamond-valley-2026-valley-pass', title: 'Valley Passの全報酬', date: '2026-12-08' }));
+  const newer = Array.from({ length: 14 }, (_, index) => ({ id: 'new-' + index, date: '2026-12-13' }));
+  const registry = Object.freeze([valleyPass, ...newer, vipQuiz, quiz]);
   const pinned = blogUtils.sortListedArticles(registry, { pinRecommended: true });
-  assert.deepEqual(pinned.map(article => article.id), [quiz.id, ...newer.map(article => article.id)]);
-  assert.equal(pinned.slice(12).some(article => article.id === quiz.id), false);
+  const pinnedIds = [quiz.id, vipQuiz.id, valleyPass.id];
+  assert.deepEqual(pinned.map(article => article.id), [...pinnedIds, ...newer.map(article => article.id)]);
+  assert.equal(pinned.slice(12).some(article => pinnedIds.includes(article.id)), false);
   assert.equal(blogUtils.articleCardLabel(pinned[0]), 'おすすめ、5作品のクイズ');
-  assert.match(blogUtils.articleCardMarkup(pinned[0], { isNew: true }), /class="badge-recommended">おすすめ</);
-  assert.doesNotMatch(blogUtils.articleCardMarkup(pinned[0], { isNew: true }), /class="badge-new"/);
-  assert.notEqual(blogUtils.articleCardIdentity(pinned[0]), blogUtils.articleCardIdentity(quiz));
+  assert.equal(blogUtils.articleCardLabel(pinned[1]), 'おすすめ、VIP限定部屋の謎解き');
+  assert.equal(blogUtils.articleCardLabel(pinned[2]), 'おすすめ、Valley Passの全報酬');
+  for (const [index, original] of [quiz, vipQuiz, valleyPass].entries()) {
+    assert.match(blogUtils.articleCardMarkup(pinned[index], { isNew: true }), /class="badge-recommended">おすすめ</);
+    assert.doesNotMatch(blogUtils.articleCardMarkup(pinned[index], { isNew: true }), /class="badge-new"/);
+    assert.notEqual(blogUtils.articleCardIdentity(pinned[index]), blogUtils.articleCardIdentity(original));
+    assert.equal(original.recommended, undefined);
+  }
   for (const state of [{}, { mode: 'oldest' }, { mode: 'updated' }, { search: 'クイズ' }]) {
     const options = Object.keys(state).length ? { pinRecommended: true, ...state } : {};
     const ordinary = blogUtils.sortListedArticles(registry, options);
     assert.deepEqual(ordinary, blogUtils.sortListedArticles(registry, state));
-    const quizCard = ordinary.find(article => article.id === quiz.id);
-    assert.doesNotMatch(blogUtils.articleCardMarkup(quizCard), /badge-recommended/);
-    assert.equal(blogUtils.articleCardLabel(quizCard), quiz.title);
+    for (const original of [quiz, vipQuiz, valleyPass]) {
+      const card = ordinary.find(article => article.id === original.id);
+      assert.doesNotMatch(blogUtils.articleCardMarkup(card), /badge-recommended/);
+      assert.equal(blogUtils.articleCardLabel(card), original.title);
+    }
   }
-  assert.equal(quiz.recommended, undefined);
 });
 
 test('URL and page-input normalization rejects fractional, negative and malformed input', () => {
