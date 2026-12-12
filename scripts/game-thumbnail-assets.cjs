@@ -176,6 +176,16 @@ const GAME_THUMBNAIL_ASSETS = Object.freeze({
     'ace-attorney', '逆転裁判', 'CAPCOM CO., LTD.',
     'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=jp.co.capcom.gyakusai5jp',
     'https://play-lh.googleusercontent.com/lTJGptjGdSJaz9J98rVdn3W8SlOq1Y2Dzq0-yJ2kYQhAxSLpqjQQippsfxDN7yueaYG2YVIFUahGC3rUWS9a=s0-br30', '2026-12-13'
+  ),
+  'd払い': activeAsset(
+    'd-barai', 'd払い', 'NTT DOCOMO',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.nttdocomo.keitai.payment',
+    'https://play-lh.googleusercontent.com/pf2LIK0kFmlK_fuThOwXpAnUKrhf2-UNyhEcWlmZVAoiUfnnBw5ihkVbo054LDQHP3yE3ajhVgN1uC6aM_C5=s0-br30', '2026-12-13'
+  ),
+  'Google Play Games': activeAsset(
+    'google-play-games', 'Google Play Games', 'Google LLC',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.google.android.play.games',
+    'https://play-lh.googleusercontent.com/3YayGH2tGgjk5NcwpJh0vB16C_bEX9GJ5EmUWI4kuEMd8b3Nh3zAgUtxL7rRHmyeEFSvnd6Af0lCyqICjZah7w=s0-br30', '2026-12-13'
   )
 });
 

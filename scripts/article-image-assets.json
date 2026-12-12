@@ -46,7 +46,11 @@
     "2026-12-13-monst-webshop-v-coupon-2026": "../images/game-icons/monst.webp",
     "2026-12-13-pokemon-go-reward-road-guide": "../images/game-icons/pokemon-go.webp",
     "2026-12-13-pokemon-go-paid-gifts-2026": "../images/game-icons/pokemon-go.webp",
-    "2026-12-13-ace-attorney-winter-sale-google-play-2026": "../images/game-icons/ace-attorney.webp"
+    "2026-12-13-ace-attorney-winter-sale-google-play-2026": "../images/game-icons/ace-attorney.webp",
+    "2026-12-13-dpay-digital-egift-10000-lottery": "../images/game-icons/d-barai.webp",
+    "2026-12-13-dpay-game-webstore-lottery-2026": "../images/game-icons/d-barai.webp",
+    "2026-12-13-google-play-games-leagues-rewards": "../images/game-icons/google-play-games.webp",
+    "2026-12-13-google-play-games-sidekick-guide": "../images/game-icons/google-play-games.webp"
   },
   "genericArticleIds": [
     "play-points-stamp-cards",
@@ -170,12 +174,8 @@
     "2026-12-10-diamond-valley-2026-vip-quiz",
     "2026-12-13-google-store-holiday-sale-2026",
     "2026-12-13-google-play-digital-gift-20percent-2026",
-    "2026-12-13-dpay-digital-egift-10000-lottery",
-    "2026-12-13-dpay-game-webstore-lottery-2026",
     "2026-12-13-google-play-digital-gift-not-delivered",
     "2026-12-13-play-points-brand-gift-cards",
-    "2026-12-13-google-play-games-leagues-rewards",
-    "2026-12-13-google-play-games-sidekick-guide",
     "2026-12-13-google-play-pass-pc-guide"
   ],
   "dedicatedOgpIds": [

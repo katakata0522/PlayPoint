@@ -5385,8 +5385,8 @@
     "description": "2026年12月10日〜2027年1月11日開催のd払いデジタルeギフト「ギフトコードで運試し！」を解説。1回1,000円以上・最大10口の抽選条件、Google Playギフトコード購入時の支払い制限と、Playストア20%企画との違いを整理します。",
     "listDescription": "1月11日まで1回1,000円以上で最大10口。Google Playギフトも購入できるがPlayストアの20%キャンペーンとは別枠です。",
     "file": "../articles/2026-12-13-dpay-digital-egift-10000-lottery.html",
-    "thumbnail": "../articles/thumbnails/2026-12-13-dpay-digital-egift-10000-lottery-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/d-barai.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-12-13-dpay-digital-egift-10000-lottery.jpg",
     "source": "editorial",
     "listed": true,
@@ -5403,7 +5403,8 @@
         "/articles/2026-08-16-payment-methods-points.html",
         "キャリア決済・クレカ・ギフトカードでPlayポイントは貯まる？還元の違い"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/d-barai-2x.webp"
   },
   {
     "id": "2026-12-13-dpay-game-webstore-lottery-2026",
@@ -5423,8 +5424,8 @@
     "description": "2026年12月1日〜2027年1月12日開催の「ゲームのWebストア限定！d払いご利用で最大50,000ポイント」抽選を解説。7,600名当選の内訳、対象となる支払い元、モンストWebショップの開始時刻ズレ、Google Play課金との比較をまとめます。",
     "listDescription": "1月12日まで対象Webストア合計3,000円ごとに1口（最大10口）。モンストのみ12/11 10時開始や対象外決済に注意。",
     "file": "../articles/2026-12-13-dpay-game-webstore-lottery-2026.html",
-    "thumbnail": "../articles/thumbnails/2026-12-13-dpay-game-webstore-lottery-2026-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/d-barai.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-12-13-dpay-game-webstore-lottery-2026.jpg",
     "source": "editorial",
     "listed": true,
@@ -5441,7 +5442,8 @@
         "/articles/2026-12-07-au-kantan-kessai-google-play-campaign.html",
         "auかんたん決済×Google Play 2026冬｜1,000万Ponta＆最大5,000pt"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/d-barai-2x.webp"
   },
   {
     "id": "2026-12-13-monst-webshop-v-coupon-2026",
@@ -5577,8 +5579,8 @@
     "description": "日本も対象国に含まれるGoogle Play Gamesリーグの参加条件・登録手順・Play Points報酬の受け取り方を整理。学校・保護者管理アカウントの除外や最低スコア条件、スコア・報酬が反映されないときのチェックポイントをまとめます。",
     "listDescription": "日本は対象国（一部ユーザーへ提供）。参加条件、登録〜受取4ステップ、ランキングに反映されないときの確認順を解説。",
     "file": "../articles/2026-12-13-google-play-games-leagues-rewards.html",
-    "thumbnail": "../articles/thumbnails/2026-12-13-google-play-games-leagues-rewards-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/google-play-games.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-12-13-google-play-games-leagues-rewards.jpg",
     "source": "editorial",
     "listed": true,
@@ -5595,7 +5597,8 @@
         "/articles/2025-12-25-play-games.html",
         "Google Play GamesとPlay Pointsの関係・PC版との違い"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/google-play-games-2x.webp"
   },
   {
     "id": "2026-12-13-google-play-games-sidekick-guide",
@@ -5615,8 +5618,8 @@
     "description": "ゲームを閉じずにクーポンやクエスト・ブースターを確認できるGoogle Play Gamesアシスタント（Sidekick）の使い方。Android 13以上・RAM 3GB以上の対応条件、画面端ハンドルの移動、邪魔なときの完全オフ手順を解説します。",
     "listDescription": "ゲーム中オーバーレイでPlay Pointsクーポンやブースターを確認。Android 13以上・RAM 3GB以上の条件とオフ手順も整理。",
     "file": "../articles/2026-12-13-google-play-games-sidekick-guide.html",
-    "thumbnail": "../articles/thumbnails/2026-12-13-google-play-games-sidekick-guide-square-v1.webp",
-    "thumbnailKind": "generic",
+    "thumbnail": "../images/game-icons/google-play-games.webp",
+    "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-12-13-google-play-games-sidekick-guide.jpg",
     "source": "editorial",
     "listed": true,
@@ -5633,7 +5636,8 @@
         "/articles/2026-07-31-google-play-quests.html",
         "Google Playクエスト｜ポイント報酬の条件と始め方"
       ]
-    ]
+    ],
+    "thumbnail2x": "../images/game-icons/google-play-games-2x.webp"
   },
   {
     "id": "2026-12-13-google-play-pass-pc-guide",

@@ -17,9 +17,9 @@ const {
   syncArticleImageRoles
 } = require('../scripts/article-image-assets.cjs');
 
-test('画像役割台帳は46ゲーム記事・128一般記事・24専用OGP登録対象を持つ', () => {
-  assert.equal(Object.keys(GAME_THUMBNAILS).length, 46);
-  assert.equal(GENERIC_ARTICLE_IDS.size, 128);
+test('画像役割台帳は50ゲーム記事・124一般記事・24専用OGP登録対象を持つ', () => {
+  assert.equal(Object.keys(GAME_THUMBNAILS).length, 50);
+  assert.equal(GENERIC_ARTICLE_IDS.size, 124);
   assert.equal(DEDICATED_OGP_IDS.size, 24);
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'blog/articles.json'), 'utf8'));
   const mappedIds = new Set([...Object.keys(GAME_THUMBNAILS), ...GENERIC_ARTICLE_IDS]);
