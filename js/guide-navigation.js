@@ -299,7 +299,7 @@
           });
       }
     }
-    const media = matchMedia(compactArticle ? '(max-width: 950px)' : (libraryInline ? '(max-width: 900px)' : '(max-width: 760px)'));
+    const media = matchMedia('(max-width: 1023.98px)');
     const search = articleSearch(inner, button, makeDialog, menu, el);
     const jaPathLocale = (value) => {
       try {
@@ -548,7 +548,7 @@
     const sidebar = document.querySelector('aside.ja-article-sidebar');
     const author = document.querySelector('.sidebar-widget--author');
     if (!sidebar || !author) return;
-    const desktop = window.matchMedia('(min-width: 951px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
     let nearAuthor = false;
     let requested = false;
     const observer = new IntersectionObserver(([entry]) => {
