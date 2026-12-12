@@ -706,11 +706,12 @@ async function verifyBlogPage(browser, baseUrl) {
     assert(!(await visualImage.getAttribute('src')).includes('article-placeholder'), '通常サムネイルの原本を読み込む');
     assert(await page.locator('.article-card--visual .card-thumb :is(.card-category, .badge-new)').count() === 0, 'サムネイル上に一覧ラベルを重ねない');
 
-    // PC(1280px+)は1列横型(120px)、モバイル・タブレット(<1024px)は2列縦型カード。正方形スロットとobjectFitを維持する。
+    // モバイル(<=760px: 64px/96px)とPC(>=1024px: 120px)は1列横型、タブレット(761-1023px)は2列縦型カード。正方形スロットとobjectFitを維持する。
     for (const width of [320, 390, 760, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      const desktop = width >= 1024;
-      await page.waitForFunction(({ expectedWidth, desktop }) => {
+      const isTabletGrid = width > 760 && width < 1024;
+      const expectedThumbWidth = width <= 360 ? 64 : width <= 760 ? 96 : width >= 1024 ? 120 : null;
+      await page.waitForFunction(({ expectedWidth, isTabletGrid, expectedThumbWidth }) => {
         if (innerWidth !== expectedWidth) return false;
         const cards = [...document.querySelectorAll('.article-card')];
         if (cards.length < 2) return false;
@@ -720,13 +721,13 @@ async function verifyBlogPage(browser, baseUrl) {
           const image = thumb?.querySelector('img');
           const appIcon = thumb?.classList.contains('card-thumb--app-icon');
           return bounds && bounds.height > 0
-            && Math.abs(bounds.width - bounds.height) <= 2
-            && (!desktop || Math.abs(bounds.width - 120) <= 1)
+            && Math.abs(bounds.width - bounds.height) <= (isTabletGrid ? 2 : 1)
+            && (expectedThumbWidth === null || Math.abs(bounds.width - expectedThumbWidth) <= 1)
             && getComputedStyle(image).objectFit === (appIcon ? 'contain' : 'cover');
         });
-      }, { expectedWidth: width, desktop }, { polling: 'raf', timeout: 5_000 });
+      }, { expectedWidth: width, isTabletGrid, expectedThumbWidth }, { polling: 'raf', timeout: 5_000 });
 
-      const summary = await page.evaluate(({ desktop }) => {
+      const summary = await page.evaluate(({ isTabletGrid }) => {
         const cards = [...document.querySelectorAll('.article-card')];
         const boxes = cards.map(card => {
           const thumb = card.querySelector('.card-thumb');
@@ -734,7 +735,7 @@ async function verifyBlogPage(browser, baseUrl) {
           const content = (card.querySelector('.card-main') || card.querySelector('.card-content')).getBoundingClientRect();
           const appIcon = thumb?.classList.contains('card-thumb--app-icon');
           return {
-            fits: Boolean(frame) && (desktop ? frame.right <= content.left + 1 : frame.bottom <= content.top + 2),
+            fits: Boolean(frame) && (isTabletGrid ? frame.bottom <= content.top + 2 : frame.right <= content.left + 1),
             ratio: frame ? frame.width / frame.height : null,
             width: frame?.width || 0,
             fit: getComputedStyle(thumb.querySelector('img')).objectFit,
@@ -745,13 +746,13 @@ async function verifyBlogPage(browser, baseUrl) {
         const second = cards[1].getBoundingClientRect();
         return {
           boxes,
-          twoCol: !desktop ? (Math.abs(first.top - second.top) <= 2 && first.right <= second.left + 1) : true,
+          twoCol: isTabletGrid ? (Math.abs(first.top - second.top) <= 2 && first.right <= second.left + 1) : true,
           overflow: document.documentElement.scrollWidth - innerWidth
         };
-      }, { desktop });
-      assert(summary.twoCol, 'Blog grid should be 2-column on mobile/tablet at ' + width);
+      }, { isTabletGrid });
+      assert(summary.twoCol, 'Blog grid should be 2-column on tablet at ' + width);
       assert(summary.overflow <= 1 && summary.boxes.every(box => box.fits), 'Blog card image overlaps its text or viewport at ' + width);
-      assert(summary.boxes.every(box => Math.abs(box.ratio - 1) < 0.03 && (!desktop || Math.abs(box.width - 120) <= 1) && box.fit === box.expectedFit), '記事一覧サムネイルを固定正方形で表示する: ' + width);
+      assert(summary.boxes.every(box => Math.abs(box.ratio - 1) < 0.03 && (expectedThumbWidth === null || Math.abs(box.width - expectedThumbWidth) <= 1) && box.fit === box.expectedFit), '記事一覧サムネイルを固定正方形で表示する: ' + width);
       if ([390, 768, 1280].includes(width)) await saveScreenshot(page, `blog-thumbnails-${width}.png`);
     }
 
