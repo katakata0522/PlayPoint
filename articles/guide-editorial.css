@@ -679,8 +679,7 @@ html[lang="ja"] body:not(.blog-index-compact) :is(.layout-container,.guide-hub-l
   }
 }
 @media(max-width:1023.98px) {
-  html[lang="ja"] body:not(.blog-index-compact) :is(.layout-container,.guide-hub-layout),
-  html[lang="ja"].guide-article-header body:not(.blog-index-compact) .layout-container {
+  html[lang="ja"] body:not(.blog-index-compact) :is(.layout-container,.guide-hub-layout) {
     display:block;
     grid-template-columns:minmax(0,1fr);
     max-width:760px;
