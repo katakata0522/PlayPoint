@@ -171,6 +171,11 @@ const GAME_THUMBNAIL_ASSETS = Object.freeze({
     'reverse1999', 'リバース：1999', 'BLUEPOCH GAMES CO., LIMITED',
     'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=com.bluepoch.m.jp.reverse1999.and',
     'https://play-lh.googleusercontent.com/ZFxvoE6tlWVP1yjKPHxlNBLXwliOnezJL4JPfDei3x4wTMghtRueilL6y0BZ1DFKiT9a2ZNGpvgNZJ5J-osaKg=s0-br30', '2026-12-07'
+  ),
+  '逆転裁判': activeAsset(
+    'ace-attorney', '逆転裁判', 'CAPCOM CO., LTD.',
+    'https://play.google.com/store/apps/details?hl=ja&gl=JP&id=jp.co.capcom.gyakusai5jp',
+    'https://play-lh.googleusercontent.com/lTJGptjGdSJaz9J98rVdn3W8SlOq1Y2Dzq0-yJ2kYQhAxSLpqjQQippsfxDN7yueaYG2YVIFUahGC3rUWS9a=s0-br30', '2026-12-13'
   )
 });
 
