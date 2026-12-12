@@ -559,7 +559,10 @@ html[data-reading-theme] .personal-offer-check h2 { color:var(--reading-text); }
 @media(max-width: 700px) {
  .latest-visual .lp-hero { padding: 0; margin: 16px 0; text-align: left; background: none; border: 0; box-shadow: none; border-radius: 0; }
  .latest-visual .lp-hero h1 { font-size: 24px; }
- .latest-visual .lp-trust-line { display: grid; gap: 2px; }
+ .latest-visual .lp-trust-line { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 8px; }
+ .latest-visual .lp-trust-line span { min-height: 24px; padding: 2px 8px; font-size: 11.5px; }
+ body.latest-hub .guide-latest-layout .lp-hero { margin: 0 0 10px; }
+ body.latest-hub .lp-hero .lp-lead { margin: 4px 0 6px; }
  .benefit-board h2 { font-size: 22px; }
  .benefit-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
  .benefit-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; padding: 4px; }
@@ -616,8 +619,71 @@ body.latest-hub .benefit-card[data-benefit-state="ended"] .benefit-action { back
 body.latest-hub .benefit-audience { border:0; border-bottom:1px solid var(--reading-border); border-radius:0; padding:0; margin:4px 0 0; background:none; }
 body.latest-hub .benefit-audience > summary { font-size:13px; font-weight:600; padding:12px 0; }
 body.latest-hub [data-audience-summary]:not(:empty) { margin-left:8px; padding:2px 6px; color:var(--reading-link); background:var(--reading-soft); border-radius:4px; font-size:12px; }
-body.latest-hub .benefit-audience-controls { padding:8px 0; }
-body.latest-hub .benefit-audience-controls label { font-size:14px; }
+body.latest-hub .benefit-audience-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:end;
+  gap:10px;
+  padding:8px 0 12px;
+}
+body.latest-hub .benefit-audience-controls label {
+  display:block;
+  margin:0;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.45;
+  color:var(--reading-text);
+  min-width:0;
+}
+body.latest-hub .benefit-audience-controls select {
+  box-sizing:border-box;
+  display:inline-block;
+  width:100%;
+  max-width:100%;
+  height:44px;
+  min-height:44px;
+  margin:4px 0 0;
+  padding:8px 10px;
+  font-family:inherit;
+  font-weight:400;
+  font-size:16px !important;
+  line-height:1.35;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  vertical-align:baseline;
+  color:var(--reading-text);
+  background:var(--reading-surface);
+  background-image:none;
+  border:1px solid var(--reading-border);
+  border-radius:8px;
+  appearance:auto;
+  -webkit-appearance:auto;
+}
+body.latest-hub .benefit-audience-controls button {
+  grid-column:1 / -1;
+  justify-self:start;
+  margin:0;
+  min-height:40px;
+  padding:6px 14px;
+  font-size:13.5px;
+  font-weight:700;
+  background:var(--reading-soft);
+  color:var(--reading-text);
+  border:1px solid var(--reading-border);
+  border-radius:8px;
+  box-shadow:none;
+  transform:none;
+}
+body.latest-hub .benefit-audience-controls button:hover:not(:disabled) {
+  background:var(--reading-surface);
+  border-color:var(--reading-link);
+}
+@media(max-width:480px) {
+  body.latest-hub .benefit-audience-controls {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
 body.latest-hub .benefit-count { margin:6px 0 10px; font-size:12px; }
 html[lang] body.latest-hub .guide-latest-layout .benefit-card { border-radius:8px; }
 html[lang] body.latest-hub .guide-latest-layout .benefit-featured { border-top:3px solid var(--reading-link); }
@@ -637,7 +703,7 @@ body.latest-hub .benefit-details { margin-top:12px; }
 body.latest-hub .benefit-details > summary { min-height:44px; }
 body.latest-hub :is(.benefit-filter-note,.benefit-footnote) { font-size:13px; }
 body.latest-hub .benefit-board > .benefit-filter-note { margin-top:16px; }
-body.latest-hub .latest-jump-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; padding:8px 0 16px; border-top:1px solid var(--reading-border); }
+body.latest-hub .latest-jump-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 16px; padding:8px 0 16px; border-top:1px solid var(--reading-border); }
 body.latest-hub .latest-jump-links a { display:flex; align-items:center; min-height:44px; font-size:14px; line-height:1.6; text-underline-offset:3px; }
 html[data-reading-theme] body.latest-hub .personal-offer-check { padding:0 16px; }
 body.latest-hub .benefit-reference { padding:0 16px; border-radius:8px; }

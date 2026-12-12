@@ -118,3 +118,32 @@
   text-align: end;
   font-size: .9rem;
 }
+@media (max-width: 760px) {
+  .dv-quiz-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 6px;
+    margin: .25rem 0 .65rem;
+    padding: 2px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dv-quiz-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .dv-quiz-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 40px;
+    padding: .35rem .75rem;
+    font-size: .875rem;
+    border-radius: 999px;
+  }
+  .dv-quiz .section {
+    margin-top: 14px !important;
+  }
+  .dv-quiz .section > h2 {
+    margin: 14px 0 10px !important;
+  }
+}

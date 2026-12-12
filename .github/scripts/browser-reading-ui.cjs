@@ -253,19 +253,18 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         })()
       }));
       assert(!state.overflow&&state.controls,`Responsive overflow at ${width}: ${JSON.stringify(state)}`);
-      if(width<=760) {
+      if(width<=768) {
         const visualCards=await page.locator('.article-card--visual').evaluateAll(cards=>cards.map(card=>({
+          cardLeft:card.getBoundingClientRect().left,
+          cardRight:card.getBoundingClientRect().right,
           titleWidth:card.querySelector('h3').getBoundingClientRect().width,
           titleLeft:card.querySelector('h3').getBoundingClientRect().left,
           titleRight:card.querySelector('h3').getBoundingClientRect().right,
           titleTop:card.querySelector('h3').getBoundingClientRect().top,
-          imageTop:card.querySelector('.card-thumb').getBoundingClientRect().top,
-          imageRight:card.querySelector('.card-thumb').getBoundingClientRect().right,
-          cardRight:card.getBoundingClientRect().right,
-          cardWidth:card.getBoundingClientRect().width,
+          imageBottom:card.querySelector('.card-thumb').getBoundingClientRect().bottom,
           imageFrames:card.querySelectorAll('.card-thumb img').length
         })));
-        assert(visualCards.length>0&&visualCards.every(card=>card.titleWidth>=150&&card.titleLeft>=card.imageRight+8&&card.titleRight<=card.cardRight+1&&card.imageFrames===1&&Math.abs(card.titleTop-card.imageTop)<=1),`スマホの記事は画像と見出しを同じ開始行に揃え、見出しの可読幅を確保する: ${width}: ${JSON.stringify(visualCards)}`);
+        assert(visualCards.length>=2&&visualCards.every(card=>card.titleWidth>=115&&card.titleLeft>=card.cardLeft-1&&card.titleRight<=card.cardRight+1&&card.imageFrames===1&&card.titleTop>=card.imageBottom-1),`スマホ・タブレットの記事は2列縦型カードで画像下に十分な見出し幅を確保する: ${width}: ${JSON.stringify(visualCards)}`);
       }
       if(width<=760) {
         assert(state.firstArticleY<650, `スマホの初期画面に記事が入る: ${width}: ${state.firstArticleY}`);

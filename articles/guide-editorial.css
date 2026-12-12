@@ -481,7 +481,7 @@ html[lang="ja"] body:not(.blog-index-compact) .guide-header .site-header-links #
     display:none!important;
   }
 }
-@media(min-width:1024px) and (max-width:1120px) {
+@media(min-width:1024px) and (max-width:1150px) {
   html[lang="ja"] body:not(.blog-index-compact) .guide-header .site-header-inner { padding:8px 12px; gap:6px; }
   html[lang="ja"] body:not(.blog-index-compact) .guide-header .guide-brand-en { font-size:15px; }
   html[lang="ja"] body:not(.blog-index-compact) .guide-header .guide-brand-jp { font-size:13px; }
@@ -705,6 +705,17 @@ html[lang="ja"] body:not(.blog-index-compact) :is(.layout-container,.guide-hub-l
   html[lang="ja"] body:not(.blog-index-compact) .breadcrumbs-wrapper {
     width:calc(100% - 32px);
     margin:12px auto 0;
+    white-space:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  html[lang="ja"] body:not(.blog-index-compact) .breadcrumbs-wrapper::-webkit-scrollbar {
+    display:none;
+  }
+  html[lang="ja"] body:not(.blog-index-compact) .breadcrumbs-wrapper :is(a,span) {
+    white-space:nowrap;
   }
 }
 
@@ -1149,13 +1160,18 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column {
 }
 @media(max-width:600px) {
   html[lang="ja"] body:not(.blog-index-compact) :is(.layout-container,.guide-hub-layout) {
-    width:calc(100% - 16px);
+    width:100%;
+    margin:8px auto 28px;
   }
   html[lang="ja"] body:not(.blog-index-compact) .breadcrumbs-wrapper {
-    width:calc(100% - 16px);
+    width:100%;
+    padding:0 16px;
+    box-sizing:border-box;
   }
   html[lang="ja"] body:not(.blog-index-compact) .main-content-column {
-    padding:18px 14px;
+    padding:18px 16px;
+    border:0;
+    border-radius:0;
   }
 }
 html[lang="ja"] body:not(.blog-index-compact) main.reader-guide > .hero {
@@ -1299,6 +1315,18 @@ html[lang="ja"] body:not(.blog-index-compact) .main-content-column .official-sou
   border-radius:10px;
   background:var(--hub-surface-2);
   color:var(--hub-text);
+}
+@media(max-width:760px) {
+  html[lang="ja"] body:not(.blog-index-compact) .main-content-column .official-source-note {
+    margin:20px 0;
+    padding:12px 14px;
+    font-size:13px;
+    line-height:1.65;
+  }
+  html[lang="ja"] body:not(.blog-index-compact) .main-content-column .official-source-note :is(p,li) {
+    font-size:13px;
+    line-height:1.65;
+  }
 }
 html[lang="ja"] body:not(.blog-index-compact) .main-content-column .official-source-note > h2 {
   display:block!important;
@@ -1561,11 +1589,14 @@ html[lang="ja"] body .guide-dialog .guide-menu-body {
   display:flex;
   flex-direction:column;
   gap:10px;
-  padding:12px 16px max(140px,env(safe-area-inset-bottom));
+  padding:12px 16px max(28px,calc(20px + env(safe-area-inset-bottom)));
   background:var(--hub-bg);
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-slot {
   margin:0;
+}
+html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-slot:empty {
+  display:none;
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body:has(#reading-library) .sidebar-tools-widget {
   display:none!important;
@@ -1573,6 +1604,10 @@ html[lang="ja"] body .guide-dialog .guide-menu-body:has(#reading-library) .sideb
 html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-tools-widget .sidebar-search-form,
 html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-tools-widget .sidebar-widget-title,
 html[lang="ja"] body .guide-dialog .guide-menu-body .header-library-btn {
+  display:none!important;
+}
+html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-group:has(> .sidebar-widget--calc),
+html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-widget--calc {
   display:none!important;
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav {
@@ -1586,6 +1621,12 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .global-nav-i
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
+}
+html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .nav-item[href="/guides/ranks/"],
+html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .nav-item[href^="/blog/?topic="],
+html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .nav-item[href="/guides/using-points/"],
+html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .nav-item[href="/guides/troubleshooting/"] {
+  display:none;
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .nav-item {
   display:flex;
@@ -1616,6 +1657,33 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .ja-global-nav .nav-item--ca
   border-color:var(--hub-accent);
   color:var(--hub-on-accent);
   border-radius:10px;
+}
+html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-quick-row {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:8px;
+}
+html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-quick-link {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:6px 8px;
+  border:1px solid var(--hub-border);
+  border-radius:10px;
+  background:var(--hub-surface);
+  color:var(--hub-text);
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  text-decoration:none;
+  box-sizing:border-box;
+}
+html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-quick-link[aria-current="page"] {
+  border-color:var(--hub-accent);
+  background:var(--hub-accent-soft);
+  color:var(--hub-accent);
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-widget,
 html[lang="ja"] body .guide-dialog .guide-menu-body .guide-menu-group,
@@ -1792,7 +1860,7 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-browse-category {
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .site-header-links {
   display:block;
-  padding:12px 14px 4px;
+  padding:2px 0 0;
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .site-header-links #theme-toggle {
   display:flex;
@@ -1800,13 +1868,13 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .site-header-links #theme-to
   justify-content:center;
   gap:8px;
   width:100%;
-  height:42px;
-  min-height:42px;
+  height:44px;
+  min-height:44px;
   margin:0;
   padding:0 14px;
   border:1px solid var(--hub-border);
-  border-radius:10px;
-  background:var(--hub-surface-2);
+  border-radius:12px;
+  background:var(--hub-surface);
   color:var(--hub-text);
   font-size:13.5px;
   font-weight:700;
@@ -1819,8 +1887,7 @@ html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-widget--author {
   padding:0 14px 14px;
 }
 html[lang="ja"] body .guide-dialog .guide-menu-body .sidebar-widget--author .sidebar-widget-body {
-  padding:10px 0 0;
-  border-top:1px solid var(--hub-border);
+  padding:12px 0 0;
 }
 
 .ja-article-sidebar .sidebar-widget--install p { margin: 0 0 .65rem; line-height: 1.65; }

@@ -518,7 +518,7 @@ async function inspectMarkerThemes(browser, baseUrl) {
             if(file.startsWith('articles/')) {
               await page.locator('[aria-controls="guide-menu"]').click();
               const settings=page.locator('#guide-menu details').filter({has:toggle});
-              if(!await settings.evaluate(el=>el.open)) await settings.locator(':scope > summary').click();
+              if(await settings.count() && !await settings.evaluate(el=>el.open)) await settings.locator(':scope > summary').click();
             }
             else await page.locator('.intl-mobile-menu > summary').click();
           }
