@@ -406,6 +406,69 @@ const DISTINCT_MAPPING = {
     subtitle: '純雨・雨の雫の違いと召喚日数の逆算',
     points: ['購入時に純雨300・日次は雨90', '開催中ガチャまでの受取数確認', '決済画面で対象倍率を確認'],
     accentColor: '#f59e0b'
+  },
+  '2026-12-13-monst-orb50-exchange-reset-2026.html': {
+    image: '2026-12-13-monst-orb50-exchange-reset-2026.jpg',
+    title: 'モンスト「オーブ50個」<br>12/28 交換回数リセット',
+    template: '2026-12-13-monst-orb50-exchange-reset-2026',
+    category: 'モンストWebショップ',
+    subtitle: '対象4商品の必要ポイントとd払い抽選条件',
+    points: ['残高ではなく交換回数が戻る', '時刻未定・当日発表を確認', 'd払い抽選は12/11 10時開始'],
+    accentColor: '#f59e0b'
+  },
+  '2026-12-13-google-store-holiday-sale-2026.html': {
+    image: '2026-12-13-google-store-holiday-sale-2026.jpg',
+    title: 'Googleストア ホリデーセール<br>Pixel 11 Pro いくらお得？',
+    template: '2026-12-13-google-store-holiday-sale-2026',
+    category: 'ホリデーセール2026',
+    subtitle: '即時値引き・ストアポイント・下取りの内訳整理',
+    points: ['12月29日23:59まで開催', 'ストアポイントは2年間有効', 'ゲスト注文は付与対象外'],
+    accentColor: '#38bdf8'
+  },
+  '2026-12-13-google-play-digital-gift-20percent-2026.html': {
+    image: '2026-12-13-google-play-digital-gift-20percent-2026.jpg',
+    title: 'Google Play デジタルギフト<br>最大20%分キャンペーン攻略',
+    template: '2026-12-13-google-play-digital-gift-20percent-2026',
+    category: 'デジタルギフト特典',
+    subtitle: '第1ターム終了後の応募と20%ライン早見表',
+    points: ['12/21 第2タームで応募可', '購入1/5・応募1/8・登録3/1', 'Android版Playストア限定'],
+    accentColor: '#34d399'
+  },
+  '2026-12-13-ace-attorney-winter-sale-google-play-2026.html': {
+    image: '2026-12-13-ace-attorney-winter-sale-google-play-2026.jpg',
+    title: 'Android版「逆転裁判」が990円〜<br>年末セール＆Playクレジット',
+    template: '2026-12-13-ace-attorney-winter-sale-google-play-2026',
+    category: 'Androidセール',
+    subtitle: '4・5・6＆大逆転1・2の価格と1/5改定前の注意点',
+    points: ['5作合計 12,150円引き', '2027年1月5日23:59まで', '1/5レート改定前の交換推奨'],
+    accentColor: '#60a5fa'
+  },
+  '2026-12-13-pokemon-go-pass-december-2026-webstore.html': {
+    image: '2026-12-13-pokemon-go-pass-december-2026-webstore.jpg',
+    title: 'ポケモンGO デラックス12月版<br>Web Store購入特典比較',
+    template: '2026-12-13-pokemon-go-pass-december-2026-webstore',
+    category: 'ポケモンGO攻略',
+    subtitle: 'バトルパス追加道具とジゲンふかそうち期限',
+    points: ['進行1/5・受取1/7 10時まで', '1/2〜3 上限解除デー', 'ふかそうち期限 1/12 10時'],
+    accentColor: '#2dd4bf'
+  },
+  '2026-12-13-dpay-digital-egift-10000-lottery.html': {
+    image: '2026-12-13-dpay-digital-egift-10000-lottery.jpg',
+    title: 'd払い デジタルeギフト購入で<br>最大1万dポイント抽選',
+    template: '2026-12-13-dpay-digital-egift-10000-lottery',
+    category: 'd払いキャンペーン',
+    subtitle: '1回1,000円以上の条件とPlayストア20%企画の違い',
+    points: ['12/10〜1/11・最大10口', 'dカード/残高支払いに注意', '20%企画とは併用不可'],
+    accentColor: '#fb7185'
+  },
+  '2026-12-13-dpay-game-webstore-lottery-2026.html': {
+    image: '2026-12-13-dpay-game-webstore-lottery-2026.jpg',
+    title: 'ゲーム公式Webストア×d払い<br>最大5万dポイント抽選比較',
+    template: '2026-12-13-dpay-game-webstore-lottery-2026',
+    category: 'Webストア比較',
+    subtitle: '3,000円ごとの口数とGoogle Play課金との使い分け',
+    points: ['〜1/12 合計3,000円ごと1口', '他社クレカ払いは対象外', 'WebストアはPlay pt対象外'],
+    accentColor: '#fbbf24'
   }
 };
 

@@ -40,7 +40,9 @@
     "2026-12-07-wutheringwaves-lunite-subscription-play-points": "../images/game-icons/wutheringwaves.webp",
     "2026-12-07-shadowversewb-webstore-vs-google-play": "../images/game-icons/shadowversewb.webp",
     "2026-12-07-mementomori-webstore-vs-google-play": "../images/game-icons/mementomori.webp",
-    "2026-12-07-reverse1999-roaring-month-play-points": "../images/game-icons/reverse1999.webp"
+    "2026-12-07-reverse1999-roaring-month-play-points": "../images/game-icons/reverse1999.webp",
+    "2026-12-13-monst-orb50-exchange-reset-2026": "../images/game-icons/monst.webp",
+    "2026-12-13-pokemon-go-pass-december-2026-webstore": "../images/game-icons/pokemon-go.webp"
   },
   "genericArticleIds": [
     "play-points-stamp-cards",
@@ -161,7 +163,12 @@
     "2026-12-08-diamond-valley-2026-mining-guide",
     "2026-12-08-diamond-valley-2026-battle-guide",
     "2026-12-08-diamond-valley-2026-useful-tips",
-    "2026-12-10-diamond-valley-2026-vip-quiz"
+    "2026-12-10-diamond-valley-2026-vip-quiz",
+    "2026-12-13-google-store-holiday-sale-2026",
+    "2026-12-13-google-play-digital-gift-20percent-2026",
+    "2026-12-13-ace-attorney-winter-sale-google-play-2026",
+    "2026-12-13-dpay-digital-egift-10000-lottery",
+    "2026-12-13-dpay-game-webstore-lottery-2026"
   ],
   "dedicatedOgpIds": [
     "fgo-pity-cost-2026",

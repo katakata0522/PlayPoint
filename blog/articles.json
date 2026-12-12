@@ -5171,5 +5171,275 @@
       ]
     ],
     "gameTitle": "リバース：1999"
+  },
+  {
+    "id": "2026-12-13-monst-orb50-exchange-reset-2026",
+    "title": "モンストWebショップのオーブ50個は12月28日に交換回数リセット｜交換前の確認ポイント",
+    "listTitle": "モンストWebショップ「オーブ50個」12/28交換リセット｜必要ptと注意点",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "モンスト",
+      "Webショップ",
+      "オーブ50個",
+      "モンストポイント",
+      "d払い"
+    ],
+    "description": "モンストWebショップのオーブ50個・英雄の書セットなど4商品が2026年12月28日に交換回数リセット予定。必要なモンストポイント数、リセット時間の考え方、12月11日開始のd払い抽選やPlay Pointsとの違いを整理します。",
+    "listDescription": "リセットされるのはポイント残高ではなく「対象4商品の交換回数」。1,000ptのオーブ50個ほか必要ポイントとd払い抽選条件を整理。",
+    "file": "../articles/2026-12-13-monst-orb50-exchange-reset-2026.html",
+    "thumbnail": "../images/game-icons/monst.webp",
+    "thumbnail2x": "../images/game-icons/monst-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-13-monst-orb50-exchange-reset-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-09-19-monst-in-app-packs-guide.html",
+        "モンストのパック・モンパスを目的から選ぶ"
+      ],
+      [
+        "/games/monst/google-play-vs-webshop/",
+        "モンストのオーブはどこで買う？WebショップとGoogle Playを比較"
+      ],
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ]
+    ],
+    "gameTitle": "モンスト"
+  },
+  {
+    "id": "2026-12-13-google-store-holiday-sale-2026",
+    "title": "Googleストア ホリデーセール2026｜Pixel 11 Proの値引きとストアポイント、結局いくら得？",
+    "listTitle": "Googleストア ホリデーセール2026｜Pixel 11 Proの値引きとストアポイント内訳",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "Googleストア",
+      "ホリデーセール",
+      "Pixel 11",
+      "Googleストアポイント",
+      "Play Points"
+    ],
+    "description": "2026年12月11日〜12月29日開催のGoogleストア ホリデーセールを解説。Pixel 11シリーズやWatch 5の即時値引き・Googleストアポイント・下取りの内訳と、Play Points・Playクレジットとの違いを整理します。",
+    "listDescription": "12月29日まで。「最大11万3,800円分お得」を即時値引き・次回使えるストアポイント・下取りの3つに分けて解説。",
+    "file": "../articles/2026-12-13-google-store-holiday-sale-2026.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-google-store-holiday-sale-2026-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-google-store-holiday-sale-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-11-26-google-store-points-uses.html",
+        "Googleストアポイントは何に使える？有効期限と使い道の選び方"
+      ],
+      [
+        "/articles/2026-08-19-play-points-google-store.html",
+        "Google Play PointsはGoogleストアのPixel割引にも使える？違いと交換条件"
+      ],
+      [
+        "/articles/2026-08-16-pixel-discount-coupon.html",
+        "Play PointsのPixel割引クーポンはいくらお得？使い方を確認"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-google-play-digital-gift-20percent-2026",
+    "title": "Google Playデジタルギフト最大20%分キャンペーン｜第1ターム終了後の応募と20%の買い方",
+    "listTitle": "Playストア デジタルギフト最大20%分｜第2ターム応募と20%ライン早見表",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "デジタルギフト",
+      "Google Playギフトコード",
+      "最大20%還元",
+      "年末年始キャンペーン",
+      "Play Points"
+    ],
+    "description": "2026年12月10日開始のGoogle Playデジタルギフト年末年始キャンペーン。第1ターム終了後に未応募のカードはどうなるか、第2・第3タームの日程、20%ぴったりになる金額帯、Play Pointsとの違いと3/1チャージ期限を整理します。",
+    "listDescription": "12/10以降に買って未応募なら買い直し不要で第2ターム（12/21〜）に応募可。6段階特典の20%ラインと1/5購入・1/8応募のズレも解説。",
+    "file": "../articles/2026-12-13-google-play-digital-gift-20percent-2026.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-google-play-digital-gift-20percent-2026-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-google-play-digital-gift-20percent-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-07-google-play-gift-card-present.html",
+        "Google Playデジタルギフトカードの贈り方と受け取り手順"
+      ],
+      [
+        "/articles/2026-10-23-google-play-gift-card-comparison.html",
+        "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較"
+      ],
+      [
+        "/articles/2026-06-20-discount-gift-cards.html",
+        "Google Playギフトカードをお得に買う方法｜楽天・コンビニの割引と還元"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-ace-attorney-winter-sale-google-play-2026",
+    "title": "逆転裁判のAndroid版が990円から｜2026年末セールとPlay Points",
+    "listTitle": "Android版「逆転裁判」990円〜年末セール｜5作品比較とPlayクレジット交換",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "逆転裁判",
+      "大逆転裁判",
+      "CAPCOMセール",
+      "Androidアプリ",
+      "Playクレジット"
+    ],
+    "description": "2027年1月5日23:59までのCAPCOM WINTER SALEでAndroid版「逆転裁判4・5・6」「大逆転裁判1・2」が990円〜。5作品の値下げ額、App Store版との違い、セール価格に対するPlay Pointsの扱いを解説します。",
+    "listDescription": "1月5日まで5作品すべてセールで計12,150円引き。買い切り購入時のPlay Points基準と1月5日レート改定前の確認点も整理。",
+    "file": "../articles/2026-12-13-ace-attorney-winter-sale-google-play-2026.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-ace-attorney-winter-sale-google-play-2026-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-ace-attorney-winter-sale-google-play-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-11-25-play-credit-rate-change-2027.html",
+        "2027年1月5日からPlayクレジット交換レートが変わる？150pt＝100円の改定を整理"
+      ],
+      [
+        "/articles/2025-12-25-gift-card.html",
+        "Google Playギフトカードの買い方と残高チャージ手順"
+      ],
+      [
+        "/articles/2025-12-25-best-use.html",
+        "Google Play Pointsの交換先おすすめ｜使い道・クーポン・Playクレジットを比較"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-pokemon-go-pass-december-2026-webstore",
+    "title": "ポケモンGOのGOパスデラックス12月版はどこで買う？Web Store購入特典比較",
+    "listTitle": "ポケモンGO「GOパスデラックス12月版」Web Store購入特典と期限まとめ",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "ポケモンGO",
+      "GOパス",
+      "Web Store",
+      "ジゲンふかそうち",
+      "Play Points"
+    ],
+    "description": "2027年1月5日10時までのポケモンGO「GOパス：12月」。デラックス・＋10ランク・ハイパーボックスのWeb Store特典、ランク20「ジゲンふかそうち」の期限（1/12 10時）、Google Play課金との比較ポイントを整理します。",
+    "listDescription": "進行は1/5 10時、受取は1/7 10時まで。ジゲンふかそうち（1/12期限）を長く使うタイミングとWeb Store特典道具を比較。",
+    "file": "../articles/2026-12-13-pokemon-go-pass-december-2026-webstore.html",
+    "thumbnail": "../images/game-icons/pokemon-go.webp",
+    "thumbnail2x": "../images/game-icons/pokemon-go-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-13-pokemon-go-pass-december-2026-webstore.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/pokemon-go/google-play-vs-webstore/",
+        "ポケモンGOの課金比較｜Web StoreとGoogle Playはどっちが得？"
+      ],
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-08-05-play-points-multiplier-stacking.html",
+        "Google Play Pointsの倍率は重複する？ランク・キャンペーンの計算方法"
+      ]
+    ],
+    "gameTitle": "Pokémon GO"
+  },
+  {
+    "id": "2026-12-13-dpay-digital-egift-10000-lottery",
+    "title": "d払いギフトコード購入で最大1万ポイント抽選｜Google Playギフトも対象？",
+    "listTitle": "d払い「デジタルeギフト」最大1万dpt抽選｜Playストア20%企画との違い",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "d払い",
+      "デジタルeギフト",
+      "Google Playギフトコード",
+      "dポイント",
+      "キャンペーン"
+    ],
+    "description": "2026年12月10日〜2027年1月11日開催のd払いデジタルeギフト「ギフトコードで運試し！」を解説。1回1,000円以上・最大10口の抽選条件、Google Playギフトコード購入時の支払い制限と、Playストア20%企画との違いを整理します。",
+    "listDescription": "1月11日まで1回1,000円以上で最大10口。Google Playギフトも購入できるがPlayストアの20%キャンペーンとは別枠です。",
+    "file": "../articles/2026-12-13-dpay-digital-egift-10000-lottery.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-dpay-digital-egift-10000-lottery-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-dpay-digital-egift-10000-lottery.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-13-google-play-digital-gift-20percent-2026.html",
+        "Google Playデジタルギフト最大20%分キャンペーン｜第1ターム終了後の応募と買い方"
+      ],
+      [
+        "/articles/2026-10-23-google-play-gift-card-comparison.html",
+        "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較"
+      ],
+      [
+        "/articles/2026-08-16-payment-methods-points.html",
+        "キャリア決済・クレカ・ギフトカードでPlayポイントは貯まる？還元の違い"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-dpay-game-webstore-lottery-2026",
+    "title": "ゲーム公式Webストアでd払い、最大5万dポイント抽選｜Google Play課金とどう違う？",
+    "listTitle": "ゲーム公式Webストア×d払い「最大5万dポイント抽選」Google Play課金と徹底比較",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "d払い",
+      "ゲーム公式Webストア",
+      "dポイント抽選",
+      "課金ルート比較",
+      "Play Points"
+    ],
+    "description": "2026年12月1日〜2027年1月12日開催の「ゲームのWebストア限定！d払いご利用で最大50,000ポイント」抽選を解説。7,600名当選の内訳、対象となる支払い元、モンストWebショップの開始時刻ズレ、Google Play課金との比較をまとめます。",
+    "listDescription": "1月12日まで対象Webストア合計3,000円ごとに1口（最大10口）。モンストのみ12/11 10時開始や対象外決済に注意。",
+    "file": "../articles/2026-12-13-dpay-game-webstore-lottery-2026.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-dpay-game-webstore-lottery-2026-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-dpay-game-webstore-lottery-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ],
+      [
+        "/articles/2026-11-28-play-store-pc-webstore-three-billing-routes.html",
+        "スマホ・PC版Google Play Games・ゲーム公式Webストアの課金を比べる方法"
+      ],
+      [
+        "/articles/2026-12-07-au-kantan-kessai-google-play-campaign.html",
+        "auかんたん決済×Google Play 2026冬｜1,000万Ponta＆最大5,000pt"
+      ]
+    ]
   }
 ]
