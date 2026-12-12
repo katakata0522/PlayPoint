@@ -685,6 +685,62 @@ const VISUAL_CARDS = {
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">最大50,000 dポイント抽選</strong>
       <div style="font-size:16px;color:#fef3c7;">3,000円ごとに1口｜Play課金と比較</div>
     </div>
+  `,
+  '2026-12-13-monst-webshop-v-coupon-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">12/1〜1/31 三井住友カード</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Vクーポン 最大+10%</strong>
+      <div style="font-size:16px;color:#d1fae5;">月上限500pt・1月は再取得必須</div>
+    </div>
+  `,
+  '2026-12-13-google-play-digital-gift-not-delivered': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #f87171;border-radius:16px;background:rgba(248,113,113,0.16);">
+      <div style="font-size:17px;color:#fecaca;font-weight:700;">買い直し不要で再送信可</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ギフト未着・誤送信の対処</strong>
+      <div style="font-size:16px;color:#fee2e2;">注文番号（Order ID）で購入者が申請</div>
+    </div>
+  `,
+  '2026-12-13-play-points-brand-gift-cards': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #38bdf8;border-radius:16px;background:rgba(56,189,248,0.16);">
+      <div style="font-size:17px;color:#bae6fd;font-weight:700;">Android 150pt超から充当可</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ブランド専用ギフトカード</strong>
+      <div style="font-size:16px;color:#e0f2fe;">不足額併用可｜Playギフト自体は対象外</div>
+    </div>
+  `,
+  '2026-12-13-google-play-games-leagues-rewards': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fbbf24;border-radius:16px;background:rgba(245,158,11,0.16);">
+      <div style="font-size:17px;color:#fde68a;font-weight:700;">日本対応・参加登録必須</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Play Games リーグ報酬</strong>
+      <div style="font-size:16px;color:#fef3c7;">同一アカウント連携＆受取期限に注意</div>
+    </div>
+  `,
+  '2026-12-13-google-play-games-sidekick-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #2dd4bf;border-radius:16px;background:rgba(45,212,191,0.16);">
+      <div style="font-size:17px;color:#99f6e4;font-weight:700;">ゲーム中オーバーレイ機能</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Play Games アシスタント</strong>
+      <div style="font-size:16px;color:#ccfbf1;">クーポン確認・移動・完全オフ手順</div>
+    </div>
+  `,
+  '2026-12-13-google-play-pass-pc-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #60a5fa;border-radius:16px;background:rgba(59,130,246,0.16);">
+      <div style="font-size:17px;color:#bfdbfe;font-weight:700;">500以上が追加料金なし</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">PC版 Google Play Pass</strong>
+      <div style="font-size:16px;color:#dbeafe;">ポイント特典・ブースターはPC非対応</div>
+    </div>
+  `,
+  '2026-12-13-pokemon-go-reward-road-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb7185;border-radius:16px;background:rgba(244,63,94,0.16);">
+      <div style="font-size:17px;color:#fecdd3;font-weight:700;">毎月末リセットに注意</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ポケモンGO リワードロード</strong>
+      <div style="font-size:16px;color:#ffe4e6;">Web Storeログインで手動受取必須</div>
+    </div>
+  `,
+  '2026-12-13-pokemon-go-paid-gifts-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #a78bfa;border-radius:16px;background:rgba(139,92,246,0.16);">
+      <div style="font-size:17px;color:#ddd6fe;font-weight:700;">先行5か国（日本は未定）</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ポケモンGO 有料プレゼント</strong>
+      <div style="font-size:16px;color:#ede9fe;">贈り主のみリワード付与・1日20個</div>
+    </div>
   `
 };
 
