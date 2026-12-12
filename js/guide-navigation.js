@@ -247,11 +247,48 @@
     const hasAccordion = node => Boolean(node?.querySelector(':scope > details.sidebar-accordion'));
     const browseWidget = sidebar?.querySelector('.sidebar-widget--browse');
     const gamesWidget = sidebar?.querySelector('.sidebar-widget--games');
+    const catsAccordion = browseWidget?.querySelector(':scope > details.sidebar-accordion') || doc.getElementById('sidebar-cats-accordion');
+    const catsWasOpen = catsAccordion ? catsAccordion.hasAttribute('open') : false;
     const navSlot = moveLater(doc.querySelector('.ja-global-nav'));
-    if (navSlot) navSlot.dataset.guideSlot = 'global-nav';
+    if (navSlot) {
+      navSlot.dataset.guideSlot = 'global-nav';
+      const quickRow = el('div', 'guide-menu-quick-row');
+      const campaignLink = el('a', 'guide-menu-quick-link', '大感謝祭2026特集');
+      campaignLink.href = '/campaign/diamond-valley-2026/';
+      if (location.pathname.startsWith('/campaign/diamond-valley-2026')) campaignLink.setAttribute('aria-current', 'page');
+      const gamesLink = el('a', 'guide-menu-quick-link', 'ゲーム別の計算機');
+      gamesLink.href = '/games/';
+      if (location.pathname === '/games/' || location.pathname === '/games/index.html') gamesLink.setAttribute('aria-current', 'page');
+      quickRow.append(campaignLink, gamesLink);
+      navSlot.append(quickRow);
+    }
     moveLater(sidebar?.querySelector('.sidebar-widget--search'));
     const libraryInline = doc.body.classList.contains('blog-index-compact');
-    if (!libraryInline) moveLater(doc.getElementById('reading-library'));
+    let libraryMoveTarget = null;
+    if (!libraryInline) {
+      const existingLibrary = doc.getElementById('reading-library');
+      if (existingLibrary) {
+        moveLater(existingLibrary);
+      } else {
+        libraryMoveTarget = el('div', 'guide-menu-slot');
+        menuBody.append(libraryMoveTarget);
+        const adoptLibrary = () => {
+          const panel = doc.getElementById('reading-library');
+          if (!panel || moves.some(item => item.node === panel)) return false;
+          const marker = doc.createComment('スマホメニューから戻す位置');
+          panel.before(marker);
+          moves.push({ node: panel, marker, target: libraryMoveTarget });
+          if (media.matches) libraryMoveTarget.append(panel);
+          else marker.after(panel);
+          return true;
+        };
+        if (!adoptLibrary()) {
+          window.addEventListener('playpoint:reading-library-change', () => {
+            if (adoptLibrary()) syncLibraryBadges();
+          }, { once: true });
+        }
+      }
+    }
     moveLater(browseWidget, hasAccordion(browseWidget) ? null : 'すべてのカテゴリー');
     moveLater(gamesWidget, hasAccordion(gamesWidget) ? null : 'ゲーム別に探す');
     moveLater(sidebar?.querySelector('.sidebar-widget--popular'), 'よく読まれている記事');
@@ -261,9 +298,10 @@
       if (widget.matches('.sidebar-widget--author')) continue;
       moveLater(widget, widget.querySelector('h2')?.textContent || '関連リンク');
     }
+    moveLater(sidebar?.querySelector('.sidebar-widget--author'), '運営者情報');
     const settings = header.querySelector('.site-header-links');
-    const settingsGroup = moveLater(settings, '表示設定・運営者情報');
-    moveLater(sidebar?.querySelector('.sidebar-widget--author'), null, settingsGroup);
+    const themeSlot = moveLater(settings);
+    if (themeSlot) themeSlot.dataset.guideSlot = 'theme-toggle';
 
     if (article && !article.hasAttribute('data-no-auto-toc')) {
       const headings = [...article.querySelectorAll('h2[id]')].filter(h => !h.closest('.author-profile-box,.related-links-section,.article-ad-container,.faq,.contextual-guide-links,.article-calculator-prompt,.article-next-step-cta'));
@@ -343,6 +381,7 @@
     function layout() {
       menu.dialog.close(); search?.dialog.close();
       for (const { node, marker, target } of moves) { if (media.matches) target.append(node); else marker.after(node); }
+      if (catsAccordion) catsAccordion.open = media.matches ? false : catsWasOpen;
       doc.documentElement.classList.add('guide-navigation-ready');
     }
     function libraryFromHash() {

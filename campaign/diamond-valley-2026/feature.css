@@ -185,15 +185,16 @@ html:not([data-guide-js="1"]) .dv-section { scroll-margin-top: 1rem; }
   .dv-hero-copy { padding: 1.5rem; }
 }
 @media (max-width: 600px) {
+  .dv-crumb { padding-block: .6rem; }
   .dv-hero { grid-template-columns: 1fr; }
-  .dv-scene { aspect-ratio: 840 / 420; }
+  .dv-scene { aspect-ratio: 16 / 6.5; }
   .dv-scene img { transform: translate(-6.43%, -28%); }
-  .dv-hero-copy { padding: 1.2rem; }
-  .dv-hero h1 { font-size: 1.85rem; }
-  .dv-hero p { margin: .6rem 0 .85rem; }
-  .dv-shortcuts { gap: .4rem; }
-  .dv-shortcuts a { padding-inline: .65rem; }
-  .dv-section { margin: 1.45rem 0; }
+  .dv-hero-copy { padding: 1rem; }
+  .dv-hero h1 { font-size: 1.55rem; }
+  .dv-hero p { margin: .45rem 0 .7rem; font-size: .9rem; line-height: 1.55; }
+  .dv-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: .85rem 0; }
+  .dv-shortcuts a { width: 100%; justify-content: space-between; min-height: 40px; padding: .35rem .7rem; font-size: .84rem; }
+  .dv-section { margin: 1.25rem 0; }
 }
 @media (max-width: 370px) {
   .dv-shell { padding-inline: .7rem; }

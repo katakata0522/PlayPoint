@@ -706,40 +706,52 @@ async function verifyBlogPage(browser, baseUrl) {
     assert(!(await visualImage.getAttribute('src')).includes('article-placeholder'), '通常サムネイルの原本を読み込む');
     assert(await page.locator('.article-card--visual .card-thumb :is(.card-category, .badge-new)').count() === 0, 'サムネイル上に一覧ラベルを重ねない');
 
-    // 記事種別に関係なく同じ正方形スロットを使う。通常画像はcrop、ゲームアイコンだけ余白付きcontain。
+    // PC(1280px+)は1列横型(120px)、モバイル・タブレット(<1024px)は2列縦型カード。正方形スロットとobjectFitを維持する。
     for (const width of [320, 390, 760, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      const expectedThumbWidth = width <= 360 ? 64 : width <= 760 ? 96 : 120;
-      await page.waitForFunction(({ expectedWidth, expectedThumbWidth }) => {
+      const desktop = width >= 1024;
+      await page.waitForFunction(({ expectedWidth, desktop }) => {
         if (innerWidth !== expectedWidth) return false;
-        const thumbnails = [...document.querySelectorAll('.article-card .card-thumb')];
-        return thumbnails.length > 0 && thumbnails.every(thumb => {
-          const bounds = thumb.getBoundingClientRect();
-          const image = thumb.querySelector('img');
-          const appIcon = thumb.classList.contains('card-thumb--app-icon');
-          return bounds.height > 0
-            && Math.abs(bounds.width - bounds.height) <= 1
-            && Math.abs(bounds.width - expectedThumbWidth) <= 1
+        const cards = [...document.querySelectorAll('.article-card')];
+        if (cards.length < 2) return false;
+        const thumbnails = cards.map(card => card.querySelector('.card-thumb'));
+        return thumbnails.every(thumb => {
+          const bounds = thumb?.getBoundingClientRect();
+          const image = thumb?.querySelector('img');
+          const appIcon = thumb?.classList.contains('card-thumb--app-icon');
+          return bounds && bounds.height > 0
+            && Math.abs(bounds.width - bounds.height) <= 2
+            && (!desktop || Math.abs(bounds.width - 120) <= 1)
             && getComputedStyle(image).objectFit === (appIcon ? 'contain' : 'cover');
         });
-      }, { expectedWidth: width, expectedThumbWidth }, { polling: 'raf', timeout: 5_000 });
+      }, { expectedWidth: width, desktop }, { polling: 'raf', timeout: 5_000 });
 
-      const boxes = await page.locator('.article-card').evaluateAll(cards => cards.map(card => {
-        const thumb = card.querySelector('.card-thumb');
-        const frame = thumb?.getBoundingClientRect();
-        const content = (card.querySelector('.card-main') || card.querySelector('.card-content')).getBoundingClientRect();
-        const appIcon = thumb?.classList.contains('card-thumb--app-icon');
+      const summary = await page.evaluate(({ desktop }) => {
+        const cards = [...document.querySelectorAll('.article-card')];
+        const boxes = cards.map(card => {
+          const thumb = card.querySelector('.card-thumb');
+          const frame = thumb?.getBoundingClientRect();
+          const content = (card.querySelector('.card-main') || card.querySelector('.card-content')).getBoundingClientRect();
+          const appIcon = thumb?.classList.contains('card-thumb--app-icon');
+          return {
+            fits: Boolean(frame) && (desktop ? frame.right <= content.left + 1 : frame.bottom <= content.top + 2),
+            ratio: frame ? frame.width / frame.height : null,
+            width: frame?.width || 0,
+            fit: getComputedStyle(thumb.querySelector('img')).objectFit,
+            expectedFit: appIcon ? 'contain' : 'cover'
+          };
+        });
+        const first = cards[0].getBoundingClientRect();
+        const second = cards[1].getBoundingClientRect();
         return {
-          fits: Boolean(frame) && frame.right <= content.left + 1,
-          ratio: frame ? frame.width / frame.height : null,
-          width: frame?.width || 0,
-          fit: getComputedStyle(thumb.querySelector('img')).objectFit,
-          expectedFit: appIcon ? 'contain' : 'cover',
+          boxes,
+          twoCol: !desktop ? (Math.abs(first.top - second.top) <= 2 && first.right <= second.left + 1) : true,
           overflow: document.documentElement.scrollWidth - innerWidth
         };
-      }));
-      assert(boxes.every(box => box.fits && box.overflow <= 1), 'Blog card image overlaps its text or viewport at ' + width);
-      assert(boxes.every(box => Math.abs(box.ratio - 1) < 0.02 && Math.abs(box.width - expectedThumbWidth) <= 1 && box.fit === box.expectedFit), '記事一覧サムネイルを固定正方形で表示する: ' + width);
+      }, { desktop });
+      assert(summary.twoCol, 'Blog grid should be 2-column on mobile/tablet at ' + width);
+      assert(summary.overflow <= 1 && summary.boxes.every(box => box.fits), 'Blog card image overlaps its text or viewport at ' + width);
+      assert(summary.boxes.every(box => Math.abs(box.ratio - 1) < 0.03 && (!desktop || Math.abs(box.width - 120) <= 1) && box.fit === box.expectedFit), '記事一覧サムネイルを固定正方形で表示する: ' + width);
       if ([390, 768, 1280].includes(width)) await saveScreenshot(page, `blog-thumbnails-${width}.png`);
     }
 

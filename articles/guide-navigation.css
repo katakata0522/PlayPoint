@@ -11,7 +11,7 @@ html body .guide-dialog { position:fixed; inset:0 auto 0 0; margin:0; padding:0;
 html body .guide-dialog-header { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; padding:0 16px; border-bottom:1px solid var(--reading-border, #d7e3df); background:var(--reading-surface, #fff); }
 html body .guide-dialog-header h2 { margin:0; padding:0; border:0; font-size:17px; line-height:1.5; background:none; color:inherit; }
 html body .guide-close { width:auto; min-width:76px; min-height:44px; margin:0; padding:8px; border:1px solid var(--reading-border, #d7e3df); border-radius:6px; box-shadow:none; background:var(--reading-surface, #fff); color:inherit; font:inherit; cursor:pointer; }
-html[lang] body .guide-dialog .guide-menu-body { display:flex; flex-direction:column; gap:0; padding:8px 16px max(140px, calc(128px + env(safe-area-inset-bottom))); }
+html[lang] body .guide-dialog .guide-menu-body { display:flex; flex-direction:column; gap:0; padding:8px 16px max(28px, calc(20px + env(safe-area-inset-bottom))); }
 html[lang] body .guide-dialog .guide-menu-body .sidebar-widget { border:0; border-radius:0; background:none; box-shadow:none; margin:0; }
 html[lang] body .guide-dialog .guide-menu-body .sidebar-widget--games { display:block; }
 html[lang] body .guide-dialog .guide-menu-body .sidebar-widget-title { font-size:13px; color:var(--reading-muted, #526c71); background:none; padding:12px 0 4px; }
@@ -105,10 +105,6 @@ html.guide-navigation-enabled body.blog-index-compact .hero-title { font-size:23
 html.guide-navigation-enabled body.blog-index-compact .game-filter-container { display:flex; align-items:center; gap:12px; }
 html.guide-navigation-enabled body.blog-index-compact .game-filter-label { margin:0; white-space:nowrap; }
 html.guide-navigation-enabled body.blog-index-compact #game-title-filter { min-width:0; flex:1; min-height:44px; }
-html.guide-navigation-enabled body.blog-index-compact .article-card { grid-template-columns:88px minmax(0,1fr); }
-html.guide-navigation-enabled body.blog-index-compact .article-card .card-content { padding:12px; }
-html.guide-navigation-enabled body.blog-index-compact .article-card .card-content h3 { font-size:16px; line-height:1.6; }
-html.guide-navigation-enabled body.blog-index-compact .article-card .card-desc { font-size:14px; }
 html.guide-navigation-enabled body.blog-index-compact aside.ja-article-sidebar { margin-top:28px; }
 html[lang] body .guide-dialog .guide-menu-body .top-bar { display:flex; flex-direction:column; gap:20px; padding:16px 0; margin:0; }
 html[lang] body .guide-dialog .guide-menu-body .top-bar .header-links { display:flex; flex-direction:column; gap:8px; }
