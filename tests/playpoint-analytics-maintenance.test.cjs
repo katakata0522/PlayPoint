@@ -166,3 +166,29 @@ test('Portfolio publication refuses a backwards period even if the older P1 rema
   previous[1]=['P1共通計測期間','2026-09-04 ～ 2026-10-03'];
   assert.throws(()=>c.playPointMaintenanceBuildPortfolio_([item],previous,data,'2026-10-05 14:00 JST'),/古いP1/);
 });
+
+test('ゲーム記事の末尾スラッシュの差を吸収し、計算機の値と編集判断を混同しない', () => {
+  const c = runtime(), game = {...item, path:'/games/example/guide/', role:'game_decision'};
+  const history = old(), values = p1();
+  history[11][1] = game.path;
+  values[5][0] = '/games/example';
+  values.push(['https://playpoint-sim.com/games/example/guide?view=1#top', 8, 100, 0.08, 7, 6, 10, 2, 1, 1, 0, 0, 0, 'OK']);
+  const result = c.playPointMaintenanceBuildPortfolio_([game], history, values, '2026-10-05 14:00 JST');
+  assert.equal(result.rows, 1);
+  const row = result.grid[11];
+  assert.equal(row[1], game.path);
+  assert.equal(row[6], 'OK');
+  assert.equal(row[7], 8);
+  assert.equal(row[8], 100);
+  assert.equal(row[15], 'owner memo');
+  assert.equal(row[20], '2026-09-25 08:26 JST');
+});
+
+test('末尾スラッシュとindexの別名が重なるゲーム記事を二重計上しない', () => {
+  for (const alias of ['/games/example/guide/', '/games/example/guide/index.html']) {
+    const values = p1();
+    values[5][0] = '/games/example/guide';
+    values.push([alias]);
+    assert.throws(() => runtime().playPointMaintenanceBuildPortfolio_([item], old(), values, '2026-10-05 14:00 JST'), /重複/);
+  }
+});

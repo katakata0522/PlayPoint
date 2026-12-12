@@ -764,7 +764,8 @@ function playPointMaintenanceBuildPortfolio_(inventory, oldGrid, p1, now) {
   });
   p1.slice(5).forEach(function(row) {
     if (!row[0]) return;
-    var key = playPointMaintenancePath_(row[0]);
+    // P1 は末尾の / を外すため、ゲーム記事を台帳のディレクトリ形式に合わせる。
+    var key = playPointMaintenancePath_(row[0]).replace(/^(\/games\/[^/]+\/[^/.]+)$/, '$1/');
     if (metrics[key]) throw new Error('P1のURL別名が重複しています: ' + key);
     metrics[key] = row;
   });
