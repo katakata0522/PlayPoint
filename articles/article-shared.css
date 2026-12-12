@@ -299,6 +299,13 @@ font-weight: 800;
 color: #1e3a8a;
 margin-bottom: 6px;
 }
+html[data-reading-theme="dark"] .sidebar-calc-banner {
+background: var(--reading-soft, #202d34);
+border-color: var(--reading-border, #31424c);
+}
+html[data-reading-theme="dark"] .sidebar-calc-banner h4 {
+color: var(--reading-text, #e9f0f4);
+}
 .sidebar-calc-banner p {
 font-size: 12.5px;
 color: var(--reading-muted, #475569);
@@ -396,6 +403,12 @@ background: linear-gradient(180deg, #f0f7ff 0%, var(--reading-surface, #ffffff) 
 color: var(--reading-text, #1f2937);
 text-align: left;
 box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+}
+html[data-reading-theme="dark"] .article-calculator-prompt,
+html[data-reading-theme="dark"] .content .cta-box {
+background: var(--reading-soft, #202d34);
+border-color: var(--reading-border, #31424c);
+border-left-color: var(--reading-brand, #52c7b3);
 }
 .article-calculator-prompt__label {
 margin: 0 0 4px;
@@ -687,6 +700,11 @@ color: var(--reading-text, #1e293b);
 background: #fff8f8;
 font-weight: 700;
 color: #be123c;
+}
+html[data-reading-theme="dark"] .quick-compare-table .highlight-row,
+html[data-reading-theme="dark"] .table-card tr.highlight-row {
+background: var(--reading-warning-bg, #332710);
+color: var(--reading-warning, #f5c25c);
 }
 .content p, .section p {
 margin-top: 0;
@@ -1167,12 +1185,12 @@ font-size: 11px;
 font-weight: 700;
 padding: 2px 8px;
 border-radius: 6px;
-background: #eff6ff;
+background: var(--reading-note-bg, #eff6ff);
 color: var(--reading-link, #1d4ed8);
 letter-spacing: 0.02em;
 }
 .related-card-badge.cat-campaign { background: var(--reading-warning-bg, #fffbeb); color: var(--reading-warning, #b45309); }
-.related-card-badge.cat-rank { background: var(--reading-note-bg, #f5f3ff); color: #6d28d9; }
+.related-card-badge.cat-rank { background: var(--reading-note-bg, #f5f3ff); color: var(--reading-link, #6d28d9); }
 .related-card-badge.cat-usage { background: var(--reading-note-bg, #f0f9ff); color: var(--reading-link, #0369a1); }
 .related-card-badge.cat-trouble { background: var(--reading-warning-bg, #fef2f2); color: var(--reading-warning, #b91c1c); }
 .related-card-time {

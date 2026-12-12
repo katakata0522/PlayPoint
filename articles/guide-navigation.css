@@ -48,7 +48,7 @@ html body #guide-search { inset:60px auto auto 50%; transform:translateX(-50%); 
 .guide-search-all { display:inline-block; padding:12px 0; color:var(--reading-link,#176773); font-size:14px; }
 .guide-search-body--intl .guide-search-status { margin-bottom:0; }
 .guide-search-body--intl .guide-search-all { display:flex; align-items:center; min-height:44px; padding:4px 0; box-sizing:border-box; }
-@media(max-width:950px) {
+@media(max-width:1023.98px) {
 .guide-article-header .guide-menu-icon { width:16px; height:12px; border:0; background:repeating-linear-gradient(to bottom,currentColor 0 2px,transparent 2px 5px); }
 html.guide-navigation-enabled.guide-article-header body .guide-header { position:sticky; top:0; z-index:100; padding:0 12px; width:100%; box-sizing:border-box; background:var(--reading-surface,#fff); border-bottom:1px solid var(--reading-border,#d7e3df); }
 html.guide-navigation-enabled.guide-article-header body .guide-header .site-header-inner { display:grid; grid-template-columns:60px minmax(0,1fr) 72px; align-items:center; height:52px; min-height:52px; gap:4px; margin:0 auto; }
@@ -117,7 +117,7 @@ html[lang] body .guide-dialog .guide-menu-body .top-bar .header-links a { displa
 
 /* 節への旧リンクでも見出しが固定ヘッダーに隠れないようにする。 */
 html.guide-navigation-enabled body .main-content-column article.content section[id] { scroll-margin-top: 140px; }
-@media (max-width: 950px) {
+@media (max-width: 1023.98px) {
   html.guide-navigation-enabled body .main-content-column article.content section[id] { scroll-margin-top: 90px; }
 }
 
