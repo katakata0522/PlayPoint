@@ -338,14 +338,18 @@ test('同じ状態の定期確認はDOMを書き換えず、開始・終了時�
 });
 
 // 2026年11月の実カードは、状態ラベルだけでなく本文・操作先も期限に合わせる。
-test('11月の掲載カードは終了済み応募・取得済みコード・楽天の終了回と次回を分ける', () => {
+test('秋から12月の特典は終了後の申込を促さず、応募済みの人へ配信予定を示す', () => {
   const card = id => latestHtml.match(new RegExp(`<article[^>]+data-benefit-id="${id}"[\\s\\S]*?<\\/article>`))?.[0] || '';
   const family = card('family-posa-2026');
   const rakuten = card('rakuten-gift-coupon-202611');
   const previousRakuten = card('rakuten-gift-coupon-20261119');
   const nextRakuten = card('rakuten-gift-coupon-20261204');
   const lawson = card('lawson-gift-code-2026-autumn');
-  assert.ok(family && rakuten && previousRakuten && nextRakuten && lawson, '終了済み企画と楽天の次回を含む5カードが必要');
+  const digital = card('google-play-digital-gift-202611');
+  assert.ok(family && rakuten && previousRakuten && nextRakuten && lawson && digital);
+  assert.match(digital, /12月1日に応募終了.*12月22日まで/);
+  assert.doesNotMatch(digital, /benefit-featured|対象と応募方法を見る|応募すると最大/);
+  assert.doesNotMatch(latestHtml, /対象デジタルギフトの(?:購入|応募)締切|楽天認定店の7％OFFクーポン利用開始/);
   assert.match(family, /購入・応募は終了/);
   assert.match(family, /11月26日/);
   assert.match(family, /class="benefit-action" href="https:\/\/vdpro\.jp\/fm\.posacards13\/"/);
@@ -356,7 +360,9 @@ test('11月の掲載カードは終了済み応募・取得済みコード・楽
   assert.match(rakuten, /現在の購入には利用できません/);
   assert.match(previousRakuten, /取得・利用は終了しました/);
   assert.match(previousRakuten, /先着10,000回/);
-  assert.match(nextRakuten, /利用開始は12月4日20:00/);
+  assert.match(nextRakuten, /data-benefit-status>終了</);
+  assert.match(nextRakuten, /12月11日1:59に取得・利用ともに終了/);
+  assert.doesNotMatch(nextRakuten, /公式で取得・利用条件を見る|7%OFFの適用を確認してください/);
   assert.match(nextRakuten, /1,500円以上で7%OFF/);
   assert.match(previousRakuten, /取得11\/9 10:00[〜～]11\/25 1:59・利用11\/19 20:00[〜～]11\/25 1:59/);
   assert.match(nextRakuten, /取得11\/25 10:00[〜～]12\/11 1:59・利用12\/4 20:00[〜～]12\/11 1:59/);
@@ -375,6 +381,7 @@ test('11月の掲載カードは終了済み応募・取得済みコード・楽
   assert.equal(stateAt(nextRakuten, '2026-12-11T02:00:00+09:00'), 'ended');
   assert.match(lawson, /特典取得も11月2日23:59で終了/);
   assert.match(lawson, /取得済み.*12月1日23:59/);
+  assert.doesNotMatch(lawson, /Google Playへ登録できます/);
   assert.match(lawson, /class="benefit-action" href="https:\/\/www\.lawson\.co\.jp\/lab\/campaign\/googlemileage2609\/"/);
   assert.doesNotMatch(lawson, /11月2日23:59までに特典を取得できます/);
 });

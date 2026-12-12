@@ -31,7 +31,8 @@ test('POSA3記事は保証額・締切・終了した楽天クーポンを区別
   for (const html of [comparison, readArticle('2026-06-20-discount-gift-cards.html')]) {
     assert.match(html, /旧200円OFF(?:クーポン)?は10月27日9:59[^<。]{0,45}終了/);
     assert.match(html, /旧500円(?:OFF|引き)(?:クーポン)?は11月11日1:59に終了/);
-    assert.match(html, /取得(?:可|期間中)・利用開始前/);
+    assert.match(html, /取得・利用ともに終了/);
+    assert.doesNotMatch(html, /取得(?:可|期間中)・利用開始前|楽天の開始時刻を待ち|7%OFFクーポンは取得期間中|12月4日20:00から使えます/);
     assert.match(html, /1,500円[^<。]{0,45}7%OFF/);
     assert.match(html, /11月25日1:59に終了/);
     assert.match(html, /12\/4 20:00[〜～]12\/11 1:59/);
