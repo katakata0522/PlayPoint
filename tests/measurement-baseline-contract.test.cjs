@@ -1121,3 +1121,147 @@ test('GSC comparison writes ISO periods and literal query columns before the ful
   assert.equal(grid[2][1],windows.current.start+' ～ '+windows.current.end);
   assert.deepEqual(Array.from(grid.slice(15),r=>r[0]).sort(),['001','10/13']);
 });
+
+function searchDemandRuntime(fetch) {
+  const {context:c}=loadGscCaptureRuntime();
+  vm.runInContext(read('scripts/gsc-daily-demand.gs'),c);
+  c.fetchSearchConsoleRaw_=fetch;
+  c.withScriptLock_=callback=>callback();
+  c.pacificDateString_=()=> '2026-12-13';
+  c.getTargetSpreadsheet_=()=>({});
+  c.getOrCreateLogSheet_=()=>({});
+  c.loadHealthState_=()=>({});
+  c.Utilities.formatDate=()=> '2026-12-13';
+  c.currentTimestamp_=()=> '2026-12-13 22:00:00';
+  c.SpreadsheetApp={flush(){}};
+  c.errorMessage_=String;
+  c.recordHealthAttempt_=c.recordHealthSuccess_=c.recordHealthFailure_=c.updateHealthSheet_=c.writeLog_=()=>{};
+  return c;
+}
+
+function demandResponse(p) {
+  const responseAggregationType=p.aggregationType;
+  if (p.dimensions[0]==='date') {
+    return {responseAggregationType,rows:Array.from({length:14},(_,i)=>({keys:[new Date(Date.UTC(2026,11,11-i)).toISOString().slice(0,10)]}))};
+  }
+  const keys=p.dimensions.length===1?['001']:['001','https://example.org/page#fragment'];
+  return {responseAggregationType,rows:[{keys,clicks:1,impressions:2,ctr:0.5,position:2}]};
+}
+
+test('検索需要はPT確定14日と未確定日を再照合し、ページ明細を検索語に加算しない',()=>{
+  const requests=[];
+  const c=searchDemandRuntime(p=>{requests.push(p);return demandResponse(p);});
+  let data;
+  c.ppSearchPublish_=(_,v)=>{data=v;};
+  const done=c.capturePlayPointSearchDemand();
+  assert.equal(done.end,'2026-12-11');
+  assert.equal(done.status,'FINAL');
+  assert.equal(requests.length,24);
+  assert.equal(requests[0].dataState,'final');
+  for (const p of requests.slice(1)) {
+    assert.equal(p.startDate,p.endDate);
+    assert.equal(p.type,'web');
+    assert.equal(p.dataState,p.endDate==='2026-12-12'?'all':'final');
+    assert.equal(p.aggregationType,p.dimensions.includes('page')?'byPage':'byProperty');
+  }
+  assert.equal(data.queries.length,15);
+  assert.equal(data.pages.length,8);
+  assert.equal(data.queries[0][6],'PROVISIONAL');
+  assert.equal(data.queries[14][0],'2026-11-28');
+  const row=c.ppSearchTrends_(data)[0];
+  assert.deepEqual(Array.from(row.slice(0,8)),['001','',14,14,0,7,7,0]);
+  assert.deepEqual(Array.from(row.slice(17)),['https://example.org/page#fragment','2026-12-11','2026-12-05 ～ 2026-12-11','2026-11-28 ～ 2026-12-04']);
+});
+
+test('最終日初出・上昇・減少を区別し、CTRを再計算し順位を表示で加重する',()=>{
+  const c=searchDemandRuntime();
+  const queries=[
+    ['2026-12-11','10/13',0,30,0,1,'FINAL'],
+    ['2026-12-11','q',1,10,0.1,2,'FINAL'],['2026-12-10','q',9,90,0.1,4,'FINAL'],
+    ['2026-12-04','q',0,30,0,1,'FINAL'],['2026-12-12','q',20,400,0.05,1,'PROVISIONAL'],
+    ['2026-12-02','old',2,100,0.02,8,'FINAL'],['2026-12-05','old',1,10,0.1,3,'FINAL'],
+    ['2026-12-04','missing',0,2,0,1,'FINAL']
+  ];
+  const rows=c.ppSearchTrends_({end:'2026-12-11',queries,pages:[]});
+  const row=q=>rows.find(r=>r[0]===q);
+  assert.equal(row('10/13')[1],'最終日初出 / 新規候補 / 3日急伸 / 7日急伸 / クリックなし');
+  assert.equal(row('q')[1],'3日急伸 / 7日急伸');
+  assert.deepEqual(Array.from(row('q').slice(8,17)),[0.1,0,3.8,1,100,0,100,10,90]);
+  assert.equal(row('old')[1],'7日減少');
+  assert.equal(row('missing')[1],'直近未観測');
+  assert.equal(row('missing')[8],'');
+  assert.equal(row('missing')[10],'');
+});
+
+test('日別ページ送りを行い、不正集計・空の確定日・取得途中の障害を前回表へ書かない',()=>{
+  const offsets=[];
+  const c=searchDemandRuntime(p=>{offsets.push(p.startRow);return p.startRow?{responseAggregationType:'byProperty'}:demandResponse(p);});
+  const src=read('scripts/gsc-daily-demand.gs').replace('rowLimit: 25000','rowLimit: 1');
+  const small={...c,fetchSearchConsoleRaw_:c.fetchSearchConsoleRaw_};
+  vm.runInNewContext(src,small);
+  assert.equal(small.ppSearchDay_('2026-12-11',true,false,Infinity).length,1);
+  assert.deepEqual(offsets,[0,1]);
+  small.fetchSearchConsoleRaw_=demandResponse;
+  assert.throws(()=>small.ppSearchDay_('2026-12-11',true,false,Infinity),/重複/);
+  for (const kind of ['empty','aggregate','gap','network','invalid']) {
+    let writes=0,failures=0;
+    const t=searchDemandRuntime(p=>{
+      const r=demandResponse(p);
+      if(kind==='gap'&&p.dimensions[0]==='date')r.rows.splice(4,1);
+      if(p.startDate==='2026-12-09'){
+        if(kind==='network')throw Error('通信失敗');
+        if(kind==='empty')r.rows=[];
+        if(kind==='aggregate')r.responseAggregationType='auto';
+        if(kind==='invalid')r.rows[0].position=NaN;
+      }
+      return r;
+    });
+    t.ppSearchPublish_=()=>writes++;
+    t.recordHealthFailure_=()=>failures++;
+    assert.throws(()=>t.capturePlayPointSearchDemand());
+    assert.equal(writes,0);
+    assert.equal(failures,1);
+  }
+});
+
+test('同一PT日の重複取得を抑止し、確定日の進行・失敗・手動実行時は再取得する',()=>{
+  let writes=0;
+  const c=searchDemandRuntime(demandResponse);
+  const last={dataThrough:'2026-12-11',lastSuccessEpochMs:1,dataState:'FINAL'};
+  c.loadHealthState_=()=>({GSC_DAILY_DEMAND:last});
+  c.ppSearchPublish_=()=>writes++;
+  c.runSearchConsoleProvisionalCore_=()=>({success:true});
+  assert.equal(c.ppSearchScheduled_().success,true);
+  assert.equal(writes,0);
+  c.capturePlayPointSearchDemand();
+  last.dataThrough='2026-12-10';
+  c.ppSearchScheduled_();
+  last.dataThrough='2026-12-11';
+  last.dataState='ERROR';
+  c.runSearchConsoleProvisionalCore_=()=>{throw Error('速報エラー');};
+  assert.throws(()=>c.ppSearchScheduled_(),/速報エラー/);
+  assert.equal(writes,3);
+  last.dataThrough='2026-12-12';
+  assert.throws(()=>c.capturePlayPointSearchDemand(),/後退/);
+  assert.equal(writes,3);
+});
+
+test('時間別はPT日単位で上限を明記し、夏時間の重複時刻と未確定開始を区別する',()=>{
+  const requests=[];
+  const c=searchDemandRuntime(p=>{
+    requests.push(p);
+    const d=p.startDate;
+    const row=(time,clicks)=>({keys:[d+'T'+time,'q','https://example.org/'],clicks,impressions:10,ctr:clicks/10,position:2});
+    return {responseAggregationType:'byPage',metadata:d==='2026-11-01'?{firstIncompleteHour:d+'T01:00:00-07:00'}:{first_incomplete_hour:d+'T00:00:00-08:00'},
+      rows:d==='2026-11-01'?[row('01:00:00-07:00',6),row('01:00:00-08:00',3),row('00:00:00-07:00',1)]:[]};
+  });
+  const result=c.ppSearchHourly_('2026-11-01','2026-11-02',2);
+  assert.equal(requests.length,2);
+  assert.equal(requests[1].rowLimit,3);
+  assert.equal(requests[0].dataState,'hourly_all');
+  assert.equal(result.rows.length,2);
+  assert.equal(result.latest,'2026-11-01T01:00:00-08:00');
+  assert.equal(result.first,'2026-11-01T01:00:00-07:00');
+  assert.match(result.detail,/制限 2026-11-01/);
+  assert.throws(()=>c.ppSearchHourly_('2026-11-02','2026-11-02',2),/行がありません/);
+});
