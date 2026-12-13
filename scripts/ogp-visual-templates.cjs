@@ -741,6 +741,13 @@ const VISUAL_CARDS = {
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ポケモンGO 有料プレゼント</strong>
       <div style="font-size:16px;color:#ede9fe;">贈り主のみリワード付与・1日20個</div>
     </div>
+  `,
+  '2026-12-13-google-play-pc-game-dojo-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">〜12月15日(火) 23:59締切</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">はじめてのPCゲーム道場</strong>
+      <div style="font-size:16px;color:#d1fae5;">特番18時＆3,000pt抽選・PC版の魅力</div>
+    </div>
   `
 };
 

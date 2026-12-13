@@ -541,6 +541,15 @@ const DISTINCT_MAPPING = {
     subtitle: '豪・独・韓・墨・仏で先行提供・贈り主報酬と制限',
     points: ['日本は開始日未記載', 'リワードは贈り主のみ獲得', 'ゲーム内ショップ専用'],
     accentColor: '#a78bfa'
+  },
+  '2026-12-13-google-play-pc-game-dojo-2026.html': {
+    image: '2026-12-13-google-play-pc-game-dojo-2026.jpg',
+    title: 'Google Play はじめての<br>PCゲーム道場（12/15まで）',
+    template: '2026-12-13-google-play-pc-game-dojo-2026',
+    category: 'PC版キャンペーン',
+    subtitle: '公式特番・X引用RT 3,000pt抽選・Play Points連携',
+    points: ['12/15 18時特番＆23:59締切', 'A賞機材50名・B賞3,000pt', 'PC版でもPlay Points獲得可'],
+    accentColor: '#34d399'
   }
 };
 
