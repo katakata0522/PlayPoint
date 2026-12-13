@@ -25,9 +25,9 @@ const cards = {
     wide: [photo('prizes-s26.webp', [363, 288, 210, 286], [141, 18, 288, 391]), photo('valley-pass-vip.webp', [201, 162, 498, 230], [478, 69, 650, 290])]
   },
   '2026-12-08-diamond-valley-2026-gameplay-faq': {
-    title: '街の移動・所持上限・青い鍵のQ&A', theme: '#283c48', paper: '#dae9e6',
-    alt: '地図中央の「現在地」と周囲の行き先。地図の右には謎の鉱山と謎多き神殿が表示されている',
-    square: [photo('town-map-center.webp', [435, 107, 777, 551], [0, 15, 256, 226])],
+    title: '街の移動・所持上限・青い鍵のQ&A', theme: '#283c48', paper: '#d6e2f9',
+    alt: 'アイテム画面に表示される青いバックパックとエリアごとの所持数上限',
+    square: [photo('bag-level-100.webp', [1025, 212, 265, 262], [14, 14, 228, 228])],
     wide: [photo('town-map-center.webp', [338, 102, 1017, 559], [162, 0, 876, 428])]
   },
   '2026-12-08-diamond-valley-2026-collab-goods': {
@@ -69,8 +69,8 @@ const cards = {
   },
   '2026-12-08-diamond-valley-2026-battle-guide': {
     title: '討伐でダメージを上げるには', theme: '#263e35', paper: '#d7e9d5',
-    alt: 'ステータスに表示される討伐の緑の剣とダメージゲージ、習得したスキルボーナス',
-    square: [photo('status-skill-bonuses.webp', [324, 558, 81, 84], [18, 12, 220, 232])],
+    alt: '深淵の森で青いスライムや黄色いスライムと戦う戦闘画面',
+    square: [photo('forest-slimes-26s.webp', [120, 280, 660, 660])],
     wide: [photo('status-skill-bonuses.webp', [308, 374, 1073, 282], [13, 8, 1174, 412])]
   },
   '2026-12-08-diamond-valley-2026-useful-tips': {
@@ -95,15 +95,18 @@ const cards = {
     ]
   },
   '2026-12-08-diamond-valley-2026-level100': {
-    title: '無課金でレベル100へ', theme: '#3b3029', paper: '#decdaf',
-    alt: '謎の鉱山で鉱石とトロッコの間に立つ主人公。無課金でレベル100に届いた育成記録',
-    square: [photo('mine.webp', [724, 314, 257, 257])],
-    wide: [photo('mine.webp', [270, 216, 1050, 375])]
+    title: '無課金でレベル100攻略！', theme: '#243447', paper: '#dce7f3',
+    alt: '空の遺跡でガーディアンを倒し、紙吹雪とともにLevel 100へ到達した画面',
+    square: [
+      photo('guardian-clear-lv100.webp', [22, 18, 550, 142], [8, 10, 240, 64]),
+      photo('guardian-clear-lv100.webp', [375, 195, 520, 355], [8, 80, 240, 166])
+    ],
+    wide: [photo('guardian-clear-lv100.webp', [0, 12, 1280, 620])]
   },
   '2026-12-08-diamond-valley-2026-town-map': {
     title: '街マップで探す、湖・鉱山・神殿', theme: '#173c3a', paper: '#d7e8df',
     alt: 'ダイヤモンド・バレーの街マップ。中央の現在地から巨大な湖、謎の鉱山、謎多き神殿の位置が見える',
-    square: [photo('plaza-temple.webp', [647, 200, 280, 280])],
+    square: [photo('town-map-center.webp', [520, 115, 550, 550])],
     wide: [photo('town-map-center.webp', [333, 102, 1014, 561], [175, 14, 850, 401])]
   },
   '2026-12-08-diamond-valley-2026-weekly-chests': {
@@ -116,9 +119,13 @@ const cards = {
     ]
   },
   '2026-12-08-diamond-valley-2026-items': {
-    title: '賢者の石・秘薬・宝箱は交換すべき？', theme: '#143e40', paper: '#c1fcff',
+    title: '賢者の石・秘薬・宝箱は交換すべき？', theme: '#143e40', paper: '#cefbff',
     alt: 'Play ストアの交換所に並ぶ赤い賢者の石、紫のめざめの秘薬、青いダイヤが光る金色の宝箱',
-    square: [photo('exchange-store.jpg', [716, 208, 277, 277])],
+    square: [
+      photo('exchange-store.jpg', [72, 210, 228, 228], [10, 10, 112, 112]),
+      photo('exchange-store.jpg', [405, 210, 228, 228], [134, 10, 112, 112]),
+      photo('exchange-store.jpg', [738, 210, 228, 228], [68, 130, 120, 120])
+    ],
     wide: [
       photo('exchange-store.jpg', [49, 208, 272, 272], [125, 57, 314, 314]),
       photo('exchange-store.jpg', [383, 208, 272, 272], [443, 57, 314, 314]),
@@ -135,28 +142,40 @@ const cards = {
     ]
   },
   '2026-12-08-diamond-valley-2026-quiz': {
-    title: 'コラボクイズ全60問の答えと解き方', theme: '#242e51', paper: '#dfe9f3',
+    title: 'コラボクイズ全60問＋公式X5問の答え', theme: '#242e51', paper: '#eef2f5',
     alt: '原神のクイズ03の問題用紙。瓶・弓・リンゴの絵と、丸数字を組み合わせる手がかりが並ぶ',
-    square: [{ file: quiz + 'genshin-03.webp', crop: [13, 3, 252, 252] }],
+    square: [{ file: quiz + 'genshin-03.webp', crop: [28, 14, 234, 234], box: [8, 8, 240, 240] }],
     wide: [{ file: quiz + 'genshin-03.webp', box: [73, 33, 1054, 362] }]
   },
   '2026-12-13-diamond-valley-2026-week2': {
-    title: '2週目攻略｜12月14日から何が変わる？', theme: '#223a52', paper: '#eaf2fb',
-    alt: '1週目報酬のカウントダウン画面と特別な部屋のモニュメント',
-    square: [photo('week-one.webp', [218, 128, 390, 390])],
+    title: '2週目攻略｜12/14 9時〜特別部屋開放', theme: '#223a52', paper: '#eaf2fb',
+    alt: '12月14日9時に一般開放される特別な部屋のモニュメントと1週目報酬画面',
+    square: [{ file: '2026-12/diamond-valley-vip-quiz/vip-room.webp', crop: [270, 90, 660, 660] }],
     wide: [
       photo('week-one.webp', [176, 125, 1140, 490], [20, 14, 650, 400]),
       { file: '2026-12/diamond-valley-vip-quiz/vip-room.webp', crop: [120, 90, 960, 640], box: [690, 14, 490, 400] }
     ]
   },
   '2026-12-13-diamond-valley-2026-diamond-farming': {
-    title: 'ダイヤモンドの効率的な集め方', theme: '#1f4247', paper: '#e8f6f5',
-    alt: '青い宝箱と5,000 Playポイントの応募カード',
-    square: [photo('blue-chest.webp', [246, 171, 430, 430])],
+    title: 'レベル100後のダイヤ効率的な集め方', theme: '#1f4247', paper: '#fce8c8',
+    alt: '報酬が解除されました画面に表示された+13700ダイヤモンドと応募枠',
+    square: [photo('lv100-prizes-13700.webp', [745, 220, 290, 240], [10, 26, 236, 204])],
+    wide: [photo('lv100-prizes-13700.webp', [180, 95, 920, 505], [110, 0, 980, 428])]
+  },
+  '2026-12-13-diamond-valley-2026-four-campaigns-checklist': {
+    title: '同時開催キャンペーン＆Samsungハウス総点検', theme: '#1e3358', paper: '#dce7f7',
+    alt: '青いS看板が目印のSamsungハウスと謎解きクリア画面のXシェア案内',
+    square: [photo('fgo-room-clear-share.webp', [310, 90, 1060, 690], [8, 28, 240, 200])],
     wide: [
-      photo('blue-chest.webp', [220, 150, 480, 470], [60, 18, 410, 392]),
-      photo('prizes-points.webp', [365, 304, 702, 282], [500, 34, 650, 360])
+      photo('samsung-entrance.webp', [660, 100, 560, 420], [24, 14, 564, 400]),
+      photo('fgo-room-clear-share.webp', [310, 80, 1060, 700], [612, 14, 564, 400])
     ]
+  },
+  '2026-12-13-diamond-valley-2026-guerrilla-characters': {
+    title: 'ゲリラキャラを探せ！12/14〜18 毎日30分限定', theme: '#1c4240', paper: '#d8efe9',
+    alt: '神殿を抜け出して街に登場するゲリラキャラの探索舞台となる神殿周辺と広場',
+    square: [photo('plaza-temple.webp', [960, 112, 370, 370])],
+    wide: [photo('plaza-temple.webp', [680, 125, 980, 390])]
   }
 };
 

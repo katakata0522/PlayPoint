@@ -680,9 +680,133 @@
     "browseCategory": "ゲーム別課金"
   },
   {
+    "id": "2026-12-13-google-play-pc-game-dojo-2026",
+    "title": "Google Play はじめてのPCゲーム道場｜12/15締切で3,000pt＆ゲーミング環境抽選",
+    "listTitle": "PCゲーム道場Xキャンペーン｜12/15締切・3,000pt＆ゲーミング環境",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "はじめてのPCゲーム道場",
+      "Google Play Games",
+      "Play Points",
+      "鳴潮",
+      "異環"
+    ],
+    "description": "2026年12月15日23:59締切のGoogle Play「はじめてのPCゲーム道場」Xキャンペーンを解説。引用リポストだけで狙えるA賞ゲーミングデバイス50名・B賞3,000 Playポイント100名の応募条件と、PC版Google Play Gamesの魅力を整理します。",
+    "listDescription": "12月15日18時公式特番＆23:59締切のX引用RT抽選（機材50名・3,000pt 100名）。PC版でそのままPlay Pointsを貯める魅力も整理。",
+    "file": "../articles/2026-12-13-google-play-pc-game-dojo-2026.html",
+    "thumbnail": "../images/game-icons/google-play-games.webp",
+    "thumbnail2x": "../images/game-icons/google-play-games-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-13-google-play-pc-game-dojo-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-16-pc-play-games-points.html",
+        "PC版Google Play Gamesでポイントは貯まる？連携と課金仕様まとめ"
+      ],
+      [
+        "/articles/2026-12-13-google-play-pass-pc-guide.html",
+        "PC版Google Play Passの使い方｜追加料金不要・PC非対応のポイント特典に注意"
+      ],
+      [
+        "/articles/2026-12-13-google-play-games-leagues-rewards.html",
+        "Play GamesリーグでPlay Pointsを無料獲得！参加手順とスコア反映されない原因"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-diamond-valley-2026-guerrilla-characters",
+    "title": "ゲリラキャラを探せ！毎日30分限定で1万pt抽選｜一般会員の応募条件【大感謝祭2026】",
+    "listTitle": "ゲリラキャラを探せ！1万pt抽選｜12/14〜18毎日30分の応募条件",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "ダイヤモンドバレー",
+      "ゲリラキャラ",
+      "Xキャンペーン"
+    ],
+    "description": "12月14日〜18日の5日間、毎日30分間限定で街にキャラが出現する「ゲリラキャラを探せ！キャンペーン」（正式名称：アプリゲームキャラクターかくれんぼキャンペーン）を解説。応募期間12/20 23:59までのスクショ＆引用RP手順、10,000pt×100名の条件と一般会員の参加可否を整理しました。",
+    "listDescription": "毎日30分限定で街に出現するキャラをスクショ＆引用RPで1万pt×100名。12/20 23:59締切、一般会員も参加OKの条件を解説。",
+    "file": "../articles/2026-12-13-diamond-valley-2026-guerrilla-characters.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-guerrilla-characters-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-diamond-valley-2026-guerrilla-characters-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集（全24記事一覧）"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-four-campaigns-checklist.html",
+        "大感謝祭2026の同時開催キャンペーン総まとめ｜12/14開放・ゲリラ・再投稿も確認"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-week2.html",
+        "大感謝祭2026の2週目攻略｜12月14日9時に特別な部屋一般開放＆週間報酬切替"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-town-map.html",
+        "街マップ全6スポット完全案内｜巨大な湖・鉱山・神殿の場所"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-diamond-valley-2026-four-campaigns-checklist",
+    "title": "大感謝祭2026の同時開催キャンペーン総まとめ｜12/14開放・ゲリラ・再投稿も確認",
+    "listTitle": "大感謝祭2026の同時開催キャンペーン総まとめ｜締切と参加チェック表",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "ダイヤモンドバレー",
+      "Samsungハウス",
+      "VIP限定ルーム",
+      "Xキャンペーン"
+    ],
+    "description": "Google Play 大感謝祭 2026（DIAMOND VALLEY）の4つの公式応募枠と新着ゲリラキャラ企画、Samsungハウスを総点検。12月14日9時のVIP部屋一般開放や謎解きXのスクショ再投稿救済ルールもまとめました。",
+    "listDescription": "ダイヤ抽選・謎解きX・12/14 9時開放VIP部屋・ゲリラキャラ・Samsungハウスまで、各枠の締切と参加条件を一挙に総点検。",
+    "file": "../articles/2026-12-13-diamond-valley-2026-four-campaigns-checklist.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-four-campaigns-checklist-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-diamond-valley-2026-four-campaigns-checklist-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集（全24記事一覧）"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-guerrilla-characters.html",
+        "ゲリラキャラを探せ！毎日30分限定で1万pt抽選｜一般会員の応募条件"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-week2.html",
+        "大感謝祭2026の2週目攻略｜12月14日9時に特別な部屋一般開放＆週間報酬切替"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-prize-entries.html",
+        "4,000ダイヤ何に応募する？Galaxyと5,000ptの口数比較"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-13-diamond-valley-2026-week2",
-    "title": "Google Play 大感謝祭2026の2週目攻略｜12月14日から何が変わる？",
-    "listTitle": "大感謝祭2026の2週目攻略｜12月14日から特別な部屋開放＆週間報酬切替",
+    "title": "Google Play 大感謝祭2026の2週目攻略｜12月14日9時に特別な部屋一般開放＆週間報酬切替",
+    "listTitle": "大感謝祭2026の2週目攻略｜12/14 9時に特別部屋開放＆VIP週間報酬切替",
     "date": "2026-12-13",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -695,8 +819,8 @@
       "特別な部屋",
       "週間報酬"
     ],
-    "description": "12月14日からの「特別な部屋」の一般開放予定、VIP週間報酬の第2週切り替え、レベル100到達後に確認したい優先順位を会員ランク別に整理しました。",
-    "listDescription": "12月14日からの特別な部屋の一般開放予定と、VIP週間報酬の第2週切り替え、Lv100後の確認事項を会員別に整理。",
+    "description": "12月14日（月）9:00からの「特別な部屋」一般開放、12月14日〜18日毎日30分のゲリラキャラ1万pt企画、VIP週間報酬の第2週切り替えを会員ランク別に整理しました。",
+    "listDescription": "12/14 9時の特別な部屋一般開放、ゲリラキャラ企画、VIP週間報酬第2週のチェック事項を会員別に整理。",
     "file": "../articles/2026-12-13-diamond-valley-2026-week2.html",
     "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-week2-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -725,7 +849,7 @@
   {
     "id": "2026-12-13-diamond-valley-2026-diamond-farming",
     "title": "ダイヤモンドの効率的な集め方｜レベル100到達後に毎日・毎週やること【大感謝祭2026】",
-    "listTitle": "ダイヤモンドの効率的な集め方｜レベル100到達後にやること",
+    "listTitle": "レベル100後のダイヤ効率的な集め方｜一度限り・毎週・ポイント交換の優先順",
     "date": "2026-12-13",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -1156,8 +1280,8 @@
   },
   {
     "id": "2026-12-13-google-play-games-leagues-rewards",
-    "title": "Play Gamesリーグの参加方法｜Play Points報酬・スコアが反映されないとき",
-    "listTitle": "Play Gamesリーグの参加方法｜Play Points報酬・スコア反映されない原因",
+    "title": "Play GamesリーグでPlay Pointsを無料獲得！参加手順とスコア反映されない原因",
+    "listTitle": "Play Gamesリーグで無料ポイント獲得｜参加手順と反映されない原因",
     "date": "2026-12-13",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -1195,7 +1319,7 @@
   },
   {
     "id": "2026-12-13-google-play-games-sidekick-guide",
-    "title": "Google Play Gamesアシスタントとは？表示方法・クーポン・消し方",
+    "title": "Google Play Gamesアシスタントとは？ゲーム中クーポン確認と邪魔な時の消し方",
     "listTitle": "Play Gamesアシスタント（Sidekick）とは？クーポン確認と非表示・消し方",
     "date": "2026-12-13",
     "modified": "2026-12-13",
@@ -1312,7 +1436,7 @@
   {
     "id": "2026-12-13-pokemon-go-paid-gifts-2026",
     "title": "ポケモンGOの新しい有料プレゼントは日本で使える？先行提供国と送り方",
-    "listTitle": "ポケモンGO「有料プレゼント」対象拡大｜先行5か国と日本対応状況",
+    "listTitle": "ポケモンGO「有料プレゼント」は日本でも使える？先行5か国とリワード条件",
     "date": "2026-12-13",
     "modified": "2026-12-13",
     "category": "使い方",
@@ -3800,7 +3924,7 @@
       "登録",
       "始め方"
     ],
-    "description": "Google Play Pointsの登録方法と、参加後に確認するポイントの貯め方・使い方・ランク制度を初心者向けに解説します。",
+    "description": "Google Play Pointsの無料登録手順と最初にやるべき3つの設定を初心者向けに解説。参加後のポイントの貯め方、Playクレジットやゲームクーポンへの使い道、ブロンズ〜ダイヤモンドのランク制度まで分かります。",
     "file": "../articles/2025-12-25-getting-started.html",
     "thumbnail": "../articles/thumbnails/getting-started-square-v1.webp",
     "modified": "2026-10-28",
@@ -4433,7 +4557,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-valley-pass",
     "title": "日本版Valley Pass全報酬一覧とランク別の違い｜一般・プラチナ・ダイヤ【大感謝祭2026】",
-    "listTitle": "Valley Passの全報酬とランク別の違い",
+    "listTitle": "最大4,200ダイヤ＆Lv50乗船券！Valley Pass全報酬一覧とランク別の違い",
     "date": "2026-12-08",
     "modified": "2026-12-08",
     "category": "キャンペーン",
@@ -4473,7 +4597,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-free-guide",
     "title": "一般会員が無課金で応募できる景品は？ブロンズ〜ゴールド攻略【大感謝祭2026】",
-    "listTitle": "一般会員の無課金攻略｜応募できる景品とダイヤの集め方",
+    "listTitle": "ブロンズ〜ゴールドでもGalaxy狙える！一般会員の無課金攻略＆12/14特別部屋",
     "date": "2026-12-08",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -4487,7 +4611,7 @@
       "Galaxy S26 Ultra",
       "一般枠"
     ],
-    "description": "プラチナ未満でもGalaxy S26 Ultraは狙えます。一般枠の条件はレベル30、1口3,000ダイヤ。全員向けのValley PassやSamsungハウスを回り、目当ての景品に応募するまでの進め方を紹介します。",
+    "description": "プラチナ未満でもGalaxy S26 Ultraは狙えます。一般枠（Lv.30・1口3,000ダイヤ）の応募条件、12月14日9時開放の特別な部屋、ゲリラキャラ企画やSamsungハウスを回ってダイヤを集める進め方を紹介します。",
     "listDescription": "プラチナ未満でもGalaxy S26 Ultraは狙えます。一般枠の条件はレベル30、1口3,000ダイヤ。全員向けのValley PassやSamsungハウスを回り、目当ての景品に応募するまでの進め方を紹介します。",
     "file": "../articles/2026-12-08-diamond-valley-2026-free-guide.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-free-guide-scene-square-v1.webp",
@@ -4554,9 +4678,9 @@
   {
     "id": "2026-12-08-diamond-valley-2026-collab-goods",
     "title": "限定グッズの応募方法｜ピンズ・ポーチの必要ダイヤと謎解きXの3コース【大感謝祭2026】",
-    "listTitle": "限定グッズの応募方法｜ゲーム内抽選と謎解きXの3コース",
+    "listTitle": "限定グッズ全53種ピンズ・ポーチの応募方法｜ゲーム内抽選と謎解きX再投稿OK",
     "date": "2026-12-08",
-    "modified": "2026-12-08",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -4574,7 +4698,7 @@
       "メタルパズル",
       "紙パズル"
     ],
-    "description": "原神、ウマ娘、学マス、FGO、モンストのピンズやポーチは、どの謎を解けば応募できる？ ゲーム内の応募枠と、クリア画面を投稿するXの3コースを、景品・会員条件・締切とあわせて紹介します。",
+    "description": "原神、ウマ娘、学マス、FGO、モンストの全53種ピンズ・チャームやポーチの応募条件を整理。ゲーム内の必要ダイヤ枠と、クリア画面を投稿するXの3コース（スクショなし投稿からの再投稿救済OK）を解説します。",
     "listDescription": "原神、ウマ娘、学マス、FGO、モンストのピンズやポーチは、どの謎を解けば応募できる？ ゲーム内の応募枠と、クリア画面を投稿するXの3コースを、景品・会員条件・締切とあわせて紹介します。",
     "file": "../articles/2026-12-08-diamond-valley-2026-collab-goods.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-collab-goods-scene-square-v1.webp",
@@ -4680,7 +4804,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-prizes-list",
     "title": "景品一覧＆必要ダイヤ早見表｜スマホ・Playポイント・コラボグッズ【大感謝祭2026】",
-    "listTitle": "景品一覧と1口に必要なダイヤ・レベル早見表",
+    "listTitle": "景品一覧＆必要ダイヤ早見表｜Galaxy・Pixel・Playポイント・コラボグッズ",
     "date": "2026-12-08",
     "modified": "2026-12-11",
     "category": "キャンペーン",
@@ -4886,10 +5010,10 @@
   },
   {
     "id": "2026-12-08-diamond-valley-2026-quiz",
-    "title": "Google Play 大感謝祭2026 クイズ全60問の答え一覧｜解き方・最後の謎まで",
-    "listTitle": "5作品のクイズ全60問の答えと解き方",
+    "title": "Google Play 大感謝祭2026 クイズ全60問＋公式X5問の答え一覧｜最後の謎まで",
+    "listTitle": "コラボクイズ全60問＆公式X5問の答え一覧｜原神・ウマ娘・学マス・FGO・モンスト",
     "date": "2026-12-08",
-    "modified": "2026-12-11",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -4904,8 +5028,8 @@
       "FGO",
       "モンスト"
     ],
-    "description": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のコラボクイズ全60問の答え一覧。原神・ウマ娘・学マス・FGO・モンストの解答を番号順に掲載し、各問題画面と解き方、謎多き神殿の「最後の謎」まで確認できます。",
-    "listDescription": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のコラボクイズ全60問の答え一覧。原神・ウマ娘・学マス・FGO・モンストの解答を番号順に掲載し、各問題画面と解き方、謎多き神殿の「最後の謎」まで確認できます。",
+    "description": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のコラボクイズ全60問・最後の謎に加え、公式X（@GooglePlayJP）のお試し謎解き5問の答えを掲載。原神・ウマ娘・学マス・FGO・モンストの問題画像と解き方を確認できます。",
+    "listDescription": "全60問＆最後の謎＋公式Xのお試し謎解き5問の答えを番号順に一覧化。画像と解き方つきですぐ確認できます。",
     "file": "../articles/2026-12-08-diamond-valley-2026-quiz.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-quiz-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4930,7 +5054,7 @@
   {
     "id": "2026-12-10-diamond-valley-2026-vip-quiz",
     "title": "VIP限定部屋の謎解き全5問の答え｜メタルパズルと解き方【Google Play 大感謝祭2026】",
-    "listTitle": "VIP限定部屋の謎解き全5問の答えと解き方",
+    "listTitle": "VIP限定部屋の謎解き全5問の答え｜12/14 9時一般開放＆メタルパズル",
     "date": "2026-12-10",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -4949,7 +5073,7 @@
       "FGO",
       "モンスト"
     ],
-    "description": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のVIP限定部屋の謎解き全5問の答えを左から順に掲載。FGO・モンスト・ウマ娘・学マス・原神の問題画像と解説、メタルパズルの先着枠、テイワットの入力時の注意点を紹介します。",
+    "description": "Google Play 大感謝祭2026のVIP限定部屋（12月14日9:00より一般開放予定）の謎解き全5問の答えを左から順に掲載。FGO・モンスト・ウマ娘・学マス・原神の問題画像と解説、メタルパズルの先着枠、テイワットの入力時の注意点を紹介します。",
     "listDescription": "Google Play 大感謝祭2026（ダイヤモンド・バレー）のVIP限定部屋の謎解き全5問の答えを左から順に掲載。FGO・モンスト・ウマ娘・学マス・原神の問題画像と解説、メタルパズルの先着枠、テイワットの入力時の注意点を紹介します。",
     "file": "../articles/2026-12-10-diamond-valley-2026-vip-quiz.html",
     "thumbnail": "../articles/thumbnails/2026-12-10-diamond-valley-2026-vip-quiz-square-v1.webp",
@@ -5018,7 +5142,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-level100",
     "title": "無課金でレベル100攻略！約4時間プレイとゴーレム戦のコツ【大感謝祭2026】",
-    "listTitle": "無課金でレベル100まで約4時間｜ゴーレム攻略",
+    "listTitle": "無課金でレベル100攻略！約4時間で届く育成順とゴーレム戦のコツ",
     "date": "2026-12-08",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -5060,7 +5184,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-samsung-house",
     "title": "Samsungハウスの場所と入口はここ！ダイヤ獲得の手順【大感謝祭2026】",
-    "listTitle": "Samsungハウスの入口とダイヤのもらい方",
+    "listTitle": "マップに載らない「Samsungハウス」の入口はここ！ノーリスクでダイヤ回収",
     "date": "2026-12-08",
     "modified": "2026-12-08",
     "category": "キャンペーン",
@@ -5102,7 +5226,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-items",
     "title": "賢者の石・めざめの秘薬・煌めくダイヤの宝箱は交換すべき？【大感謝祭2026】",
-    "listTitle": "賢者の石・めざめの秘薬・ダイヤの宝箱を比べる",
+    "listTitle": "賢者の石・秘薬・宝箱は交換すべき？Playポイント損得と使いどき",
     "date": "2026-12-08",
     "modified": "2026-12-08",
     "category": "キャンペーン",
@@ -5143,7 +5267,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-prize-entries",
     "title": "4,000ダイヤ何に応募する？Galaxyと5,000ptの口数比較【大感謝祭2026】",
-    "listTitle": "4,000ダイヤの応募先｜GalaxyとPlay ポイントの口数",
+    "listTitle": "4,000ダイヤ何に応募する？Galaxyと5,000ptの口数比較とおすすめ配分",
     "date": "2026-12-08",
     "modified": "2026-12-09",
     "category": "キャンペーン",
@@ -5186,7 +5310,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-town-map",
     "title": "ダイヤモンドバレーの街マップ｜巨大な湖・謎多き神殿・GPP交換所の場所【大感謝祭2026】",
-    "listTitle": "街マップ｜巨大な湖・謎多き神殿・GPP交換所の場所",
+    "listTitle": "街マップ全6スポット完全案内｜巨大な湖・鉱山・神殿・Samsungハウスの場所",
     "date": "2026-12-08",
     "modified": "2026-12-11",
     "category": "キャンペーン",
@@ -5229,8 +5353,8 @@
   },
   {
     "id": "2026-12-07-diamond-valley-2026-guide",
-    "title": "Google Play 大感謝祭2026本編の進め方｜限定ルーム・景品応募",
-    "listTitle": "大感謝祭2026本編の進め方｜限定ルームと景品応募",
+    "title": "Google Play 大感謝祭2026完全ガイド｜無課金での進め方・限定部屋・景品応募",
+    "listTitle": "大感謝祭2026完全ガイド｜無課金での進め方・12/14限定部屋・景品応募",
     "date": "2026-12-07",
     "modified": "2026-12-13",
     "category": "キャンペーン",
