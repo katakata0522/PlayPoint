@@ -1724,3 +1724,14 @@ html[data-ad-requests-paused="true"] :is(.google-auto-placed, ins.adsbygoogle, .
     font-size: 22px;
   }
 }
+
+body .content > .article-closing-thanks {
+  margin: 2.25rem 0 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--reading-border, #e2e8f0);
+  color: var(--reading-muted, #475569);
+  line-height: 1.85;
+}
+body .content > .article-closing-thanks > p {
+  margin: 0;
+}
