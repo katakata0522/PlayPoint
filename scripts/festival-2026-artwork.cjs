@@ -176,6 +176,15 @@ const cards = {
     alt: '神殿を抜け出して街に登場するゲリラキャラの探索舞台となる神殿周辺と広場',
     square: [photo('plaza-temple.webp', [960, 112, 370, 370])],
     wide: [photo('plaza-temple.webp', [680, 125, 980, 390])]
+  },
+  '2026-12-13-diamond-valley-2026-x-quiz': {
+    title: '公式X謎解き全5問の答えと解き方', theme: '#2c365e', paper: '#f3f3f2',
+    alt: 'Google Play JP公式Xで出題された5作品のお試し謎解き問題',
+    square: [{ file: '2026-12/diamond-valley-x-quiz/genshin-x-quiz.webp', crop: [140, 145, 815, 470], box: [10, 44, 236, 168] }],
+    wide: [
+      { file: '2026-12/diamond-valley-x-quiz/umamusume-x-quiz.webp', crop: [0, 0, 1080, 810], box: [28, 12, 540, 404] },
+      { file: '2026-12/diamond-valley-x-quiz/genshin-x-quiz.webp', crop: [0, 0, 1080, 810], box: [632, 12, 540, 404] }
+    ]
   }
 };
 
