@@ -1,0 +1,71 @@
+--- a/PlayPoint_Analytics_v11_6_3_Code.gs
++++ b/PlayPoint_Analytics_v11_6_3_Code.gs
+@@ -89,5 +89,5 @@
+   REALTIME_PAGE_LIMIT: 25,
+   SEARCH_PROVISIONAL_DAYS: 3,
+-  SEARCH_PROVISIONAL_LIMIT: 300,
++  SEARCH_PROVISIONAL_LIMIT: 5000, // PTの1日ごと
+
+   // ===== 長期分析 =====
+@@ -122,5 +122,6 @@
+     ADSENSE_INTRADAY: 360,
+     TODAY_PAGES: 360,
+     SEARCH_PROVISIONAL: 720,
++    GSC_DAILY_DEMAND: 2160,
+     DAILY_RECONCILE: 2160,
+     WEEKLY_DETAIL: 12960,
+@@ -525,5 +526,5 @@
+ function runSearchConsoleProvisional(e) {
+   return runManagedScheduledHandler_('runSearchConsoleProvisional', e, 300, function () {
+-    return runSearchConsoleProvisionalCore_('定期Search速報更新');
++    return ppSearchScheduled_();
+   });
+ }
+@@ -2442,18 +2443,6 @@
+       const endDate = pacificDateString_(0);
+       const startDate = pacificDateString_(-(CONFIG.SEARCH_PROVISIONAL_DAYS - 1));
+-      const json = fetchSearchConsoleRaw_({
+-        startDate: startDate,
+-        endDate: endDate,
+-        dimensions: ['hour', 'query', 'page'],
+-        type: 'web',
+-        aggregationType: 'auto',
+-        rowLimit: Math.min(CONFIG.SEARCH_PROVISIONAL_LIMIT, 25000),
+-        startRow: 0,
+-        dataState: 'hourly_all'
+-      });
+-
+-      const firstIncompleteHour = json.metadata && json.metadata.first_incomplete_hour
+-        ? String(json.metadata.first_incomplete_hour)
+-        : '';
++      const json = ppSearchHourly_(startDate, endDate, CONFIG.SEARCH_PROVISIONAL_LIMIT);
++      const firstIncompleteHour = json.first;
+       const rows = (json.rows || []).map(function (row, index) {
+         const keys = row.keys || [];
+@@ -2479,11 +2468,7 @@
+       const provisionalState = rows.length ? DATA_STATE.PROVISIONAL : DATA_STATE.NO_ROW;
+       recordHealthSuccess_('SEARCH_PROVISIONAL', {
+-        dataThrough: firstIncompleteHour
+-          ? formatIsoToJst_(firstIncompleteHour)
+-          : endDate,
++        dataThrough: formatIsoToJst_(json.latest) + ' JST',
+         dataState: provisionalState,
+-        detail: firstIncompleteHour
+-          ? 'first_incomplete_hour=' + firstIncompleteHour
+-          : 'metadataにfirst_incomplete_hourなし'
++        detail: json.detail
+       });
+       updateHealthSheet_(ss);
+@@ -2576,4 +2561,6 @@
+   ];
+   const sheet = getOrCreateSheet_(ss, CONFIG.SHEETS.SEARCH_PROVISIONAL);
++  ensureSheetSize_(sheet, values.length + 1, headers.length);
++  if (values.length) sheet.getRange(2, 2, values.length, 3).setNumberFormat('@');
+   replaceSheet_(sheet, headers, values, COLORS.SEARCH_BLUE);
+   if (!values.length) return;
+@@ -4028,4 +4015,5 @@
+     ['ページ履歴バックフィル', 'PAGE_HISTORY_BACKFILL'],
+     ['Search Console速報', 'SEARCH_PROVISIONAL'],
++    ['GSC 検索需要（日次）', 'GSC_DAILY_DEMAND'],
+     ['日次再照合', 'DAILY_RECONCILE'],
+     ['週次詳細', 'WEEKLY_DETAIL'],
