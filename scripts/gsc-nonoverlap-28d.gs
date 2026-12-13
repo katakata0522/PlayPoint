@@ -100,8 +100,23 @@ function playPointGscCaptureUnlocked_(input) {
   var finalEnd = finalEndDateText || playPointGscFindLatestFinalDate_(siteUrl);
   var windows = playPointGscBuildWindows_(finalEnd);
   var pairId = windows.current.start + '__' + windows.current.end;
+  if (spreadsheet.getSheetByName && spreadsheet.getSheetByName(PP_GSC_STORAGE.catalog) &&
+      !spreadsheet.getSheetByName(PLAYPOINT_GSC_28D_CONFIG.historySheet)) {
+    throw new Error('移行前のGSC履歴が見つからないため、空の履歴を作成しません。');
+  }
   var history = playPointGscEnsureHistorySheet_(spreadsheet);
   var existingRows = playPointGscRowsForPair_(history, pairId);
+  // 既存pairは従来の正本を維持。新しい期間だけ保存先を分割する。
+  var store = null;
+  if (!existingRows.length) {
+    store = ppGscOpenBook_(spreadsheet,pairId);
+    history = store.history;
+    existingRows = playPointGscRowsForPair_(history,pairId);
+    if (existingRows.length !== history.getLastRow()-1 ||
+        (store.row[1] === 'VERIFIED' && !existingRows.some(function(r){return r[5] === 'PAIR_RECEIPT';}))) {
+      throw new Error('保存済みのGSC期間または証跡が不正です。');
+    }
+  }
   var existingKeys = playPointGscExistingRecordKeys_(existingRows);
   if (Object.keys(existingKeys).length !== existingRows.length) throw new Error('GSC履歴に同一レコードの重複があります。正本を保持し、比較を保留します。');
 
@@ -109,7 +124,9 @@ function playPointGscCaptureUnlocked_(input) {
   // 旧版の6層だけの履歴は保存完了の証明ではない。再取得と照合するまでは完了扱いにしない。
   if (receiptRows.length) {
     if (!playPointGscVerifiedPair_(existingRows,pairId,windows,siteUrl)) throw new Error('GSC完了記録と保存データが不一致。正本を保持し、比較を保留。');
+    if (store) ppGscCommitBook_(store, existingRows);
     playPointGscRebuildComparisonViews_(spreadsheet, existingRows, pairId);
+    if (store) ppGscStorageStatus_(spreadsheet);
     return {
       status: 'SKIPPED_ALREADY_COMPLETE',
       pairId: pairId,
@@ -120,7 +137,7 @@ function playPointGscCaptureUnlocked_(input) {
 
   // 六層が揃っていても旧版の捕捉完全性は未証明。内部整合だけを監査し、保存値を推測で直さない。
   var legacy=null;
-  if(existingRows.length&&playPointGscPairComplete_(existingRows)){
+  if(!store&&existingRows.length&&playPointGscPairComplete_(existingRows)){
     legacy=playPointGscAuditLegacyPair_(existingRows,pairId,windows,siteUrl);
     playPointGscMarkLegacyViews_(spreadsheet,pairId,legacy);
     // 非文字列の旧検索語は元の入力文字列を復元できない。APIと偶然一致しても証明へ昇格しない。
@@ -190,7 +207,9 @@ function playPointGscCaptureUnlocked_(input) {
   // 直前にデータ本体を全照合済み。領収行のみ再読し、全pairの3回目の読取は行わない。
   var verifiedRows=finalRows.concat([savedReceipt]);
   playPointGscEnsureIndex_(history,false);
+  if (store) ppGscCommitBook_(store,verifiedRows);
   playPointGscRebuildComparisonViews_(spreadsheet, verifiedRows, pairId);
+  if (store) ppGscStorageStatus_(spreadsheet);
 
   return {
     status: existingRows.length ? 'REVERIFIED_PAIR' : 'CAPTURED',
@@ -581,7 +600,7 @@ function playPointGscIndexCapacity_(spreadsheet, history, blocks, lastRow) {
   var expectedCells=estimate*history.getMaxColumns();
   var headroom=Math.max(0,cfg.historyPlanningCells-cells);
   return {cells:cells,nextRows:estimate,nextCells:expectedCells,
-    weeks:expectedCells?Math.floor(headroom/expectedCells):'',
+    remaining:cfg.historyPlanningCells-cells,
     state:cells+expectedCells>=cfg.historyPlanningCells?'PLAN_ARCHIVE':expectedCells&&headroom/expectedCells<=8?'PLAN_SOON':'OK',
     historyRows:Math.max(0,lastRow-1),pairs:Object.keys(counts).length};
 }
@@ -589,10 +608,10 @@ function playPointGscIndexCapacity_(spreadsheet, history, blocks, lastRow) {
 function playPointGscIndexWrite_(index, sourceId, state, capacity) {
   var cfg=PLAYPOINT_GSC_28D_CONFIG, width=8;
   var grid=[
-    [cfg.indexVersion,'scan_cursor','last_full_scan_ms','last_pair_id','allocated_cells','planning_budget_cells','state','weekly_estimate_rows'],
+    [cfg.indexVersion,'scan_cursor','last_full_scan_ms','last_pair_id','割当セル','運用目安（セル）','状態','ブック内の期間数'],
     [String(sourceId),state.cursor,state.audited,state.blocks.length?state.blocks[state.blocks.length-1][0]:'',
-      capacity.cells,cfg.historyPlanningCells,capacity.state,capacity.nextRows],
-    ['pair_id','start_row','end_row','row_count','履歴行数',capacity.historyRows,'計画余裕（週）',capacity.weeks]
+      capacity.cells,cfg.historyPlanningCells,capacity.state,capacity.pairs],
+    ['pair_id','start_row','end_row','row_count','履歴行数',capacity.historyRows,'目安までのセル数',capacity.remaining]
   ];
   state.blocks.forEach(function(block){grid.push(block.concat(['','','','']));});
   var previous=index.getLastRow();
@@ -630,7 +649,7 @@ function playPointGscEnsureIndex_(sheet, force) {
     state.cursor+=count;
   }
   // 通常実行では差分がなければ書き込まない。容量予告も追記時または定期全監査時だけ更新。
-  if(rebuild || previousCursor!==state.cursor) {
+  if(rebuild || previousCursor!==state.cursor || grid[0][7]==='weekly_estimate_rows') {
     playPointGscIndexWrite_(index,sourceId,state,playPointGscIndexCapacity_(ss,sheet,state.blocks,lastRow));
   }
   return state;
@@ -658,6 +677,7 @@ function rebuildPlayPointGscHistoryIndex() {
     var ss=playPointGscGetSpreadsheet_(), history=ss.getSheetByName(PLAYPOINT_GSC_28D_CONFIG.historySheet);
     if(!history || history.getLastRow()<1) throw new Error('GSC履歴が未取得');
     var state=playPointGscEnsureIndex_(history,true);
+    if (ss.getSheetByName(PP_GSC_STORAGE.catalog)) ppGscStorageStatus_(ss);
     return {status:'OK',rows:state.cursor-1,blocks:state.blocks.length};
   };
   return typeof withScriptLock_==='function'?withScriptLock_(run):run();
@@ -1219,4 +1239,247 @@ function playPointGscShiftIsoDate_(iso, days) {
     String(date.getUTCMonth() + 1).padStart(2, '0'),
     String(date.getUTCDate()).padStart(2, '0')
   ].join('-');
+}
+
+// 既存の履歴を切り詰めない。新しい比較はpairごとに別ブックへ保存する。
+// 共有設定には触れず、設定済みの共通Drive直下の専用領域に限定する。
+var PP_GSC_STORAGE = Object.freeze({
+  catalog: '🗄GSC保存台帳',
+  folder: 'GSC_History',
+  header: ['対象期間（PT）','保存状態','履歴ブック','保存行数','確認日時（JST）','保全用 JSON.gz','証跡 SHA-256','ファイル SHA-256'],
+  schema: 'PLAYPOINT_GSC_ARCHIVE_V1'
+});
+
+function ppGscUnique_(iterator, name) {
+  if (!iterator.hasNext()) return null;
+  var found = iterator.next();
+  if (iterator.hasNext()) throw new Error('GSC保存先が重複しています。自動選択しません: ' + name);
+  return found;
+}
+
+function ppGscFolder_(parts, create) {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty(SCRIPT_KEYS.DATA_ROOT_FOLDER_ID);
+  if (!id) throw new Error('GSCの共通Drive保存先が未設定です。');
+  var folder = DriveApp.getFolderById(id);
+  ['Archives', PP_GSC_STORAGE.folder].concat(parts).forEach(function(name) {
+    if (folder.isTrashed()) throw new Error('GSCの保存先がゴミ箱にあります。');
+    var next = ppGscUnique_(folder.getFoldersByName(name), name);
+    if (!next && create) next = folder.createFolder(name);
+    if (!next || next.isTrashed()) throw new Error('GSC保存フォルダを確認してください: ' + name);
+    folder = next;
+  });
+  return folder;
+}
+
+function ppGscSha_(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8)
+    .map(function(b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+
+function ppGscUnpack_(file, digest) {
+  var json = Utilities.ungzip(file.getBlob()).getDataAsString('UTF-8');
+  if (ppGscSha_(json) !== digest) throw new Error('GSC圧縮保存のSHA-256が一致しません。');
+  var record = JSON.parse(json);
+  if (record.schema !== PP_GSC_STORAGE.schema) throw new Error('GSC保存形式が異なります。');
+  return record;
+}
+
+// 同じ内容は再利用し、差し替え時は別の版で残す。保存直後の再読・展開まで確認する。
+function ppGscSnapshot_(kind, date, payload) {
+  playPointGscAssertIsoDate_(date);
+  var folder = ppGscFolder_([kind, date.slice(0,7)], true);
+  var json = JSON.stringify({schema:PP_GSC_STORAGE.schema, kind:kind, date:date,
+    site:CONFIG.SEARCH_CONSOLE_SITE_URL, timezone:'America/Los_Angeles', payload:payload});
+  var digest = ppGscSha_(json);
+  var name = kind + '_' + date + '_' + digest + '.json.gz';
+  var file = ppGscUnique_(folder.getFilesByName(name), name);
+  if (!file) {
+    var blob = Utilities.newBlob(json, 'application/json', name.slice(0,-3));
+    file = folder.createFile(Utilities.gzip(blob, name));
+  }
+  if (file.isTrashed()) throw new Error('GSCの圧縮ファイルがゴミ箱にあります。');
+  ppGscUnpack_(file,digest);
+  return {url:file.getUrl(),digest:digest};
+}
+
+function ppGscCatalog_(ss, create) {
+  var cfg = PP_GSC_STORAGE, sheet = ss.getSheetByName(cfg.catalog);
+  if (!create && (!sheet || !sheet.getLastRow())) throw new Error('GSC保存台帳を確認してください。');
+  if (!sheet) {
+    try {
+      sheet = ss.insertSheet(cfg.catalog);
+      SpreadsheetApp.flush();
+    } catch (error) {
+      // 大きい本体では、タブが作られた後に応答だけ遅れることがある。
+      if (!/タイムアウト|timed out|timeout/i.test(String(error))) throw error;
+      sheet = ss.getSheetByName(cfg.catalog);
+      if (!sheet) throw error;
+    }
+  }
+  if (!sheet.getLastRow()) {
+    sheet.getRange(1,1,1,cfg.header.length).setValues([cfg.header]).setFontWeight('bold')
+      .setBackground('#24466A').setFontColor('#ffffff');
+    sheet.setFrozenRows(1);
+    sheet.setFrozenColumns(1);
+    [244,135,310,108,180,300,250,250].forEach(function(width,i){sheet.setColumnWidth(i+1,width);});
+    sheet.setRowHeight(1,36);
+  }
+  var data = sheet.getRange(1,1,sheet.getLastRow(),cfg.header.length).getValues();
+  if (data[0].join('|') !== cfg.header.join('|')) throw new Error('GSC保存台帳のヘッダーが異なります。');
+  var entries = Object.create(null);
+  data.slice(1).forEach(function(row,i) {
+    if (!playPointGscIndexPairValid_(row[0]) || entries[row[0]] ||
+        !/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+\/edit$/.test(row[2]) ||
+        !['WRITING','VERIFIED'].includes(row[1])) throw new Error('GSC保存台帳に不正・重複行があります。');
+    if (row[1] === 'VERIFIED' && (!Number.isSafeInteger(row[3]) || row[3] < 1 || !row[4] ||
+        !/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)[\w-]+/.test(row[5]) ||
+        !/^[a-f0-9]{64}$/.test(row[6]) || !/^[a-f0-9]{64}$/.test(row[7]))) {
+      throw new Error('GSC保存台帳に検証情報が不足しています。');
+    }
+    entries[row[0]] = {row:row, number:i+2};
+  });
+  return {sheet:sheet, entries:entries};
+}
+
+function ppGscPutEntry_(store, row) {
+  var range = store.catalog.getRange(store.number,1,1,row.length);
+  range.setValues([row]);
+  SpreadsheetApp.flush();
+  var actual = range.getValues()[0];
+  if (row.some(function(value,i){return actual[i] !== value;})) throw new Error('GSC保存台帳の再読で不一致。');
+  store.row = actual;
+}
+
+// 同一pairの再試行では必ず同一の保存先を使用。既存ブックの欠損を空ブックで隠さない。
+function ppGscOpenBook_(ss, pairId) {
+  if (!playPointGscIndexPairValid_(pairId)) throw new Error('GSC保存期間が不正です。');
+  var catalog = ppGscCatalog_(ss,true), prior = catalog.entries[pairId];
+  var folder = ppGscFolder_(['28D'], !prior);
+  var name = 'PlayPoint GSC 28D ' + pairId;
+  var file = ppGscUnique_(folder.getFilesByName(name),name);
+  var book;
+  if (prior && (!file || prior.row[2] !== 'https://docs.google.com/spreadsheets/d/' + file.getId() + '/edit')) {
+    throw new Error('台帳登録済みのGSC履歴ブックが見つからないかIDが異なります。再作成しません。');
+  }
+  if (!file) {
+    book = SpreadsheetApp.create(name, 2, PLAYPOINT_GSC_28D_CONFIG.headers.length);
+    // まだ空の新規ブックのみ移動する。共有相手の追加や公開設定の変更はしない。
+    file = DriveApp.getFileById(book.getId()).moveTo(folder);
+    var first = book.getSheets()[0].setName(PLAYPOINT_GSC_28D_CONFIG.historySheet);
+    first.getRange(1,1,1,23).setBackground('#24466A').setFontColor('#ffffff');
+    first.setFrozenColumns(1);
+    first.setRowHeight(1,34);
+    [236,136,154,125,125,249,294,400,400,92,112,98,130,116,110,160,230,230,245,195,185,295,300]
+      .forEach(function(width,i){first.setColumnWidth(i+1,width);});
+  } else {
+    if (file.isTrashed() || file.getId() === ss.getId()) throw new Error('GSC保存先が不正です。');
+    book = SpreadsheetApp.openById(file.getId());
+    if (!book.getSheetByName(PLAYPOINT_GSC_28D_CONFIG.historySheet)) {
+      throw new Error('GSC保存先の履歴タブがありません。');
+    }
+  }
+  var store = {catalog:catalog.sheet, number:prior ? prior.number : catalog.sheet.getLastRow()+1,
+    row:prior ? prior.row : null, book:book};
+  if (!prior) {
+    if (store.number > store.catalog.getMaxRows()) store.catalog.insertRowsAfter(store.catalog.getMaxRows(),100);
+    store.catalog.getRange(store.number,1,1,8).setNumberFormat('@');
+    store.catalog.getRange(store.number,4).setNumberFormat('#,##0');
+    ppGscPutEntry_(store,[pairId,'WRITING','https://docs.google.com/spreadsheets/d/'+book.getId()+'/edit','','','','','']);
+  }
+  var sheet = book.getSheetByName(PLAYPOINT_GSC_28D_CONFIG.historySheet);
+  if (store.row[1] === 'VERIFIED' && sheet.getLastRow() !== store.row[3]+1) {
+    throw new Error('保存済みGSC履歴の行数に差異があります。');
+  }
+  store.history = playPointGscEnsureHistorySheet_(book);
+  return store;
+}
+
+function ppGscCommitBook_(store, rows) {
+  var receipt = rows.find(function(row){return row[5] === 'PAIR_RECEIPT';});
+  var pair = store.row[0];
+  if (!receipt || rows.length !== store.history.getLastRow()-1 ||
+      rows.some(function(r){return r[0] !== pair;})) throw new Error('GSC分割保存の証跡・行数が不正です。');
+  var evidence = receipt[22].split(':')[2];
+  if (store.row[1] === 'VERIFIED') {
+    if (store.row[6] !== evidence || store.row[3] !== rows.length) throw new Error('GSC台帳の証跡不一致。');
+    ppGscVerifyBackup_(store.row);
+    return;
+  }
+  var copy = ppGscSnapshot_('28D_backup', pair.slice(-10), {headers:PLAYPOINT_GSC_28D_CONFIG.headers, rows:rows});
+  var stamp = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm:ss');
+  ppGscPutEntry_(store,[pair,'VERIFIED',store.row[2],rows.length,stamp,copy.url,evidence,copy.digest]);
+}
+
+function ppGscVerifyBackup_(row) {
+  var match = /^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(row[5]);
+  if (!match || row[1] !== 'VERIFIED') throw new Error('GSC保全ファイルの参照が不正です。');
+  var archive = DriveApp.getFileById(match[1]);
+  if (archive.isTrashed()) throw new Error('GSCの保全ファイルがゴミ箱にあります。');
+  var backup = ppGscUnpack_(archive,row[7]);
+  var values = backup.payload.rows;
+  if (backup.kind !== '28D_backup' || backup.date !== row[0].slice(-10) ||
+      JSON.stringify(backup.payload.headers) !== JSON.stringify(PLAYPOINT_GSC_28D_CONFIG.headers) ||
+      values.length !== row[3] || !playPointGscVerifiedPair_(values,row[0],
+        playPointGscBuildWindows_(backup.date), playPointGscGetSiteUrl_()) ||
+      !values.some(function(r){return r[5] === 'PAIR_RECEIPT' && r[22].split(':')[2] === row[6];})) {
+    throw new Error('保全ファイルのGSC証跡を確認できません。');
+  }
+  return values;
+}
+
+// 外部保存の復元試験。元ブック・比較表へは書き戻さない。
+function verifyPlayPointGscStorage() {
+  return withScriptLock_(function() {
+    var ss = playPointGscGetSpreadsheet_(), catalog = ppGscCatalog_(ss);
+    var pair = Object.keys(catalog.entries).sort().pop();
+    if (!pair) throw new Error('GSCの外部保存がまだありません。');
+    var entry = catalog.entries[pair].row;
+    var values = ppGscVerifyBackup_(entry);
+    var store = ppGscOpenBook_(ss,pair);
+    var saved = playPointGscRowsForPair_(store.history,pair);
+    if (saved.length !== values.length || !playPointGscVerifiedPair_(saved,pair,
+        playPointGscBuildWindows_(pair.slice(-10)),playPointGscGetSiteUrl_()) ||
+        saved.some(function(row,i){return JSON.stringify(row)!==JSON.stringify(values[i]);})) {
+      throw new Error('GSC保全ファイルと分割ブックに差異があります。');
+    }
+    console.log('復元照合成功 ' + pair + ' / ' + values.length + '行 / SHA-256一致');
+    return {pair:pair, rows:values.length};
+  });
+}
+
+// 毎朝の運営ダッシュボードからも実測。分割前の週増加率を残り週数に流用しない。
+function ppGscStorageStatus_(ss) {
+  var cfg = PLAYPOINT_GSC_28D_CONFIG;
+  var sheet = ss.getSheetByName(PP_GSC_STORAGE.catalog);
+  var old = ss.getSheetByName(cfg.historySheet), index = ss.getSheetByName(cfg.indexSheet);
+  if (!sheet || !old || !index) throw new Error('GSC保存台帳または従来の履歴・索引が未取得です。');
+  var records = ppGscCatalog_(ss).entries, pairs = Object.keys(records).sort();
+  var entry = pairs.length ? records[pairs[pairs.length-1]].row : null;
+  var pending = pairs.filter(function(pair){return records[pair].row[1] !== 'VERIFIED';});
+  var cells = ss.getSheets().reduce(function(sum,s){return sum+s.getMaxRows()*s.getMaxColumns();},0);
+  var remaining = cfg.historyPlanningCells - cells;
+  var limit = DriveApp.getStorageLimit(), used = DriveApp.getStorageUsed();
+  var driveLow = limit > 0 && used >= 0.9*limit;
+  var state = remaining <= 0 ? 'PLAN_ARCHIVE' : remaining < 1000000 || driveLow ? 'PLAN_SOON' : 'OK';
+  if (!entry || pending.length) state = 'CHECK';
+  var head = index.getRange(1,1,3,8).getValues();
+  if (head[0][0] !== cfg.indexVersion || String(head[1][0]) !== String(old.getSheetId()) ||
+      Number(head[1][1]) !== old.getLastRow()) throw new Error('分割前の履歴索引を再確認してください。');
+  if (entry && entry[1] === 'VERIFIED') {
+    var file = DriveApp.getFileById(entry[2].split('/')[5]);
+    var backupId = /(?:\/d\/|open\?id=)([\w-]+)/.exec(entry[5]);
+    if (file.isTrashed() || !backupId || DriveApp.getFileById(backupId[1]).isTrashed()) {
+      throw new Error('直近のGSC履歴ブックまたは圧縮保存が見つかりません。');
+    }
+  }
+  index.getRange(1,5,3,4).setValues([
+    ['割当セル','運用目安（セル）','状態','分割保存数'],
+    [cells,cfg.historyPlanningCells,state,pairs.length-pending.length],
+    ['本体の履歴行数',old.getLastRow()-1,'目安までのセル数',remaining]
+  ]);
+  return {state:state, latest:entry ? entry[0].slice(-10) : '', stamp:entry ? entry[4] : '',
+    detail:'本体 ' + cells.toLocaleString('en-US') + ' / 運用目安 800万セル。28日履歴は別ブック。' +
+      (limit>0 ? 'Drive使用 ' + (100*used/limit).toFixed(1) + '%。' : 'Drive容量は取得対象外。') +
+      (pending.length ? '未完了 ' + pending.length + '件。' : '')};
 }

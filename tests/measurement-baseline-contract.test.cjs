@@ -1126,6 +1126,7 @@ function searchDemandRuntime(fetch) {
   const {context:c}=loadGscCaptureRuntime();
   vm.runInContext(read('scripts/gsc-daily-demand.gs'),c);
   c.fetchSearchConsoleRaw_=fetch;
+  c.ppGscSnapshot_=()=>({});
   c.withScriptLock_=callback=>callback();
   c.pacificDateString_=()=> '2026-12-13';
   c.getTargetSpreadsheet_=()=>({});
@@ -1284,4 +1285,163 @@ test('タブの作成直後にタイムアウトしても再作成せず、登�
   sheet.getLastRow=()=>{throw Error('権限不足');};
   assert.throws(()=>c.ppSearchPrepare_(ss,'test',Array(9),2000),/権限不足/);
   assert.equal(waits,1);
+});
+
+function gscArchiveFixture(){
+  const {context:c}=loadGscCaptureRuntime(), files=[];
+  const {gzipSync,gunzipSync}=require('node:zlib');
+  const {windows,pairId,site,rows}=verifiedGscFixture(c);
+  const evidence=c.playPointGscEvidence_(rows,pairId,windows,site);
+  rows.push(c.playPointGscReceiptRow_(pairId,windows,site,'2026-11-25 09:00:00',evidence));
+  c.CONFIG={SEARCH_CONSOLE_SITE_URL:site};
+  c.playPointGscGetSiteUrl_=()=>site;
+  c.Utilities.formatDate=()=> '2026-12-10 10:00:00';
+  c.Utilities.newBlob=(s,type,name)=>({s,type,name});
+  c.Utilities.gzip=(b,name)=>({bytes:gzipSync(b.s),name});
+  c.Utilities.ungzip=b=>({getDataAsString:()=>gunzipSync(b.bytes).toString()});
+  c.SpreadsheetApp={flush(){}};
+  c.DriveApp={getFileById:id=>files.find(f=>f.id===id)};
+  function iterator(values){return {hasNext:()=>values.length>0,next:()=>values.shift()};}
+  const folder={getFilesByName:name=>iterator(files.filter(f=>f.blob.name===name)),createFile(blob){
+    const id=String(files.length+1);
+    const file={id,blob,isTrashed:()=>false,getBlob:()=>file.blob,getUrl:()=>'https://drive.google.com/file/d/'+id+'/view'};
+    files.push(file);
+    return file;
+  }};
+  c.ppGscFolder_=()=>folder;
+  let grid=[];
+  const store={history:{getLastRow:()=>rows.length+1},number:2,row:[pairId,'WRITING','link'],
+    catalog:{getRange(){return {setValues:v=>grid=v,getValues:()=>grid};}}};
+  return {c,store,rows,files,folder,pairId,site};
+}
+
+test('圧縮スナップショットはUTF-8を復元し、同一内容を再利用、変更時は別版とする',()=>{
+  const {c,files}=gscArchiveFixture();
+  const save=n=>c.ppGscSnapshot_('Daily','2026-12-12',{query:'検索 001 =1',n});
+  const a=save(1),b=save(1),d=save(2);
+  assert.equal(files.length,2);assert.equal(a.url,b.url);assert.notEqual(a.digest,d.digest);
+  assert.equal(c.ppGscUnpack_(files[0],a.digest).payload.query,'検索 001 =1');
+  files[0].blob.bytes=files[1].blob.bytes;
+  assert.throws(()=>save(1),/SHA-256/);
+});
+
+test('分割保存の証跡と保全用ファイルを照合し、再実行で二重に作らない',()=>{
+  const {c,store,rows,files,pairId}=gscArchiveFixture();
+  c.ppGscCommitBook_(store,rows);
+  assert.equal(store.row[1],'VERIFIED');
+  c.ppGscCommitBook_(store,rows);
+  assert.equal(files.length,1);
+  c.playPointGscGetSpreadsheet_=()=>({});
+  c.ppGscCatalog_=()=>({entries:{[pairId]:store}});
+  c.ppGscOpenBook_=()=>store;
+  c.withScriptLock_=cb=>cb();
+  c.playPointGscRowsForPair_=()=>rows;
+  assert.equal(c.verifyPlayPointGscStorage().rows,rows.length);
+  const stamp=rows[0][20];
+  rows[0][20]='取得日時の改変';
+  assert.throws(()=>c.verifyPlayPointGscStorage(),/差異/);
+  rows[0][20]=stamp;
+  rows[0][9]++;
+  assert.throws(()=>c.verifyPlayPointGscStorage(),/差異/);
+  files[0].isTrashed=()=>true;
+  assert.throws(()=>c.ppGscVerifyBackup_(store.row),/ゴミ箱/);
+});
+
+test('保全用コピーの保存失敗は未完了のまま残し、期間の混在を拒否する',()=>{
+  const {c,store,rows,folder}=gscArchiveFixture();
+  folder.createFile=()=>{throw Error('Drive unavailable');};
+  assert.throws(()=>c.ppGscCommitBook_(store,rows),/unavailable/);
+  assert.equal(store.row[1],'WRITING');
+  rows[0][0]='wrong';
+  assert.throws(()=>c.ppGscCommitBook_(store,rows),/証跡/);
+});
+
+test('保存先の消失・重複時に代替ブックを生成しない',()=>{
+  const {c,pairId,folder,store}=gscArchiveFixture();
+  c.ppGscCatalog_=()=>({entries:{[pairId]:store}});
+  let made=0;
+  c.SpreadsheetApp.create=()=>made++;
+  assert.throws(()=>c.ppGscOpenBook_({},pairId),/再作成/);
+  folder.getFilesByName=()=>({hasNext:()=>true,next:()=>({})});
+  assert.throws(()=>c.ppGscOpenBook_({},pairId),/重複/);
+  assert.equal(made,0);
+});
+
+test('既存の期間は本体を参照し、新規の期間は別ブックで検証してから比較に使う',()=>{
+  const {c,pairId,store,site,rows}=gscArchiveFixture();
+  const main={},old={};
+  c.playPointGscGetSpreadsheet_=()=>main;
+  c.playPointGscEnsureHistorySheet_=()=>old;
+  let split=false,opens=0,views=0;
+  c.ppGscOpenBook_=()=>{opens++;return store;};
+  c.playPointGscRowsForPair_=sheet=>sheet===old&&split?[]:rows;
+  c.playPointGscRebuildComparisonViews_=(ss,values,key)=>{
+    assert.equal(ss,main);assert.equal(key,pairId);assert.equal(values[0][18],site);
+    if(split)assert.equal(store.row[1],'VERIFIED');
+    views++;
+  };
+  c.ppGscStorageStatus_=()=>({});
+  c.playPointGscCaptureUnlocked_(pairId.slice(-10));
+  assert.equal(opens,0);
+  split=true;
+  c.playPointGscCaptureUnlocked_(pairId.slice(-10));
+  assert.equal(opens,1);assert.equal(views,2);
+  rows[0][9]++;
+  assert.throws(()=>c.playPointGscCaptureUnlocked_(pairId.slice(-10)),/不一致/);
+  assert.equal(views,2);
+});
+
+test('分割後の容量監視は主表の実測、Drive余裕、未完了を区別する',()=>{
+  const {c,store,rows,pairId}=gscArchiveFixture();
+  store.row[2]='https://docs.google.com/spreadsheets/d/1/edit';
+  c.ppGscCommitBook_(store,rows);
+  const cfg=c.PLAYPOINT_GSC_28D_CONFIG;
+  let cells=6000000,used=50,grid;
+  const index={getRange:()=>({getValues:()=>[[cfg.indexVersion],[12,25],[]],setValues:v=>grid=v})};
+  const old={getSheetId:()=>12,getLastRow:()=>25,getMaxRows:()=>cells/10,getMaxColumns:()=>10};
+  const ss={getSheetByName:n=>n===cfg.indexSheet?index:old,getSheets:()=>[old]};
+  c.ppGscCatalog_=()=>({entries:{[pairId]:store}});
+  c.DriveApp.getStorageLimit=()=>100;
+  c.DriveApp.getStorageUsed=()=>used;
+  assert.equal(c.ppGscStorageStatus_(ss).state,'OK');assert.equal(grid[2][3],2000000);
+  used=94;assert.equal(c.ppGscStorageStatus_(ss).state,'PLAN_SOON');
+  cells=8010000;assert.equal(c.ppGscStorageStatus_(ss).state,'PLAN_ARCHIVE');
+  store.row[1]='WRITING';assert.equal(c.ppGscStorageStatus_(ss).state,'CHECK');
+});
+
+test('日次の退避が失敗した時点では既存の集計表を書き換えない',()=>{
+  const c=searchDemandRuntime(demandResponse);
+  let publishes=0;
+  c.ppGscSnapshot_=()=>{throw Error('保存失敗');};
+  c.ppSearchPublish_=()=>publishes++;
+  assert.throws(()=>c.capturePlayPointSearchDemand(),/保存失敗/);
+  assert.equal(publishes,0);
+});
+
+test('旧版の見積りを期間数と残セル数に直し、履歴本体は書き換えない',()=>{
+  const {context:c}=loadGscCaptureRuntime();
+  const f=fakeGscIndexBook(c,[Array.from(c.PLAYPOINT_GSC_28D_CONFIG.headers),['2026-09-01__2026-09-28']]);
+  c.playPointGscEnsureIndex_(f.history,false);
+  f.index().set(1,8,'weekly_estimate_rows');
+  f.index().set(3,8,14);
+  c.playPointGscEnsureIndex_(f.history,false);
+  const grid=f.index().values();
+  assert.equal(grid[1][7],1);
+  assert.equal(grid[2][7],8000000-49000);
+  assert.ok(f.writes.every(write=>write.name===c.PLAYPOINT_GSC_28D_CONFIG.indexSheet));
+});
+
+test('台帳作成中のタイムアウト後は作成済みタブを使用し、保全先の欠落を検出する',()=>{
+  const {c,pairId}=gscArchiveFixture();
+  const record=[pairId,'VERIFIED','https://docs.google.com/spreadsheets/d/test/edit',100,'2026-12-13',
+    'https://drive.google.com/file/d/backup/view','1'.repeat(64),'a'.repeat(64)];
+  const sheet={getLastRow:()=>2,getRange:()=>({getValues:()=>[c.PP_GSC_STORAGE.header,record]})};
+  let created=0;
+  const ss={getSheetByName:()=>created?sheet:null,insertSheet(){created++;throw Error('timeout');}};
+  assert.throws(()=>c.ppGscCatalog_(ss),/台帳/);
+  assert.equal(created,0);
+  assert.equal(c.ppGscCatalog_(ss,true).entries[pairId].number,2);
+  record[5]='';
+  assert.throws(()=>c.ppGscCatalog_(ss),/不足/);
+  assert.equal(created,1);
 });
