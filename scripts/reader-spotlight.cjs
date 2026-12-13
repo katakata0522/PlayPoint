@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { INTERNATIONAL_LOCALES } = require('./locale-ids.cjs');
 const PICKS = Object.freeze({
-  ja: ['DIAMOND VALLEY', '/campaign/diamond-valley-2026/', 'Google Play 大感謝祭2026 攻略特集', 'クイズ全60問＋公式X5問・VIP部屋5問・ゲリラキャラ攻略まで全25記事を読めます。', null],
+  ja: ['DIAMOND VALLEY', '/campaign/diamond-valley-2026/', 'Google Play 大感謝祭2026 攻略特集', 'クイズ全60問＋第2週の鍵実測・特別な部屋5問・ゲリラキャラ攻略まで全25記事を読めます。', null],
   en: ['Before you buy', '/en/articles/google-play-points-promotion-not-applied.html', 'Check whether your Play Points offer applies', 'Eligibility, activation and deadlines', null],
   ko: ['구매 전 확인', '/ko/articles/google-play-points-promotion-not-applied.html', '내 구매에 포인트 프로모션이 적용되는지 확인하기', '대상·활성화·기한 확인', null],
   tw: ['購買前確認', '/tw/articles/google-play-points-promotion-not-applied.html', '確認你的購買是否符合點數優惠條件', '適用資格、啟用方式與期限', null]
