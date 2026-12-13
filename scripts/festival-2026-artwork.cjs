@@ -139,6 +139,24 @@ const cards = {
     alt: '原神のクイズ03の問題用紙。瓶・弓・リンゴの絵と、丸数字を組み合わせる手がかりが並ぶ',
     square: [{ file: quiz + 'genshin-03.webp', crop: [13, 3, 252, 252] }],
     wide: [{ file: quiz + 'genshin-03.webp', box: [73, 33, 1054, 362] }]
+  },
+  '2026-12-13-diamond-valley-2026-week2': {
+    title: '2週目攻略｜12月14日から何が変わる？', theme: '#223a52', paper: '#eaf2fb',
+    alt: '1週目報酬のカウントダウン画面と特別な部屋のモニュメント',
+    square: [photo('week-one.webp', [218, 128, 390, 390])],
+    wide: [
+      photo('week-one.webp', [176, 125, 1140, 490], [20, 14, 650, 400]),
+      { file: '2026-12/diamond-valley-vip-quiz/vip-room.webp', crop: [120, 90, 960, 640], box: [690, 14, 490, 400] }
+    ]
+  },
+  '2026-12-13-diamond-valley-2026-diamond-farming': {
+    title: 'ダイヤモンドの効率的な集め方', theme: '#1f4247', paper: '#e8f6f5',
+    alt: '青い宝箱と5,000 Playポイントの応募カード',
+    square: [photo('blue-chest.webp', [246, 171, 430, 430])],
+    wide: [
+      photo('blue-chest.webp', [220, 150, 480, 470], [60, 18, 410, 392]),
+      photo('prizes-points.webp', [365, 304, 702, 282], [500, 34, 650, 360])
+    ]
   }
 };
 
