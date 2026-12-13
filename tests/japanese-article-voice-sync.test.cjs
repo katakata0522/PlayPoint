@@ -125,7 +125,7 @@ test('all registered Japanese articles are synchronized with closing thanks, ad-
     assert.match(html, /KatakataLab（カタカタラボ）/, relativePath);
     assert.match(html, /<a href="https:\/\/katakatalab\.com\/higedanfan\/" target="_blank" rel="noopener noreferrer">Official髭男dismのファンサイト<\/a>/, relativePath);
     assert.doesNotMatch(html, /115万キロのファンノート/, relativePath);
-    assert.equal(html.includes(CLOSING_THANKS_TEXT), true, `${relativePath}: closing thanks missing`);
+    assert.equal(html.includes(`<p>${CLOSING_THANKS_TEXT}</p>`), true, `${relativePath}: 2-line closing thanks missing`);
 
     const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
     assert.ok(articleMatch, `${relativePath}: <article> missing`);
