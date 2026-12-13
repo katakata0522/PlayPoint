@@ -106,7 +106,11 @@
                 ${sources.map(source => `<li><a href="${fallbackUtils.escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${fallbackUtils.escapeHtml(source.label)}</a></li>`).join('')}
             </ul>
         `;
-        article.appendChild(notice);
+        const tailAnchor = Array.from(article.children).find(child =>
+            child.matches('.article-language-links, .article-nav, .article-ad-container, .game-ad-container')
+        );
+        if (tailAnchor) article.insertBefore(notice, tailAnchor);
+        else article.appendChild(notice);
     }
 
     function setupCalculatorPrompt() {
