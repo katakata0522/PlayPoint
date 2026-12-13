@@ -529,11 +529,14 @@ function capturePlayPointOperationsDashboard(){
       return {label:spec[0],state:state,completed:completed,latest:latest,note:note.slice(0,350),
         sheet:spec[2],url:url(sheet),priority:priority,order:index};
     });
-    var index=ss.getSheetByName('🗂GSC履歴索引'), capacity=index&&index.getLastRow()>=3?index.getRange(1,1,3,8).getValues():null;
-    var capState=capacity&&capacity[0][0]==='GSC_HISTORY_INDEX_V1'?String(capacity[1][6]||'NOT_CAPTURED'):'NOT_CAPTURED';
-    checks.push({label:'GSC履歴容量',state:capState,completed:'',latest:'',
-      note:capacity?'割当セル '+capacity[1][4]+' / 運用目安 '+capacity[1][5]+' / 余裕週 '+capacity[2][7]+'（概算）':'索引・容量の未取得',
-      sheet:'🗂GSC履歴索引',url:url(index),priority:capState==='PLAN_ARCHIVE'?0:capState==='OK'?3:1,order:99});
+    // Drive障害で他の計測状態まで非表示にしない。
+    var cap;
+    try { cap=ppGscStorageStatus_(ss); }
+    catch(error){cap={state:'ERROR',detail:'GSC保存先の確認に失敗。履歴と保存台帳を確認してください。'};}
+    var catalog=ss.getSheetByName('🗄GSC保存台帳');
+    checks.push({label:'GSC履歴容量',state:cap.state,completed:cap.stamp||'',latest:cap.latest||'',
+      note:cap.detail,sheet:'🗄GSC保存台帳',url:url(catalog),
+      priority:cap.state==='OK'?3:cap.state==='PLAN_SOON'?1:0,order:99});
     var overview={pace:'',gap:'',seven:'',thirty:'',period:''},growth=ss.getSheetByName(PLAYPOINT_GROWTH_A.opportunitySheet);
     if(growth&&growth.getLastRow()>=8){
       var g=growth.getRange(1,1,5,8).getValues(), match=/ ～ (\d{4}-\d{2}-\d{2})$/.exec(String(g[2][1]||''));

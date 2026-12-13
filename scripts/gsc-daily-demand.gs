@@ -72,6 +72,8 @@ function ppSearchHourly_(start, end, limit) {
   }
   if (!rows.length) throw new Error('検索速報に行がありません。前回の表を保持します。');
   rows.sort((a,b) => b.clicks - a.clicks || b.impressions - a.impressions || Date.parse(b.keys[0]) - Date.parse(a.keys[0]));
+  // 保存を検証できなければ本体の前回値を維持し、既存の監視で通知する。
+  ppGscSnapshot_('Hourly',end,{start:start,end:end,latest:latest,first:first,capped:capped,dimensions:dims,rows:rows});
   return {rows:rows, latest:latest, first:first, detail:rows.length + '行 / 観測最終 ' + latest +
     ' / 未確定開始 ' + (first || '情報なし') + (capped.length ? ' / 上位' + limit + '行に制限 ' + capped.join(',') : '')};
 }
@@ -274,6 +276,8 @@ function ppSearchDaily_(force, deadline) {
       const data = ppSearchCollect_(today,end,deadline);
       ppSearchCheckDeadline_(deadline);
       const stamp = currentTimestamp_();
+      ppGscSnapshot_('Daily',today,{queryColumns:['date','query','clicks','impressions','ctr','position','state'],
+        pageColumns:['date','query','page','clicks','impressions','ctr','position','state'],data:data});
       ppSearchPublish_(ss,data,stamp);
       SpreadsheetApp.flush();
       const stale = end < playPointGscShiftIsoDate_(today,-4);
