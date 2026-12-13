@@ -27,8 +27,10 @@ test('normalizeJapaneseArticleVoice normalizes author-profile-box and author-box
 
   const onceProfile = normalizeJapaneseArticleVoice(profileHtml);
   assert.match(onceProfile, /class="author-profile-title">この記事の著者：/);
+  assert.match(onceProfile, /2026年9月、ついにGoogle Play Pointsのダイヤモンドに到達しました。いちばんびっくりしたのは私です。/);
   assert.match(onceProfile, /KatakataLab（カタカタラボ）/);
-  assert.match(onceProfile, /Official髭男dism/);
+  assert.match(onceProfile, /<a href="https:\/\/katakatalab\.com\/higedanfan\/" target="_blank" rel="noopener noreferrer">Official髭男dismのファンサイト<\/a>/);
+  assert.doesNotMatch(onceProfile, /115万キロのファンノート/);
   assert.match(onceProfile, /href="\.\.\/author\/katakata\.html" rel="author">プロフィールはこちら/);
   assert.equal(normalizeJapaneseArticleVoice(onceProfile), onceProfile);
 
@@ -119,8 +121,10 @@ test('all registered Japanese articles are synchronized with closing thanks, ad-
   assert.ok(files.length >= 159);
   for (const relativePath of files) {
     const html = fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
+    assert.match(html, /2026年9月、ついにGoogle Play Pointsのダイヤモンドに到達しました。いちばんびっくりしたのは私です。/, relativePath);
     assert.match(html, /KatakataLab（カタカタラボ）/, relativePath);
-    assert.match(html, /Official髭男dism/, relativePath);
+    assert.match(html, /<a href="https:\/\/katakatalab\.com\/higedanfan\/" target="_blank" rel="noopener noreferrer">Official髭男dismのファンサイト<\/a>/, relativePath);
+    assert.doesNotMatch(html, /115万キロのファンノート/, relativePath);
     assert.equal(html.includes(CLOSING_THANKS_TEXT), true, `${relativePath}: closing thanks missing`);
 
     const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);

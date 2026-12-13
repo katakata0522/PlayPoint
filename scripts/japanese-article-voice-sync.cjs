@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { getJapaneseArticleRepoPaths } = require('./game-guide-article-catalog.cjs');
 
-const CLOSING_THANKS_TEXT = '最後までお読みいただきありがとうございました。また別の記事でお会いしましょう。';
+const CLOSING_THANKS_TEXT = '最後までお読みいただきありがとうございました！また別の記事でお会いしましょう！👐';
 const RELATED_CONTAINER_PATTERN = /<(section|aside|nav)\b([^>]*class=["'][^"']*\b(?:related-links-section|contextual-guide-links|article-related-guides)\b[^"']*["'][^>]*)>([\s\S]*?)<\/\1>/gi;
 const AUTHOR_PROFILE_BOX_PATTERN = /(<div\b[^>]*class=["'][^"']*\bauthor-profile-box\b[^"']*["'][^>]*>[\s\S]*?<div\b[^>]*class=["'][^"']*\bauthor-info\b[^"']*["'][^>]*>[\s\S]*?<p\b[^>]*class=["'][^"']*\bauthor-profile-title\b[^"']*["'][^>]*>[\s\S]*?<\/p>)(\s*)<p\b[^>]*>[\s\S]*?<\/p>(\s*<\/div>\s*<\/div>)/gi;
 const AUTHOR_BOX_PATTERN = /(<div\b[^>]*class=["'][^"']*\bauthor-box\b[^"']*["'][^>]*>[\s\S]*?<div\b[^>]*class=["'][^"']*\bauthor-info\b[^"']*["'][^>]*>[\s\S]*?<h3\b[^>]*>[\s\S]*?<\/h3>)(\s*)<p\b[^>]*>[\s\S]*?<\/p>(\s*<\/div>\s*<\/div>)/gi;
@@ -13,9 +13,10 @@ const VOID_HTML_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img
 function buildWarmAuthorParagraph(authorHref = '/author/katakata.html') {
   const safeHref = String(authorHref || '/author/katakata.html').replace(/"/g, '&quot;');
   return (
+    `2026年9月、ついにGoogle Play Pointsのダイヤモンドに到達しました。いちばんびっくりしたのは私です。` +
     `<a href="https://katakatalab.com/" target="_blank" rel="noopener noreferrer">KatakataLab（カタカタラボ）</a>` +
-    `やOfficial髭男dismのファンサイトなど、「作りたい！」と思ったサイトを楽しく作っています。` +
-    `Google Play Pointsも実際に試しながら発信中です。<a href="${safeHref}" rel="author">プロフィールはこちら</a>`
+    `や<a href="https://katakatalab.com/higedanfan/" target="_blank" rel="noopener noreferrer">Official髭男dismのファンサイト</a>など、「作りたい！」と思ったサイトを楽しく作っています。` +
+    `<a href="${safeHref}" rel="author">プロフィールはこちら</a>`
   );
 }
 
