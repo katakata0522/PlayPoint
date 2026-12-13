@@ -680,6 +680,92 @@
     "browseCategory": "ゲーム別課金"
   },
   {
+    "id": "2026-12-13-diamond-valley-2026-week2",
+    "title": "Google Play 大感謝祭2026の2週目攻略｜12月14日から何が変わる？",
+    "listTitle": "大感謝祭2026の2週目攻略｜12月14日から特別な部屋開放＆週間報酬切替",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "ダイヤモンドバレー",
+      "2週目",
+      "特別な部屋",
+      "週間報酬"
+    ],
+    "description": "12月14日からの「特別な部屋」の一般開放予定、VIP週間報酬の第2週切り替え、レベル100到達後に確認したい優先順位を会員ランク別に整理しました。",
+    "listDescription": "12月14日からの特別な部屋の一般開放予定と、VIP週間報酬の第2週切り替え、Lv100後の確認事項を会員別に整理。",
+    "file": "../articles/2026-12-13-diamond-valley-2026-week2.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-week2-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-diamond-valley-2026-week2-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集（全22記事一覧）"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
+        "週間報酬の紫の宝箱と鍵の開け方｜全4週の予定と注意点"
+      ],
+      [
+        "/articles/2026-12-10-diamond-valley-2026-vip-quiz.html",
+        "特別な部屋の謎解き全5問の答え｜メタルパズルと解き方"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-diamond-farming.html",
+        "ダイヤモンドの効率的な集め方｜レベル100到達後にやること"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-13-diamond-valley-2026-diamond-farming",
+    "title": "ダイヤモンドの効率的な集め方｜レベル100到達後に毎日・毎週やること【大感謝祭2026】",
+    "listTitle": "ダイヤモンドの効率的な集め方｜レベル100到達後にやること",
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "ダイヤモンドバレー",
+      "ダイヤ集め",
+      "レベル100",
+      "週間報酬"
+    ],
+    "description": "レベル100到達後のダイヤ回収を「一度限り」「毎週」「ポイント交換」の順に整理。残高と累計獲得数の見分け方や、1,000ダイヤで増やせる応募口数の目安もまとめました。",
+    "listDescription": "Lv100後のダイヤ回収を一度限り・毎週・ポイント交換の順に整理。残高と累計獲得数の違いも分かります。",
+    "file": "../articles/2026-12-13-diamond-valley-2026-diamond-farming.html",
+    "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-diamond-farming-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-13-diamond-valley-2026-diamond-farming-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集（全22記事一覧）"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-week2.html",
+        "2週目攻略｜12月14日から何が変わる？"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-valley-pass.html",
+        "日本版Valley Pass全報酬一覧とランク別の違い"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-items.html",
+        "賢者の石・めざめの秘薬・煌めくダイヤの宝箱は交換すべき？"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-13-monst-orb50-exchange-reset-2026",
     "title": "モンストWebショップのオーブ50個は12月28日に交換回数リセット｜交換前の確認ポイント",
     "listTitle": "モンストWebショップ「オーブ50個」12/28交換リセット｜必要ptと注意点",
@@ -4389,7 +4475,7 @@
     "title": "一般会員が無課金で応募できる景品は？ブロンズ〜ゴールド攻略【大感謝祭2026】",
     "listTitle": "一般会員の無課金攻略｜応募できる景品とダイヤの集め方",
     "date": "2026-12-08",
-    "modified": "2026-12-08",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -4846,7 +4932,7 @@
     "title": "VIP限定部屋の謎解き全5問の答え｜メタルパズルと解き方【Google Play 大感謝祭2026】",
     "listTitle": "VIP限定部屋の謎解き全5問の答えと解き方",
     "date": "2026-12-10",
-    "modified": "2026-12-11",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -4888,10 +4974,10 @@
   },
   {
     "id": "2026-12-08-diamond-valley-2026-weekly-chests",
-    "title": "週間報酬の紫の宝箱と青い鍵の開け方｜VIPはレベル75へ【大感謝祭2026】",
-    "listTitle": "初週の宝箱とマスターキーの入手方法",
+    "title": "週間報酬の紫の宝箱と鍵の開け方｜VIPはレベル75へ・全4週の予定【大感謝祭2026】",
+    "listTitle": "週間報酬の宝箱と鍵の開け方｜VIPはLv75へ・全4週の予定",
     "date": "2026-12-08",
-    "modified": "2026-12-09",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -4906,8 +4992,8 @@
       "青い鍵",
       "レベル75"
     ],
-    "description": "Google Play 大感謝祭2026の週間報酬（初週12月13日まで）攻略。釣りで青い宝箱の鍵を3つ集める方法、プラチナ・ダイヤモンド会員がValley Passレベル75で得るマスターキー、紫の宝箱を開けた実機結果を紹介します。",
-    "listDescription": "Google Play 大感謝祭2026の週間報酬（初週12月13日まで）攻略。釣りで青い宝箱の鍵を3つ集める方法、プラチナ・ダイヤモンド会員がValley Passレベル75で得るマスターキー、紫の宝箱を開けた実機結果を紹介します。",
+    "description": "Google Play 大感謝祭2026の週間報酬（第1週〜第4週）攻略。釣りで青い鍵を3本集めた初週の実測結果と、Valley Passレベル75のマスターキー、12月14日以降の第2週・第4週火曜開始の注意点をまとめました。",
+    "listDescription": "初週の実測記録はそのままに全4週（第4週は12/29火曜予定）を整理。Lv75マスターキーの注意点も確認できます。",
     "file": "../articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-weekly-chests-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4934,7 +5020,7 @@
     "title": "無課金でレベル100攻略！約4時間プレイとゴーレム戦のコツ【大感謝祭2026】",
     "listTitle": "無課金でレベル100まで約4時間｜ゴーレム攻略",
     "date": "2026-12-08",
-    "modified": "2026-12-09",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -5146,7 +5232,7 @@
     "title": "Google Play 大感謝祭2026本編の進め方｜限定ルーム・景品応募",
     "listTitle": "大感謝祭2026本編の進め方｜限定ルームと景品応募",
     "date": "2026-12-07",
-    "modified": "2026-12-11",
+    "modified": "2026-12-13",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
