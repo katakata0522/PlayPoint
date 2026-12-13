@@ -147,3 +147,15 @@
     margin: 14px 0 10px !important;
   }
 }
+.dv-quiz .x-puzzle-item {
+  margin: 1.75rem 0 2.1rem;
+}
+.dv-quiz .x-puzzle-item h3 {
+  margin: 0 0 .65rem;
+}
+.dv-quiz .x-puzzle-item figure {
+  margin: 0 0 .85rem;
+}
+.dv-quiz .x-puzzle-answer {
+  margin: .35rem 0 .75rem;
+}
