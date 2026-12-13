@@ -193,6 +193,26 @@ function ppSearchTrends_(data) {
   return rows.sort((x,y) => y[4]-x[4] || y[2]-x[2] || x[0].localeCompare(y[0]));
 }
 
+// タブ追加が成功した直後でも、次の読み出しがタイムアウトすることがある。
+// 作成済みかを再確認し、構造変更と明細書き込みを混在させない。
+function ppSearchPrepare_(ss, name, headers, count) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+      if (!sheet.getLastRow() && sheet.getMaxColumns() === 26 && sheet.getMaxRows() === 1000) {
+        // 初期状態の空の専用表のみ、行追加前に不要な初期列を省く。
+        sheet.deleteColumns(headers.length + 1, 26 - headers.length);
+      }
+      ensureSheetSize_(sheet, count + 1, headers.length);
+      SpreadsheetApp.flush();
+      return sheet;
+    } catch (error) {
+      if (attempt >= 2 || !/タイムアウト|timed out|timeout/i.test(errorMessage_(error))) throw error;
+      Utilities.sleep(1000 * (attempt + 1));
+    }
+  }
+}
+
 function ppSearchPublish_(ss, data, stamp) {
   const cfg = PP_SEARCH_DEMAND;
   const metrics = ['クリック数','表示回数','CTR','平均掲載順位','データ状態','取得日時（JST）'];
@@ -215,27 +235,22 @@ function ppSearchPublish_(ss, data, stamp) {
       throw new Error(name + ' の列構成または件数を確認してください。');
     }
   });
-  tables.forEach(([name,headers,rows,widths,ctr,textCols]) => {
-    let sheet = ss.getSheetByName(name);
-    if (!sheet) {
-      sheet = ss.insertSheet(name);
-      // 新規の空表に限り、行拡張前に未使用の初期列を省く。既存表の列は変更しない。
-      const spare = sheet.getMaxColumns() - headers.length;
-      if (spare > 0) sheet.deleteColumns(headers.length + 1, spare);
-    }
-    ensureSheetSize_(sheet, rows.length+1, headers.length);
+  const sheets = tables.map(([name,headers,rows]) => ppSearchPrepare_(ss,name,headers,rows.length));
+  tables.forEach(([name,headers,rows,widths,ctr,textCols],index) => {
+    const sheet = sheets[index];
     textCols.forEach(col => sheet.getRange(2,col,rows.length,1).setNumberFormat('@'));
     replaceSheet_(sheet,headers,rows.map(r => r.concat(stamp)),COLORS.SEARCH_BLUE);
     const n = name === cfg.trends ? 2 : 1;
     sheet.getRange(2,ctr,rows.length,n).setNumberFormat('0.00%');
     sheet.getRange(2,ctr+n,rows.length,n).setNumberFormat('0.00');
-    sheet.setFrozenColumns(2);
+    sheet.setFrozenColumns(name === cfg.trends ? 1 : 2);
     widths.forEach((width,i) => sheet.setColumnWidth(i+1,width));
     if (name === cfg.trends) {
       sheet.getRange(1,2).setNote('確定日のみ。新規候補は前7日未観測、最終日初出は前13日未観測。' +
         '表示が前期比1.5倍以上かつ3日で10回増、7日で20回増から急伸。表示20回以上でクリックなし。' +
         '匿名化・上位行制限があるため未観測は検索自体がゼロとは限りません。');
     }
+    SpreadsheetApp.flush();
   });
 }
 

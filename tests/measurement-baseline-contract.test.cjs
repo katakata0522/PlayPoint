@@ -1265,3 +1265,23 @@ test('時間別はPT日単位で上限を明記し、夏時間の重複時刻と
   assert.match(result.detail,/制限 2026-11-01/);
   assert.throws(()=>c.ppSearchHourly_('2026-11-02','2026-11-02',2),/行がありません/);
 });
+
+test('タブの作成直後にタイムアウトしても再作成せず、登録済みの列を維持する',()=>{
+  const c=searchDemandRuntime();
+  let sheet=null, creates=0, expands=0, waits=0, deletes=0;
+  const ss={getSheetByName:()=>sheet,insertSheet(){
+    creates++;
+    sheet={getLastRow:()=>0,getMaxColumns:()=>26,getMaxRows:()=>1000,deleteColumns(i,n){deletes++;assert.deepEqual([i,n],[10,17]);}};
+    throw Error('スプレッドシート のサービスがタイムアウトしました。');
+  }};
+  c.Utilities.sleep=()=>waits++;
+  c.ensureSheetSize_=()=>expands++;
+  c.ppSearchPrepare_(ss,'test',Array(9),2000);
+  assert.deepEqual([creates,expands,waits,deletes],[1,1,1,1]);
+  sheet.getLastRow=()=>5;
+  c.ppSearchPrepare_(ss,'test',Array(9),2000);
+  assert.deepEqual([creates,expands,waits,deletes],[1,2,1,1]);
+  sheet.getLastRow=()=>{throw Error('権限不足');};
+  assert.throws(()=>c.ppSearchPrepare_(ss,'test',Array(9),2000),/権限不足/);
+  assert.equal(waits,1);
+});
