@@ -406,6 +406,141 @@ const DISTINCT_MAPPING = {
     subtitle: '純雨・雨の雫の違いと召喚日数の逆算',
     points: ['購入時に純雨300・日次は雨90', '開催中ガチャまでの受取数確認', '決済画面で対象倍率を確認'],
     accentColor: '#f59e0b'
+  },
+  '2026-12-13-monst-orb50-exchange-reset-2026.html': {
+    image: '2026-12-13-monst-orb50-exchange-reset-2026.jpg',
+    title: 'モンスト「オーブ50個」<br>12/28 交換回数リセット',
+    template: '2026-12-13-monst-orb50-exchange-reset-2026',
+    category: 'モンストWebショップ',
+    subtitle: '対象4商品の必要ポイントとd払い抽選条件',
+    points: ['残高ではなく交換回数が戻る', '時刻未定・当日発表を確認', 'd払い抽選は12/11 10時開始'],
+    accentColor: '#f59e0b'
+  },
+  '2026-12-13-google-store-holiday-sale-2026.html': {
+    image: '2026-12-13-google-store-holiday-sale-2026.jpg',
+    title: 'Googleストア ホリデーセール<br>Pixel 11 Pro いくらお得？',
+    template: '2026-12-13-google-store-holiday-sale-2026',
+    category: 'ホリデーセール2026',
+    subtitle: '即時値引き・ストアポイント・下取りの内訳整理',
+    points: ['12月29日23:59まで開催', 'ストアポイントは2年間有効', 'ゲスト注文は付与対象外'],
+    accentColor: '#38bdf8'
+  },
+  '2026-12-13-google-play-digital-gift-20percent-2026.html': {
+    image: '2026-12-13-google-play-digital-gift-20percent-2026.jpg',
+    title: 'Google Play デジタルギフト<br>最大20%分キャンペーン攻略',
+    template: '2026-12-13-google-play-digital-gift-20percent-2026',
+    category: 'デジタルギフト特典',
+    subtitle: '第1ターム終了後の応募と20%ライン早見表',
+    points: ['12/21 第2タームで応募可', '購入1/5・応募1/8・登録3/1', 'Android版Playストア限定'],
+    accentColor: '#34d399'
+  },
+  '2026-12-13-ace-attorney-winter-sale-google-play-2026.html': {
+    image: '2026-12-13-ace-attorney-winter-sale-google-play-2026.jpg',
+    title: 'Android版「逆転裁判」が990円〜<br>年末セール＆Playクレジット',
+    template: '2026-12-13-ace-attorney-winter-sale-google-play-2026',
+    category: 'Androidセール',
+    subtitle: '4・5・6＆大逆転1・2の価格と1/5改定前の注意点',
+    points: ['5作合計 12,150円引き', '2027年1月5日23:59まで', '1/5レート改定前の交換推奨'],
+    accentColor: '#60a5fa'
+  },
+  '2026-12-13-pokemon-go-pass-december-2026-webstore.html': {
+    image: '2026-12-13-pokemon-go-pass-december-2026-webstore.jpg',
+    title: 'ポケモンGO デラックス12月版<br>Web Store購入特典比較',
+    template: '2026-12-13-pokemon-go-pass-december-2026-webstore',
+    category: 'ポケモンGO攻略',
+    subtitle: 'バトルパス追加道具とジゲンふかそうち期限',
+    points: ['進行1/5・受取1/7 10時まで', '1/2〜3 上限解除デー', 'ふかそうち期限 1/12 10時'],
+    accentColor: '#2dd4bf'
+  },
+  '2026-12-13-dpay-digital-egift-10000-lottery.html': {
+    image: '2026-12-13-dpay-digital-egift-10000-lottery.jpg',
+    title: 'd払い デジタルeギフト購入で<br>最大1万dポイント抽選',
+    template: '2026-12-13-dpay-digital-egift-10000-lottery',
+    category: 'd払いキャンペーン',
+    subtitle: '1回1,000円以上の条件とPlayストア20%企画の違い',
+    points: ['12/10〜1/11・最大10口', 'dカード/残高支払いに注意', '20%企画とは併用不可'],
+    accentColor: '#fb7185'
+  },
+  '2026-12-13-dpay-game-webstore-lottery-2026.html': {
+    image: '2026-12-13-dpay-game-webstore-lottery-2026.jpg',
+    title: 'ゲーム公式Webストア×d払い<br>最大5万dポイント抽選比較',
+    template: '2026-12-13-dpay-game-webstore-lottery-2026',
+    category: 'Webストア比較',
+    subtitle: '3,000円ごとの口数とGoogle Play課金との使い分け',
+    points: ['〜1/12 合計3,000円ごと1口', '他社クレカ払いは対象外', 'WebストアはPlay pt対象外'],
+    accentColor: '#fbbf24'
+  },
+  '2026-12-13-monst-webshop-v-coupon-2026.html': {
+    image: '2026-12-13-monst-webshop-v-coupon-2026.jpg',
+    title: 'モンストWebショップ<br>Vクーポン最大+10%＆上限500pt',
+    template: '2026-12-13-monst-webshop-v-coupon-2026',
+    category: 'モンスト課金ガイド',
+    subtitle: '12/1〜1/31 三井住友カードVpass事前取得と注意点',
+    points: ['月上限500ポイント', '1月利用は再取得必須', 'Web購入はPlay pt対象外'],
+    accentColor: '#34d399'
+  },
+  '2026-12-13-google-play-digital-gift-not-delivered.html': {
+    image: '2026-12-13-google-play-digital-gift-not-delivered.jpg',
+    title: 'Google Play デジタルギフトが<br>届かない・誤送信の対処法',
+    template: '2026-12-13-google-play-digital-gift-not-delivered',
+    category: 'ギフトトラブル解決',
+    subtitle: '通常1時間〜24時間目安・注文番号での再送信申請',
+    points: ['買い直しは不要', '購入者が再送を申請', '予約日時・リンク再取得'],
+    accentColor: '#f87171'
+  },
+  '2026-12-13-play-points-brand-gift-cards.html': {
+    image: '2026-12-13-play-points-brand-gift-cards.jpg',
+    title: 'Play Pointsでブランド専用<br>ギフトカードを買う条件とは',
+    template: '2026-12-13-play-points-brand-gift-cards',
+    category: '新交換先ガイド',
+    subtitle: '150pt超条件・他決済との併用・Playクレジットとの比較',
+    points: ['段階提供・Android限定', '割引中カードは不可', 'Playギフト自体は買えない'],
+    accentColor: '#38bdf8'
+  },
+  '2026-12-13-google-play-games-leagues-rewards.html': {
+    image: '2026-12-13-google-play-games-leagues-rewards.jpg',
+    title: 'Play Games リーグ参加方法｜<br>ポイント報酬と反映確認',
+    template: '2026-12-13-google-play-games-leagues-rewards',
+    category: '無料ポイント獲得',
+    subtitle: '対象条件・最低スコア・ランキング確定後の受取手順',
+    points: ['日本含む対象国で順次提供', '管理アカウントは不可', '受取期限の終了に注意'],
+    accentColor: '#fbbf24'
+  },
+  '2026-12-13-google-play-games-sidekick-guide.html': {
+    image: '2026-12-13-google-play-games-sidekick-guide.jpg',
+    title: 'Google Play Gamesアシスタント<br>表示方法・クーポン・消し方',
+    template: '2026-12-13-google-play-games-sidekick-guide',
+    category: 'ゲーム便利機能',
+    subtitle: 'Android 13/RAM 3GB以上・画面端から特典確認',
+    points: ['課金前にクーポン確認', 'ハンドル長押しで移動可', 'Playストア設定でオフ可'],
+    accentColor: '#2dd4bf'
+  },
+  '2026-12-13-google-play-pass-pc-guide.html': {
+    image: '2026-12-13-google-play-pass-pc-guide.jpg',
+    title: 'PC版 Google Play Pass｜<br>追加料金なしと非対応の特典',
+    template: '2026-12-13-google-play-pass-pc-guide',
+    category: 'Play Pass PCガイド',
+    subtitle: '同一アカウント引き継ぎ・500以上のPC対象ゲーム',
+    points: ['スマホ契約なら追加料金不要', 'クラウド同期対応', 'Pass特典はPC/XR非対応'],
+    accentColor: '#60a5fa'
+  },
+  '2026-12-13-pokemon-go-reward-road-guide.html': {
+    image: '2026-12-13-pokemon-go-reward-road-guide.jpg',
+    title: 'ポケモンGO リワードロード｜<br>貯め方・月末リセット・受取法',
+    template: '2026-12-13-pokemon-go-reward-road-guide',
+    category: 'ポケモンGO課金',
+    subtitle: '実通貨対象・Web Store手動受取・Play Pointsとの違い',
+    points: ['毎月末で進捗リセット', 'アプリ購入もWebで受取', 'ポケコイン交換は対象外'],
+    accentColor: '#fb7185'
+  },
+  '2026-12-13-pokemon-go-paid-gifts-2026.html': {
+    image: '2026-12-13-pokemon-go-paid-gifts-2026.jpg',
+    title: 'ポケモンGO 有料プレゼント｜<br>先行5か国と日本対応状況',
+    template: '2026-12-13-pokemon-go-paid-gifts-2026',
+    category: 'ポケモンGO新機能',
+    subtitle: '豪・独・韓・墨・仏で先行提供・贈り主報酬と制限',
+    points: ['日本は開始日未記載', 'リワードは贈り主のみ獲得', 'ゲーム内ショップ専用'],
+    accentColor: '#a78bfa'
   }
 };
 

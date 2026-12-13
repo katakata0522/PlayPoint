@@ -223,7 +223,9 @@ test('ブログ初期表示は固定のおすすめと新着記事の計12件を
   const cards = openingTags(html).filter(node => node.tag === 'a' && node.attrs['data-blog-initial-card'] === 'true');
   assert.equal(cards.length,12);
   assert.deepEqual(cards.map(card => card.attrs.href),expected.map(article => article.file));
-  assert.deepEqual(cards.filter(card => card.attrs['aria-label']?.startsWith('おすすめ、')), [cards[0]]);
+  const recommendedCount = expected.filter(article => article.recommended).length;
+  assert.equal(recommendedCount, 3);
+  assert.deepEqual(cards.filter(card => card.attrs['aria-label']?.startsWith('おすすめ、')), cards.slice(0, recommendedCount));
   const serializedText = elementText(html);
   for (const article of expected) {
     assert.ok(serializedText.includes(utils.escapeHtml(article.listTitle)), article.id + ' title');

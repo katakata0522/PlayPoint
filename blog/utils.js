@@ -3,7 +3,11 @@
 
     // Constant for placeholder image (centralized)
     const PLACEHOLDER_IMAGE = '/images/article-placeholder.svg';
-    const RECOMMENDED_ARTICLE_ID = '2026-12-08-diamond-valley-2026-quiz';
+    const PINNED_ARTICLE_IDS = Object.freeze([
+        '2026-12-08-diamond-valley-2026-quiz',
+        '2026-12-10-diamond-valley-2026-vip-quiz',
+        '2026-12-08-diamond-valley-2026-valley-pass'
+    ]);
     const FEATURED_BADGE_IDS = new Set([
         '2026-12-10-diamond-valley-2026-vip-quiz',
         '2026-12-08-diamond-valley-2026-prizes-list',
@@ -145,10 +149,14 @@
         return articles.map((article, index) => {
             const published = validArticleDate(article.date);
             const modified = mode === 'updated' ? validArticleDate(article.modified) : '';
-            return { article, index, pinned: showRecommendation && article.id === RECOMMENDED_ARTICLE_ID, date: modified > published ? modified : published,
+            const pinRank = showRecommendation ? PINNED_ARTICLE_IDS.indexOf(article.id) : -1;
+            return { article, index, pinRank, pinned: pinRank !== -1, date: modified > published ? modified : published,
                 score: mode === 'relevance' && search && scorer ? scorer.score(article, search, 'ja') : 0 };
         }).sort((a, b) => {
-            const difference = Number(b.pinned) - Number(a.pinned) || b.score - a.score;
+            const pinDiff = Number(b.pinned) - Number(a.pinned);
+            if (pinDiff) return pinDiff;
+            if (a.pinned && b.pinned) return a.pinRank - b.pinRank;
+            const difference = b.score - a.score;
             if (difference) return difference;
             const left = a.date, right = b.date;
             if (!left || !right) return left ? -1 : right ? 1 : a.index - b.index;

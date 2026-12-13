@@ -636,6 +636,111 @@ const VISUAL_CARDS = {
       <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">雨の雫 貯蓄と課金計画</strong>
       <div style="font-size:16px;color:#fef3c7;">開催終了日までの受取数で選ぶ</div>
     </div>
+  `,
+  '2026-12-13-monst-orb50-exchange-reset-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #f59e0b;border-radius:16px;background:rgba(245,158,11,0.16);">
+      <div style="font-size:17px;color:#fde68a;font-weight:700;">モンストWebショップ</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">オーブ×50 交換回数リセット</strong>
+      <div style="font-size:16px;color:#fef3c7;">12月28日予定｜ポイント残高は維持</div>
+    </div>
+  `,
+  '2026-12-13-google-store-holiday-sale-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #38bdf8;border-radius:16px;background:rgba(56,189,248,0.16);">
+      <div style="font-size:17px;color:#bae6fd;font-weight:700;">12/11〜12/29 ホリデーセール</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Pixel 11 Pro 即時値引＋特典</strong>
+      <div style="font-size:16px;color:#e0f2fe;">ストアポイントとPlay Pointsは別残高</div>
+    </div>
+  `,
+  '2026-12-13-google-play-digital-gift-20percent-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">第2ターム 12/21〜・第3 12/29〜</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">最大20％分ギフトコード</strong>
+      <div style="font-size:16px;color:#d1fae5;">3,000円→600円｜Androidアプリ限定</div>
+    </div>
+  `,
+  '2026-12-13-ace-attorney-winter-sale-google-play-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #60a5fa;border-radius:16px;background:rgba(59,130,246,0.16);">
+      <div style="font-size:17px;color:#bfdbfe;font-weight:700;">〜2027/1/5 CAPCOMセール</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">逆転裁判4・5・6＆大逆転1・2</strong>
+      <div style="font-size:16px;color:#dbeafe;">Android版 990円〜｜Playクレジット対応</div>
+    </div>
+  `,
+  '2026-12-13-pokemon-go-pass-december-2026-webstore': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #2dd4bf;border-radius:16px;background:rgba(45,212,191,0.16);">
+      <div style="font-size:17px;color:#99f6e4;font-weight:700;">進行 〜1/5・受取 〜1/7</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">GOパスデラックス 12月版</strong>
+      <div style="font-size:16px;color:#ccfbf1;">Web Store道具特典 vs Google Play</div>
+    </div>
+  `,
+  '2026-12-13-dpay-digital-egift-10000-lottery': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb7185;border-radius:16px;background:rgba(244,63,94,0.16);">
+      <div style="font-size:17px;color:#fecdd3;font-weight:700;">12/10〜1/11 要エントリー</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">最大10,000 dポイント抽選</strong>
+      <div style="font-size:16px;color:#ffe4e6;">デジタルeギフト 1回1,000円以上</div>
+    </div>
+  `,
+  '2026-12-13-dpay-game-webstore-lottery-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fbbf24;border-radius:16px;background:rgba(245,158,11,0.16);">
+      <div style="font-size:17px;color:#fde68a;font-weight:700;">〜1/12 対象Webストア限定</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">最大50,000 dポイント抽選</strong>
+      <div style="font-size:16px;color:#fef3c7;">3,000円ごとに1口｜Play課金と比較</div>
+    </div>
+  `,
+  '2026-12-13-monst-webshop-v-coupon-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #34d399;border-radius:16px;background:rgba(16,185,129,0.16);">
+      <div style="font-size:17px;color:#a7f3d0;font-weight:700;">12/1〜1/31 三井住友カード</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Vクーポン 最大+10%</strong>
+      <div style="font-size:16px;color:#d1fae5;">月上限500pt・1月は再取得必須</div>
+    </div>
+  `,
+  '2026-12-13-google-play-digital-gift-not-delivered': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #f87171;border-radius:16px;background:rgba(248,113,113,0.16);">
+      <div style="font-size:17px;color:#fecaca;font-weight:700;">買い直し不要で再送信可</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ギフト未着・誤送信の対処</strong>
+      <div style="font-size:16px;color:#fee2e2;">注文番号（Order ID）で購入者が申請</div>
+    </div>
+  `,
+  '2026-12-13-play-points-brand-gift-cards': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #38bdf8;border-radius:16px;background:rgba(56,189,248,0.16);">
+      <div style="font-size:17px;color:#bae6fd;font-weight:700;">Android 150pt超から充当可</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ブランド専用ギフトカード</strong>
+      <div style="font-size:16px;color:#e0f2fe;">不足額併用可｜Playギフト自体は対象外</div>
+    </div>
+  `,
+  '2026-12-13-google-play-games-leagues-rewards': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fbbf24;border-radius:16px;background:rgba(245,158,11,0.16);">
+      <div style="font-size:17px;color:#fde68a;font-weight:700;">日本対応・参加登録必須</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Play Games リーグ報酬</strong>
+      <div style="font-size:16px;color:#fef3c7;">同一アカウント連携＆受取期限に注意</div>
+    </div>
+  `,
+  '2026-12-13-google-play-games-sidekick-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #2dd4bf;border-radius:16px;background:rgba(45,212,191,0.16);">
+      <div style="font-size:17px;color:#99f6e4;font-weight:700;">ゲーム中オーバーレイ機能</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">Play Games アシスタント</strong>
+      <div style="font-size:16px;color:#ccfbf1;">クーポン確認・移動・完全オフ手順</div>
+    </div>
+  `,
+  '2026-12-13-google-play-pass-pc-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #60a5fa;border-radius:16px;background:rgba(59,130,246,0.16);">
+      <div style="font-size:17px;color:#bfdbfe;font-weight:700;">500以上が追加料金なし</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">PC版 Google Play Pass</strong>
+      <div style="font-size:16px;color:#dbeafe;">ポイント特典・ブースターはPC非対応</div>
+    </div>
+  `,
+  '2026-12-13-pokemon-go-reward-road-guide': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #fb7185;border-radius:16px;background:rgba(244,63,94,0.16);">
+      <div style="font-size:17px;color:#fecdd3;font-weight:700;">毎月末リセットに注意</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ポケモンGO リワードロード</strong>
+      <div style="font-size:16px;color:#ffe4e6;">Web Storeログインで手動受取必須</div>
+    </div>
+  `,
+  '2026-12-13-pokemon-go-paid-gifts-2026': `
+    <div style="text-align:center;width:100%;padding:22px 14px;border:2px solid #a78bfa;border-radius:16px;background:rgba(139,92,246,0.16);">
+      <div style="font-size:17px;color:#ddd6fe;font-weight:700;">先行5か国（日本は未定）</div>
+      <strong style="display:block;font-size:27px;color:#fff;margin:12px 0;">ポケモンGO 有料プレゼント</strong>
+      <div style="font-size:16px;color:#ede9fe;">贈り主のみリワード付与・1日20個</div>
+    </div>
   `
 };
 

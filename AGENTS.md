@@ -21,6 +21,7 @@
 - 影響する検証から始め、合格済みの同じ差分に対する検査は繰り返さない。失敗は原因を修正して該当項目を再検証する。
 - UIは影響する画面幅・操作を実ブラウザで確認する。公開後は変更URLと必要な挙動・アセットを確認する。
 - OGP画像は1200×630（幅1200px以上、比率1.91:1、Discover最適化）で制作・配置する。記事ごとの重複を禁止し、個別記事は専用画像を割り当てる。articles/ogp/配下はJPEG実体契約（.htaccess ForceType image/jpeg）を守り、og:image:width="1200", og:image:height="630", og:image:alt, og:image:type, og:locale, twitter:imageを完備する（詳細は docs/OGP_SPECIFICATION_POLICY.md）。
+- 一覧サムネイルは公式素材の活用を最優先し、固有アプリ・ゲーム・決済サービス・公式ストアを扱う記事（例：逆転裁判、d払い、Google Play Games、Googleストア等）では AI 画像生成を使わず Google Play ストアの公式アプリアイコンや公式ファビコン・公式素材を取得して使う。画像生成は固有の対象が存在しない抽象・手順系記事や公式素材を取得できない場合の最終手段とする。
 - テストの所有・設計を変更する場合は docs/TEST_TRIAGE.md。移行経緯が必要な場合だけ docs/TEST_BEHAVIOR_MIGRATION_2026-08-19.md。履歴を現在の要件と扱わない。
 
 ## 記事の文体と読後感
