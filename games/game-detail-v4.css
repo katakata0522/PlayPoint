@@ -1,0 +1,61 @@
+/* 日本語のゲーム詳細だけに読み込む。ゲーム一覧・記事の共有CSSには影響しない。 */
+.game-detail-v4 .game-detail-topbar {
+  border-bottom: 1px solid #c6dbd8;
+  background: #f5faf9;
+  color: #163c3b;
+}
+.game-detail-topbar-inner {
+  box-sizing: border-box;
+  width: min(100%, 1140px);
+  min-height: 52px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.game-detail-topbar-inner :is(.game-detail-brand, .game-detail-general) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #155654;
+  text-decoration: none;
+  font-weight: 750;
+  letter-spacing: normal;
+}
+.game-detail-topbar-inner .game-detail-brand {
+  font-size: 1rem;
+}
+.game-detail-topbar-inner .game-detail-brand svg {
+  flex: none;
+}
+.game-detail-topbar-inner .game-detail-general {
+  font-size: .875rem;
+}
+.game-detail-topbar-inner a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.game-detail-topbar-inner a:focus-visible {
+  outline: 2px solid #176773;
+  outline-offset: 2px;
+}
+.game-detail-v4 .game-detail-primary-result {
+  grid-column: 1 / -1;
+  border-color: #b1d7cf;
+  background: #e9f6f2;
+}
+.game-detail-v4 .game-detail-primary-result #res-earned-points {
+  color: #0b5654;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.game-detail-v4 .result-stat-box:not(.game-detail-primary-result) #res-point-value-yen {
+  font-size: .875rem;
+  font-weight: 650;
+  color: var(--game-text-sub);
+}

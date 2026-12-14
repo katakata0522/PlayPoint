@@ -257,6 +257,7 @@ const cssTargets = [...new Set([
   'blog/article-list.css',
   'blog/noscript.css',
   'games/games.css',
+  'games/game-detail-v4.css',
   'games/directory.css',
   'latest/hub.css',
   'maintenance/intl-maintenance.css',

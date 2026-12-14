@@ -40,6 +40,7 @@
 
   <link rel="stylesheet" href="../../articles/article-shared.css?v=182da635ff" />
   <link rel="stylesheet" href="../../games/games.css?v=8d97a41187" />
+  <link rel="stylesheet" href="../../games/game-detail-v4.css?v=e6f29507fd" />
 
   <script type="application/ld+json">
   {
@@ -105,36 +106,20 @@
 }
   </script>
 </head>
-<body>
+<body class="game-detail-v4">
 
-  <!-- ヘッダー -->
-  <header class="site-header">
-      <div class="site-header-inner">
-          <a class="site-logo" href="../../">
-              <span class="site-logo-icon">🎮</span>
-              <span class="site-logo-text">PlayPoint</span>
+  <header class="site-header game-detail-topbar">
+      <nav class="game-detail-topbar-inner" aria-label="計算機の移動">
+          <a class="game-detail-brand" href="../" aria-label="PlayPoint：ゲーム別計算機一覧">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M8.5 7.5h7m-7 5h1m5 0h1m-7 4h1m5 0h1"></path>
+              </svg>
+              <span>PlayPoint</span>
           </a>
-          <p class="site-tagline">いつものゲームで課金する前に、貯まるPlayポイントをチェック。原神・スタレ・ブルアカ・ウマ娘など、ゲーム別の計算機と購入前に読みたい記事をまとめました。</p>
-      </div>
+          <a class="game-detail-general" href="../../">総合計算機</a>
+      </nav>
   </header>
-
-  <!-- グローバルナビゲーション -->
-  <nav class="global-nav" aria-label="メインナビゲーション">
-      <div class="global-nav-inner">
-          <a class="nav-item" href="../../">
-              <span>ホーム</span>
-          </a>
-          <a class="nav-item active" href="../">
-              <span>ゲーム別計算</span>
-          </a>
-          <a class="nav-item" href="../../blog/">
-              <span>記事一覧</span>
-          </a>
-          <a class="nav-item" href="../../author/katakata.html">
-              <span>運営者</span>
-          </a>
-      </div>
-  </nav>
 
   <!-- パンくずリスト -->
   <div class="breadcrumbs-wrapper">
@@ -156,14 +141,6 @@
           <p>欲しいスタイルに向けて、クォーツ購入の予算を決めるときに。Google Playで使う予定の金額から、Playポイントを計算できます。公式WEB SHOPの割引とどちらを選ぶかは、関連記事でも比較しています。</p>
 
           <!-- シミュレーター操作パネル -->
-          <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary><section class="game-offers" aria-labelledby="game-offers-title">
-
-            <p class="game-offers-lead">クォーツをまとめて買う前に、ライトパスとプレミアムパスの継続特典を比較。ミッションで手に入る無償クォーツは、有償限定ガチャには使えません。</p>
-            <div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">月額・自動更新</span><h2>ライトパス</h2><p>マンスリーミッションのクォーツやピース、継続時のガチャチケットなどが特典。初月と継続月では内容が異なります。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="ライトパスの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の比較</a></div></article><article class="game-offer-card"><span class="game-offer-kind">月額・自動更新</span><h2>プレミアムパス</h2><p>ライトとは別契約で、SS確定チケットのカケラなどが付くプラン。2種類は同時加入できます。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="プレミアムパスの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の比較</a></div></article></div>
-            <details class="game-offers-more"><summary>ほかの特別商品も見る（3件）</summary><div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">条件達成後・72時間限定</span><h2>ワンコインSS確定ガチャチケットセット</h2><p>Ver.6.6.0以降の初回起動から72時間以内に買える商品。対象のSSスタイルと、自分の残り購入時間を確認しましょう。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="ワンコインSS確定ガチャチケットセットの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の商品一覧</a></div></article><article class="game-offer-card"><span class="game-offer-kind">条件達成後・72時間限定</span><h2>第一章クリア記念 SS確定＆ピースセット</h2><p>第一章クリア後の初回起動から72時間以内が購入期間。ワンコインセットとは別の商品です。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="第一章クリア記念 SS確定＆ピースセットの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の商品一覧</a></div></article><article class="game-offer-card"><span class="game-offer-kind">条件達成後・7日間限定</span><h2>スタートダッシュセレクトチケットパック</h2><p>Ver.6.6.0以降の初回起動から7日以内が購入期間。セレクト対象のSSスタイルに欲しいものがあるかを先に確認。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="スタートダッシュセレクトチケットパックの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の商品一覧</a></div></article></div></details>
-            <p class="game-offers-note">Google Playの購入画面の金額を入れて、貯まるポイントを確認できます。</p>
-            <p class="game-offers-reviewed">公開情報の確認：<time datetime="2026-11-06">2026/11/06</time> · 商品内容とGoogle Play価格は分けて確認しています。</p>
-          </section></details>
           <section class="game-sim-card" id="game-calculator">
               <h2 class="game-sim-title">🧮 ヘブバン</h2>
 
@@ -200,14 +177,14 @@
               <!-- 計算結果表示エリア -->
               <div class="game-result-container">
                   <div class="result-main-grid">
-                      <div class="result-stat-box">
-                          <span class="result-stat-label">課金合計金額</span>
-                          <strong id="res-total-amount" class="result-stat-value">-</strong>
-                      </div>
-                      <div class="result-stat-box">
+                      <div class="result-stat-box game-detail-primary-result">
                           <span class="result-stat-label">獲得予定 Playポイント</span>
                           <strong id="res-earned-points" class="result-stat-value highlight">- pt</strong>
                           <span id="res-calculation-basis" class="game-basis-badge"></span>
+                      </div>
+                      <div class="result-stat-box">
+                          <span class="result-stat-label">課金合計金額</span>
+                          <strong id="res-total-amount" class="result-stat-value">-</strong>
                       </div>
                       <div class="result-stat-box">
                           <span class="result-stat-label">交換価値（Play画面で確認）</span>
@@ -260,6 +237,14 @@
                   </p>
               </div>
           </section>
+          <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary><section class="game-offers" aria-labelledby="game-offers-title">
+
+            <p class="game-offers-lead">クォーツをまとめて買う前に、ライトパスとプレミアムパスの継続特典を比較。ミッションで手に入る無償クォーツは、有償限定ガチャには使えません。</p>
+            <div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">月額・自動更新</span><h2>ライトパス</h2><p>マンスリーミッションのクォーツやピース、継続時のガチャチケットなどが特典。初月と継続月では内容が異なります。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="ライトパスの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の比較</a></div></article><article class="game-offer-card"><span class="game-offer-kind">月額・自動更新</span><h2>プレミアムパス</h2><p>ライトとは別契約で、SS確定チケットのカケラなどが付くプラン。2種類は同時加入できます。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="プレミアムパスの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の比較</a></div></article></div>
+            <details class="game-offers-more"><summary>ほかの特別商品も見る（3件）</summary><div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">条件達成後・72時間限定</span><h2>ワンコインSS確定ガチャチケットセット</h2><p>Ver.6.6.0以降の初回起動から72時間以内に買える商品。対象のSSスタイルと、自分の残り購入時間を確認しましょう。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="ワンコインSS確定ガチャチケットセットの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の商品一覧</a></div></article><article class="game-offer-card"><span class="game-offer-kind">条件達成後・72時間限定</span><h2>第一章クリア記念 SS確定＆ピースセット</h2><p>第一章クリア後の初回起動から72時間以内が購入期間。ワンコインセットとは別の商品です。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="第一章クリア記念 SS確定＆ピースセットの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の商品一覧</a></div></article><article class="game-offer-card"><span class="game-offer-kind">条件達成後・7日間限定</span><h2>スタートダッシュセレクトチケットパック</h2><p>Ver.6.6.0以降の初回起動から7日以内が購入期間。セレクト対象のSSスタイルに欲しいものがあるかを先に確認。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="スタートダッシュセレクトチケットパックの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://game8.jp/heavenburnsred/447657" target="_blank" rel="noopener noreferrer">Game8の商品一覧</a></div></article></div></details>
+            <p class="game-offers-note">Google Playの購入画面の金額を入れて、貯まるポイントを確認できます。</p>
+            <p class="game-offers-reviewed">公開情報の確認：<time datetime="2026-11-06">2026/11/06</time> · 商品内容とGoogle Play価格は分けて確認しています。</p>
+          </section></details>
 
           <section class="section game-ad-section">
 
@@ -532,7 +517,7 @@
 
   <script src="../../js/analytics-core.js?v=8c30c353a7" defer></script>
   <script src="../../js/third-party.js?v=0539c17639" defer></script>
-  <script src="../../games/game-sim.js?v=a64aa562cb" defer></script>
+  <script src="../../games/game-sim.js?v=7501b36dc9" defer></script>
 <script src="/js/site-reader-tools.js?v=f232cae5bc" defer data-site-reader-tools></script>
 </body>
 </html>

@@ -81,4 +81,21 @@ ${offers.items.length > 2 ? `            <details class="game-offers-more"><summ
           </section>` : '';
 }
 
-module.exports = { DESCRIPTIONS, getJapaneseCalculator, renderSpecialOffers };
+function renderJapaneseGameDetailHeader(rootRelative, portalRelative) {
+  return `  <header class="site-header game-detail-topbar">
+      <nav class="game-detail-topbar-inner" aria-label="計算機の移動">
+          <a class="game-detail-brand" href="${portalRelative}" aria-label="PlayPoint：ゲーム別計算機一覧">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M8.5 7.5h7m-7 5h1m5 0h1m-7 4h1m5 0h1"></path>
+              </svg>
+              <span>PlayPoint</span>
+          </a>
+          <a class="game-detail-general" href="${rootRelative}">総合計算機</a>
+      </nav>
+  </header>
+
+`;
+}
+
+module.exports = { DESCRIPTIONS, getJapaneseCalculator, renderSpecialOffers, renderJapaneseGameDetailHeader };

@@ -1,6 +1,6 @@
 'use strict';
 
-const { DESCRIPTIONS, getJapaneseCalculator, renderSpecialOffers } = require('./game-calculator-presentation.cjs');
+const { DESCRIPTIONS, getJapaneseCalculator, renderSpecialOffers, renderJapaneseGameDetailHeader } = require('./game-calculator-presentation.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -1962,6 +1962,8 @@ for (const game of GAMES_DATA) game.descs.ja = DESCRIPTIONS[game.id];
 
 function generateGamePageHtml(game, localeKey) {
   const loc = LOCALES[localeKey];
+  // 日本語のゲーム詳細だけ。ゲーム一覧と各言語の共有シェルは維持する。
+  const gameDetailV4 = localeKey === 'ja';
   const langPrefix = loc.dir ? `/${loc.dir}` : '';
   const rootRelative = loc.dir ? '../../' : '../../';
   const portalRelative = loc.dir ? '../' : '../';
@@ -1989,13 +1991,19 @@ function generateGamePageHtml(game, localeKey) {
   const gameDesc = game.descs[localeKey] || game.descs.ja;
   const presentation = localeKey === 'ja' ? getJapaneseCalculator(game) : null;
   const offersHtml = renderSpecialOffers(presentation?.offers, gameShort, { labelledBySummary: true });
+  const gameCompareHtml = offersHtml ? `          <details class="game-purchase-details"><summary id="game-offers-title">${({ja:'パス・特別商品を比べる',en:'Compare passes and special purchases',ko:'패스·특별 상품 비교',tw:'比較通行證與特別商品'})[localeKey]}</summary>${offersHtml}</details>\n` : '';
   const gamePacks = presentation ? presentation.packs : (game.packs[localeKey] || game.packs.ja);
   const gamePresets = presentation ? presentation.presets : (game.presets[localeKey] || game.presets.ja);
   const amountOnly = presentation?.mode === 'amount';
   const initialAmount = presentation ? presentation.initialAmount : gamePresets[0].amount;
   const gameFaq = game.faq[localeKey] || game.faq.ja;
+  const totalResultHtml = `                      <div class="result-stat-box">
+                          <span class="result-stat-label">${loc.resTotalLabel}</span>
+                          <strong id="res-total-amount" class="result-stat-value">-</strong>
+                      </div>
+`;
 
-  const packOptions = gamePacks.map(p => `<option value="${p.price}"${p.id ? ` data-product-id="${p.id}"` : ''}>${p.name}</option>`).join('\n                  ');
+  const packOptions = gamePacks.map(p => `<option value="${p.price}"${p.id ? ` data-product-id="${p.id}"` : ''}${localeKey === 'ja' && p.billing === 'subscription' ? ' data-billing="subscription"' : ''}>${p.name}</option>`).join('\n                  ');
   const presetButtons = gamePresets.map((p, idx) => `<button type="button" class="preset-btn ${idx === 0 ? 'active' : ''}" data-amount="${p.amount}"${p.kind === 'budget' ? ' data-input-kind="budget"' : ` data-mult="${p.mult}"`} aria-pressed="${idx === 0 ? 'true' : 'false'}">${p.label}</button>`).join('\n              ');
   const faqHtml = gameFaq.map(f => `<h3>${f.q}</h3>\n<p>${f.a}</p>`).join('\n');
 
@@ -2098,7 +2106,8 @@ function generateGamePageHtml(game, localeKey) {
 
   <link rel="stylesheet" href="${assetsRelative}articles/article-shared.css?v=eb2e12f5ef" />
   <link rel="stylesheet" href="${assetsRelative}games/games.css" />
-
+${gameDetailV4 ? `  <link rel="stylesheet" href="${assetsRelative}games/game-detail-v4.css" />
+` : ''}
   <script type="application/ld+json">
   ${JSON.stringify(appSchema, null, 2)}
   </script>
@@ -2109,9 +2118,9 @@ function generateGamePageHtml(game, localeKey) {
   ${JSON.stringify(faqSchema, null, 2)}
   </script>
 </head>
-<body>
+<body${gameDetailV4 ? ' class="game-detail-v4"' : ''}>
 
-  <!-- ヘッダー -->
+${gameDetailV4 ? renderJapaneseGameDetailHeader(rootRelative, portalRelative) : `  <!-- ヘッダー -->
   <header class="site-header">
       <div class="site-header-inner">
           <a class="site-logo" href="${rootRelative}">
@@ -2140,7 +2149,7 @@ function generateGamePageHtml(game, localeKey) {
       </div>
   </nav>
 
-  <!-- パンくずリスト -->
+`}  <!-- パンくずリスト -->
   <div class="breadcrumbs-wrapper">
       <nav aria-label="${loc.breadcrumbAriaLabel}">
           <a href="${rootRelative}">${loc.breadcrumbsHome}</a> <span>&gt;</span>
@@ -2160,7 +2169,7 @@ function generateGamePageHtml(game, localeKey) {
           <p>${gameDesc}</p>
 
           <!-- シミュレーター操作パネル -->
-${offersHtml ? `          <details class="game-purchase-details"><summary id="game-offers-title">${({ja:'パス・特別商品を比べる',en:'Compare passes and special purchases',ko:'패스·특별 상품 비교',tw:'比較通行證與特別商品'})[localeKey]}</summary>${offersHtml}</details>\n` : ''}          <section class="game-sim-card" id="game-calculator">
+${gameDetailV4 ? '' : gameCompareHtml}          <section class="game-sim-card" id="game-calculator">
               <h2 class="game-sim-title">🧮 ${gameShort}</h2>
 
 ${gamePresets.length ? `              <p class="preset-heading">${localeKey === 'ja' ? '金額をすぐ入力：' : loc.presetHeading}</p>
@@ -2209,16 +2218,12 @@ ${amountOnly ? '' : `                      <div class="input-field">
               <!-- 計算結果表示エリア -->
               <div class="game-result-container">
                   <div class="result-main-grid">
-                      <div class="result-stat-box">
-                          <span class="result-stat-label">${loc.resTotalLabel}</span>
-                          <strong id="res-total-amount" class="result-stat-value">-</strong>
-                      </div>
-                      <div class="result-stat-box">
+${gameDetailV4 ? '' : totalResultHtml}                      <div class="result-stat-box${gameDetailV4 ? ' game-detail-primary-result' : ''}">
                           <span class="result-stat-label">${localeKey === 'ja' && game.id === 'fgo' ? '獲得ポイントの試算' : loc.resEarnedLabel}</span>
                           <strong id="res-earned-points" class="result-stat-value highlight">- pt</strong>
                           <span id="res-calculation-basis" class="game-basis-badge"></span>
                       </div>
-                      <div class="result-stat-box">
+${gameDetailV4 ? totalResultHtml : ''}                      <div class="result-stat-box">
                           <span class="result-stat-label">${loc.resValueLabel}</span>
                           <strong id="res-point-value-yen" class="result-stat-value">-</strong>
                       </div>
@@ -2270,7 +2275,7 @@ ${amountOnly ? '' : `                      <div class="input-field">
                   </p>
               </div>
           </section>
-
+${gameDetailV4 ? gameCompareHtml : ''}
           <section class="section${gamePacks.length || presentation?.budgets.length ? '' : ' game-ad-section'}">
 ${gamePacks.length ? `              <h2>${gameShort} ${localeKey === 'ja' ? '商品の購入額とポイント' : loc.tableTitle}</h2>
 ${localeKey === 'ja' && game.id === 'fgo' ? '              <p>商品一覧は2022年の公式価格表に基づく参考例です。現在のGoogle Play版の価格と個数は購入画面で確認してください。</p>\n' : ''}${localeKey === 'ja' && game.id === 'monst' ? '              <p>通常オーブ購入はアプリ内の商品です。Webショップの増量商品とは別です。<a href="https://www.monster-strike.com/transaction/" target="_blank" rel="noopener noreferrer">公式の商品表</a>も確認できます。</p>' : ''}
@@ -2281,7 +2286,7 @@ ${localeKey === 'ja' && game.id === 'fgo' ? '              <p>商品一覧は202
                       <tbody>${packTableRows}</tbody>
                   </table>
               </div>
-${gamePacks.some(p => p.billing === 'subscription') ? '              <p>月額サービスはGoogle Playで支払う1回分の料金で計算します。更新時は通常のステータス別獲得率が基本です。初回・請求時の個別特典がある場合だけ、その条件に合わせて獲得率を選んでください。Webショップ・iOSなどでの支払いはPlayポイントの対象になりません。</p>' : ''}` : ''}
+${gamePacks.some(p => p.billing === 'subscription') ? '              <p>月額サービスはGoogle Playで支払う1回分の料金で計算します。更新時は通常のステータス別獲得率が基本です。初回や請求時の個別ボーナスは、この試算に含めていません。Webショップ・iOSなどでの支払いはPlayポイントの対象になりません。</p>' : ''}` : ''}
 ${presentation?.budgets.length ? `              <h2>予算別のポイント目安</h2>
               <p>以下は商品価格ではなく、購入額を変えた計算例です。天井や進化までに必要な費用を示すものではありません。${localeKey === 'ja' && game.id === 'fgo' ? 'ポイントは税未調整の支払額ベースで、関連記事の消費税10%を仮定して除いた試算とは前提が異なります。' : ''}</p>
               <div class="pack-table-wrap"><table class="pack-table" data-table-kind="budgets">

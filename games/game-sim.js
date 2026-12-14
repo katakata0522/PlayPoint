@@ -488,6 +488,10 @@
         function getCurrentCalculation() {
             const isPack = packSelect && countInput && packSelect.value !== 'custom';
             const purchaseCount = isPack ? numericValue(countInput.value) : 1;
+            const isSubscription = cfg.lang === 'ja' && isPack
+                && packSelect.options[packSelect.selectedIndex]?.dataset.billing === 'subscription';
+            if (cfg.lang === 'ja' && multSelect) multSelect.disabled = isSubscription;
+            const effectiveMultiplier = isSubscription ? '1' : (multSelect ? multSelect.value : '1');
             const amountPerPurchase = isPack ? numericValue(packSelect.value) : numericValue(customAmountInput?.value);
             const amount = isPack ? amountPerPurchase * purchaseCount : amountPerPurchase;
             refreshEligibleField();
@@ -498,20 +502,20 @@
             }
             if (!error && eligibleAmountInput?.validity?.badInput) error = { field: 'eligible', max: amountPerPurchase };
             const result = error ? { valid: false, error } : calculateGamePoints(amount,
-                multSelect ? multSelect.value : 1, statusSelect ? statusSelect.value : 1, cfg, {
+                effectiveMultiplier, statusSelect ? statusSelect.value : 1, cfg, {
                     purchaseCount, amountPerPurchase,
                     eligibleAmountPerPurchase: eligibleAmountInput ? eligibleAmountInput.value : null
                 });
             showInputError(result.valid ? null : result.error);
             if (result.valid && isPack && customAmountInput) customAmountInput.value = String(result.amount);
-            return { result, isPack };
+            return { result, isPack, effectiveMultiplier };
         }
 
         function buildShareUrl(calculation) {
             const params = new URLSearchParams();
             const res = calculation.result;
             params.set('amount', String(res.amount));
-            params.set('mult', multSelect ? multSelect.value : '1');
+            params.set('mult', calculation.effectiveMultiplier);
             params.set('status', statusSelect ? statusSelect.value : '1.0');
             if (calculation.isPack && packSelect) {
                 params.set('pack', String(res.amountPerPurchase));
