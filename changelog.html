@@ -33,25 +33,199 @@
     <link rel="stylesheet" href="style.css?v=441a451901">
 
     <style>
+        body.changelog-page {
+            --dev-bg: #f6faf8;
+            --dev-surface: #ffffff;
+            --dev-ink: #1e293b;
+            --dev-muted: #475569;
+            --dev-border: #d7e5df;
+            --dev-emerald: #0f766e;
+            --dev-emerald-dark: #0b5c56;
+            --dev-emerald-soft: #ecfdf5;
+            --dev-gold: #b45309;
+            --dev-gold-border: #eab308;
+            --dev-gold-soft: #fffdf4;
+            --dev-cyan: #0369a1;
+            margin: 0;
+            padding: 0;
+            background:
+              radial-gradient(900px 420px at 10% -5%, rgba(16, 185, 129, 0.12), transparent 62%),
+              radial-gradient(760px 380px at 90% 0%, rgba(6, 182, 212, 0.10), transparent 60%),
+              var(--dev-bg);
+            color: var(--dev-ink);
+        }
+
+        body.changelog-page .calculator-wrapper {
+            width: min(860px, calc(100% - 28px));
+            max-width: none;
+            margin: 18px auto 48px;
+            padding: 0;
+            background: transparent;
+            box-shadow: none;
+            border: 0;
+        }
+
+        body.changelog-page .top-bar {
+            margin-bottom: 10px;
+        }
+
+        body.changelog-page .top-bar .header-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        body.changelog-page .top-bar .header-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid #c7ddd5;
+            background: #ffffff;
+            color: var(--dev-emerald-dark);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 0 !important;
+        }
+
+        body.changelog-page .top-bar .header-links a:hover {
+            background: var(--dev-emerald-soft);
+            border-color: var(--dev-emerald);
+        }
+
+        body.changelog-page .tool-breadcrumb {
+            margin: 0 0 14px;
+            padding: 0 2px;
+            color: var(--dev-muted);
+        }
+
+        body.changelog-page .tool-breadcrumb a {
+            color: var(--dev-emerald);
+        }
+
+        .devlog-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 26px 26px 22px;
+            border-radius: 20px;
+            background: linear-gradient(155deg, #ffffff 0%, #f3fbf8 65%, #eef9fc 100%);
+            border: 1px solid var(--dev-border);
+            box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .devlog-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 5px;
+            background: linear-gradient(90deg, #10b981 0%, #06b6d4 36%, #f59e0b 72%, #f97316 100%);
+        }
+
+        .devlog-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dev-emerald);
+        }
+
+        .devlog-eyebrow svg {
+            flex: 0 0 auto;
+            color: #0891b2;
+        }
+
+        body.changelog-page .devlog-hero h1 {
+            margin: 0 0 10px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            text-align: left;
+            font-size: clamp(1.55rem, 4.4vw, 2.15rem);
+            font-weight: 850;
+            line-height: 1.3;
+            color: #0f172a;
+        }
+
+        .devlog-lead {
+            margin: 0;
+            max-width: 64ch;
+            color: var(--dev-muted);
+            font-size: 0.96rem;
+            line-height: 1.75;
+        }
+
+        .devlog-quicknav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0 0;
+        }
+
+        .devlog-quicknav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 1px solid #c7ddd5;
+            background: #ffffff;
+            color: var(--dev-emerald-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+        }
+
+        .devlog-quicknav a:hover {
+            background: var(--dev-emerald-soft);
+            border-color: var(--dev-emerald);
+            transform: translateY(-1px);
+        }
+
+        .devlog-quicknav a.devlog-nav-primary {
+            background: var(--dev-emerald);
+            border-color: var(--dev-emerald);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+        }
+
+        .devlog-quicknav a.devlog-nav-primary:hover {
+            background: var(--dev-emerald-dark);
+            border-color: var(--dev-emerald-dark);
+        }
+
         .timeline {
             position: relative;
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 1rem;
+            max-width: 860px;
+            margin: 0 auto 1.5rem;
+            padding: 0.25rem 0;
         }
         .timeline::after {
             content: '';
             position: absolute;
             width: 4px;
-            background-color: var(--input-border-color, #cbd5e1);
-            top: 0;
-            bottom: 0;
-            left: 30px;
+            background: linear-gradient(180deg, #f59e0b 0%, #10b981 22%, #0891b2 65%, #cbd5e1 100%);
+            top: 24px;
+            bottom: 24px;
+            left: 24px;
             margin-left: -2px;
-            border-radius: 2px;
+            border-radius: 99px;
         }
         .timeline-item {
-            padding: 10px 10px 30px 60px;
+            padding: 6px 0 22px 54px;
             position: relative;
             background-color: inherit;
             width: 100%;
@@ -60,63 +234,90 @@
         .timeline-item::after {
             content: '';
             position: absolute;
-            width: 16px;
-            height: 16px;
-            left: 30px;
-            top: 24px;
-            margin-left: -8px;
-            background-color: var(--card-bg-color, #ffffff);
-            border: 4px solid var(--button-bg-color, #28a745);
+            width: 14px;
+            height: 14px;
+            left: 24px;
+            top: 26px;
+            margin-left: -9px;
+            background-color: #ffffff;
+            border: 4px solid var(--dev-emerald);
             border-radius: 50%;
             z-index: 1;
-            transition: all 0.3s ease;
+            box-shadow: 0 0 0 4px var(--dev-bg);
+            transition: transform 0.2s ease;
         }
         .timeline-item.latest::after {
-            background-color: var(--card-bg-color, #ffffff);
-            border: 4px solid #ffc107;
-            box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+            background-color: #fef3c7;
+            border: 4px solid #eab308;
+            box-shadow: 0 0 0 4px var(--dev-bg), 0 0 12px rgba(234, 179, 8, 0.55);
         }
         .timeline-content {
-            padding: 1.5em;
-            background-color: var(--section-bg-color, #ffffff);
+            padding: 22px 24px;
+            background-color: #ffffff;
             position: relative;
-            border-radius: 8px;
-            box-shadow: var(--section-shadow, 0 4px 6px rgba(0, 0, 0, 0.05));
-            border-left: 4px solid var(--button-bg-color, #28a745);
+            border-radius: 16px;
+            border: 1px solid var(--dev-border);
+            border-left: 5px solid var(--dev-emerald);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+            text-align: left;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
         }
         .timeline-item.latest .timeline-content {
-            border-left: 4px solid #ffc107;
-            background: linear-gradient(to right, var(--section-bg-color, #ffffff) 95%, rgba(255, 193, 7, 0.03));
+            border-color: #f3d27a;
+            border-left: 6px solid #eab308;
+            background: linear-gradient(155deg, #fffdf4 0%, #ffffff 78%);
+            box-shadow: 0 10px 26px rgba(180, 83, 9, 0.08);
         }
         .timeline-version {
-            font-size: 1.25em;
+            font-size: clamp(1.06rem, 2.5vw, 1.24rem);
             font-weight: 800;
-            margin: 0 0 0.2em 0;
-            color: var(--text-color, #1e293b);
+            margin: 0 0 0.35em 0;
+            padding: 0;
+            border: 0;
+            color: #0f172a;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
+            line-height: 1.45;
+            text-align: left;
         }
         .timeline-badge {
-            font-size: 0.65em;
-            padding: 2px 8px;
-            border-radius: 99px;
-            background-color: #ffc107;
-            color: #664d03;
-            font-weight: bold;
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background-color: #fef3c7;
+            color: #78350f;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
         }
         .timeline-date {
-            font-size: 0.85em;
-            color: var(--link-color, #64748b);
-            margin-bottom: 1em;
-            font-weight: 600;
+            font-size: 0.86rem;
+            color: var(--dev-muted);
+            margin-bottom: 0.9em;
+            font-weight: 700;
+        }
+        .timeline-body {
+            line-height: 1.8;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        .timeline-body p {
+            margin: 0 0 0.85em;
+        }
+        .timeline-body p:last-child {
+            margin-bottom: 0;
         }
         .timeline-body ul {
             margin: 0;
             padding-left: 1.2rem;
-            color: var(--text-color, #334155);
-            line-height: 1.7;
+            color: #334155;
+            line-height: 1.75;
         }
         .timeline-body li {
             margin-bottom: 0.5em;
@@ -124,20 +325,145 @@
         .timeline-body li:last-child {
             margin-bottom: 0;
         }
-        /* 線・丸・最新の黄色は残し、長い説明は読み進めやすくする。 */
-        .timeline-content { text-align: left; }
-        .timeline-version { text-align: left; font-size: clamp(1.05rem, 2.5vw, 1.25rem); line-height: 1.5; }
-        .timeline-body { line-height: 1.8; }
-        .timeline-body a { text-underline-offset: .2em; }
-        .timeline-body a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 4px; }
-        .timeline-item[id] { scroll-margin-top: 1rem; }
+        .timeline-body a {
+            color: var(--dev-emerald);
+            font-weight: 700;
+            text-underline-offset: .22em;
+        }
+        .timeline-body a:hover {
+            color: var(--dev-emerald-dark);
+        }
+        body.changelog-page a:focus-visible {
+            outline: 3px solid #0b57d0;
+            outline-offset: 3px;
+            border-radius: 5px;
+        }
+        .timeline-item[id] {
+            scroll-margin-top: 1.2rem;
+        }
+
+        .devlog-diff {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .devlog-diff__before {
+            color: #64748b;
+            text-decoration: line-through;
+        }
+        .devlog-diff__arrow {
+            color: var(--dev-gold);
+            font-weight: 800;
+        }
+        .devlog-diff__after {
+            color: #0f172a;
+            font-weight: 750;
+        }
+        .devlog-dev-note {
+            margin: 12px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f0fdf9;
+            color: #134e4a;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        body.changelog-page .back-link-wrapper {
+            margin: 26px 0 8px;
+            text-align: center;
+        }
+
+        body.changelog-page #btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            box-sizing: border-box;
+            min-height: 48px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 0;
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.96rem;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+        }
+
+        body.changelog-page #btn-back-home:hover {
+            background: var(--dev-emerald-dark);
+            color: #ffffff;
+        }
+
+        body.changelog-page .page-footer {
+            margin-top: 24px;
+            padding: 22px 12px 10px;
+            border-top: 1px solid var(--dev-border);
+            color: var(--dev-muted);
+        }
+
+        body.changelog-page .page-footer p a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 4px 8px;
+            margin: 0 2px;
+            color: var(--dev-emerald-dark);
+        }
+
         @media (max-width: 640px) {
-            .timeline { padding: 0; margin: 1.5rem auto; }
-            .timeline::after { left: 10px; }
-            .timeline-item { padding: 8px 0 24px 28px; }
-            .timeline-item::after { left: 10px; }
-            .timeline-content { padding: 1rem; }
-            .timeline-body ul { padding-left: 1.15rem; }
+            body.changelog-page .calculator-wrapper {
+                width: calc(100% - 20px);
+                margin: 12px auto 36px;
+            }
+            .devlog-hero {
+                padding: 20px 18px 18px;
+                border-radius: 16px;
+                margin-bottom: 18px;
+            }
+            .timeline {
+                padding: 0;
+                margin: 0 auto 1rem;
+            }
+            .timeline::after {
+                left: 11px;
+                top: 20px;
+                bottom: 20px;
+            }
+            .timeline-item {
+                padding: 4px 0 18px 30px;
+            }
+            .timeline-item::after {
+                left: 11px;
+                top: 22px;
+                width: 12px;
+                height: 12px;
+                margin-left: -8px;
+            }
+            .timeline-content {
+                padding: 16px 14px 16px 16px;
+                border-radius: 14px;
+            }
+            .timeline-body ul {
+                padding-left: 1.15rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .devlog-quicknav a,
+            .timeline-content,
+            .timeline-item::after {
+                transition: none;
+            }
         }
     </style>
 
@@ -179,31 +505,46 @@
     }
     </script>
 </head>
-<body>
+<body class="changelog-page">
 
 <main class="calculator-wrapper">
     <div class="top-bar">
-        <div class="header-links" style="width: 100%; justify-content: flex-end;">
+        <div class="header-links">
             <a href="info.html">← あとがき・アップデート情報に戻る</a>
-            <a href="./" style="margin-left: 1em;">計算機トップ</a>
+            <a href="./">計算機トップ</a>
         </div>
     </div>
 
     <nav class="tool-breadcrumb" aria-label="パンくずリスト"><ol><li><a href="/">Playポイント計算機</a></li><li><a href="info.html">あとがき・アップデート情報</a></li><li aria-current="page">アップデートの歴史</li></ol></nav>
 
-    <h1>アップデートの歴史 (Update History)</h1>
-    <p style="text-align: center; color: var(--link-color); max-width: 600px; margin: 0.5rem auto 1.5rem auto; font-size: 0.95em; line-height: 1.6;">
-        計算、リワード記録、記事探しがどう便利になったかを、新しい順に紹介します。気になる機能は、各項目のリンクから試せます。
-    </p>
+    <header class="devlog-hero">
+      <p class="devlog-eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+        <span>PlayPoint Chronicle</span>
+      </p>
+      <h1>アップデートの歴史</h1>
+      <p class="devlog-lead">計算機・ウィークリーリワード記録・ガイド記事がどんなふうに進化してきたかを、新しい順にたどれます。気になる機能はそのまま試せます！</p>
+      <nav class="devlog-quicknav" aria-label="ページの案内">
+        <a href="#release-playpoint-20261214-tool-ux" class="devlog-nav-primary">最新の更新を見る</a>
+        <a href="/">計算機に戻る</a>
+        <a href="info.html#about-section">あとがきを読む</a>
+      </nav>
+    </header>
 
     <div class="timeline">
         <div class="timeline-item latest" id="release-playpoint-20261214-tool-ux" data-summary="トップのタブ名を「目標ランクまでの金額」「課金額からポイント」へ分かりやすく変更し、基礎ページへ2027年1月の交換レート改定を反映しました。6市場の丸め境界の精度改善や、ツール側ページへのパンくずリスト追加も行っています。">
             <div class="timeline-content">
-                <h2 class="timeline-version">計算機のタブ名・基礎情報・各ツールページの戻りやすさを更新しました <span class="timeline-badge">Latest</span></h2>
+                <h2 class="timeline-version">タブ名がひと目で分かる形に進化！2027年の交換レート改定にも対応 <span class="timeline-badge">Latest</span></h2>
                 <div class="timeline-date"><time datetime="2026-12-14">2026年12月14日</time></div>
                 <div class="timeline-body">
                     <p>トップページのタブ名を「目標ランクまでの金額」「課金額からポイント」に変更し、開いてすぐ役割が分かるようにしました。あわせて、日本・米国・韓国・台湾・香港・インドの6市場で、必要額と獲得ポイント計算の丸め境界を整数比でより正確に判定するように改善しています。</p>
+                    <div class="devlog-diff" aria-label="タブ名の変更内容">
+                      <span class="devlog-diff__before">通常計算 / 逆算モード</span>
+                      <span class="devlog-diff__arrow" aria-hidden="true">→</span>
+                      <span class="devlog-diff__after">目標ランクまでの金額 / 課金額からポイント</span>
+                    </div>
                     <p>「Playポイントとは？」ページには、2027年1月5日から始まる一部Playクレジットの交換レート変更（150ポイント＝100円分）と新しい使い道の動きを反映しました。また、トップページ下部から「ポイント数から必要額」「Playポイントとは？」へ移動しやすくし、あとがき・変更履歴・埋め込み・サイト案内・法務ページなどツール側各ページにパンくずリストを追加しています。</p>
+                    <p class="devlog-dev-note"><strong>かたかたメモ：</strong>スマホで「どっちが逆算？」と一瞬迷いやすかったタブ名を、機能そのままの名前に刷新しました。どのツールページからもパンくずでサッと計算機へ戻れます！</p>
                     <p><a href="https://playpoint-sim.com/">計算機トップ</a> ／ <a href="https://playpoint-sim.com/points-cost/">ポイント数から必要額</a> ／ <a href="https://playpoint-sim.com/about-playpoints.html">Playポイントとは？</a> ／ <a href="https://playpoint-sim.com/info.html#about-section">あとがき（追記あり）</a></p>
                 </div>
             </div>
@@ -211,7 +552,7 @@
 
         <div class="timeline-item" id="release-playpoint-279695adc741" data-release-keys="playpoint@279695adc7412574efffd3d95954c52942590d62 playpoint@4ba511c0d169cd744dc01694dd4defc617626cbd playpoint@92cc4ab428638bcd89acdca2714ef0e4d98ab946 playpoint@c961d640cef534a0ec62ef92f370b81fc545b81d" data-summary="スマホやタブレットでは、記事一覧で2記事ずつ見比べられます。「最新情報」は開催中の特典を表示し、開始予定や終了分にも切り替えられます。">
             <div class="timeline-content">
-                <h2 class="timeline-version">スマホやタブレットの記事一覧が2列になりました</h2>
+                <h2 class="timeline-version">スマホの記事一覧が2列に！開催中キャンペーンの切替もサクサク</h2>
                 <div class="timeline-date"><time datetime="2026-12-12">2026年12月12日</time></div>
                 <div class="timeline-body">
                     <p>記事一覧では、見出しの最初に記事のテーマがわかる言葉を置きました。スマホやタブレットでは画像と見出しが2記事ずつ横に並びます。同じ端末で保存した記事は、右上のメニューの「保存した記事・閲覧履歴」から開けます。</p>
@@ -235,7 +576,7 @@
 
         <div class="timeline-item" id="release-playpoint-2e2965a0a50e" data-release-keys="playpoint@2e2965a0a50e582efcc751fd05498ff1c5ebe5c4 playpoint@2ed1f9b9bbf29d584cb5a2984cb1dee2d67063a7" data-summary="VIP限定部屋の全5問の答えを左から順に見られます。各問の「解き方」を押すと問題画像と解説が開きます。">
             <div class="timeline-content">
-                <h2 class="timeline-version">大感謝祭2026のVIP限定部屋、全5問の答えと解き方を公開しました</h2>
+                <h2 class="timeline-version">VIP限定部屋 全5問の答えと解き方を公開しました</h2>
                 <div class="timeline-date"><time datetime="2026-12-10">2026年12月10日</time></div>
                 <div class="timeline-body">
                     <p>プラチナ・ダイヤモンド会員向けのVIP限定部屋で出る5問の答えを、部屋の左から順に並べました。各問の「解き方」を押すと、問題画像と解説が開きます。</p>
@@ -247,7 +588,7 @@
 
         <div class="timeline-item" id="release-playpoint-4ea0d8858907" data-release-keys="playpoint@4ea0d8858907bf8aebaa6e801a36788b1406cd43" data-summary="街の探索からレベル上げ、景品応募までを3ステップで紹介しました。素材を持てないときや、商人に納品できないときの確認方法もわかります。">
             <div class="timeline-content">
-                <h2 class="timeline-version">大感謝祭2026の本編ガイドに、プレイ順と5つの注意点を追加しました</h2>
+                <h2 class="timeline-version">本編ガイドに「おすすめのプレイ順」と5つの注意点を追加！</h2>
                 <div class="timeline-date"><time datetime="2026-12-09">2026年12月09日</time></div>
                 <div class="timeline-body">
                     <p>最初に街をひと回りしておくと、一度訪れた場所へ街マップの「移動する」から行けます。本編ガイドでは、釣り・採掘・討伐の3つのミニゲームでレベルを上げ、集めたダイヤで景品に応募するまでを3ステップで紹介しました。</p>

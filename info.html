@@ -64,78 +64,751 @@
     </script>
   <link rel="stylesheet" href="/site-shell-vnext.css?v=18fd547b35">
     <style>
-      /* 本人のあとがきは保ち、更新一覧と詳細への入口だけを整える。 */
-      #update-section .update-highlights { list-style: none; padding: 0; margin: 1.2em 0; }
-      #update-section .update-highlights li { margin: 0; padding: 1em 0; border-bottom: 1px solid var(--pp-shell-border, #dbe3ee); line-height: 1.7; }
-      #update-section .update-highlights li:first-child { padding-top: 0; }
-      #update-section .update-highlights li:last-child { border-bottom: 0; padding-bottom: 0; }
-      #update-section .update-highlights time { display: block; margin-bottom: .35em; color: var(--pp-shell-muted, #475569); font-size: .85em; font-weight: 650; }
-      #update-section .update-highlights a { display: inline-block; padding: .2em 0; line-height: 1.5; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-      #update-section .update-history-link { display: inline-flex; gap: .35em; max-width: 100%; box-sizing: border-box; min-height: 48px; padding: .8em 1.2em; border-color: #0b57d0; background: #0b57d0; color: #fff !important; box-shadow: 0 4px 12px rgba(11, 87, 208, .2); line-height: 1.5; }
-      #update-section .update-history-link span:last-child { word-break: keep-all; overflow-wrap: break-word; }
-      #update-section .update-history-link:hover { background: #0842a0; color: #fff !important; box-shadow: 0 6px 16px rgba(11, 87, 208, .3); }
-      #update-section a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 4px; }
-      #update-section .update-history-link:focus-visible { background: #0842a0; color: #fff !important; }
+      /* 個人サイト×ゲームのパッチノート＆開発アトリエらしい世界観で統一する。 */
+      body.info-page {
+        --dev-bg: #f6faf8;
+        --dev-surface: #ffffff;
+        --dev-atelier: #fdfcf7;
+        --dev-ink: #1e293b;
+        --dev-muted: #475569;
+        --dev-border: #d7e5df;
+        --dev-emerald: #0f766e;
+        --dev-emerald-dark: #0b5c56;
+        --dev-emerald-soft: #ecfdf5;
+        --dev-gold: #b45309;
+        --dev-gold-border: #eab308;
+        --dev-gold-soft: #fffdf4;
+        --dev-cyan: #0369a1;
+        --dev-orange: #c2410c;
+        margin: 0;
+        padding: 0;
+        background:
+          radial-gradient(900px 420px at 12% -6%, rgba(16, 185, 129, 0.12), transparent 62%),
+          radial-gradient(760px 380px at 92% 0%, rgba(6, 182, 212, 0.10), transparent 60%),
+          var(--dev-bg);
+        color: var(--dev-ink);
+      }
+
+      body.info-page .calculator-wrapper {
+        width: min(860px, calc(100% - 28px));
+        max-width: none;
+        margin: 18px auto 48px;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        border: 0;
+      }
+
+      body.info-page .tool-breadcrumb {
+        margin: 0 0 14px;
+        padding: 0 2px;
+        color: var(--dev-muted);
+      }
+
+      body.info-page .tool-breadcrumb a {
+        color: var(--dev-emerald);
+      }
+
+      /* タイトル箱とナビを1つのワクワクするヒーローに統合する。 */
+      .devlog-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 26px 26px 22px;
+        border-radius: 20px;
+        background: linear-gradient(155deg, #ffffff 0%, #f3fbf8 65%, #eef9fc 100%);
+        border: 1px solid var(--dev-border);
+        box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+        text-align: left;
+      }
+
+      .devlog-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 5px;
+        background: linear-gradient(90deg, #10b981 0%, #06b6d4 36%, #f59e0b 72%, #f97316 100%);
+      }
+
+      .devlog-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 10px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dev-emerald);
+      }
+
+      .devlog-eyebrow svg {
+        flex: 0 0 auto;
+        color: #0891b2;
+      }
+
+      body.info-page .devlog-hero h1 {
+        margin: 0 0 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        text-align: left;
+        font-size: clamp(1.55rem, 4.4vw, 2.15rem);
+        font-weight: 850;
+        line-height: 1.3;
+        color: #0f172a;
+      }
+
+      .devlog-lead {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--dev-muted);
+        font-size: 0.96rem;
+        line-height: 1.75;
+      }
+
+      body.info-page .devlog-quicknav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0 0;
+      }
+
+      body.info-page .devlog-quicknav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: 1px solid #c7ddd5;
+        background: #ffffff;
+        color: var(--dev-emerald-dark);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      body.info-page .devlog-quicknav a:hover {
+        background: var(--dev-emerald-soft);
+        border-color: var(--dev-emerald);
+        transform: translateY(-1px);
+      }
+
+      body.info-page .devlog-quicknav a.devlog-nav-primary {
+        background: var(--dev-emerald);
+        border-color: var(--dev-emerald);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+      }
+
+      body.info-page .devlog-quicknav a.devlog-nav-primary:hover {
+        background: var(--dev-emerald-dark);
+        border-color: var(--dev-emerald-dark);
+        color: #ffffff;
+      }
+
+      /* 各セクションカードの共通土台 */
+      body.info-page .calculator-wrapper > section.section {
+        margin: 22px 0 0;
+        padding: 26px;
+        border-radius: 18px;
+        background: var(--dev-surface);
+        border: 1px solid var(--dev-border);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        text-align: left;
+      }
+
+      .devlog-section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 14px;
+        margin-bottom: 10px;
+      }
+
+      body.info-page section.section h2 {
+        margin: 0;
+        padding: 0 0 0 12px;
+        border: 0;
+        border-left: 4px solid var(--dev-emerald);
+        font-size: clamp(1.2rem, 3vw, 1.42rem);
+        font-weight: 800;
+        line-height: 1.4;
+        color: #0f172a;
+      }
+
+      .devlog-section-kicker {
+        margin: 0;
+        font-size: 0.84rem;
+        font-weight: 650;
+        color: var(--dev-muted);
+      }
+
+      .devlog-section-intro {
+        margin: 4px 0 18px;
+        color: var(--dev-muted);
+        font-size: 0.94rem;
+        line-height: 1.7;
+      }
+
+      /* パッチノートカード一覧 */
+      #update-section .update-highlights {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      #update-section .update-card {
+        position: relative;
+        margin: 0;
+        padding: 18px 18px 18px 20px;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid var(--card-accent, var(--dev-emerald));
+        background: #ffffff;
+        line-height: 1.72;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      }
+
+      #update-section .update-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+      }
+
+      #update-section .update-card--featured {
+        --card-accent: var(--dev-gold-border);
+        padding: 22px 22px 20px;
+        border: 1px solid #f3d27a;
+        border-left: 6px solid var(--dev-gold-border);
+        background: linear-gradient(155deg, var(--dev-gold-soft) 0%, #ffffff 78%);
+        box-shadow: 0 10px 24px rgba(180, 83, 9, 0.08);
+      }
+
+      #update-section .update-card--ui { --card-accent: var(--dev-orange); }
+      #update-section .update-card--event { --card-accent: var(--dev-cyan); }
+
+      .update-card__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin-bottom: 8px;
+        font-size: 0.82rem;
+      }
+
+      .update-status-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 9px;
+        border-radius: 6px;
+        background: #fef3c7;
+        color: #78350f;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .update-cat {
+        font-weight: 750;
+        color: var(--card-accent, var(--dev-emerald));
+      }
+
+      #update-section .update-highlights time {
+        display: inline;
+        margin: 0;
+        color: var(--dev-muted);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .update-card__title {
+        display: inline-block;
+        padding: 2px 0;
+        font-size: 1.07rem;
+        font-weight: 800;
+        line-height: 1.48;
+        color: #0f172a;
+        text-decoration: underline;
+        text-decoration-color: rgba(15, 118, 110, 0.35);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.22em;
+      }
+
+      .update-card--featured .update-card__title {
+        font-size: 1.15rem;
+      }
+
+      .update-card__title:hover {
+        color: var(--dev-emerald-dark);
+        text-decoration-color: var(--dev-emerald-dark);
+      }
+
+      .update-card__desc {
+        margin: 8px 0 0;
+        color: #334155;
+        font-size: 0.94rem;
+      }
+
+      /* 変化が一目で伝わるミニ比較チップ */
+      .devlog-diff {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f8fafc;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .devlog-diff__before {
+        color: #64748b;
+        text-decoration: line-through;
+      }
+
+      .devlog-diff__arrow {
+        color: var(--dev-gold);
+        font-weight: 800;
+      }
+
+      .devlog-diff__after {
+        color: #0f172a;
+        font-weight: 750;
+      }
+
+      .devlog-dev-note {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f0fdf9;
+        color: #134e4a;
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+
+      .devlog-dev-note strong {
+        color: #0f172a;
+      }
+
+      .update-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 10px;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .update-card__actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        color: var(--dev-emerald);
+        text-decoration: none;
+      }
+
+      .update-card__actions a:hover {
+        text-decoration: underline;
+      }
+
+      .devlog-history-cta-wrap {
+        margin-top: 22px;
+        text-align: center;
+      }
+
+      #update-section .devlog-cta-history {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: 100%;
+        box-sizing: border-box;
+        min-height: 50px;
+        padding: 12px 22px;
+        border-radius: 12px;
+        background: var(--dev-emerald);
+        color: #ffffff !important;
+        font-weight: 800;
+        font-size: 0.96rem;
+        line-height: 1.5;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
+        transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      #update-section .devlog-cta-history:hover {
+        background: var(--dev-emerald-dark);
+        color: #ffffff !important;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(15, 118, 110, 0.28);
+      }
+
+      #update-section a:focus-visible,
+      body.info-page a:focus-visible {
+        outline: 3px solid #0b57d0;
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      /* 感謝＆リクエスト箱 */
+      body.info-page section.devlog-thanks {
+        background: linear-gradient(155deg, #f1fbf7 0%, #ffffff 78%);
+        border-color: #cde7dc;
+      }
+
+      .devlog-thanks p {
+        margin: 12px 0 0;
+        line-height: 1.8;
+        color: #334155;
+      }
+
+      .devlog-request-box {
+        margin-top: 16px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: #ffffff;
+      }
+
+      .devlog-request-box p {
+        margin: 0 0 12px;
+      }
+
+      .devlog-request-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: 1.5px solid var(--dev-emerald);
+        background: var(--dev-emerald-soft);
+        color: var(--dev-emerald-dark);
+        font-weight: 800;
+        font-size: 0.93rem;
+        text-decoration: none;
+      }
+
+      .devlog-request-btn:hover {
+        background: var(--dev-emerald);
+        color: #ffffff;
+      }
+
+      /* あとがき・開発アトリエ */
+      body.info-page section.devlog-atelier {
+        background: var(--dev-atelier);
+        border-color: #e7dfd0;
+      }
+
+      body.info-page section.devlog-atelier h2 {
+        border-left-color: #d97706;
+      }
+
+      .devlog-journey {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 16px 0 18px;
+      }
+
+      .devlog-journey-step {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        border-top: 4px solid #d97706;
+      }
+
+      .devlog-journey-step--platinum {
+        border-top-color: #0f766e;
+      }
+
+      .devlog-journey-step--diamond {
+        border-top-color: #0891b2;
+        background: #f4fbfd;
+      }
+
+      .devlog-journey-step__rank {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--dev-muted);
+      }
+
+      .devlog-journey-step__title {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.94rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.45;
+      }
+
+      .devlog-atelier__story {
+        margin: 0;
+        line-height: 1.9;
+        color: #1e293b;
+      }
+
+      .devlog-atelier__update {
+        margin: 16px 0 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #eef9fc;
+        border-left: 4px solid #0891b2;
+        color: #0f172a;
+        line-height: 1.8;
+      }
+
+      .devlog-atelier__sign {
+        margin: 18px 0 0;
+        font-weight: 800;
+        color: #0f172a;
+      }
+
+      .devlog-atelier__date {
+        margin: 4px 0 0;
+        font-size: 0.86em;
+        color: var(--dev-muted);
+      }
+
+      /* 計算機へのメイン戻りボタン（高コントラスト） */
+      body.info-page .back-link-wrapper {
+        margin: 26px 0 8px;
+        text-align: center;
+      }
+
+      body.info-page #btn-back-home {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        box-sizing: border-box;
+        min-height: 48px;
+        padding: 12px 24px;
+        border-radius: 12px;
+        border: 0;
+        background: #0f172a;
+        color: #ffffff !important;
+        font-weight: 800;
+        font-size: 0.96rem;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      }
+
+      body.info-page #btn-back-home:hover,
+      body.info-page #btn-back-home:focus-visible {
+        background: var(--dev-emerald-dark);
+        color: #ffffff !important;
+      }
+
+      body.info-page .page-footer {
+        margin-top: 24px;
+        padding: 22px 12px 10px;
+        border-top: 1px solid var(--dev-border);
+        color: var(--dev-muted);
+      }
+
+      body.info-page .page-footer p a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 8px;
+        margin: 0 2px;
+        color: var(--dev-emerald-dark);
+      }
+
+      @media (max-width: 760px) {
+        body.info-page .calculator-wrapper {
+          width: calc(100% - 20px);
+          margin: 12px auto 36px;
+          padding: 0;
+        }
+        .devlog-hero {
+          padding: 20px 18px 18px;
+          border-radius: 16px;
+        }
+        body.info-page .calculator-wrapper > section.section {
+          margin-top: 16px;
+          padding: 18px 16px;
+          border-radius: 16px;
+        }
+        #update-section .update-card,
+        #update-section .update-card--featured {
+          padding: 16px 14px 16px 16px;
+        }
+        .devlog-journey {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.info-page .devlog-quicknav a,
+        #update-section .update-card,
+        #update-section .devlog-cta-history {
+          transition: none;
+        }
+      }
     </style>
 </head>
 <body class="info-page">
 
 <main class="calculator-wrapper">
     <nav class="tool-breadcrumb" aria-label="パンくずリスト"><ol><li><a href="/">Playポイント計算機</a></li><li aria-current="page">あとがき・アップデート情報</li></ol></nav>
-    <h1>あとがき・アップデート情報</h1>
-    <nav class="fixed-page-quicklinks" aria-label="ページの案内"><a href="/">計算機に戻る</a><a href="/blog/">記事を探す</a><a href="#thanks-section">あとがきを読む</a></nav>
-    <div class="section" id="update-section">
-      <h2>アップデート情報</h2>
-      <p>主なアップデートを、新しい順に5件紹介します。</p>
-      <ul class="update-highlights">
-        <li><time datetime="2026-12-14">2026/12/14</time><a href="changelog.html#release-playpoint-20261214-tool-ux"><strong>計算機のタブ名・基礎情報・各ツールページの戻りやすさを更新しました</strong></a><br>トップのタブ名を「目標ランクまでの金額」「課金額からポイント」へ分かりやすく変更し、基礎ページへ2027年1月の交換レート改定を反映しました。6市場の丸め境界の精度改善や、ツール側ページへのパンくずリスト追加も行っています。</li>
-        <li><time datetime="2026-12-12">2026/12/12</time><a href="changelog.html#release-playpoint-279695adc741"><strong>スマホやタブレットの記事一覧が2列になりました</strong></a><br>スマホやタブレットでは、記事一覧で2記事ずつ見比べられます。「最新情報」は開催中の特典を表示し、開始予定や終了分にも切り替えられます。</li>
-        <li><time datetime="2026-12-11">2026/12/11</time><a href="changelog.html#release-playpoint-261741ba6a7a"><strong>大感謝祭の景品早見表を記事の冒頭に移しました</strong></a><br>景品の応募条件と1口に必要なダイヤ数を、記事冒頭の表で比べられます。読んでいる途中でも右下の矢印を押すと先頭に戻れます。</li>
-        <li><time datetime="2026-12-10">2026/12/10</time><a href="changelog.html#release-playpoint-2e2965a0a50e"><strong>大感謝祭2026のVIP限定部屋、全5問の答えと解き方を公開しました</strong></a><br>VIP限定部屋の全5問の答えを左から順に見られます。各問の「解き方」を押すと問題画像と解説が開きます。</li>
-        <li><time datetime="2026-12-09">2026/12/09</time><a href="changelog.html#release-playpoint-4ea0d8858907"><strong>大感謝祭2026の本編ガイドに、プレイ順と5つの注意点を追加しました</strong></a><br>街の探索からレベル上げ、景品応募までを3ステップで紹介しました。素材を持てないときや、商人に納品できないときの確認方法もわかります。</li>
-      </ul>
-      <div style="margin-top: 1.5em; text-align: center;">
-        <a href="changelog.html" class="btn-back-home update-history-link"><span aria-hidden="true">👉</span><span>アップデートの歴史は<wbr>こちら！</span></a>
+
+    <header class="devlog-hero">
+      <p class="devlog-eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+        <span>PlayPoint Devlog &amp; Notes</span>
+      </p>
+      <h1>あとがき・アップデート情報</h1>
+      <p class="devlog-lead">Playポイント計算機や特集ページの「最近の進化」と、個人開発者かたかたのゆるい開発裏話をまとめました。気になった機能やガイドは、そのまま試せます！</p>
+      <nav class="fixed-page-quicklinks devlog-quicknav" aria-label="ページの案内">
+        <a href="/" class="devlog-nav-primary">← 計算機に戻る</a>
+        <a href="/blog/">記事を探す</a>
+        <a href="#thanks-section">あとがきを読む</a>
+        <a href="changelog.html">全履歴を見る</a>
+      </nav>
+    </header>
+
+    <section class="section devlog-panel" id="update-section">
+      <div class="devlog-section-head">
+        <h2>最近のアップデート</h2>
+        <p class="devlog-section-kicker">新しい順に5件ピックアップ</p>
       </div>
-    </div>
+      <p class="devlog-section-intro">「計算しやすさ」や「読みたい記事への辿り着きやすさ」を日々コツコツ磨いています。</p>
+      <ul class="update-highlights">
+        <li class="update-card update-card--featured">
+          <div class="update-card__meta">
+            <span class="update-status-tag">NEW</span>
+            <time datetime="2026-12-14">2026/12/14</time>
+            <span class="update-cat">計算機・ツール全体</span>
+          </div>
+          <a class="update-card__title" href="changelog.html#release-playpoint-20261214-tool-ux">タブ名がひと目で分かる形に進化！2027年の交換レート改定にも対応</a>
+          <p class="update-card__desc">基礎ページへ2027年1月5日からの一部Playクレジット交換レート改定（150pt＝100円分）と新交換先を反映し、6市場の丸め境界の精度もアップ。ツール側9ページにパンくずリストも追加しました。</p>
+          <div class="devlog-diff" aria-label="タブ名の変更内容">
+            <span class="devlog-diff__before">通常計算 / 逆算モード</span>
+            <span class="devlog-diff__arrow" aria-hidden="true">→</span>
+            <span class="devlog-diff__after">目標ランクまでの金額 / 課金額からポイント</span>
+          </div>
+          <p class="devlog-dev-note"><strong>かたかたメモ：</strong>スマホで「どっちが逆算？」と一瞬迷いやすかったタブ名を、機能そのままの名前に刷新しました。トップ下部から「ポイント数から必要額」へもすぐ飛べます！</p>
+          <div class="update-card__actions">
+            <a href="/">計算機で試す →</a>
+            <a href="points-cost/">ポイント数から必要額 →</a>
+            <a href="about-playpoints.html">2027年改定の基礎解説 →</a>
+          </div>
+        </li>
+        <li class="update-card update-card--ui">
+          <div class="update-card__meta">
+            <time datetime="2026-12-12">2026/12/12</time>
+            <span class="update-cat">記事一覧・最新情報ハブ</span>
+          </div>
+          <a class="update-card__title" href="changelog.html#release-playpoint-279695adc741">スマホの記事一覧が2列に！開催中キャンペーンの切替もサクサク</a>
+          <p class="update-card__desc">スマホやタブレットでは、記事一覧で2記事ずつ見比べられるようになりました。「最新情報」は開催中の特典から表示し、開始予定や終了分にもワンタップで切り替えられます。</p>
+          <div class="update-card__actions">
+            <a href="/blog/">記事一覧を開く →</a>
+            <a href="/latest/">開催中の特典を見る →</a>
+          </div>
+        </li>
+        <li class="update-card update-card--event">
+          <div class="update-card__meta">
+            <time datetime="2026-12-11">2026/12/11</time>
+            <span class="update-cat">大感謝祭2026</span>
+          </div>
+          <a class="update-card__title" href="changelog.html#release-playpoint-261741ba6a7a">大感謝祭の景品早見表を記事の冒頭に移しました</a>
+          <p class="update-card__desc">景品の応募条件と1口に必要なダイヤ数を、開いてすぐ記事冒頭の表で比べられます。読んでいる途中でも右下の矢印を押すと先頭に戻れます。</p>
+          <div class="update-card__actions">
+            <a href="/articles/2026-12-08-diamond-valley-2026-prizes-list.html#article-section-2">景品早見表を見る →</a>
+          </div>
+        </li>
+        <li class="update-card update-card--event">
+          <div class="update-card__meta">
+            <time datetime="2026-12-10">2026/12/10</time>
+            <span class="update-cat">大感謝祭2026</span>
+          </div>
+          <a class="update-card__title" href="changelog.html#release-playpoint-2e2965a0a50e">VIP限定部屋 全5問の答えと解き方を公開しました</a>
+          <p class="update-card__desc">プラチナ・ダイヤモンド会員向けのVIP限定部屋で出る全5問の答えを左から順に見られます。各問の「解き方」を押すと問題画像と解説が開きます。</p>
+          <div class="update-card__actions">
+            <a href="/articles/2026-12-10-diamond-valley-2026-vip-quiz.html#vip-answers">VIPクイズ答えを見る →</a>
+          </div>
+        </li>
+        <li class="update-card update-card--event">
+          <div class="update-card__meta">
+            <time datetime="2026-12-09">2026/12/09</time>
+            <span class="update-cat">大感謝祭2026</span>
+          </div>
+          <a class="update-card__title" href="changelog.html#release-playpoint-4ea0d8858907">本編ガイドに「おすすめのプレイ順」と5つの注意点を追加！</a>
+          <p class="update-card__desc">街の探索からレベル上げ、景品応募までを3ステップで紹介しました。素材を持てないときや、商人に納品できないときの確認方法もすぐわかります。</p>
+          <div class="update-card__actions">
+            <a href="/campaign/diamond-valley-2026/">大感謝祭2026 特集を見る →</a>
+          </div>
+        </li>
+      </ul>
+      <div class="devlog-history-cta-wrap">
+        <a href="changelog.html" class="btn-back-home update-history-link devlog-cta-history"><span>これまでの進化を全部たどる（アップデートの歴史）</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-
-
-    <div class="section" id="thanks-section">
-      <h2>ご利用ありがとうございます！</h2>
+    <section class="section devlog-thanks" id="thanks-section">
+      <div class="devlog-section-head">
+        <h2>ご利用ありがとうございます！</h2>
+      </div>
       <p>
         この度は「Playポイント計算機」をご利用いただき、誠にありがとうございます！<br>
-        少しでも皆様のお役に立てれば幸いです。
+        少しでも皆様のランクアップ計画やお得なお買い物の助けになっていれば嬉しいです。
       </p>
+      <div class="devlog-request-box">
+        <p>
+          「こんな計算ができたら便利なのに」「このゲームの攻略や試算も欲しい！」といったリクエストやご感想があれば、ぜひ気軽に教えてください。今後のアップデートの参考にさせていただきます！
+        </p>
+        <a class="devlog-request-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe0HDPLt-jfNXuiGmJ3gxlxUtgeGJ5-AM16Bz2yNw5bk3irNw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">リクエスト・ご意見を送る →</a>
+      </div>
       <p>
-        「もっとこうだったら使いやすいのに」「こんな機能も欲しい！」などのご意見・ご感想がありましたら、ぜひお聞かせください。<br>
-        今後の改善の参考にさせていただきます！<br>
-        → <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0HDPLt-jfNXuiGmJ3gxlxUtgeGJ5-AM16Bz2yNw5bk3irNw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">ご意見・ご感想はこちらから</a>
+        これからも、使っていて気持ちのいいツールを目指して開発を続けていきますので、どうぞよろしくお願いいたします！
       </p>
-      <p>
-        これからも、より良いツールを目指して開発を続けていきますので、どうぞよろしくお願いいたします！
-      </p>
-    </div>
+    </section>
 
-    <div class="section" id="about-section">
-      <h2>あとがき・開発秘話</h2>
-      <p>
+    <section class="section devlog-atelier" id="about-section">
+      <div class="devlog-section-head">
+        <h2>あとがき・開発秘話</h2>
+        <p class="devlog-section-kicker">個人のノリと勢いから始まった物語</p>
+      </div>
+      <div class="devlog-journey" aria-label="開発者のランクアップとサイト誕生の流れ">
+        <div class="devlog-journey-step">
+          <span class="devlog-journey-step__rank">Chapter 1 · Gold</span>
+          <span class="devlog-journey-step__title">ニコ超のブースで衝撃を受ける</span>
+        </div>
+        <div class="devlog-journey-step devlog-journey-step--platinum">
+          <span class="devlog-journey-step__rank">Chapter 2 · 1,728pt</span>
+          <span class="devlog-journey-step__title">無かったから計算機を自作</span>
+        </div>
+        <div class="devlog-journey-step devlog-journey-step--diamond">
+          <span class="devlog-journey-step__rank">Chapter 3 · Diamond</span>
+          <span class="devlog-journey-step__title">2026年9月、まさかの最上位へ</span>
+        </div>
+      </div>
+      <p class="devlog-atelier__story">
         これを作ろうと思ったきっかけはニコニコ超会議でした。<br>ニコ超にはGoogle Playブースというものがあり、プラチナ会員になるとそこで2000プレイポイントがもらえます。<br>一般入場が3800円なので半分返ってくる計算です。（WAO!クレイジー!）<br>
         私はゴールドステータスだったのでどれくらい課金すればプラチナになれるか計算ツールを調べましたが全く出てこず...<br>それならば作ってしまえとできたのがこのサイト（アプリ）。<br>
         例に出てくる1728という数字は私がプラチナ到達までに必要なリアルな数字だったんですね。<br>キャンペーンなしだとおおよそ85,000円です。(WAO!ファンタスティック!)<br>
         そんなノリと勢いとAIの叡智でできたこのサイトが、あなたの生活をほんの少し豊かにすることを願っています。<br>ここまでお読みいただきありがとうございました！
       </p>
-      <p>
+      <p class="devlog-atelier__update">
         <strong>2026年12月 追記：</strong>ちなみにこの計算機を育てながら普段どおり遊んでいたところ、なんと2026年9月に自分自身のアカウントでもダイヤモンドステータスへ到達してしまいました（一番驚いているのは私本人です……！）。これからも実際に使いながら、少しずつ計算機も記事も育てていきます。
       </p>
-      <p style="margin-top: 1.5em; font-weight: bold; color: var(--text-color);">
+      <p class="devlog-atelier__sign">
         開発者: かたかた
       </p>
-      <p style="font-size: 0.86em; color: var(--link-color);">
+      <p class="devlog-atelier__date">
         最終更新日: 2026年12月14日
       </p>
-    </div>
-
+    </section>
 
     <div class="back-link-wrapper">
         <a href="./" class="btn-back-home" id="btn-back-home">← 計算ツールに戻る</a>
@@ -143,9 +816,9 @@
 
     <footer class="page-footer">
       <p>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0HDPLt-jfNXuiGmJ3gxlxUtgeGJ5-AM16Bz2yNw5bk3irNw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" style="margin-left: 0.5em;">ご意見・ご感想</a>
-        <a href="about-playpoints.html" style="margin-left: 0.5em;">Playポイントって何？</a>
-        <a href="sitemap.html" style="margin-left: 0.5em;">サイトマップ</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0HDPLt-jfNXuiGmJ3gxlxUtgeGJ5-AM16Bz2yNw5bk3irNw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">ご意見・ご感想</a>
+        <a href="about-playpoints.html">Playポイントって何？</a>
+        <a href="sitemap.html">サイトマップ</a>
       </p>
       <p class="meta-line">運営者: かたかた / 最終更新: 2026-12-14</p>
       <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>
