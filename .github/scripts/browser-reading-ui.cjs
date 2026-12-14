@@ -538,9 +538,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       await page.setViewportSize({width,height:844});
       await page.locator('#calculateButton').waitFor({state:'visible'});
       assert.equal(await page.locator('#guide-menu,.guide-calculator-header').count(),0,'Calculator has no guide menu');
-      // 2026-10-01 PR #495 で確定した計算モード名。記事改修で意図せず変えない。
-      assert.equal(await page.locator('#tab-main').innerText(),'通常計算');
-      assert.equal(await page.locator('#tab-reverse').innerText(),'逆算モード');
+      // 2026-12-14 ユーザー明示指示により改称。記事改修で意図せず変えない。
+      assert.equal(await page.locator('#tab-main').innerText(),'目標ランクまでの金額');
+      assert.equal(await page.locator('#tab-reverse').innerText(),'課金額からポイント');
       assert(await page.locator('.top-bar .region-switch').isVisible(),'Region selector remains on the page');
       assert(await page.locator('.top-bar .header-links a[href$="blog/"]').isVisible(),'Article link remains on the page');
     }
