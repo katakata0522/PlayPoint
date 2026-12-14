@@ -16,7 +16,7 @@ const { GAME_EVIDENCE, REVIEWED_AT: INTL_GAME_REVIEWED_AT, locales: INTL_GAME_LO
 // Content dates only change when the corresponding page receives a meaningful
 // editorial update. Build timestamps and asset cache versions are kept separate.
 const TOP_PAGE_CONTENT_DATES = Object.freeze({
-  ja: '2026-12-08',
+  ja: '2026-12-14',
   en: '2026-10-08',
   ko: '2026-10-08',
   tw: '2026-10-13'
@@ -137,17 +137,17 @@ const REGIONAL_ARTICLE_DATES = Object.freeze({
 
 const CONTENT_DATE_OVERRIDES = Object.freeze({
   'author/katakata.html': '2026-10-08',
-  'about-playpoints.html': '2026-10-14',
-  'info.html': '2026-12-12',
-  'changelog.html': '2026-12-12',
-  'attention.html': '2026-11-21',
+  'about-playpoints.html': '2026-12-14',
+  'info.html': '2026-12-14',
+  'changelog.html': '2026-12-14',
+  'attention.html': '2026-12-14',
   'hk/google-play-points-guide.html': '2026-12-09',
   'in/google-play-points-guide.html': '2026-12-09',
   ...REGIONAL_ARTICLE_DATES,
   'privacy.html': '2026-09-15',
   'terms.html': '2026-09-15',
-  'sitemap.html': '2026-12-08',
-  'embed.html': '2026-10-16',
+  'sitemap.html': '2026-12-14',
+  'embed.html': '2026-12-14',
   // キャンペーン本文の更新日。未再確認の制度説明の公式確認日とは分ける。
   'latest/index.html': '2026-12-13',
   'status/diamond/index.html': '2026-08-21',

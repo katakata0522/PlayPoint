@@ -26,7 +26,9 @@
   <meta name="twitter:title" content="Playポイント計算機をブログに設置｜無料の埋め込みコード">
   <meta name="twitter:description" content="読者が記事の中でGoogle Play Pointsの次のランクまでの必要額や獲得ポイントを試算できる無料の計算機です。表示を確認し設置コードをブログに貼れます。">
   <meta name="twitter:image" content="https://playpoint-sim.com/ogp.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Playポイント計算機をブログに設置｜無料の埋め込みコード","description":"Google Play Pointsの簡易計算機ウィジェットを無料でブログや攻略サイトに設置し、テーマやサイズを調整して埋め込みコードを作成できるページです。","url":"https://playpoint-sim.com/embed.html","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"Playポイント計算機","url":"https://playpoint-sim.com/","inLanguage":"ja"}}</script>
+  <meta name="last-modified" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Playポイント計算機をブログに設置｜無料の埋め込みコード","description":"Google Play Pointsの簡易計算機ウィジェットを無料でブログや攻略サイトに設置し、テーマやサイズを調整して埋め込みコードを作成できるページです。","url":"https://playpoint-sim.com/embed.html","dateModified":"2026-12-14","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"Playポイント計算機","url":"https://playpoint-sim.com/","inLanguage":"ja"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Playポイント計算機","item":"https://playpoint-sim.com/"},{"@type":"ListItem","position":2,"name":"計算機をブログに設置","item":"https://playpoint-sim.com/embed.html"}]}}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Noto Sans JP フォントの読み込み -->
@@ -89,6 +91,45 @@
       gap: 8px 16px;
       margin: 8px 0 12px;
       line-height: 1.6;
+    }
+
+    .tool-breadcrumb {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-sub);
+      text-align: left;
+    }
+    .tool-breadcrumb ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .tool-breadcrumb li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .tool-breadcrumb li + li::before {
+      content: ">";
+      opacity: 0.7;
+    }
+    .tool-breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--primary-color);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .tool-breadcrumb a:hover,
+    .tool-breadcrumb a:focus-visible {
+      text-decoration: underline;
     }
 
     .main-grid {
@@ -370,6 +411,7 @@
 <body>
 
 <div class="container">
+  <nav class="tool-breadcrumb" aria-label="パンくずリスト"><ol><li><a href="/">Playポイント計算機</a></li><li aria-current="page">計算機をブログに設置</li></ol></nav>
   <header>
     <h1 aria-label="ブログに置けるPlayポイント計算機">ブログに置ける<span class="widget-name">Playポイント計算機</span></h1>
 <nav class="fixed-page-quicklinks" aria-label="主要ページ"><a href="/">PlayPoint 計算機</a><a href="/blog/">記事を探す</a><a href="/sitemap.html">サイト案内</a></nav>
