@@ -1,5 +1,28 @@
 'use strict';
 
+// 入力の十進表記を整数比に直し、切り上げ・四捨五入の境界まで浮動小数点を使わない。
+function decimalRatio(value) {
+    const [mantissa, exponent = '0'] = String(value).toLowerCase().split('e');
+    const [whole, fraction = ''] = mantissa.split('.');
+    const scale = fraction.length - Number(exponent);
+    const digits = BigInt(whole + fraction);
+    return scale < 0
+        ? [digits * 10n ** BigInt(-scale), 1n]
+        : [digits, 10n ** BigInt(scale)];
+}
+
+// 検証済みの非負の入力について、value × multiplier ÷ divisor を一度だけ丸める。
+function roundedRatio(value, multiplier, divisor, mode) {
+    const [v, vd] = decimalRatio(value);
+    const [m, md] = decimalRatio(multiplier);
+    const [d, dd] = decimalRatio(divisor);
+    const numerator = v * m * dd;
+    const denominator = vd * md * d;
+    const remainder = numerator % denominator;
+    const increment = mode === 'ceil' ? remainder > 0n : remainder * 2n >= denominator;
+    return Number(numerator / denominator + (increment ? 1n : 0n));
+}
+
 /**
  * CALC_PURE: DOM非依存の純粋計算関数群
  * - ブラウザ環境なしでUnit Testが書ける
@@ -8,7 +31,7 @@
 export const CALC_PURE = {
     // 購入ごとのポイントは購入金額全体に還元率を掛けてから丸める。
     getPointsForPurchase(amount, finalRate, spendUnit = 100) {
-        return Math.round((amount / spendUnit) * finalRate);
+        return roundedRatio(amount, finalRate, spendUnit, 'nearest');
     },
 
     // 小数通貨の金額に浮動小数点誤差を表示・共有しない。
@@ -60,7 +83,7 @@ export const CALC_PURE = {
         }
 
         return {
-            totalAmountNeeded: Math.ceil((neededPoints / finalRate) * spendUnit),
+            totalAmountNeeded: roundedRatio(neededPoints, spendUnit, finalRate, 'ceil'),
             remainingMonths
         };
     },
@@ -103,7 +126,7 @@ export const CALC_PURE = {
      */
     computeReverseResult({ amountYen, finalRate, spendUnit = 100 }) {
         const earnedPointsRaw = (amountYen / spendUnit) * finalRate;
-        const earnedPoints = Math.round(earnedPointsRaw);
+        const earnedPoints = CALC_PURE.getPointsForPurchase(amountYen, finalRate, spendUnit);
         return { earnedPoints, earnedPointsRaw };
     }
 };
