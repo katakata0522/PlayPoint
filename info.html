@@ -82,6 +82,8 @@
         --dev-orange: #c2410c;
         margin: 0;
         padding: 0;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", "Yu Gothic UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-feature-settings: "palt" 0;
         background-color: var(--dev-bg);
         background-image:
           radial-gradient(900px 420px at 12% -6%, rgba(16, 185, 129, 0.12), rgba(246, 250, 248, 0) 62%),
@@ -135,7 +137,7 @@
         gap: 8px;
         margin: 0 0 10px;
         font-size: 0.78rem;
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--dev-emerald-dark);
@@ -155,17 +157,18 @@
         box-shadow: none;
         text-align: left;
         font-size: clamp(1.55rem, 4.4vw, 2.15rem);
-        font-weight: 850;
-        line-height: 1.3;
+        font-weight: 700;
+        line-height: 1.35;
         color: #0f172a;
       }
 
       .devlog-lead {
         margin: 0;
-        max-width: 62ch;
-        color: var(--dev-muted);
-        font-size: 0.96rem;
-        line-height: 1.75;
+        max-width: 44em;
+        color: #334155;
+        font-size: 1rem;
+        line-height: 1.85;
+        letter-spacing: 0.015em;
       }
 
       body.info-page .devlog-quicknav {
@@ -231,8 +234,8 @@
         border: 0;
         border-left: 4px solid var(--dev-emerald);
         font-size: clamp(1.2rem, 3vw, 1.42rem);
-        font-weight: 800;
-        line-height: 1.4;
+        font-weight: 700;
+        line-height: 1.45;
         color: #0f172a;
       }
 
@@ -304,9 +307,9 @@
         display: inline-block;
         padding: 2px 0;
         color: #0f172a;
-        font-size: 0.96rem;
-        font-weight: 600;
-        line-height: 1.65;
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.7;
         text-decoration: underline;
         text-decoration-color: rgba(15, 118, 110, 0.32);
         text-underline-offset: 0.22em;
@@ -361,9 +364,12 @@
       }
 
       .devlog-thanks p {
-        margin: 12px 0 0;
-        line-height: 1.8;
-        color: #334155;
+        margin: 14px 0 0;
+        max-width: 44em;
+        font-size: 1rem;
+        line-height: 1.95;
+        letter-spacing: 0.02em;
+        color: #1e293b;
       }
 
       .devlog-request-action {
@@ -381,8 +387,8 @@
         border: 1.5px solid var(--dev-emerald);
         background: var(--dev-emerald-soft);
         color: var(--dev-emerald-dark);
-        font-weight: 800;
-        font-size: 0.93rem;
+        font-weight: 700;
+        font-size: 0.94rem;
         text-decoration: none;
       }
 
@@ -402,30 +408,41 @@
       }
 
       .devlog-atelier__story {
-        margin: 0;
-        line-height: 1.9;
+        margin: 0 0 1em;
+        max-width: 44em;
+        font-size: 1rem;
+        line-height: 1.95;
+        letter-spacing: 0.02em;
         color: #1e293b;
       }
 
+      .devlog-atelier__story + .devlog-atelier__update {
+        margin-top: 20px;
+      }
+
       .devlog-atelier__update {
-        margin: 16px 0 0;
-        padding: 14px 16px;
+        margin: 20px 0 0;
+        max-width: 46em;
+        padding: 16px 18px;
         border-radius: 12px;
         background: #eef9fc;
         border-left: 4px solid #0891b2;
         color: #0f172a;
-        line-height: 1.8;
+        font-size: 0.98rem;
+        line-height: 1.9;
+        letter-spacing: 0.015em;
       }
 
       .devlog-atelier__sign {
         margin: 18px 0 0;
-        font-weight: 800;
+        font-size: 0.98rem;
+        font-weight: 700;
         color: #0f172a;
       }
 
       .devlog-atelier__date {
         margin: 4px 0 0;
-        font-size: 0.86em;
+        font-size: 0.88rem;
         color: var(--dev-muted);
       }
 
@@ -447,7 +464,7 @@
         border: 0;
         background: #0f172a;
         color: #ffffff !important;
-        font-weight: 800;
+        font-weight: 700;
         font-size: 0.96rem;
         text-decoration: none;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
@@ -470,6 +487,11 @@
       body.info-page .page-footer .copyright,
       body.info-page .page-footer .site-footer-trademark {
         color: var(--dev-muted);
+      }
+
+      body.info-page .page-footer .site-footer-trademark {
+        font-size: 0.82rem;
+        line-height: 1.75;
       }
 
       body.info-page .page-footer p a {
@@ -598,10 +620,16 @@
         <h2>あとがき・開発秘話</h2>
       </div>
       <p class="devlog-atelier__story">
-        これを作ろうと思ったきっかけはニコニコ超会議でした。<br>ニコ超にはGoogle Playブースというものがあり、プラチナ会員になるとそこで2000プレイポイントがもらえます。<br>一般入場が3800円なので半分返ってくる計算です。（WAO!クレイジー!）<br>
-        私はゴールドステータスだったのでどれくらい課金すればプラチナになれるか計算ツールを調べましたが全く出てこず...<br>それならば作ってしまえとできたのがこのサイト（アプリ）。<br>
-        例に出てくる1728という数字は私がプラチナ到達までに必要なリアルな数字だったんですね。<br>キャンペーンなしだとおおよそ85,000円です。(WAO!ファンタスティック!)<br>
-        そんなノリと勢いとAIの叡智でできたこのサイトが、あなたの生活をほんの少し豊かにすることを願っています。<br>ここまでお読みいただきありがとうございました！
+        これを作ろうと思ったきっかけはニコニコ超会議でした。ニコ超にはGoogle Playブースというものがあり、プラチナ会員になるとそこで2000プレイポイントがもらえます。一般入場が3800円なので半分返ってくる計算です。（WAO!クレイジー!）
+      </p>
+      <p class="devlog-atelier__story">
+        私はゴールドステータスだったのでどれくらい課金すればプラチナになれるか計算ツールを調べましたが全く出てこず... それならば作ってしまえとできたのがこのサイト（アプリ）。
+      </p>
+      <p class="devlog-atelier__story">
+        例に出てくる1728という数字は私がプラチナ到達までに必要なリアルな数字だったんですね。キャンペーンなしだとおおよそ85,000円です。(WAO!ファンタスティック!)
+      </p>
+      <p class="devlog-atelier__story">
+        そんなノリと勢いとAIの叡智でできたこのサイトが、あなたの生活をほんの少し豊かにすることを願っています。ここまでお読みいただきありがとうございました！
       </p>
       <p class="devlog-atelier__update">
         <strong>2026年12月 追記：</strong>ちなみにこの計算機を育てながら普段どおり遊んでいたところ、なんと2026年9月に自分自身のアカウントでもダイヤモンドステータスへ到達してしまいました（一番驚いているのは私本人です……！）。これからも実際に使いながら、少しずつ計算機も記事も育てていきます。
