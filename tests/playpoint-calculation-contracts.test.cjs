@@ -1,4 +1,5 @@
 const assert = require('assert');
+const { CALC_PURE } = require('../js/calculator-core.js');
 const {
   createOption,
   createSelect,
@@ -6,6 +7,38 @@ const {
   loadCalculatorContext,
   test,
 } = require('./helpers/playpoint-calculator-test-context.cjs');
+
+test('6市場の必要額は整数境界で余分に切り上げない', () => {
+  for (const [market, spendUnit, finalRate, neededPoints, expected] of [
+    ['JP', 100, 1.25, 11, 880],
+    ['JP', 100, 15, 33, 220],
+    ['US', 1, 1.4, 21, 15],
+    ['KR', 1000, 5, 161, 32200],
+    ['TW', 30, 1.25, 83, 1992],
+    ['HK', 7, 1.75, 29, 116],
+    ['IN', 5, 1.4, 21, 75],
+    ['JP', 100, 15, 34, 227],
+  ]) {
+    const result = CALC_PURE.computeMainResult({ neededPoints, finalRate, spendUnit });
+    assert.strictEqual(result.totalAmountNeeded, expected, market);
+  }
+  const comparison = CALC_PURE.computeRateComparison({
+    neededPoints: 33, baseRate: 1.25, selectedRate: 15,
+  });
+  assert.strictEqual(comparison.savedAmount, 2420);
+});
+
+test('逆算と購入ごとの丸めは半端が0.5に達したときだけ繰り上げる', () => {
+  for (const [spendUnit, finalRate, amountYen, expected] of [
+    [100, 15, 409, 61], [100, 15, 410, 62], [100, 15, 411, 62],
+    [7, 1.75, 122, 31], [100, 1.25, 500, 6],
+    [1, 1.4, 0, 0], [1, 1.4, 0.35, 0], [1, 1.4, 0.36, 1],
+  ]) {
+    const result = CALC_PURE.computeReverseResult({ amountYen, finalRate, spendUnit });
+    assert.strictEqual(result.earnedPoints, expected);
+    assert.strictEqual(CALC_PURE.getPointsForPurchase(amountYen, finalRate, spendUnit), expected);
+  }
+});
 
 test('ステータス選択の初期値はブロンズになる', () => {
   const { PP_STATE, populateStatusSelects } = loadCalculatorContext();
