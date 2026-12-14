@@ -48,10 +48,10 @@
             --dev-cyan: #0369a1;
             margin: 0;
             padding: 0;
-            background:
-              radial-gradient(900px 420px at 10% -5%, rgba(16, 185, 129, 0.12), transparent 62%),
-              radial-gradient(760px 380px at 90% 0%, rgba(6, 182, 212, 0.10), transparent 60%),
-              var(--dev-bg);
+            background-color: var(--dev-bg);
+            background-image:
+              radial-gradient(900px 420px at 10% -5%, rgba(16, 185, 129, 0.12), rgba(246, 250, 248, 0) 62%),
+              radial-gradient(760px 380px at 90% 0%, rgba(6, 182, 212, 0.10), rgba(246, 250, 248, 0) 60%);
             color: var(--dev-ink);
         }
 
@@ -104,7 +104,7 @@
         }
 
         body.changelog-page .tool-breadcrumb a {
-            color: var(--dev-emerald);
+            color: var(--dev-emerald-dark);
         }
 
         .devlog-hero {
@@ -326,12 +326,12 @@
             margin-bottom: 0;
         }
         .timeline-body a {
-            color: var(--dev-emerald);
+            color: var(--dev-emerald-dark);
             font-weight: 700;
             text-underline-offset: .22em;
         }
         .timeline-body a:hover {
-            color: var(--dev-emerald-dark);
+            color: #064e3b;
         }
         body.changelog-page a:focus-visible {
             outline: 3px solid #0b57d0;
@@ -408,6 +408,12 @@
             margin-top: 24px;
             padding: 22px 12px 10px;
             border-top: 1px solid var(--dev-border);
+            color: var(--dev-muted);
+        }
+
+        body.changelog-page .page-footer p,
+        body.changelog-page .page-footer .copyright,
+        body.changelog-page .page-footer .site-footer-trademark {
             color: var(--dev-muted);
         }
 
