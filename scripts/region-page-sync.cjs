@@ -124,6 +124,7 @@ function buildHongKongPage(source) {
   html = labelFallbackGameLink(html, '../tw/games/', '🎮 遊戲計算（台灣規則・非香港）');
   html = labelFallbackAuthorLinks(html, 'tw', '（繁體中文）');
   html = labelFallbackLegalLinks(html, 'tw', '（繁體中文）');
+  html = html.replace('href="/tw/articles/google-play-points-basics.html" data-lang-key="linkAbout"', 'href="google-play-points-guide.html" data-lang-key="linkAbout"');
   html = html.replace(/(<h1 id="main-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.mainTitle}$2`);
   html = html.replace(/(<p id="site-description"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.siteDescription}$2`);
   // HK$14などの金額を置換文字列の$1として解釈させず、そのまま挿入する。
@@ -177,6 +178,7 @@ function buildIndiaPage(source) {
   html = labelFallbackGameLink(html, '../en/games/', '🎮 Game calculators (U.S. rules, not India)');
   html = labelFallbackAuthorLinks(html, 'en', ' (English)');
   html = labelFallbackLegalLinks(html, 'en', ' (English)');
+  html = html.replace('href="/en/articles/google-play-points-basics.html" data-lang-key="linkAbout"', 'href="google-play-points-guide.html" data-lang-key="linkAbout"');
   html = html.replace(/(<h1 id="main-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.mainTitle}$2`);
   html = html.replace(/(<p id="site-description"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.siteDescription}$2`);
   html = html.replace(/(<footer class="page-footer">)/, (_match, footer) => `${config.factNote}\n\n${footer}`);

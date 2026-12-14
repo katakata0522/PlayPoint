@@ -76,7 +76,7 @@ export const CONFIGS = {
             closeAria: "閉じる", showHelpAria: "説明を表示", shareResultAria: "計算結果の共有", prevYearAria: "前の年へ", nextYearAria: "次の年へ",
             siteAlias: "通称: Playポイント計算機 / 非公式ツール",
             siteDescription: "目標ランクまであといくら必要か、現在のステータスと必要ポイントから計算できます。",
-            tabMain: "通常計算", tabReverse: "逆算モード", tabDiary: "ウィークリーリワード記録", lastCalculationReuse: "前回の条件を使う",
+            tabMain: "目標ランクまでの金額", tabReverse: "課金額からポイント", tabDiary: "ウィークリーリワード記録", lastCalculationReuse: "前回の条件を使う",
             firstStepTitle: "まずは3つだけ入力", firstStepCurrent: "現在のステータス", firstStepTarget: "目標ステータス", firstStepNeeded: "目標までの必要ポイント",
             sectionTitleStatus: "ステータス入力", labelCurrentStatus: "現在のステータス",
             labelTargetStatus: "目標ステータス", labelNeededPoints: "目標までの必要ポイント",

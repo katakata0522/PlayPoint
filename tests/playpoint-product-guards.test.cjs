@@ -103,7 +103,7 @@ test('CIデプロイはコミット済み成果物だけを公開する', () => 
 
 test('日本語トップの3タブはユーザー指定の操作名を維持する', () => {
   const html = read('index.html');
-  for (const [id, label] of [['tab-main', '通常計算'], ['tab-reverse', '逆算モード'], ['tab-diary', 'ウィークリーリワード記録']]) {
+  for (const [id, label] of [['tab-main', '目標ランクまでの金額'], ['tab-reverse', '課金額からポイント'], ['tab-diary', 'ウィークリーリワード記録']]) {
     const button = html.match(new RegExp('<button\\b[^>]*id="' + id + '"[^>]*>([\\s\\S]*?)<\\/button>'));
     assert.ok(button, id);
     assert.equal(elementText(button[1]).trim(), label, id);
@@ -120,7 +120,7 @@ test('多言語トップはJS実行前の主要文言も翻訳済みにする', 
     assert.equal(text, expected, file);
     const tab = tags.find(node => node.tag === 'button' && node.attrs['data-lang-key'] === 'tabMain');
     assert.ok(tab, file + ': main tab missing');
-    assert.doesNotMatch(elementText(html.slice(tab.index).split(/<\/button\s*>/i)[0]), /通常計算/);
+    assert.doesNotMatch(elementText(html.slice(tab.index).split(/<\/button\s*>/i)[0]), /目標ランクまでの金額|通常計算/);
   }
 });
 
