@@ -203,6 +203,7 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
               await readyCalculator(page);
               assert.equal(await selectedProduct(), 'monpass-premium');
               assert.equal(await page.locator('#sim-multiplier').isDisabled(), true, '定期購入には通常の商品向け特別獲得率を使わない');
+              assert.equal(await page.locator('#sim-multiplier').inputValue(), '1', '試算に使う通常獲得率を操作欄にも示す');
               assert.equal(await page.locator('#res-earned-points').innerText(), '30 pt');
               await page.locator('#sim-eligible-amount').fill('1800');
               assert.equal(await page.locator('#res-earned-points').innerText(), '27 pt', '税抜対象額入力は定期購入でも有効');

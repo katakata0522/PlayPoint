@@ -490,7 +490,10 @@
             const purchaseCount = isPack ? numericValue(countInput.value) : 1;
             const isSubscription = cfg.lang === 'ja' && isPack
                 && packSelect.options[packSelect.selectedIndex]?.dataset.billing === 'subscription';
-            if (cfg.lang === 'ja' && multSelect) multSelect.disabled = isSubscription;
+            if (cfg.lang === 'ja' && multSelect) {
+                multSelect.disabled = isSubscription;
+                if (isSubscription) multSelect.value = '1';
+            }
             const effectiveMultiplier = isSubscription ? '1' : (multSelect ? multSelect.value : '1');
             const amountPerPurchase = isPack ? numericValue(packSelect.value) : numericValue(customAmountInput?.value);
             const amount = isPack ? amountPerPurchase * purchaseCount : amountPerPurchase;
