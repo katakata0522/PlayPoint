@@ -99,7 +99,7 @@ function generatedFiles(script, initial={}) {
 let gameOutputs;
 function generatedGames(){return gameOutputs ||= generatedFiles('scripts/generate-game-simulators.cjs',{'blog/articles.json':read('blog/articles.json')});}
 
-test('全24ゲームで特別商品の出典と価格の確認状態を計算前に案内する', () => {
+test('全24ゲームで計算を先に置き、特別商品の出典と価格の確認状態を案内する', () => {
   const { SPECIAL_OFFERS } = require('../scripts/game-special-offers.cjs');
   const { getJapaneseCalculator } = require('../scripts/game-calculator-presentation.cjs');
   const ids = Object.keys(SPECIAL_OFFERS);
@@ -108,7 +108,12 @@ test('全24ゲームで特別商品の出典と価格の確認状態を計算前
     const file = `games/${id}/index.html`;
     for (const html of [generatedGames().get(file), read(file)].filter(Boolean)) {
       assert.ok(html.indexOf('class="game-offers"') >= 0, file);
-      assert.ok(html.indexOf('class="game-offers"') < html.indexOf('id="game-calculator"'), file);
+      assert.ok(html.indexOf('id="game-calculator"') < html.indexOf('class="game-offers"'), file);
+      assert.ok(html.indexOf('id="res-earned-points"') < html.indexOf('id="res-total-amount"'), file);
+      const topbar = html.match(/<header class="site-header game-detail-topbar">[\s\S]*?<\/header>/)?.[0];
+      assert.ok(topbar, file);
+      assert.match(topbar, /class="game-detail-brand" href="\.\.\/"/);
+      assert.match(topbar, /class="game-detail-general" href="\.\.\/\.\.\/">総合計算機/);
       const sourceLinks = openingTags(html).filter(tag => tag.attrs.class === 'game-offer-source');
       assert.ok(sourceLinks.length, file);
       for (const link of sourceLinks) assert.equal(new URL(link.attrs.href).protocol, 'https:', file);

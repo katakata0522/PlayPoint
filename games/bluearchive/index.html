@@ -40,6 +40,7 @@
 
   <link rel="stylesheet" href="../../articles/article-shared.css?v=182da635ff" />
   <link rel="stylesheet" href="../../games/games.css?v=8d97a41187" />
+  <link rel="stylesheet" href="../../games/game-detail-v4.css?v=d8ae10e7bd" />
 
   <script type="application/ld+json">
   {
@@ -105,36 +106,20 @@
 }
   </script>
 </head>
-<body>
+<body class="game-detail-v4">
 
-  <!-- ヘッダー -->
-  <header class="site-header">
-      <div class="site-header-inner">
-          <a class="site-logo" href="../../">
-              <span class="site-logo-icon">🎮</span>
-              <span class="site-logo-text">PlayPoint</span>
+  <header class="site-header game-detail-topbar">
+      <nav class="game-detail-topbar-inner" aria-label="メインナビゲーション">
+          <a class="game-detail-brand" href="../" aria-label="PlayPoint：ゲーム別計算機一覧">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M8.5 7.5h7m-7 5h1m5 0h1m-7 4h1m5 0h1"></path>
+              </svg>
+              <span>PlayPoint</span>
           </a>
-          <p class="site-tagline">いつものゲームで課金する前に、貯まるPlayポイントをチェック。原神・スタレ・ブルアカ・ウマ娘など、ゲーム別の計算機と購入前に読みたい記事をまとめました。</p>
-      </div>
+          <a class="game-detail-general" href="../../">総合計算機</a>
+      </nav>
   </header>
-
-  <!-- グローバルナビゲーション -->
-  <nav class="global-nav" aria-label="メインナビゲーション">
-      <div class="global-nav-inner">
-          <a class="nav-item" href="../../">
-              <span>ホーム</span>
-          </a>
-          <a class="nav-item active" href="../">
-              <span>ゲーム別計算</span>
-          </a>
-          <a class="nav-item" href="../../blog/">
-              <span>記事一覧</span>
-          </a>
-          <a class="nav-item" href="../../author/katakata.html">
-              <span>運営者</span>
-          </a>
-      </div>
-  </nav>
 
   <!-- パンくずリスト -->
   <div class="breadcrumbs-wrapper">
@@ -156,14 +141,6 @@
           <p>次の募集に向けて、青輝石をどれだけ買うか。ブルアカの購入予定額から、貯まるPlayポイントを計算できます。月額商品と通常チャージで迷ったら、関連記事の選び方も参考にしてください。</p>
 
           <!-- シミュレーター操作パネル -->
-          <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary><section class="game-offers" aria-labelledby="game-offers-title">
-
-            <p class="game-offers-lead">青輝石をまとめて買う前に、毎日の受け取りと育成を助けるパッケージもチェック。通常版・ハーフ・AP用は、それぞれ別の商品です。</p>
-            <div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">30日間・毎日受取</span><h2>マンスリーパッケージ</h2><p>購入時と毎日の青輝石に、指名手配・学園交流会チケットなどが付くパッケージ。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="マンスリーパッケージの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://appmedia.jp/blue_archive/78140522" target="_blank" rel="noopener noreferrer">AppMediaの比較</a></div></article><article class="game-offer-card"><span class="game-offer-kind">30日間・毎日受取</span><h2>マンスリーパッケージ（ハーフ）</h2><p>通常版より少額で、青輝石やチケットの数量も少ない別商品。毎日遊ぶ予定と予算に合わせて。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="マンスリーパッケージ（ハーフ）の購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://appmedia.jp/blue_archive/78140522" target="_blank" rel="noopener noreferrer">AppMediaの比較</a></div></article></div>
-            <details class="game-offers-more"><summary>ほかの特別商品も見る（1件）</summary><div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">14日間・AP補充</span><h2>2weeksスタミナパッケージ</h2><p>毎日AP150を受け取る育成・周回向けの商品。青輝石中心のマンスリーとは目的が違います。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="2weeksスタミナパッケージの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://appmedia.jp/blue_archive/78140522" target="_blank" rel="noopener noreferrer">AppMediaの比較</a></div></article></div></details>
-            <p class="game-offers-note">ここに載せたのはJP版の商品です。Nexon版（グローバル版）には、Lite系のマンスリーパッケージやバトルパスなど、JP版にはない継続課金商品もあります。JP版は2027年1月にNexonへ運営移管予定で、その後の商品構成は移管時の案内で確認してください。</p>
-            <p class="game-offers-reviewed">公開情報の確認：<time datetime="2026-11-06">2026/11/06</time> · 商品内容とGoogle Play価格は分けて確認しています。</p>
-          </section></details>
           <section class="game-sim-card" id="game-calculator">
               <h2 class="game-sim-title">🧮 ブルアカ</h2>
 
@@ -200,14 +177,14 @@
               <!-- 計算結果表示エリア -->
               <div class="game-result-container">
                   <div class="result-main-grid">
-                      <div class="result-stat-box">
-                          <span class="result-stat-label">課金合計金額</span>
-                          <strong id="res-total-amount" class="result-stat-value">-</strong>
-                      </div>
-                      <div class="result-stat-box">
+                      <div class="result-stat-box game-detail-primary-result">
                           <span class="result-stat-label">獲得予定 Playポイント</span>
                           <strong id="res-earned-points" class="result-stat-value highlight">- pt</strong>
                           <span id="res-calculation-basis" class="game-basis-badge"></span>
+                      </div>
+                      <div class="result-stat-box">
+                          <span class="result-stat-label">課金合計金額</span>
+                          <strong id="res-total-amount" class="result-stat-value">-</strong>
                       </div>
                       <div class="result-stat-box">
                           <span class="result-stat-label">交換価値（Play画面で確認）</span>
@@ -260,6 +237,14 @@
                   </p>
               </div>
           </section>
+          <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary><section class="game-offers" aria-labelledby="game-offers-title">
+
+            <p class="game-offers-lead">青輝石をまとめて買う前に、毎日の受け取りと育成を助けるパッケージもチェック。通常版・ハーフ・AP用は、それぞれ別の商品です。</p>
+            <div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">30日間・毎日受取</span><h2>マンスリーパッケージ</h2><p>購入時と毎日の青輝石に、指名手配・学園交流会チケットなどが付くパッケージ。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="マンスリーパッケージの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://appmedia.jp/blue_archive/78140522" target="_blank" rel="noopener noreferrer">AppMediaの比較</a></div></article><article class="game-offer-card"><span class="game-offer-kind">30日間・毎日受取</span><h2>マンスリーパッケージ（ハーフ）</h2><p>通常版より少額で、青輝石やチケットの数量も少ない別商品。毎日遊ぶ予定と予算に合わせて。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="マンスリーパッケージ（ハーフ）の購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://appmedia.jp/blue_archive/78140522" target="_blank" rel="noopener noreferrer">AppMediaの比較</a></div></article></div>
+            <details class="game-offers-more"><summary>ほかの特別商品も見る（1件）</summary><div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">14日間・AP補充</span><h2>2weeksスタミナパッケージ</h2><p>毎日AP150を受け取る育成・周回向けの商品。青輝石中心のマンスリーとは目的が違います。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="2weeksスタミナパッケージの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://appmedia.jp/blue_archive/78140522" target="_blank" rel="noopener noreferrer">AppMediaの比較</a></div></article></div></details>
+            <p class="game-offers-note">ここに載せたのはJP版の商品です。Nexon版（グローバル版）には、Lite系のマンスリーパッケージやバトルパスなど、JP版にはない継続課金商品もあります。JP版は2027年1月にNexonへ運営移管予定で、その後の商品構成は移管時の案内で確認してください。</p>
+            <p class="game-offers-reviewed">公開情報の確認：<time datetime="2026-11-06">2026/11/06</time> · 商品内容とGoogle Play価格は分けて確認しています。</p>
+          </section></details>
 
           <section class="section game-ad-section">
 
@@ -533,7 +518,7 @@
 
   <script src="../../js/analytics-core.js?v=8c30c353a7" defer></script>
   <script src="../../js/third-party.js?v=0539c17639" defer></script>
-  <script src="../../games/game-sim.js?v=a64aa562cb" defer></script>
+  <script src="../../games/game-sim.js?v=5b38125a93" defer></script>
 <script src="/js/site-reader-tools.js?v=f232cae5bc" defer data-site-reader-tools></script>
 </body>
 </html>

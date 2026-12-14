@@ -40,6 +40,7 @@
 
   <link rel="stylesheet" href="../../articles/article-shared.css?v=182da635ff" />
   <link rel="stylesheet" href="../../games/games.css?v=8d97a41187" />
+  <link rel="stylesheet" href="../../games/game-detail-v4.css?v=d8ae10e7bd" />
 
   <script type="application/ld+json">
   {
@@ -105,36 +106,20 @@
 }
   </script>
 </head>
-<body>
+<body class="game-detail-v4">
 
-  <!-- ヘッダー -->
-  <header class="site-header">
-      <div class="site-header-inner">
-          <a class="site-logo" href="../../">
-              <span class="site-logo-icon">🎮</span>
-              <span class="site-logo-text">PlayPoint</span>
+  <header class="site-header game-detail-topbar">
+      <nav class="game-detail-topbar-inner" aria-label="メインナビゲーション">
+          <a class="game-detail-brand" href="../" aria-label="PlayPoint：ゲーム別計算機一覧">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M8.5 7.5h7m-7 5h1m5 0h1m-7 4h1m5 0h1"></path>
+              </svg>
+              <span>PlayPoint</span>
           </a>
-          <p class="site-tagline">いつものゲームで課金する前に、貯まるPlayポイントをチェック。原神・スタレ・ブルアカ・ウマ娘など、ゲーム別の計算機と購入前に読みたい記事をまとめました。</p>
-      </div>
+          <a class="game-detail-general" href="../../">総合計算機</a>
+      </nav>
   </header>
-
-  <!-- グローバルナビゲーション -->
-  <nav class="global-nav" aria-label="メインナビゲーション">
-      <div class="global-nav-inner">
-          <a class="nav-item" href="../../">
-              <span>ホーム</span>
-          </a>
-          <a class="nav-item active" href="../">
-              <span>ゲーム別計算</span>
-          </a>
-          <a class="nav-item" href="../../blog/">
-              <span>記事一覧</span>
-          </a>
-          <a class="nav-item" href="../../author/katakata.html">
-              <span>運営者</span>
-          </a>
-      </div>
-  </nav>
 
   <!-- パンくずリスト -->
   <div class="breadcrumbs-wrapper">
@@ -156,14 +141,6 @@
           <p>ダイヤを買い足す前に、今回の予算で貯まるPlayポイントを見ておきましょう。購入予定額を直接入力するか、予算ボタンで試せます。</p>
 
           <!-- シミュレーター操作パネル -->
-          <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary><section class="game-offers" aria-labelledby="game-offers-title">
-
-            <p class="game-offers-lead">毎日の報酬なら月間ブースト、便利機能なら盟約特権、クエストを進めているなら達成パックから。名前や契約期間も分けて選びましょう。</p>
-            <div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">30日間・毎日報酬と特権</span><h2>月間ブースト</h2><p>購入時の報酬に加え、30日間専用の毎日報酬と特権が有効に。前日に受け取らなかった報酬はプレゼントボックスへ届きます。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="月間ブーストの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://mementomori.zendesk.com/hc/ja/articles/44102448913049-月間ブーストについて" target="_blank" rel="noopener noreferrer">公式情報</a></div></article><article class="game-offer-card"><span class="game-offer-kind">7日間・自動更新</span><h2>盟約特権（1週間）</h2><p>全ワールド共通の特権。1か月版と同時加入はできません。VIP経験値やゲーム内チャージイベントの達成には加算されない別契約です。初回購入時は3日間の無料体験があり、無料期間で終える場合は終了24時間以上前の解約が必要です。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="盟約特権（1週間）の購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android" target="_blank" rel="noopener noreferrer">公式情報</a></div></article></div>
-            <details class="game-offers-more"><summary>ほかの特別商品も見る（2件）</summary><div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">1か月・自動更新</span><h2>盟約特権（1か月）</h2><p>モバイル版のゲーム内有効期間は購入日を含む30日間です。次回の更新日時は購入元の定期購入画面で確認できます。継続しない場合は、初回3日間の無料体験も含め、終了の24時間以上前に解約してください。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="盟約特権（1か月）の購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android" target="_blank" rel="noopener noreferrer">公式情報</a></div></article><article class="game-offer-card"><span class="game-offer-kind">クエスト進行報酬</span><h2>達成パック</h2><p>クエストの達成状況に応じて報酬を受け取るタイプ。自分の進行度で、どこまで回収できるかを見て選びましょう。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="達成パックの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://altema.jp/mememori/osusumepack" target="_blank" rel="noopener noreferrer">アルテマの商品比較</a></div></article></div></details>
-            <p class="game-offers-note">Google Playの購入画面の金額を入れて、貯まるポイントを確認できます。</p>
-            <p class="game-offers-reviewed">公開情報の確認：<time datetime="2026-11-06">2026/11/06</time> · 商品内容とGoogle Play価格は分けて確認しています。</p>
-          </section></details>
           <section class="game-sim-card" id="game-calculator">
               <h2 class="game-sim-title">🧮 メメントモリ</h2>
 
@@ -206,14 +183,14 @@
               <!-- 計算結果表示エリア -->
               <div class="game-result-container">
                   <div class="result-main-grid">
-                      <div class="result-stat-box">
-                          <span class="result-stat-label">課金合計金額</span>
-                          <strong id="res-total-amount" class="result-stat-value">-</strong>
-                      </div>
-                      <div class="result-stat-box">
+                      <div class="result-stat-box game-detail-primary-result">
                           <span class="result-stat-label">獲得予定 Playポイント</span>
                           <strong id="res-earned-points" class="result-stat-value highlight">- pt</strong>
                           <span id="res-calculation-basis" class="game-basis-badge"></span>
+                      </div>
+                      <div class="result-stat-box">
+                          <span class="result-stat-label">課金合計金額</span>
+                          <strong id="res-total-amount" class="result-stat-value">-</strong>
                       </div>
                       <div class="result-stat-box">
                           <span class="result-stat-label">交換価値（Play画面で確認）</span>
@@ -266,6 +243,14 @@
                   </p>
               </div>
           </section>
+          <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary><section class="game-offers" aria-labelledby="game-offers-title">
+
+            <p class="game-offers-lead">毎日の報酬なら月間ブースト、便利機能なら盟約特権、クエストを進めているなら達成パックから。名前や契約期間も分けて選びましょう。</p>
+            <div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">30日間・毎日報酬と特権</span><h2>月間ブースト</h2><p>購入時の報酬に加え、30日間専用の毎日報酬と特権が有効に。前日に受け取らなかった報酬はプレゼントボックスへ届きます。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="月間ブーストの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://mementomori.zendesk.com/hc/ja/articles/44102448913049-月間ブーストについて" target="_blank" rel="noopener noreferrer">公式情報</a></div></article><article class="game-offer-card"><span class="game-offer-kind">7日間・自動更新</span><h2>盟約特権（1週間）</h2><p>全ワールド共通の特権。1か月版と同時加入はできません。VIP経験値やゲーム内チャージイベントの達成には加算されない別契約です。初回購入時は3日間の無料体験があり、無料期間で終える場合は終了24時間以上前の解約が必要です。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="盟約特権（1週間）の購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android" target="_blank" rel="noopener noreferrer">公式情報</a></div></article></div>
+            <details class="game-offers-more"><summary>ほかの特別商品も見る（2件）</summary><div class="game-offers-grid"><article class="game-offer-card"><span class="game-offer-kind">1か月・自動更新</span><h2>盟約特権（1か月）</h2><p>モバイル版のゲーム内有効期間は購入日を含む30日間です。次回の更新日時は購入元の定期購入画面で確認できます。継続しない場合は、初回3日間の無料体験も含め、終了の24時間以上前に解約してください。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" data-offer-subscription="true" aria-label="盟約特権（1か月）の購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://mementomori.zendesk.com/hc/ja/articles/44102609445785-盟約特権について-iOS-Android" target="_blank" rel="noopener noreferrer">公式情報</a></div></article><article class="game-offer-card"><span class="game-offer-kind">クエスト進行報酬</span><h2>達成パック</h2><p>クエストの達成状況に応じて報酬を受け取るタイプ。自分の進行度で、どこまで回収できるかを見て選びましょう。</p><div class="game-offer-bottom"><strong>購入画面の金額で計算</strong><a class="game-offer-action" href="#game-calculator" data-offer-input="amount" aria-label="達成パックの購入額で計算">購入額を入力して計算<span aria-hidden="true"> →</span></a><a class="game-offer-source" href="https://altema.jp/mememori/osusumepack" target="_blank" rel="noopener noreferrer">アルテマの商品比較</a></div></article></div></details>
+            <p class="game-offers-note">Google Playの購入画面の金額を入れて、貯まるポイントを確認できます。</p>
+            <p class="game-offers-reviewed">公開情報の確認：<time datetime="2026-11-06">2026/11/06</time> · 商品内容とGoogle Play価格は分けて確認しています。</p>
+          </section></details>
 
           <section class="section">
 
@@ -541,7 +526,7 @@
 
   <script src="../../js/analytics-core.js?v=8c30c353a7" defer></script>
   <script src="../../js/third-party.js?v=0539c17639" defer></script>
-  <script src="../../games/game-sim.js?v=a64aa562cb" defer></script>
+  <script src="../../games/game-sim.js?v=5b38125a93" defer></script>
 <script src="/js/site-reader-tools.js?v=f232cae5bc" defer data-site-reader-tools></script>
 </body>
 </html>

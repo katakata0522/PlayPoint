@@ -50,8 +50,8 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
             await page.evaluate(() => document.fonts.ready);
             if (isCalculator) {
               await page.locator('#sim-status').selectOption({ index: 0 });
-              await page.locator('#sim-multiplier').selectOption('3');
               await page.locator('#sim-custom-amount').fill('1000');
+              await page.locator('#sim-multiplier').selectOption('3');
               const expected = target.pathname.startsWith('/en/') ? 3000 : target.pathname.startsWith('/ko/') ? 3 : target.pathname.startsWith('/tw/') ? 100 : 30;
               const points = await page.locator('#res-earned-points').innerText();
               assert.ok((await page.locator('#res-calculation-basis').innerText()).length > 0, '概算の前提を結果のそばに表示');
@@ -84,7 +84,9 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
                 const productDistance = /^\/games\//.test(target.pathname) ? 240 : 140;
                 assert.ok(summaryBox && productBox && productBox.y - (summaryBox.y + summaryBox.height) < productDistance, '重複見出しで商品名を押し下げず、日本語の商品固有の導入は保持する');
               }
-              assert.ok(await page.evaluate(() => Boolean(document.querySelector('.game-offers').compareDocumentPosition(document.querySelector('#game-calculator')) & Node.DOCUMENT_POSITION_FOLLOWING)), '商品紹介は計算より前');
+              const calculatorFirst = await page.evaluate(() => Boolean(document.querySelector('#game-calculator')
+                .compareDocumentPosition(document.querySelector('.game-offers')) & Node.DOCUMENT_POSITION_FOLLOWING));
+              assert.equal(calculatorFirst, target.pathname.startsWith('/games/'), '日本語の詳細は計算が先。海外の比較順は維持');
               const more = offers.locator('summary');
               if (await more.count()) await more.click();
               for (const link of await offers.locator('[data-offer-product], [data-offer-input]').all()) {
@@ -102,9 +104,9 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
                 if (await link.getAttribute('data-offer-subscription')) assert.equal(await page.locator('#sim-multiplier').inputValue(), '1', '自動更新は通常率');
               }
               row.specialOffers = await offers.locator('.game-offer-card').count();
-              // 後続の予算・共有ケースは通常商品向けの開始条件に戻す。
-              await page.locator('#sim-multiplier').selectOption('3');
+              // 自由金額に戻すと、定期購入で無効だった特別獲得率を選べる。
               await page.locator('#sim-custom-amount').fill('1000');
+              await page.locator('#sim-multiplier').selectOption('3');
             }
             for (const width of WIDTHS) {
               await page.setViewportSize({ width, height: 844 });
@@ -197,7 +199,27 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
               assert.equal(await page.locator('.game-result-container').isVisible(), false);
               await page.locator('#sim-pack-select').selectOption({ label: 'モンパス (月額480円)' });
               assert.equal(await page.locator('.game-result-container').isVisible(), true);
+              await page.goto(new URL(target.pathname + '?product=monpass-premium&pack=1980&amount=1980&count=1&mult=3&status=1.5', baseUrl).href, { waitUntil: 'load' });
+              await readyCalculator(page);
+              assert.equal(await selectedProduct(), 'monpass-premium');
+              assert.equal(await page.locator('#sim-multiplier').isDisabled(), true, '定期購入には通常の商品向け特別獲得率を使わない');
+              assert.equal(await page.locator('#sim-multiplier').inputValue(), '1', '試算に使う通常獲得率を操作欄にも示す');
+              assert.equal(await page.locator('#res-earned-points').innerText(), '30 pt');
+              await page.locator('#sim-eligible-amount').fill('1800');
+              assert.equal(await page.locator('#res-earned-points').innerText(), '27 pt', '税抜対象額入力は定期購入でも有効');
+              const subscriptionUrl = new URL(await copyUrl());
+              assert.equal(subscriptionUrl.searchParams.get('eligible'), '1800');
+              assert.equal(subscriptionUrl.searchParams.get('mult'), '1');
+              await page.goto(subscriptionUrl.href, { waitUntil: 'load' });
+              await readyCalculator(page);
+              assert.equal(await page.locator('#res-earned-points').innerText(), '27 pt');
+              await page.locator('#sim-pack-select').selectOption({ label: 'オーブ 14個 (1,000円)' });
+              await page.locator('#sim-eligible-amount').fill('');
+              assert.equal(await page.locator('#sim-multiplier').isEnabled(), true);
+              await page.locator('#sim-multiplier').selectOption('3');
+              assert.equal(await page.locator('#res-earned-points').innerText(), '30 pt', '都度購入では対象キャンペーン率を選べる');
               row.distinctProductsAndBudgetSharing = true;
+              row.subscriptionRateAndShare = true;
             }
             if (/\/games\/nikke\/$/.test(target.pathname)) {
               await page.setViewportSize({ width: 390, height: 844 });

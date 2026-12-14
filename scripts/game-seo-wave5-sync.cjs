@@ -1,6 +1,6 @@
 'use strict';
 
-const { DESCRIPTIONS, getJapaneseCalculator, renderSpecialOffers } = require('./game-calculator-presentation.cjs');
+const { DESCRIPTIONS, getJapaneseCalculator, renderSpecialOffers, renderJapaneseGameDetailHeader } = require('./game-calculator-presentation.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { VERIFIED_AT, SOURCES, GAME_SEO_WAVE5 } = require('./game-seo-wave5-data.cjs');
@@ -153,7 +153,12 @@ function parentPage(slug, locale) {
   const g = GAME_COPY[slug][locale];
   const cfg = GAME_SEO_WAVE5[slug];
   const root = pageRootPrefix(locale);
+  const gameDetailV4 = locale === 'ja';
   const canonical = canonicalFor(locale, slug);
+  const totalResultHtml = `        <div class="result-stat-box"><span class="result-stat-label">${c.total}</span><strong id="res-total-amount" class="result-stat-value">-</strong></div>
+`;
+  const offers = gameDetailV4 ? renderSpecialOffers(getJapaneseCalculator({ id: slug }).offers, g.short, { labelledBySummary: true }) : '';
+  const gameCompareHtml = offers ? `    <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary>${offers}</details>\n` : '';
   const guide = locale === 'ja' ? `<section class="section"><h2>${c.related}</h2><p><a href="./${GUIDE_PATHS[slug]}/">${g.guide} ➔</a></p></section>` : '';
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: c.faqQ, acceptedAnswer: { '@type': 'Answer', text: c.faqA } }] };
   const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: `${g.name} Google Play Points Calculator`, url: canonical, applicationCategory: 'UtilityApplication', operatingSystem: 'All', inLanguage: c.htmlLang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, author: { '@type': 'Person', name: c.authorName, url: c.authorUrl } };
@@ -189,20 +194,20 @@ function parentPage(slug, locale) {
   <meta name="twitter:image" content="https://playpoint-sim.com/${ogpPathForRelativePage(`${localePrefix(locale)}games/${slug}/index.html`)}" />
   <link rel="stylesheet" href="${root}articles/article-shared.css?v=1f3377e639" />
   <link rel="stylesheet" href="${root}games/games.css?v=09016b3c58" />
-  <script type="application/ld+json">${JSON.stringify(app)}</script>
+${gameDetailV4 ? `  <link rel="stylesheet" href="${root}games/game-detail-v4.css" />
+` : ''}  <script type="application/ld+json">${JSON.stringify(app)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
   <script type="application/ld+json">${JSON.stringify(faq)}</script>
 </head>
-<body>
-  <header class="site-header"><div class="site-header-inner"><a class="site-logo" href="${root}"><span class="site-logo-icon">🎮</span><span class="site-logo-text">PlayPoint</span></a></div></header>
+<body${gameDetailV4 ? ' class="game-detail-v4"' : ''}>
+${gameDetailV4 ? renderJapaneseGameDetailHeader(root, '../') : `  <header class="site-header"><div class="site-header-inner"><a class="site-logo" href="${root}"><span class="site-logo-icon">🎮</span><span class="site-logo-text">PlayPoint</span></a></div></header>
   <nav class="global-nav" aria-label="${c.games}"><div class="global-nav-inner"><a class="nav-item" href="${root}"><span>${c.home}</span></a><a class="nav-item active" href="../"><span>${c.games}</span></a><a class="nav-item" href="${root}${locale === 'ja' ? 'blog/' : `${locale}/articles/`}"><span>${c.guides}</span></a><a class="nav-item" href="${root}${locale === 'ja' ? 'author/katakata.html' : `${locale}/author/katakata.html`}"><span>${c.operator}</span></a></div></nav>
-  <div class="breadcrumbs-wrapper"><nav aria-label="Breadcrumb"><a href="${root}">${c.home}</a> <span>&gt;</span> <a href="../">${c.games}</a> <span>&gt;</span> <span>${g.name}</span></nav></div>
+`}  <div class="breadcrumbs-wrapper"><nav aria-label="Breadcrumb"><a href="${root}">${c.home}</a> <span>&gt;</span> <a href="../">${c.games}</a> <span>&gt;</span> <span>${g.name}</span></nav></div>
   <div class="game-page-container"><main class="game-main-content">
     <header class="game-header"><span class="game-badge">${c.badge}</span><h1 class="game-title">${g.name}</h1><p class="game-meta">${locale === 'ja' ? 'Google Playでの購入額からPlayポイントを計算' : `${c.verified}: ${VERIFIED_AT} ｜ Google Play Points`}</p></header>
     <p>${g.description}</p>
     <p>${g.note}</p>
-${locale === 'ja' ? renderSpecialOffers(getJapaneseCalculator({ id: slug }).offers, g.short) : ''}
-    <section class="game-sim-card" id="game-calculator"><h2 class="game-sim-title">🧮 ${g.short}</h2>
+${gameDetailV4 ? '' : '\n'}    <section class="game-sim-card" id="game-calculator"><h2 class="game-sim-title">🧮 ${g.short}</h2>
 ${locale === 'ja' ? '      <p class="game-sim-lead">Google Play購入画面の金額を入力すると、貯まるポイントが分かります。</p>' : `      <p class="preset-heading">▼ ${c.input}</p>
       <div class="preset-buttons"><button type="button" class="preset-btn active" data-amount="0" data-mult="1" aria-pressed="true">${c.input}</button></div>
 `}
@@ -211,18 +216,20 @@ ${locale === 'ja' ? '' : `        <div class="input-field"><label for="sim-pack-
         <div class="input-field"><label for="sim-pack-count">${c.count}:</label><input type="number" id="sim-pack-count" value="1" min="1" max="999" inputmode="numeric"></div>
 `}
         <div class="input-field"><label for="sim-custom-amount">${c.amount}:</label><input type="number" id="sim-custom-amount" value="0" min="0" step="any" inputmode="decimal"></div>
+${gameDetailV4 ? '' : `        <div class="input-field"><label for="sim-multiplier">${c.earnRate}:</label><select id="sim-multiplier">${earnRateOptions(locale)}</select></div>
+`}        <div class="input-field"><label for="sim-status">${c.status}:</label><select id="sim-status">${statusOptions(locale)}</select></div>
+      </div>${gameDetailV4 ? `
+      <details class="game-rate-settings"><summary>獲得率・対象額を調整（任意）</summary><div class="input-grid">
         <div class="input-field"><label for="sim-multiplier">${c.earnRate}:</label><select id="sim-multiplier">${earnRateOptions(locale)}</select></div>
-        <div class="input-field"><label for="sim-status">${c.status}:</label><select id="sim-status">${statusOptions(locale)}</select></div>
-      </div></form>
+      </div></details>` : ''}</form>
       <div class="game-result-container"><div class="result-main-grid">
-        <div class="result-stat-box"><span class="result-stat-label">${c.total}</span><strong id="res-total-amount" class="result-stat-value">-</strong></div>
-        <div class="result-stat-box"><span class="result-stat-label">${c.points}</span><strong id="res-earned-points" class="result-stat-value highlight">- pt</strong><span id="res-calculation-basis" class="game-basis-badge"></span></div>
-        <div class="result-stat-box"><span class="result-stat-label">${c.value}</span><strong id="res-point-value-yen" class="result-stat-value">-</strong></div>
+${gameDetailV4 ? '' : totalResultHtml}        <div class="result-stat-box${gameDetailV4 ? ' game-detail-primary-result' : ''}"><span class="result-stat-label">${c.points}</span><strong id="res-earned-points" class="result-stat-value highlight">- pt</strong><span id="res-calculation-basis" class="game-basis-badge"></span></div>
+${gameDetailV4 ? totalResultHtml : ''}        <div class="result-stat-box"><span class="result-stat-label">${c.value}</span><strong id="res-point-value-yen" class="result-stat-value">-</strong></div>
         <div class="result-stat-box"><span class="result-stat-label">${c.rank}</span><strong id="res-reached-rank" class="result-stat-value">-</strong></div>
       </div><div class="rank-progress-wrapper"><div class="rank-progress-header"><span id="res-progress-label">${c.progress}</span><span id="res-next-progress">-</span></div><div class="rank-bar-bg"><div id="res-rank-bar" class="rank-bar-fill" role="progressbar" aria-labelledby="res-progress-label" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div></div>
       <div class="game-share-actions"><button type="button" id="btn-share-x" class="game-share-btn x-btn"><span>${c.share}</span></button><button type="button" id="btn-copy-link" class="game-share-btn copy-btn"><span>${c.copy}</span></button></div></div>
     </section>
-    ${adMarkup(locale)}
+${gameCompareHtml}    ${adMarkup(locale)}
     <section class="section"><h2>${c.source}</h2><p>${c.boundary}</p><ul>${sourceLinks(slug, locale)}</ul></section>
     ${guide}
     <section class="section"><h2>FAQ</h2><details><summary>${c.faqQ}</summary><p>${c.faqA}</p></details></section>
