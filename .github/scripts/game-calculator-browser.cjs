@@ -50,8 +50,8 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
             await page.evaluate(() => document.fonts.ready);
             if (isCalculator) {
               await page.locator('#sim-status').selectOption({ index: 0 });
-              await page.locator('#sim-multiplier').selectOption('3');
               await page.locator('#sim-custom-amount').fill('1000');
+              await page.locator('#sim-multiplier').selectOption('3');
               const expected = target.pathname.startsWith('/en/') ? 3000 : target.pathname.startsWith('/ko/') ? 3 : target.pathname.startsWith('/tw/') ? 100 : 30;
               const points = await page.locator('#res-earned-points').innerText();
               assert.ok((await page.locator('#res-calculation-basis').innerText()).length > 0, '概算の前提を結果のそばに表示');
