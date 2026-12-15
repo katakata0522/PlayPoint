@@ -148,22 +148,28 @@ function renderSavedLastMainCalculation() {
     else if (STATE.dom.calculatorLastValue) STATE.dom.calculatorLastValue.hidden = true;
 }
 
-function restoreLastMainCalculation() {
+function restoreLastMainCalculation({ focus = true, silent = false } = {}) {
     const saved = getLastMainCalculationForRegion(STATE.currentRegion);
     if (!saved) return;
-    const setSelect = (select, value) => {
+    const setSelect = (select, value, onSync) => {
         if (!select || !Array.from(select.options || []).some(option => String(option.value) === value)) return;
         select.value = value;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
+        if (silent) onSync();
+        else select.dispatchEvent(new Event('change', { bubbles: true }));
     };
-    setSelect(STATE.dom.currentStatus, saved.currentStatus);
-    setSelect(STATE.dom.targetStatus, saved.targetStatus);
+    setSelect(STATE.dom.currentStatus, saved.currentStatus, () => CALC.updateBaseRateAndTarget());
+    setSelect(STATE.dom.targetStatus, saved.targetStatus, () => CALC.updateNeededPointsConstraint());
     restoreRateInput(STATE.dom.baseRate, saved.baseRate, 0.1, 100);
     restoreRateInput(STATE.dom.multiplier, saved.multiplier ?? 1, 1, CONFIGS[STATE.currentRegion].maxPromotionRate);
+    if (Number(saved.multiplier) > 1) {
+        const adv = document.getElementById('calculator-advanced-settings');
+        const toggle = adv?.querySelector('.calculator-advanced-settings__toggle');
+        if (adv && !adv.classList.contains('is-open')) toggle?.click();
+    }
     if (STATE.dom.neededPoints) {
         STATE.dom.neededPoints.value = saved.neededPoints;
-        STATE.dom.neededPoints.dispatchEvent(new Event('input', { bubbles: true }));
-        STATE.dom.neededPoints.focus();
+        if (!silent) STATE.dom.neededPoints.dispatchEvent(new Event('input', { bubbles: true }));
+        if (focus) STATE.dom.neededPoints.focus();
     }
 }
 
@@ -322,7 +328,7 @@ export function init() {
     bindEvent(STATE.dom.confirmImportBtn, 'click', () => queueDiaryAction((DIARY) => DIARY.executeImport()));
     bindLanguageSuggestionDismiss();
     bindCalendarReminderEvents();
-    bindEvent(STATE.dom.calculatorLastValueReuse, 'click', restoreLastMainCalculation);
+    bindEvent(STATE.dom.calculatorLastValueReuse, 'click', () => restoreLastMainCalculation({ focus: true }));
 
     bindCalculatorFunnelStart(STATE.dom.neededPoints, CONSTANTS.MODE_MAIN, 'needed_points');
     bindCalculatorFunnelStart(STATE.dom.baseRate, CONSTANTS.MODE_MAIN, 'base_rate');
@@ -394,9 +400,19 @@ export function init() {
     UI.switchMode(CONSTANTS.MODE_MAIN);
     updateUIForRegion({ clearResults: false });
     updateArticleCount();
-    SHARE.applyFromUrl();
-    renderSavedLastMainCalculation();
     const entryParams = new URLSearchParams(window.location.search);
+    const hasCalculatorParam = ['mode', 'status', 'target', 'points', 'amount', 'eligible', 'multiplier', 'baseRate']
+        .some(key => entryParams.has(key));
+    SHARE.applyFromUrl();
+    const hasPresetApplied = Boolean(
+        STATE.dom.result?.classList?.contains(CONSTANTS.CLASS_HAS_RESULT)
+        || STATE.dom.reverseResult?.classList?.contains(CONSTANTS.CLASS_HAS_RESULT)
+        || STATE.dom.mainMode?.classList?.contains(CONSTANTS.CLASS_HIDDEN)
+    );
+    if (!hasCalculatorParam && !hasPresetApplied && getLastMainCalculationForRegion(STATE.currentRegion)) {
+        restoreLastMainCalculation({ focus: false, silent: true });
+    }
+    renderSavedLastMainCalculation();
     if (entryParams.get('mode') === CONSTANTS.MODE_DIARY) {
         calculatorFunnel.trackModeChange(CONSTANTS.MODE_DIARY);
         switchCalculatorMode(CONSTANTS.MODE_DIARY, { openCurrentWeek: entryParams.get('week') === 'current' });

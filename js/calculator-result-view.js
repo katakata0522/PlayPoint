@@ -137,6 +137,7 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
                         </dl>
                         ${comparisonContent}
                         <div class="calculation-note">${calculationNoteText}</div>
+                        ${texts.pointsBasisNote ? `<p class="rounding-assumption-note result-details-basis-note">${texts.pointsBasisNote}</p>` : ''}
                     </div>
                 </details>
                 ${purchaseCheckContent}

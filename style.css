@@ -2752,37 +2752,73 @@ align-items: center;
 gap: 0.8rem;
 }
 .top-bar > .region-switch + .header-links {
-display: grid;
-grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
 flex: none;
-width: 100%;
-max-width: 620px;
+width: auto;
+max-width: 100%;
 gap: 0.5rem !important;
 }
-html:is(:lang(en),:lang(ko),:lang(zh-TW)) .top-bar > .region-switch + .header-links {
-grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 html:is(:lang(en-IN),:lang(zh-HK)) .top-bar > .region-switch + .header-links {
+display: grid;
 max-width: 760px;
+width: 100%;
 grid-template-columns: minmax(0, 1.05fr) minmax(0, 2.2fr) minmax(0, 1.05fr);
 }
 .top-bar > .region-switch + .header-links a {
 grid-column: auto;
 min-width: 0;
 min-height: 44px;
+padding-inline: 14px;
 justify-content: center;
 text-align: center;
+white-space: nowrap;
+overflow-wrap: normal;
+}
+html:is(:lang(en-IN),:lang(zh-HK)) .top-bar > .region-switch + .header-links a {
+padding-inline: 10px;
 white-space: normal;
 overflow-wrap: anywhere;
 }
+@media (max-width: 640px) {
+html:lang(ja) .top-bar > .region-switch + .header-links {
+display: grid;
+grid-template-columns: minmax(0, 1.5fr) auto auto;
+align-items: center;
+gap: 4px !important;
+width: 100%;
+max-width: 520px;
+}
+html:lang(ja) .top-bar > .region-switch + .header-links a {
+padding: 6px 8px;
+font-size: 0.82rem;
+}
+html:lang(ja) .top-bar > .region-switch + .header-links a.alert-link {
+overflow-wrap: break-word;
+white-space: normal;
+}
+html:lang(ja) .top-bar > .region-switch + .header-links a:not(.alert-link) {
+padding-inline: 8px;
+word-break: keep-all;
+overflow-wrap: normal;
+white-space: nowrap;
+}
+}
 @media (max-width: 480px) {
+.top-bar > .region-switch + .header-links {
+display: grid;
+align-items: center;
+width: 100%;
+}
 .top-bar > .region-switch + .header-links a {
 padding: 6px;
 font-size: 0.8rem;
+white-space: normal;
 }
 html:lang(ja) .top-bar > .region-switch + .header-links { grid-template-columns:minmax(0,1.5fr) auto auto; gap:4px !important; }
 html:lang(ja) .top-bar > .region-switch + .header-links a.alert-link { overflow-wrap:break-word; }
-html:lang(ja) .top-bar > .region-switch + .header-links a:not(.alert-link) { padding-inline:4px; word-break:keep-all; overflow-wrap:normal; white-space:nowrap; }
+html:lang(ja) .top-bar > .region-switch + .header-links a:not(.alert-link) { padding-inline:5px; word-break:keep-all; overflow-wrap:normal; white-space:nowrap; }
 html:lang(ko) .top-bar > .region-switch + .header-links { grid-template-columns:minmax(0,1.15fr) auto auto; gap:4px !important; }
 html:lang(zh-TW) .top-bar > .region-switch + .header-links { grid-template-columns:minmax(0,1.2fr) minmax(0,1.15fr) auto; gap:4px !important; }
 html:is(:lang(ko),:lang(zh-TW)) .top-bar > .region-switch + .header-links a:not(.alert-link):not(.country-rules-link) { padding-inline:3px; word-break:keep-all; overflow-wrap:normal; white-space:nowrap; }
@@ -2791,6 +2827,10 @@ html:lang(en) .top-bar > .region-switch + .header-links a { padding-inline:3px; 
 html:lang(en-IN) .top-bar > .region-switch + .header-links,
 html:lang(zh-HK) .top-bar > .region-switch + .header-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
 html:is(:lang(en-IN),:lang(zh-HK)) .top-bar > .region-switch + .header-links a[data-lang-key="linkGames"] { grid-column:1 / -1; grid-row:2; white-space:normal; }
+}
+@media (max-width: 380px) {
+html:lang(ja) .top-bar > .region-switch + .header-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px !important; }
+html:lang(ja) .top-bar > .region-switch + .header-links a.alert-link { grid-column:1 / -1; }
 }
 .calculator-basis-note { font-size: .85rem; line-height: 1.6; }
 .calculator-basis-settings { margin: 0 0 16px; }
@@ -2801,10 +2841,7 @@ html:is(:lang(en-IN),:lang(zh-HK)) .top-bar > .region-switch + .header-links a[d
 .result-basis-label { margin: 8px 0 0; font-size: .9rem; font-weight: 600; }
 .result-basis-details { text-align: left; }
 .result-basis-details > p { margin-top: 0; }
-#main-calculator-inputs > #main-points-basis { order: 2; }
-@media (min-width: 641px) {
-#main-calculator-inputs > #main-points-basis { order: 3; }
-}
+.result-details-basis-note { margin: 10px 0 0; font-size: .84rem; line-height: 1.65; color: #475569; }
 :is(.lp-table-wrap, .pack-table-wrap, .comparison-reference-table-wrap, .table-wrap, .table-card, .table-wrapper)[tabindex="0"]:focus-visible {
 outline: 3px solid var(--reading-link, #0b57d0);
 outline-offset: 3px;

@@ -31,9 +31,9 @@ export function shouldAutoOpenAdvancedSettings(search = '') {
     return (Number.isFinite(multiplier) && multiplier > 1) || Number(params.get('baseRate')) > 0;
 }
 
-function syncSettingsState(container, body, toggle, mediaQuery) {
+function syncSettingsState(container, body, toggle) {
     const expanded = container.classList.contains('is-open');
-    const collapsed = Boolean(mediaQuery?.matches) && !expanded;
+    const collapsed = !expanded;
     toggle.setAttribute('aria-expanded', String(expanded));
     body.setAttribute('aria-hidden', String(collapsed));
     if ('inert' in body) body.inert = collapsed;
