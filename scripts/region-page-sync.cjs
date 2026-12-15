@@ -121,7 +121,7 @@ function buildHongKongPage(source) {
   html = html.replace(/"inLanguage": "zh-TW"/g, '"inLanguage": "zh-HK"');
   html = deactivatePrimaryRegion(html, 'TW');
   html = html.replace('href="./articles/" data-lang-key="linkArticles"', 'href="../tw/articles/" data-lang-key="linkArticles"');
-  html = labelFallbackGameLink(html, '../tw/games/', '🎮 遊戲計算（台灣規則・非香港）');
+  html = labelFallbackGameLink(html, '../tw/games/', '遊戲計算（台灣規則，非香港）');
   html = labelFallbackAuthorLinks(html, 'tw', '（繁體中文）');
   html = labelFallbackLegalLinks(html, 'tw', '（繁體中文）');
   html = html.replace('href="/tw/articles/google-play-points-basics.html" data-lang-key="linkAbout"', 'href="google-play-points-guide.html" data-lang-key="linkAbout"');
@@ -175,7 +175,7 @@ function buildIndiaPage(source) {
   html = html.replace(/"inLanguage": "en"/g, '"inLanguage": "en-IN"');
   html = deactivatePrimaryRegion(html, 'US');
   html = html.replace('href="./articles/" data-lang-key="linkArticles"', 'href="../en/articles/" data-lang-key="linkArticles"');
-  html = labelFallbackGameLink(html, '../en/games/', '🎮 Game calculators (U.S. rules, not India)');
+  html = labelFallbackGameLink(html, '../en/games/', 'Game calculators (U.S. rules, not India)');
   html = labelFallbackAuthorLinks(html, 'en', ' (English)');
   html = labelFallbackLegalLinks(html, 'en', ' (English)');
   html = html.replace('href="/en/articles/google-play-points-basics.html" data-lang-key="linkAbout"', 'href="google-play-points-guide.html" data-lang-key="linkAbout"');

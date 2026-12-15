@@ -25,7 +25,7 @@ test('HK/IN expansion uses region-specific generated output and runtime config',
   assert.match(hk, /每 HK\$7/);
   assert.doesNotMatch(hk, /每 NT\$30/);
   assert.doesNotMatch(hk, /data-region="TW"[^>]*class="active"/);
-  assert.match(hk, /href="\.\.\/tw\/games\/" data-lang-key="linkGames">🎮 遊戲計算（台灣規則・非香港）<\/a>/);
+  assert.match(hk, /href="\.\.\/tw\/games\/" data-lang-key="linkGames">遊戲計算（台灣規則，非香港）<\/a>/);
   assert.match(hk, /placeholder="例如：350"/);
   assert.match(hk, /香港版/);
   assert.match(hk, /HK\$14,000/);
@@ -42,7 +42,7 @@ test('HK/IN expansion uses region-specific generated output and runtime config',
   assert.match(india, /Points per ₹5/);
   assert.doesNotMatch(india, /Earn rate per \$1 \(direct entry\)/);
   assert.doesNotMatch(india, /data-region="US"[^>]*class="active"/);
-  assert.match(india, /href="\.\.\/en\/games\/" data-lang-key="linkGames">🎮 Game calculators \(U\.S\. rules, not India\)<\/a>/);
+  assert.match(india, /href="\.\.\/en\/games\/" data-lang-key="linkGames">Game calculators \(U\.S\. rules, not India\)<\/a>/);
   assert.match(india, /placeholder="e\.g\. 500"/);
   assert.match(india, /India edition/);
   assert.match(india, /href="https:\/\/playpoint-sim\.com\/en\/" hreflang|hreflang="en" href="https:\/\/playpoint-sim\.com\/en\/"/);
