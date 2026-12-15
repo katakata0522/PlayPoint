@@ -34,12 +34,12 @@ async function verifyStaticPresentation(page, locale) {
         articlesFollow: Boolean(description && articles && (description.compareDocumentPosition(articles) & Node.DOCUMENT_POSITION_FOLLOWING)) };
     });
     assert.ok(observed.follows, `${locale}: 計算ボタンの欠損またはDOM順序の逆転`);
-    const visibleControls = [['button', observed.button], ...(width <= 640 ? [['optional', observed.optional]] : observed.rateInputs.map((r, i) => ['rate-' + i, r]))];
+    const visibleControls = [['button', observed.button], ['optional', observed.optional]];
     for (const [role, r] of visibleControls) {
       assert.ok(r && r.width > 0 && r.height > 0 && r.visibility === 'visible', `${locale}/${width}: ${role} が見えない`);
       assert.ok(r.left >= -1 && r.right <= observed.width + 1, `${locale}/${width}: ${role} が画面外`);
     }
-    if (width <= 640) assert.ok(observed.button.bottom <= observed.optional.top + 1, `${locale}/${width}: 主要CTAを任意設定より先に表示する`);
+    assert.ok(observed.button.bottom <= observed.optional.top + 1, `${locale}/${width}: 主要CTAを任意設定より先に表示する`);
     if (locale === 'JP') assert.ok(observed.explanation && observed.articles && observed.articlesFollow, '説明と記事導線の欠損または逆順');
     viewports.push({ width, ...observed });
   }

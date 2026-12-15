@@ -103,7 +103,7 @@ test('CIデプロイはコミット済み成果物だけを公開する', () => 
 
 test('日本語トップの3タブはユーザー指定の操作名を維持する', () => {
   const html = read('index.html');
-  for (const [id, label] of [['tab-main', '目標ランクまでの金額'], ['tab-reverse', '課金額からポイント'], ['tab-diary', 'ウィークリーリワード記録']]) {
+  for (const [id, label] of [['tab-main', '目標ランクまでの金額'], ['tab-reverse', 'この課金で何ポイント？'], ['tab-diary', 'ウィークリーリワード記録']]) {
     const button = html.match(new RegExp('<button\\b[^>]*id="' + id + '"[^>]*>([\\s\\S]*?)<\\/button>'));
     assert.ok(button, id);
     assert.equal(elementText(button[1]).trim(), label, id);

@@ -49,8 +49,8 @@
     <meta name="twitter:description" content="Google Play Points のランクアップまでにあといくら必要か、課金額やGoogle Playに表示されたキャンペーン特別獲得率を反映した目安を逆算できます。">
     <meta name="twitter:image" content="https://playpoint-sim.com/ogp.png">
 
-    <link rel="stylesheet" href="style.css?v=441a451901">
-    <link rel="modulepreload" href="js/main.js?v=f6e7ac63fe">
+    <link rel="stylesheet" href="style.css?v=4ebfa2e812">
+    <link rel="modulepreload" href="js/main.js?v=99cec8ba22">
     <link rel="modulepreload" href="js/config.js">
     <link rel="modulepreload" href="js/region-rules.js">
     <link rel="modulepreload" href="js/region-navigation.js">
@@ -203,18 +203,16 @@
     <!-- FAQ_JSON_LD_END -->
     <style id="playpoint-first-view-critical">
 #main-calculator-inputs{display:flex;flex-direction:column}
-#main-calculator-inputs>#calculateButton{order:2;margin-top:1em}
-.calculator-last-value{display:flex;align-items:center;gap:0 .85em;flex-wrap:wrap;margin:.35em 0 0;font-size:.88em;line-height:1.5;color:var(--muted-text-color,#5f6368)}
+.calculator-section-header{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #e5e7eb}
+.calculator-section-header>h2{margin:0;padding:0;border:0}
+.calculator-last-value{display:inline-flex;align-items:center;gap:.4em;flex-wrap:wrap;margin:0;font-size:.82rem;line-height:1.4;color:var(--muted-text-color,#475569)}
 .calculator-last-value[hidden]{display:none!important}
-.calculator-last-value__reuse{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:0;appearance:none;border:0;background:transparent;color:var(--link-color,#0b57d0);font:inherit;font-weight:700;text-align:start;text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}
-.calculator-last-value__reuse:hover:not(:disabled){background:transparent;color:var(--link-hover-color,#005fcc)}
+.calculator-last-value__reuse{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:2px 10px;appearance:none;border:1px solid rgba(11,87,208,.24);border-radius:999px;background:#eef4ff;color:var(--link-color,#0b57d0);font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-shadow:none}
+@media(max-width:480px){.calculator-section-header>h2{font-size:1.1rem}.calculator-last-value{font-size:.76rem;gap:.3em}.calculator-last-value__reuse{padding:2px 8px}}
+.calculator-last-value__reuse:hover:not(:disabled){background:#dbeafe;color:#0842a0}
 .calculator-last-value__reuse:active{transform:none}
 .calculator-last-value__reuse:focus-visible{outline:3px solid var(--input-focus-border-color,#005fcc);outline-offset:2px}
-.calculator-advanced-settings,.calculator-advanced-settings__body{display:contents}
-.calculator-advanced-settings__toggle{display:none}
-.region-switch [data-region-recommended="true"]{outline:2px solid var(--input-focus-border-color,#005fcc);outline-offset:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--section-bg-color,#fff) 80%,transparent)}
-@media(max-width:640px){
-#main-calculator-inputs>#calculateButton{order:1}
+#main-calculator-inputs>#calculateButton{order:1;margin-top:1em}
 #main-calculator-inputs>#calculator-advanced-settings{order:2}
 .calculator-advanced-settings{display:block;margin-top:.85em}
 .calculator-advanced-settings__toggle{display:flex;align-items:center;justify-content:space-between;gap:.75em;width:100%;min-height:46px;margin:0;padding:.65em .8em;box-sizing:border-box;border:1px solid rgba(11,87,208,.22);border-radius:8px;background:rgba(11,87,208,.055);color:var(--text-color,#1f2937);box-shadow:none;font:inherit;font-weight:700;text-align:left;cursor:pointer}
@@ -224,7 +222,8 @@
 .calculator-advanced-settings.is-open .calculator-advanced-settings__chevron,html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings__chevron{transform:rotate(180deg)}
 .calculator-advanced-settings__body{display:block;margin-top:.7em}
 .calculator-advanced-settings:not(.is-open) .calculator-advanced-settings__body{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
-html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(.is-open) .calculator-advanced-settings__body{position:static!important;width:auto!important;height:auto!important;margin-top:.7em!important;padding:initial!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}}
+html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(.is-open) .calculator-advanced-settings__body{position:static!important;width:auto!important;height:auto!important;margin-top:.7em!important;padding:initial!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}
+.region-switch [data-region-recommended="true"]{outline:2px solid var(--input-focus-border-color,#005fcc);outline-offset:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--section-bg-color,#fff) 80%,transparent)}
 @media(prefers-reduced-motion:reduce){.calculator-advanced-settings__chevron{transition:none}}
 </style>
         <script id="playpoint-first-view-state">(function(){try{var p=new URLSearchParams(location.search);if(p.get('mode')==='main'&&(Number(p.get('multiplier'))>1||Number(p.get('baseRate'))>0)){document.documentElement.dataset.playpointAdvancedSettings='open';}}catch(e){}})();</script>
@@ -256,7 +255,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         </div>
         <div class="header-links">
             <a href="attention.html" class="alert-link" data-country-notes-link data-lang-key="linkAttention">⚠️ For users outside Japan</a>
-            <a href="games/" data-lang-key="linkGames">🎮 ゲーム別計算</a>
+            <a href="games/" data-lang-key="linkGames">🎮 ゲーム計算</a>
             <a href="blog/" data-lang-key="linkArticles">📝 記事トップ</a>
         </div>
     </div>
@@ -266,13 +265,19 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
 
     <div class="tab-switch" role="tablist">
         <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">目標ランクまでの金額</button>
-        <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">課金額からポイント</button>
+        <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">この課金で何ポイント？</button>
         <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">ウィークリーリワード記録</button>
     </div>
 
     <div id="mainMode" role="tabpanel" aria-labelledby="tab-main" aria-hidden="false" data-visible-base-rate-layout="true">
         <div id="main-calculator-inputs" class="section">
-            <h2 data-lang-key="sectionTitleStatus">ステータス入力</h2>
+            <div class="calculator-section-header">
+                <h2 data-lang-key="sectionTitleStatus">ステータス入力</h2>
+                <div id="calculator-last-value" class="calculator-last-value" hidden aria-live="polite">
+                    <span id="calculator-last-value-text"></span>
+                    <button type="button" id="calculator-last-value-reuse" class="calculator-last-value__reuse" data-lang-key="lastCalculationReuse">前回の条件を使う</button>
+                </div>
+            </div>
             <label for="currentStatus" class="label-with-tooltip">
                 <span id="currentStatus-caption" data-lang-key="labelCurrentStatus">現在のステータス</span>
                 <span class="info-btn" id="currentStatus-help" aria-labelledby="currentStatus-caption currentStatus-help" role="button" tabindex="0" aria-label="説明を表示" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-current-status">?</span>
@@ -294,12 +299,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             </label>
             <input type="number" id="neededPoints" min="1" step="1" placeholder="例：250" inputmode="numeric" data-lang-placeholder="neededPointsPlaceholder" aria-describedby="needed-points-hint">
             <p id="needed-points-hint" class="rounding-assumption-note" data-simplified-calculator-copy="neededPointsHint">Google Playの「あと○ポイント」を入力。交換用の残高とは別です。達成済みは0を入力できます。</p>
-            <div id="calculator-last-value" class="calculator-last-value" hidden aria-live="polite">
-                <span id="calculator-last-value-text"></span>
-                <button type="button" id="calculator-last-value-reuse" class="calculator-last-value__reuse" data-lang-key="lastCalculationReuse">前回の条件を使う</button>
-            </div>
             <button id="calculateButton" data-lang-key="calculateButton">必要額を計算する</button>
-            <p class="rounding-assumption-note calculator-basis-note" id="main-points-basis" data-lang-key="pointsBasisNote">金額は税を除くポイント対象商品価格を基準にしています。支払額での入力は概算です。購入前にGoogle Playの獲得予定ポイントをご確認ください。</p>
             <div id="calculator-advanced-settings" class="calculator-advanced-settings">
     <button type="button" class="calculator-advanced-settings__toggle" aria-controls="calculator-advanced-settings-body" aria-expanded="false"><span data-simplified-calculator-copy="advancedSettingsLabel">獲得率・キャンペーンを調整（任意）</span><span class="calculator-advanced-settings__chevron" aria-hidden="true">⌄</span></button>
     <div id="calculator-advanced-settings-body" class="calculator-advanced-settings__body" role="group">
@@ -569,7 +569,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="js/main.js?v=f6e7ac63fe"></script>
+<script type="module" src="js/main.js?v=99cec8ba22"></script>
 <script src="js/third-party.js?v=0539c17639" defer></script>
 
 </body>

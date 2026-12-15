@@ -139,7 +139,7 @@ function calculatorHeaderProfile(activeRegion, regionAriaLabel, links, moreOptio
 const CALCULATOR_HEADER_PROFILES = Object.freeze({
   'index.html': calculatorHeaderProfile('JP', 'Play の国または地域', [
     { href: 'attention.html', label: '⚠️ For users outside Japan', className: 'alert-link', countryNotes: true, langKey: 'linkAttention' },
-    { href: 'games/', label: '🎮 ゲーム別計算', langKey: 'linkGames' },
+    { href: 'games/', label: '🎮 ゲーム計算', langKey: 'linkGames' },
     { href: 'blog/', label: '📝 記事トップ', langKey: 'linkArticles' },
   ], { ...MORE_REGION_LOCALE_COPY.ja, activeExpandedRegion: null, activeExpandedName: '' }),
   'en/index.html': calculatorHeaderProfile('US', 'Play country or region', [
