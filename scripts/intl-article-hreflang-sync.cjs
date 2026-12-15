@@ -33,11 +33,17 @@ const ARTICLE_JA_ALTERNATES = Object.freeze({
   'google-play-points-country-change.html': '/articles/2026-08-05-play-country-change-points.html',
   'google-play-points-promotion-stacking.html': '/articles/2026-08-05-play-points-multiplier-stacking.html',
   'google-play-points-fastest-silver.html': '/articles/2026-08-05-fastest-silver.html',
-  'google-play-points-country-differences.html': '/articles/2026-12-07-play-points-country-differences.html'
+  'google-play-points-country-differences.html': '/articles/2026-12-07-play-points-country-differences.html',
+  'google-play-purchase-verification.html': '/articles/2026-12-07-google-play-purchase-authentication.html',
+  'google-play-error-codes.html': '/articles/2026-12-07-google-play-error-codes-fix.html',
+  'iphone-to-android-play-points.html': '/articles/2026-12-07-iphone-to-android-google-play-points.html',
+  'google-account-delete-play-points.html': '/articles/2026-12-07-google-account-delete-play-points.html',
+  'google-play-receipts-invoices.html': '/articles/2026-12-07-google-play-receipt-invoice.html'
 });
 const ARTICLE_JA_PARTIAL_ALTERNATES = Object.freeze({
   'google-play-pass-after-cancellation.html': { jaPath: '/articles/2026-11-27-google-play-pass-after-cancellation.html', locales: ['ko', 'tw'] },
   'google-play-gift-card-not-working.html': { jaPath: '/articles/2026-11-27-google-play-gift-card-not-working.html', locales: ['en', 'ko'] },
+  'google-play-gift-card-gifting.html': { jaPath: '/articles/2026-12-07-google-play-gift-card-present.html', locales: ['en', 'ko'] },
   'google-play-pass-guide.html': { jaPath: '/articles/2026-08-16-play-pass-worth-it.html', locales: ['en'] },
   'google-play-points-account-locked.html': { jaPath: '/articles/2026-08-19-play-points-locked.html', locales: ['en'] },
   'google-play-points-install-offer-not-received.html': { jaPath: '/articles/2026-08-19-install-offer-points-not-received.html', locales: ['en'] },

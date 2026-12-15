@@ -1,6 +1,7 @@
 'use strict';
 
 const { GAME_EVIDENCE } = require('./intl-game-evidence.cjs');
+const GAME_DECISIONS = require('./intl-game-decision-guides.json');
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const COPY = {
   en: {
@@ -81,7 +82,9 @@ const COPY = {
 };
 
 function renderGuideBody(localeKey, guide, locale) {
-  const content = guide.content[localeKey], c = COPY[localeKey];
+  const content = guide.content[localeKey];
+  const decision = GAME_DECISIONS[guide.gameId]?.[localeKey];
+  const c = decision ? { ...COPY[localeKey], ...decision } : COPY[localeKey];
   // 正式名と現地名を冒頭の自然な文に含め、表示名と検索名を結び付ける。
   let answer = content.answer;
   if (guide.gameId === 'fgo' && localeKey === 'ko') answer = answer.replace('목표 소환', '페이트/그랜드 오더(FGO)의 목표 소환');
@@ -92,7 +95,7 @@ function renderGuideBody(localeKey, guide, locale) {
   })[localeKey]);
   const parent = `/${localeKey}/games/${guide.gameId}/`;
   const sourceAnchor = (url, title) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(title)}</a>`;
-  const offerMarkup = content.offers.map(offer => `<h3>${escape(offer.names[localeKey])}</h3><p>${escape(offer.details[localeKey])}</p>`).join('\n');
+  const offerMarkup = content.offers.map(offer => `<h3>${escape(offer.names[localeKey])}</h3><p>${escape(decision?.offerDetail || offer.details[localeKey])}</p>`).join('\n');
   const chapters = content.chapters.map((item, i) => `<section class="section" id="product-detail-${i + 1}"><h2>${escape(item.title)}</h2>${item.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</section>`).join('\n');
   const sources = new Map();
   sources.set(content.edition, c.edition);
@@ -101,10 +104,11 @@ function renderGuideBody(localeKey, guide, locale) {
   for (const source of GAME_EVIDENCE[guide.gameId].regionalSources?.[localeKey] || []) sources.set(source.url, c.detail);
   // 主役が現地商品へ変わった記事では、無関係な日本・台湾の商品説明を再掲しない。
   if (!['umamusume', 'phantomparade'].includes(guide.gameId) && !(guide.gameId === 'hbr' && localeKey !== 'tw')) sources.set(guide.source[1], guide.source[0]);
+  for (const [url, title] of c.articleSources || []) sources.set(url, title);
   sources.set(locale.googleUrl, locale.earningRuleLink);
   sources.set(locale.levelsUrl, locale.levelsRuleLink);
   const comparisonTable = `<div class="table-wrap"><table><thead><tr>${c.tableHeaders.map(h => `<th>${escape(h)}</th>`).join('')}</tr></thead><tbody>${c.tableRows.map(row => `<tr>${row.map(cell => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const checklistMarkup = `<ol>${c.checklist.map(item => `<li>${escape(item)}</li>`).join('')}</ol>`;
+  const checklistMarkup = c.checklist.length ? `<ol>${c.checklist.map(item => `<li>${escape(item)}</li>`).join('')}</ol>` : '';
   return `<section class="section answer-box" id="purchase-answer"><h2>${escape(c.answer)}</h2><p>${escape(answer)}</p><p><a class="cta-btn" href="${parent}">${escape(c.calculate)}</a></p></section>
 <nav class="intl-article-toc" aria-label="${escape(locale.toc)}"><h2>${escape(locale.toc)}</h2><ol>${content.offers.length ? `<li><a href="#official-source-scope">${escape(c.product)}</a></li>` : ''}${content.chapters.map((item, i) => `<li><a href="#product-detail-${i + 1}">${escape(item.title)}</a></li>`).join('')}<li><a href="#decision-guide">${escape(c.compare)}</a></li><li><a href="#play-points">${escape(c.points)}</a></li></ol></nav>
 ${content.offers.length ? `<section class="section" id="official-source-scope"><h2>${escape(c.product)}</h2>${offerMarkup}</section>` : ''}
@@ -112,7 +116,7 @@ ${chapters}
 <section class="section" id="decision-guide"><h2>${escape(c.compare)}</h2><p>${escape(c.budget)}</p>${comparisonTable}<p id="before-paying">${escape(c.price)}</p></section>
 <section class="section" id="play-points"><h2>${escape(c.points)}</h2><p>${escape(c.rule)}</p>${checklistMarkup}</section>
 <section class="section"><h2>${escape(locale.faq)}</h2>${(content.faqs || [[content.faqQ, content.faqA]]).map(([q, a]) => `<h3>${escape(q)}</h3><p>${escape(a)}</p>`).join('')}</section>
-<details class="article-source-details"><summary>${escape(c.sources)}</summary><ul>${[...sources].map(([url, title]) => `<li>${sourceAnchor(url, title)}</li>`).join('')}</ul><p>${escape(c.scope)}</p><p>${escape(locale.verified)}: ${escape(guide.verifiedAt)}</p></details>
+<details class="article-source-details"><summary>${escape(c.sources)}</summary><ul>${[...sources].map(([url, title]) => `<li>${sourceAnchor(url, title)}</li>`).join('')}</ul>${decision ? '' : `<p>${escape(c.scope)}</p>`}<p>${escape(locale.verified)}: ${escape(guide.verifiedAt)}</p></details>
 <section class="section related-links-section"><h2>${escape(locale.related)}</h2><ul><li><a href="/${localeKey}/articles/google-play-points-promotion-stacking.html">${escape({en:'Play Points boosts: which rate applies?',ko:'Play Points 배율 중복 적용 규칙',tw:'Play Points 加倍活動的疊加規則'}[localeKey])}</a></li><li><a href="${parent}">${escape(c.calculate)}</a></li></ul></section>`;
 }
 
