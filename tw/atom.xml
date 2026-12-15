@@ -5,11 +5,18 @@
   <link href="https://playpoint-sim.com/tw/articles/" rel="alternate" type="text/html" />
   <link href="https://playpoint-sim.com/tw/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://playpoint-sim.com/tw/articles/</id>
-  <updated>2026-12-09T12:00:00+09:00</updated>
+  <updated>2026-12-15T12:00:00+09:00</updated>
   <author>
     <name>Katakata</name>
     <uri>https://playpoint-sim.com/tw/author/katakata.html</uri>
   </author>
+  <entry>
+    <title>Google Play 抵用金怎麼用？餘額可以買什麼</title>
+    <link href="https://playpoint-sim.com/tw/articles/google-play-credit-uses.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/tw/articles/google-play-credit-uses.html</id>
+    <updated>2026-12-15T12:00:00+09:00</updated>
+    <summary>換到的 Google Play 抵用金與餘額可以買什麼？完整整理台灣付費 App、手遊課金禮包、電子書、電影及適用訂閱的付款限制、剩餘餘額併用規則與使用期限。</summary>
+  </entry>
   <entry>
     <title>Google Play 點數怎麼在結帳時直接折抵？台灣適用條件與優惠比較</title>
     <link href="https://playpoint-sim.com/tw/articles/google-play-points-at-checkout.html" rel="alternate" type="text/html" />
@@ -79,13 +86,6 @@
     <id>https://playpoint-sim.com/tw/articles/google-play-pass-after-cancellation.html</id>
     <updated>2026-11-28T12:00:00+09:00</updated>
     <summary>完整整理取消 Google Play Pass 後會保留與改變的 7 種項目（遊戲、存檔、廣告、內購、週四優惠與家人共享），並比較重訂恢復方式與到期日管理。</summary>
-  </entry>
-  <entry>
-    <title>Google Play 抵用金怎麼用？餘額可以買什麼</title>
-    <link href="https://playpoint-sim.com/tw/articles/google-play-credit-uses.html" rel="alternate" type="text/html" />
-    <id>https://playpoint-sim.com/tw/articles/google-play-credit-uses.html</id>
-    <updated>2026-11-26T12:00:00+09:00</updated>
-    <summary>換到的 Google Play 抵用金與餘額可以買什麼？完整整理台灣付費 App、手遊課金禮包、電子書、電影及適用訂閱的付款限制、剩餘餘額併用規則與使用期限。</summary>
   </entry>
   <entry>
     <title>遊戲官方 Web 商店與外部付款，也能累積 Play Points 嗎？</title>
