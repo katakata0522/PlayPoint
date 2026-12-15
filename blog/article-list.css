@@ -294,7 +294,7 @@ html[lang="ja"] body.blog-index-compact #theme-toggle {
     white-space:nowrap;
     text-decoration:none;
     box-sizing:border-box;
-    transition:background .15s,color .15s,border-color .15s;
+    transition:color .15s,border-color .15s;
   }
   html[lang="ja"] body.blog-index-compact .guide-header .ja-global-nav .nav-item:hover {
     color:var(--hub-text);
@@ -412,7 +412,7 @@ html[lang="ja"] body.blog-index-compact .hub-purpose-link {
   white-space:nowrap;
   text-decoration:none;
   box-sizing:border-box;
-  transition:border-color .15s,background .15s,transform .15s;
+  transition:border-color .15s,transform .15s;
 }
 @media(min-width:1024px) and (max-width:1120px) {
   html[lang="ja"] body.blog-index-compact .hub-purpose-strip { gap:8px; }
@@ -998,7 +998,7 @@ html[lang="ja"] body.blog-index-compact .sidebar-library-btn {
   color:var(--hub-text);
   text-align:left;
   cursor:pointer;
-  transition:border-color .15s,background .15s;
+  transition:border-color .15s;
 }
 html[lang="ja"] body.blog-index-compact .sidebar-library-btn:hover {
   border-color:var(--hub-accent);

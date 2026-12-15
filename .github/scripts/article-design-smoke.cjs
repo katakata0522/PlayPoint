@@ -394,7 +394,7 @@ async function inspectIntlReadingCase(browser, baseUrl, item) {
         await menu.locator(':scope > summary').click();
         await menu.locator('[data-reading-library-menu]').click();
         assert(!await menu.evaluate(el => el.open), item.locale + ': 履歴へ移動した後はメニューを閉じる');
-      } else await page.locator('.reading-tools [data-reading-library-link]').click();
+      } else await page.locator('.header-library-btn').click();
       const libraryDialog = page.locator('#intl-library-dialog');
       await libraryDialog.waitFor({ state: 'visible' });
       assert(await libraryDialog.evaluate(el => el.open), item.locale + ': reading library should open in an in-page dialog');

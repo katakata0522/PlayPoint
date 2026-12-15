@@ -18,7 +18,8 @@ const CHROME_END = '<!-- INTL_ARTICLE_CHROME_END -->';
 const FOOTER_START = '<!-- INTL_SITE_FOOTER_START -->';
 const FOOTER_END = '<!-- INTL_SITE_FOOTER_END -->';
 const SHELL_STYLESHEET = '/articles/intl-shell-v1.css';
-const SECTION_ORDER = ['home', 'guides', 'troubleshooting', 'earn', 'games', 'levels', 'account'];
+const SECTION_ORDER = ['guides', 'levels', 'earn', 'games', 'troubleshooting', 'account', 'home'];
+const CALC_NAV_ICON = '<svg class="nav-calc-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>';
 const SECTION_ANCHORS = Object.freeze({ account: 'intl-hub-account', earn: 'intl-hub-earn', games: 'intl-hub-game-billing', levels: 'intl-hub-levels', troubleshooting: 'intl-hub-trouble' });
 const REGION_PATHS = Object.freeze({ ja: '/', en: '/en/', ko: '/ko/', tw: '/tw/', hk: '/hk/', in: '/in/' });
 const HUB_REGION_PATHS = Object.freeze({ ja: '/blog/', en: '/en/articles/', ko: '/ko/articles/', tw: '/tw/articles/', hk: '/hk/', in: '/in/' });
@@ -222,8 +223,10 @@ function renderChrome(localeKey, title, section, variant, newline, market) {
     ...SECTION_ORDER.map(key => {
       const [href, label, sub] = navLinks[key];
       const active = section === key ? ' active' : '';
+      const calcClass = key === 'home' ? ' nav-item--calc' : '';
+      const calcIcon = key === 'home' ? CALC_NAV_ICON : '';
       const ariaCurrent = section === key ? ' aria-current="page"' : '';
-      return '    <a class="nav-item' + active + '" href="' + href + '"' + ariaCurrent + '><span>' + escapeHtml(label) + '</span><span class="nav-sub">' + escapeHtml(sub) + '</span></a>';
+      return '    <a class="nav-item' + calcClass + active + '" href="' + href + '"' + ariaCurrent + '>' + calcIcon + '<span>' + escapeHtml(label) + '</span><span class="nav-sub">' + escapeHtml(sub) + '</span></a>';
     }),
     '  </div>',
     '</nav>',
