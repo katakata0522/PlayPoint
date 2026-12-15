@@ -152,6 +152,45 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     assert.equal(await offlinePage.locator('.article-card').count(),12,'再試行中も記事リンクを残す');
     await offline.close();
     report.interactions.initialCards = { count:12, retainedAfterCatalog:true, retainedOnFailure:true };
+
+    if (syntheticFixtures) {
+      // 配信の切替中に、番号付きページのHTMLよりも古い記事台帳が届く状況を再現する。
+      const stale = await context(), listing = await stale.newPage();
+      const oldCatalog = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../blog/articles.json'), 'utf8')).slice(0, 12);
+      const route = 'blog/page/2/';
+      const expected = new URL(route, baseUrl).pathname;
+      const checkAddress = async () => {
+        assert.equal(new URL(listing.url()).pathname, expected);
+        assert.equal(await listing.locator('link[rel="canonical"]').getAttribute('href'), 'https://playpoint-sim.com' + expected);
+      };
+      let attempts = 0, staleResponses = 2;
+      await stale.route('**/blog/articles.json*', request => {
+        attempts++;
+        return attempts <= staleResponses ? request.fulfill({ json: oldCatalog }) : request.continue();
+      });
+      await goto(listing, route);
+      await listing.locator('#retry-load').waitFor({ state: 'visible' });
+      await checkAddress();
+      assert.equal(attempts, 2, '自動再取得は1回まで');
+      assert.equal(await listing.locator('#article-grid a[data-blog-initial-card]').count(), 12);
+      assert.equal(await listing.locator('.pagination-static-nav .pagination-prev').getAttribute('href'), '/blog/');
+      await listing.locator('#retry-load').click();
+      await cards(listing);
+      await checkAddress();
+      assert.equal(await listing.locator('.pagination-page-input').inputValue(), '2');
+      assert.equal(await listing.locator('.error-state').count(), 0);
+      assert.equal(attempts, 3);
+      attempts = 0;
+      staleResponses = 1;
+      await goto(listing, route);
+      await cards(listing);
+      await checkAddress();
+      assert.equal(attempts, 2, '再取得に成功したらそのまま操作できる');
+      await listing.locator('.pagination-prev').click();
+      assert.equal(new URL(listing.url()).pathname, '/blog/');
+      await stale.close();
+      report.interactions.staleCatalog = { retainedStaticPage: true, manualRecovery: true, automaticRecovery: true };
+    }
     const c = await context(), page = await c.newPage();
     await goto(page,'blog/'); await cards(page);
     async function verifyArticleNavigation() {
