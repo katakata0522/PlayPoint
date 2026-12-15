@@ -159,12 +159,12 @@ const CALCULATOR_HEADER_PROFILES = Object.freeze({
   ], { ...MORE_REGION_LOCALE_COPY.tw, activeExpandedRegion: null, activeExpandedName: '' }),
   'hk/index.html': calculatorHeaderProfile(null, 'Play 國家或地區', [
     { href: '../tw/articles/google-play-points-country-differences.html', label: '各國規則比較', className: 'country-rules-link', countryNotes: true, langKey: 'linkAttention' },
-    { href: '../tw/games/', label: '🎮 遊戲計算（台灣規則・非香港）', langKey: 'linkGames' },
+    { href: '../tw/games/', label: '遊戲計算（台灣規則，非香港）', langKey: 'linkGames' },
     { href: '../tw/articles/', label: '繁體中文指南', langKey: 'linkArticles' },
   ], { ...MORE_REGION_LOCALE_COPY.tw, activeExpandedRegion: 'HK', activeExpandedName: '香港' }),
   'in/index.html': calculatorHeaderProfile(null, 'Play country or region', [
     { href: '../en/articles/google-play-points-country-differences.html', label: 'Country rules', className: 'country-rules-link', countryNotes: true, langKey: 'linkAttention' },
-    { href: '../en/games/', label: '🎮 Game calculators (U.S. rules, not India)', langKey: 'linkGames' },
+    { href: '../en/games/', label: 'Game calculators (U.S. rules, not India)', langKey: 'linkGames' },
     { href: '../en/articles/', label: 'English guides', langKey: 'linkArticles' },
   ], { ...MORE_REGION_LOCALE_COPY.en, activeExpandedRegion: 'IN', activeExpandedName: 'India' })
 });

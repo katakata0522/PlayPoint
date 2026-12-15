@@ -89,7 +89,7 @@ text-wrap: pretty;
 
 .intl-layout-container .content {
 padding: 0;
-max-width: 72ch;
+max-width: none;
 }
 
 body .intl-layout-container .hero .hero-badge {

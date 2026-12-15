@@ -223,7 +223,7 @@ html[lang] body .intl-layout-container .article-header-meta .reading-tools > [da
 html[lang] body .intl-layout-container .article-header-meta .reading-tools { max-width:none; }
 html[lang] body .intl-layout-container .main-card.intl-article-hub { padding:0; border:0; background:transparent; box-shadow:none; }
 html[lang] body .intl-layout-container .hero h1 { text-wrap:balance; }
-html:lang(zh-TW) body .intl-layout-container .hero h1 { word-break:normal; overflow-wrap:normal; }
+html:lang(zh-TW) body .intl-layout-container .hero h1 { word-break:auto-phrase; overflow-wrap:break-word; text-wrap:pretty; }
 }
 
 /* 海外ページ向けの共通ナビ・検索ダイアログ・レイアウト調整（guide-navigation.css / guide-editorial.css から抽出統合） */
