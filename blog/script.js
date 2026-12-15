@@ -611,13 +611,30 @@
         }
     }
 
-    // Load articles with retry logic
+    async function fetchArticleList(cache) {
+        const response = await fetch(CONFIG.articlesUrl, { cache });
+        if (!response.ok) throw new Error('Failed to load articles');
+        const articles = await response.json();
+        if (!Array.isArray(articles)) throw new Error('Invalid article catalog');
+        return articles.map(normalizeArticle).filter(a => a.file !== '#' && a.listed !== false && !/side[ -]?fire|サイドfire/i.test(a.title + ' ' + a.description + ' ' + a.tags.join(' ')));
+    }
+
     async function loadArticles() {
         try {
-            const response = await fetch(CONFIG.articlesUrl);
-            if (!response.ok) throw new Error('Failed to load articles');
-            const articles = await response.json();
-            allArticles = (Array.isArray(articles) ? articles.map(normalizeArticle) : []).filter(a => a.file !== '#' && a.listed !== false && !/side[ -]?fire|サイドfire/i.test(a.title + ' ' + a.description + ' ' + a.tags.join(' ')));
+            // 静的HTMLにあるページが旧台帳にないと、render時にURLとcanonicalまで前のページに変わる。
+            // 一覧を確定する前に一度だけ再取得し、解消しなければ静的カードとページ送りを残す。
+            const page = Number(document.body.dataset.blogPage);
+            const staticListing = page > 1 && Number(currentPage) === page
+                && window.location.pathname === '/blog/page/' + page + '/'
+                && !currentSearch && !currentGameTitle && !currentBrowseCategory && currentCategory === 'all'
+                && dom.grid?.querySelector('[data-blog-initial-card]');
+            const offset = (page - 1) * CONFIG.itemsPerPage;
+            let articles = await fetchArticleList(fetchRetryCount ? 'reload' : 'default');
+            if (staticListing && articles.length <= offset) {
+                articles = await fetchArticleList('reload');
+                if (articles.length <= offset) throw new Error('Article catalog missing static page');
+            }
+            allArticles = articles;
             if (currentBrowseCategory && !BROWSE_CATEGORIES.includes(currentBrowseCategory)) currentBrowseCategory = '';
             fetchRetryCount = 0; // Reset on success
 
