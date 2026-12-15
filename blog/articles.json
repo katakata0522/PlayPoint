@@ -1011,6 +1011,39 @@
     ]
   },
   {
+    "id": "2026-12-15-lawson-google-play-gift-card-2026",
+    "title": "ローソンでGoogle Playギフトカード最大10%分！スタンプの応募方法と3つの期限",
+    "listTitle": "ローソンのGoogle Playギフトカード特典｜1万円なら応募は2回",
+    "date": "2026-12-15",
+    "modified": "2026-12-15",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "ローソン",
+      "Google Playギフトカード",
+      "選べるデジタルギフト",
+      "年末年始キャンペーン"
+    ],
+    "description": "ローソンでGoogle Playギフトカードを合計5,000円買うごとに500円分の選べるデジタルギフト。7,500円ならいくら？ スタンプが付く日、購入後のエントリー、2027年1月6日・13日・18日の期限を解説します。",
+    "listDescription": "1万円分ならスタンプは2個。会計で見せるカードと、アプリで2回応募して1,000円分を受け取るまでを紹介します。",
+    "file": "../articles/2026-12-15-lawson-google-play-gift-card-2026.html",
+    "thumbnail": "../images/game-icons/lawson.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-15-lawson-google-play-gift-card-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-10-23-google-play-gift-card-comparison.html",
+        "Google Playギフトカードの買い先を比較する"
+      ],
+      [
+        "/articles/2026-12-13-google-play-digital-gift-20percent-2026.html",
+        "Android版Playストアのデジタルギフト最大20%分キャンペーン"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-13-google-play-digital-gift-20percent-2026",
     "title": "Google Playデジタルギフト最大20%分キャンペーン｜第1ターム終了後の応募と20%の買い方",
     "listTitle": "Playストア デジタルギフト最大20%分｜第2ターム応募と20%ライン早見表",
@@ -1593,7 +1626,7 @@
     "id": "2026-11-25-december-rank-maintenance-checklist-2026",
     "title": "12月のPlay Pointsランク維持｜2026年末までに見る期限・不足ポイント・必要額",
     "date": "2026-11-28",
-    "modified": "2026-12-13",
+    "modified": "2026-12-15",
     "category": "ランク",
     "browseCategory": "ランク・ステータス",
     "source": "editorial",
@@ -1704,7 +1737,7 @@
     "id": "2026-11-28-fgo-new-year-2027-lucky-bag-play-points",
     "title": "FGOの2027年正月福袋に備えるには？ 過去の有償聖晶石とPlay Pointsの確認手順",
     "date": "2026-11-28",
-    "modified": "2026-11-28",
+    "modified": "2026-12-15",
     "category": "キャンペーン",
     "browseCategory": "ゲーム別課金",
     "source": "editorial",
@@ -4054,7 +4087,7 @@
     "description": "Play Pointsの交換先を、買う予定・最低購入額・有効期限で比較。クーポン、アイテム、Playクレジットの選び方と、Google ストアや現金化との違いを確認できます。",
     "file": "../articles/2025-12-25-best-use.html",
     "thumbnail": "../articles/thumbnails/best-use-square-v1.webp",
-    "modified": "2026-11-28",
+    "modified": "2026-12-15",
     "browseCategory": "使う・交換",
     "ogp": "../articles/ogp/best-use.png",
     "thumbnailKind": "generic",
@@ -4217,7 +4250,7 @@
     "id": "2026-10-23-google-play-gift-card-comparison",
     "title": "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較",
     "date": "2026-10-28",
-    "modified": "2026-12-13",
+    "modified": "2026-12-15",
     "category": "キャンペーン",
     "tags": [
       "Google Play",
@@ -4291,7 +4324,7 @@
     "id": "google-play-credit-uses",
     "title": "Google Playクレジットとは？使い方と残高の確認方法｜ゲーム以外に何が買える？",
     "date": "2026-11-28",
-    "modified": "2026-12-13",
+    "modified": "2026-12-15",
     "category": "使い方",
     "browseCategory": "使う・交換",
     "listTitle": "Playクレジットとは？使い方と残高の確認方法",
@@ -4372,7 +4405,7 @@
     "title": "TGS2026の特典コード入力はちょっと待って！年明けまで温存すべき人の条件",
     "listTitle": "TGS2026特典コードは年明け温存？入力時期の判断",
     "date": "2026-11-30",
-    "modified": "2026-12-02",
+    "modified": "2026-12-15",
     "category": "ランク",
     "browseCategory": "ランク・ステータス",
     "tags": [
@@ -5551,7 +5584,7 @@
     "title": "Google Play購入認証の設定方法｜生体認証と子どもの誤課金対策",
     "listTitle": "購入認証の設定方法｜生体認証と子どもの誤課金対策",
     "date": "2026-12-07",
-    "modified": "2026-12-07",
+    "modified": "2026-12-15",
     "category": "トラブル",
     "browseCategory": "トラブル・アカウント",
     "tags": [
