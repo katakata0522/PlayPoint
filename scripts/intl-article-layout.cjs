@@ -66,9 +66,10 @@ letter-spacing: normal;
 
 .intl-layout-container .hero h1 {
 max-width: none;
-font-size: clamp(28px, 3vw, 38px);
-line-height: 1.3;
-letter-spacing: -0.025em;
+font-size: clamp(25px, 2.7vw, 34px);
+font-weight: 800;
+line-height: 1.38;
+letter-spacing: -0.02em;
 margin-bottom: 12px;
 overflow-wrap: anywhere;
 }
@@ -161,7 +162,7 @@ font-size: 24px;
 line-height: 1;
 }
 body .intl-layout-container .content > :is(.answer-box, .editorial-answer, .summary-box) > h2,
-html[lang]:not([lang="ja"]) body .intl-layout-container .main-card .content :is(.answer-box, .editorial-answer, .summary-box, .decision-box, .official-source-note, .source-list, .intl-article-toc, .intl-hub-result-heading, .article-calculator-prompt, .cta-box) > h2,
+html[lang]:not([lang="ja"]) body .intl-layout-container .main-card .content :is(.answer-box, .editorial-answer, .summary-box, .decision-box, .official-source-note, .source-list, .intl-article-toc, .article-calculator-prompt, .cta-box) > h2,
 body .intl-layout-container .content :is(.decision-box, .official-source-note, .source-list) h2 {
 margin: 0 0 10px !important;
 font-size: 1.15rem;
@@ -172,6 +173,18 @@ border-radius: 0 !important;
 box-shadow: none !important;
 padding: 0 !important;
 color: var(--reading-brand, #0e6458) !important;
+}
+html[lang]:not([lang="ja"]) body .intl-layout-container .main-card .content .intl-hub-result-heading > h2 {
+margin: 0 !important;
+font-size: 20px;
+font-weight: 800;
+background: none !important;
+border: 0 !important;
+border-bottom: 0 !important;
+border-radius: 0 !important;
+box-shadow: none !important;
+padding: 0 !important;
+color: var(--reading-text, #16221e) !important;
 }
 .faq-item {
 padding: 14px 16px;

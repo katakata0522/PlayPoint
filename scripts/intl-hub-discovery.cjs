@@ -331,8 +331,8 @@ function renderHubBody(localeKey, links, metaByHref = new Map()) {
   const totalPages = Math.max(1, Math.ceil(links.length / pageSize));
   const initialSummary = copy.pageSummary(1, Math.min(pageSize, links.length), links.length, 1, totalPages);
 
-  const regionNotice = copy.regionNoticeHtml ? `${copy.regionNoticeHtml}\n    ` : '';
-  return `${regionNotice}${renderPurposeStrip(copy)}
+  const regionNotice = copy.regionNoticeHtml ? `\n    ${copy.regionNoticeHtml}` : '';
+  return `${renderPurposeStrip(copy)}
     <div class="intl-guide-controls" data-intl-guide-controls>
       <div class="intl-hub-anchors" aria-hidden="true"><span id="intl-hub-account"></span><span id="intl-hub-earn"></span><span id="intl-hub-game-billing"></span><span id="intl-hub-levels"></span><span id="intl-hub-trouble"></span></div>
       <div class="intl-hub-search-row">
@@ -375,7 +375,7 @@ function renderHubBody(localeKey, links, metaByHref = new Map()) {
       </div>
       <div class="intl-hub-pagination" data-guide-pagination></div>
       <p class="intl-guide-empty" data-guide-empty hidden>${escapeHtml(copy.empty)}</p>
-    </section>
+    </section>${regionNotice}
     <div data-intl-reading-library-slot></div>`;
 }
 
