@@ -1,0 +1,360 @@
+{
+  "wutheringwaves": {
+    "en": {
+      "compare": "Will you have 900 Astrites in time?",
+      "budget": "Suppose you need 900 more Astrites for this Convene and want to save your Lunites for a bundle. Look at the banner timer, then count how many daily rewards you can still claim, including today’s only if you haven’t collected it yet.",
+      "tableHeaders": [
+        "Claims left",
+        "Daily rewards",
+        "Gap to 900 Astrites"
+      ],
+      "tableRows": [
+        [
+          "3",
+          "270 Astrites",
+          "630 short"
+        ],
+        [
+          "7",
+          "630 Astrites",
+          "270 short"
+        ],
+        [
+          "10",
+          "900 Astrites",
+          "Goal met"
+        ]
+      ],
+      "price": "If you can collect ten rewards, those claims alone cover the gap. With seven, look for 270 Astrites in events or quests you still have time to finish.",
+      "points": "Which checkout earns Play Points?",
+      "rule": "An eligible Google Play charge earns points once, when you pay. Claiming 90 Astrites each day doesn’t create another purchase. Kuro’s Top-Up Center bills separately, so it earns no Google Play Points.",
+      "checklist": [
+        "Compare the price and extras for the same pack in both stores.",
+        "For Google Play, use the U.S. price before tax and the rate that applies to this purchase."
+      ],
+      "offerDetail": "You get 300 Lunites immediately and 90 Astrites per daily login for 30 days. Keep the two currencies separate if you want to use the Lunites for a bundle."
+    },
+    "ko": {
+      "compare": "픽업에 별의 소리 500개가 더 필요하다면?",
+      "budget": "달빛은 패키지에 쓸 생각이라 그대로 두고, 달빛 관측 카드의 일일 보상만 모아 볼게요. 딱 하루 차이로 결과가 달라집니다.",
+      "tableHeaders": [
+        "마감 전 수령 횟수",
+        "모이는 별의 소리",
+        "목표까지"
+      ],
+      "tableRows": [
+        [
+          "5회",
+          "90 × 5 = 450개",
+          "50개 부족"
+        ],
+        [
+          "6회",
+          "90 × 6 = 540개",
+          "40개 남음"
+        ]
+      ],
+      "price": "종료일 아침에도 받을 수 있을까요? 마지막 보상을 받을 수 있는 시각이 픽업 종료보다 이른지가 관건입니다.",
+      "points": "결제는 한 번인데 매일 포인트도 쌓일까?",
+      "rule": "Google Play로 카드를 사면 적립 대상인 구매 금액에 대해 포인트를 받습니다. 매일 별의 소리를 받을 때마다 다시 적립되지는 않아요. Kuro Games 공식 충전 센터에서 직접 결제한 금액은 Google Play 적립 대상에서 빠집니다.",
+      "checklist": []
+    },
+    "tw": {
+      "compare": "還差 500 星聲，月卡來得及嗎？",
+      "budget": "假設只差 500 星聲，而且想把 300 月相留著。把卡池結束前還能領的次數列出來，就知道差在哪一天了。",
+      "tableHeaders": [
+        "還能領幾次",
+        "每日星聲合計",
+        "離目標多遠"
+      ],
+      "tableRows": [
+        [
+          "5 次",
+          "90 × 5 ＝ 450",
+          "還差 50 星聲"
+        ],
+        [
+          "6 次",
+          "90 × 6 ＝ 540",
+          "夠了，還多 40 星聲"
+        ]
+      ],
+      "price": "差這 50 星聲，先看看還有哪些任務獎勵沒領。今天那份如果已經算進背包，就別再算一次。",
+      "points": "買卡只付一次，領星聲會天天積點嗎？",
+      "rule": "只有透過 Google Play 購買月相觀測卡的合格交易才會積點。之後每天領星聲都不用再付錢，也不會再拿一筆 Play Points。",
+      "checklist": []
+    }
+  },
+  "shadowversewb": {
+    "en": {
+      "compare": "Does the extra Crystal bonus change what you buy?",
+      "budget": "Imagine you need 200 more Crystals. One store offers 180 for the amount you planned to spend; the other offers 180 plus 20 usable bonus Crystals. The numbers below are examples, not current store prices or packs.",
+      "tableHeaders": [
+        "Crystals needed",
+        "180 Crystals",
+        "180 + 20 Crystals"
+      ],
+      "tableRows": [
+        [
+          "180",
+          "Exactly enough",
+          "20 left over"
+        ],
+        [
+          "200",
+          "20 short",
+          "Exactly enough"
+        ],
+        [
+          "220",
+          "40 short",
+          "20 short"
+        ]
+      ],
+      "price": "In the middle row, those 20 extra Crystals save you a second purchase. In the first row, they only matter if you’ll use them later.",
+      "points": "What a Play Points boost can and can’t buy",
+      "rule": "New Play Points from a Google Play purchase don’t fill a Crystal gap at checkout. If both packs cover the Pass, compare the amount you’d actually pay after any eligible discount. Then weigh the leftover Crystals against points you’ll use later.",
+      "checklist": [],
+      "offerDetail": "Find the reward you actually want on the Premium Pass track. Check your progress and the season end date before comparing Crystal packs."
+    },
+    "ko": {
+      "compare": "크리스탈이 100개 모자랄 때 비교하는 법",
+      "budget": "예를 들어 크리스탈이 100개만 더 있으면 패스를 열 수 있다고 해 볼게요. 이때는 크리스탈 1개당 가격보다 ‘지금 필요한 100개를 채우는 데 얼마가 드는가’가 먼저입니다.",
+      "tableHeaders": [
+        "선택지",
+        "비교할 금액",
+        "무엇이 남을까?"
+      ],
+      "tableRows": [
+        [
+          "게임 내 Google Play 결제",
+          "100개 이상 채우는 조합 중 가장 낮은 결제액",
+          "남는 크리스탈과 적립 대상 결제의 Play Points"
+        ],
+        [
+          "Cygames WebStore",
+          "보너스를 포함해 100개 이상 채우는 최소 결제액",
+          "남는 크리스탈과 웹 전용 구성품"
+        ]
+      ],
+      "price": "웹에서 더 많이 주더라도 다음 시즌까지 쓸 계획이 없다면, 이번 패스를 여는 데 돈이 덜 드는 쪽이 낫습니다.",
+      "points": "크리스탈을 산 날과 패스를 연 날이 다르다면?",
+      "rule": "월요일에 Google Play로 크리스탈을 사고 금요일에 패스를 열었다면 적립 기준은 월요일의 구매입니다. 금요일에 시작한 포인트 행사에 맞춰 패스를 열어도 이미 산 크리스탈에는 새 배율이 붙지 않아요.",
+      "checklist": []
+    },
+    "tw": {
+      "compare": "只差 100 水晶，該買哪一包？",
+      "budget": "假設你離解鎖通行證只差 100 水晶。先在兩個商店各找出能補足 100 水晶、實付金額最低的組合，再比較。",
+      "tableHeaders": [
+        "你的目標",
+        "先比什麼",
+        "怎麼選"
+      ],
+      "tableRows": [
+        [
+          "只想開通這期通行證",
+          "兩邊結帳各要付多少台幣",
+          "都夠用的話，選實付較低的方案"
+        ],
+        [
+          "下一期也打算留水晶",
+          "花同樣的錢，解鎖後各剩幾顆",
+          "多送的水晶下次用得上，再把它算成優勢"
+        ]
+      ],
+      "price": "大包每顆比較便宜，不等於這次花得比較少。只為這一期解鎖，先看能不能用手上的水晶搞定。",
+      "points": "水晶加量和 Google Play 點數怎麼比？",
+      "rule": "在 Cygames WebStore 多拿的水晶，這期就能用。符合資格的 Google Play 消費可以累積 Play Points，但這筆新賺的點數不能回頭折抵同一筆訂單。",
+      "checklist": []
+    }
+  },
+  "mementomori": {
+    "en": {
+      "compare": "Two Worlds, one subscription?",
+      "budget": "If you play on two Worlds, check whether you use the same MementoMori account on both. Right of Covenant covers every World on that account, so switching Worlds alone isn’t a reason to subscribe twice.",
+      "tableHeaders": [
+        "What you want",
+        "What to open",
+        "Why"
+      ],
+      "tableRows": [
+        [
+          "A reward you missed yesterday",
+          "Presents Box",
+          "Monthly Boost sends the previous day’s unclaimed reward there."
+        ],
+        [
+          "Perks on another World",
+          "Right of Covenant",
+          "The same account carries the benefits across Worlds."
+        ],
+        [
+          "VIP EXP or charge-event progress",
+          "The event’s qualifying purchase list",
+          "Right of Covenant counts toward neither."
+        ]
+      ],
+      "price": "If your goal is the next VIP level, leave Right of Covenant out of that calculation, even if its other perks look tempting.",
+      "points": "Can you earn Play Points without VIP EXP?",
+      "rule": "Yes. VIP EXP is an in-game reward. An eligible Right of Covenant payment billed by Google Play can earn Play Points even when it adds no VIP EXP. Use your regular level rate unless the offer explicitly covers this subscription.",
+      "checklist": [],
+      "articleSources": [
+        [
+          "https://mementomori.zendesk.com/hc/en-us/articles/44102609445785-About-Right-of-Covenant-iOS-Android",
+          "Right of Covenant (iOS/Android)"
+        ]
+      ],
+      "offerDetail": "Monthly Boost runs for 30 days, including the day you buy it. You get a reward up front, then daily rewards at midnight server time."
+    },
+    "ko": {
+      "compare": "월드를 두 곳에서 플레이한다면?",
+      "budget": "같은 계정으로 A 월드와 B 월드를 오간다고 해 볼게요. A 월드에서 맹약 특권을 구독했다면 B 월드에서 같은 혜택을 받으려고 한 번 더 살 필요가 없습니다.",
+      "tableHeaders": [
+        "원하는 것",
+        "먼저 볼 곳",
+        "이유"
+      ],
+      "tableRows": [
+        [
+          "어제 놓친 일일 보상",
+          "게임 내 선물함",
+          "전날 받지 못한 보상은 선물함으로 지급됩니다."
+        ],
+        [
+          "여러 월드에서 맹약 혜택 이용",
+          "맹약 특권의 구독 상태",
+          "같은 계정의 모든 월드에 적용됩니다."
+        ],
+        [
+          "VIP 경험치 또는 충전 이벤트 실적",
+          "이벤트의 대상 상품 목록",
+          "맹약 특권은 둘 다 제외됩니다."
+        ]
+      ],
+      "price": "월간 부스트와 맹약 특권 1개월권은 둘 다 30일이지만 맹약 특권은 자동으로 갱신돼요. 다음 결제를 원치 않으면 구독 종료 24시간 전까지 해지하세요.",
+      "points": "VIP 경험치가 안 오르면 Play Points도 못 받을까?",
+      "rule": "두 제도는 따로 계산합니다. 맹약 특권은 VIP 경험치를 주지 않지만, Google Play를 통한 적립 대상 정기 결제라면 실제 요금이 청구될 때 기본 적립률이 적용됩니다.",
+      "checklist": [],
+      "articleSources": [
+        [
+          "https://mementomori.zendesk.com/hc/ko/articles/44102609445785-%EB%A7%B9%EC%95%BD-%ED%8A%B9%EA%B6%8C%EC%97%90-%EB%8C%80%ED%95%98%EC%97%AC-iOS-Android",
+          "맹약 특권 (iOS/Android)"
+        ]
+      ]
+    },
+    "tw": {
+      "compare": "同時玩兩個伺服器，要訂兩次嗎？",
+      "budget": "同一個《MementoMori》帳號在兩個伺服器都有角色，一份盟約特權就夠。換成兩個遊戲帳號，情況就不同了。",
+      "tableHeaders": [
+        "遊玩方式",
+        "盟約特權適用範圍",
+        "下一步"
+      ],
+      "tableRows": [
+        [
+          "一個帳號，兩個伺服器",
+          "同帳號下的角色都適用",
+          "切換伺服器即可，不用重複購買"
+        ],
+        [
+          "兩個遊戲帳號",
+          "同一個商店帳號只能綁定一組遊戲帳號的盟約特權",
+          "先確認正在玩的帳號，再決定要把特權留在哪一邊"
+        ]
+      ],
+      "price": "如果只想拿每日獎勵，先看每月強化組合包的內容。想在不同伺服器享有同一份特權，再考慮盟約。",
+      "points": "沒增加 VIP 經驗值，還能拿 Play Points 嗎？",
+      "rule": "可以。盟約特權不增加 VIP 經驗值，也不算入遊戲內的儲值活動；但用 Google Play 訂閱並實際扣款，符合積點條件就能拿到 Play Points。",
+      "checklist": [],
+      "articleSources": [
+        [
+          "https://mementomori.zendesk.com/hc/zh-tw/articles/44102609445785-%E9%97%9C%E6%96%BC%E7%9B%9F%E7%B4%84%E7%89%B9%E6%AC%8A-iOS-Android",
+          "盟約特權（iOS／Android）"
+        ]
+      ]
+    }
+  },
+  "reverse1999": {
+    "en": {
+      "compare": "Can you keep the outfit and still make your summons?",
+      "budget": "Say you need another 600 Clear Drops and your Roaring Month offer lists 90 per claim. Set aside the Crystal Drops you want for the outfit. Then count the claims left before the banner closes.",
+      "tableHeaders": [
+        "Remaining claims",
+        "Clear Drops",
+        "Compared with 600"
+      ],
+      "tableRows": [
+        [
+          "5",
+          "450",
+          "150 short"
+        ],
+        [
+          "6",
+          "540",
+          "60 short"
+        ],
+        [
+          "7",
+          "630",
+          "30 to spare"
+        ]
+      ],
+      "price": "With six claims left, the real question is where to find 60 Clear Drops. Check unclaimed rewards before touching your outfit fund. A seventh claim helps only if it arrives before the banner ends.",
+      "points": "What goes in the Play Points calculator?",
+      "rule": "Enter the eligible U.S. Google Play purchase price before tax. Leave out any currency you already own and any web top-up. Exchanging Crystal Drops for Clear Drops is an in-game action, so it earns no extra Play Points.",
+      "checklist": [],
+      "offerDetail": "Look for the daily Clear Drop amount in Roaring Month and keep it separate from any Crystal Drops you receive up front. If you want to spend those Crystal Drops on an outfit, don’t also count them toward summons."
+    },
+    "ko": {
+      "compare": "오늘 이미 받았다면 한 번 빼기",
+      "budget": "모집에 쓸 순결의 빗방울이 지금 1,260개이고 일일 보상이 90개라고 해 볼게요. 목표는 1,800개입니다. 오늘부터 픽업 종료 전까지 수령 기회가 여섯 번이라면, 현재 잔액에 오늘 몫이 들어 있는지가 중요합니다.",
+      "tableHeaders": [
+        "지금 보유한 1,260개에",
+        "추가로 받을 수량",
+        "마감 전 합계"
+      ],
+      "tableRows": [
+        [
+          "오늘 몫이 아직 없다면",
+          "90 × 6 = 540개",
+          "1,800개, 목표 달성"
+        ],
+        [
+          "오늘 몫이 이미 들어 있다면",
+          "90 × 5 = 450개",
+          "1,710개, 90개 부족"
+        ]
+      ],
+      "price": "지금 잔액에서 시작하면 이미 받은 보상을 두 번 더하지 않아도 돼요. 의상에 남겨 둔 순수의 빗방울을 바꾸기 전에 딱 이 한 번을 다시 세 보세요.",
+      "points": "포효의 달과 Play Points는 어느 시점에 계산할까?",
+      "rule": "Google Play에서 포효의 달을 구매했다면 적립 대상인 결제 금액만 계산기에 넣으세요. 빗방울을 매일 받거나 모집에 써도 포인트가 다시 쌓이지 않아요. 게임사 웹 충전소에서 직접 결제한 금액도 빼면 됩니다.",
+      "checklist": []
+    },
+    "tw": {
+      "compare": "先留住想買的衣著，再算這期能抽多少",
+      "budget": "假設這期還差 600 純雨滴，每天領 90，卡池結束前還能領 6 次。要動用留給衣著的粹雨滴嗎？",
+      "tableHeaders": [
+        "情況",
+        "截止前能補多少",
+        "還差多少"
+      ],
+      "tableRows": [
+        [
+          "只算每日獎勵",
+          "90 × 6 ＝ 540 純雨滴",
+          "60 純雨滴"
+        ],
+        [
+          "另有 60 純雨滴的任務獎勵能及時領到",
+          "540 ＋ 60 ＝ 600 純雨滴",
+          "剛好，不必動用粹雨滴"
+        ]
+      ],
+      "price": "如果任務獎勵來不及領，就用 60 這個缺口去看兌換畫面。想留給衣著的那一份，先別換。",
+      "points": "哪些雨滴算進 Google Play 消費？",
+      "rule": "試算 Play Points 時，要填的是 Google Play 這筆訂單的金額，不是 540 純雨滴，也不是兌換掉的粹雨滴。透過代理商網站另行付款的金額也不算在內。",
+      "checklist": []
+    }
+  }
+}

@@ -87,7 +87,7 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'troubleshooting',
-    test: stem => /(?:google-play-points-negative-balance|not-showing|not-working|not-applied|cannot-join|locked|disappeared|not-received|reflection-timing|coupon-not-applied|promotion-not-applied|google-play-payment-failed|google-play-winning-notice-safety|google-play-purchase-authentication|google-play-error-codes-fix|google-play-digital-gift-not-delivered)/.test(stem)
+    test: stem => /(?:google-play-points-negative-balance|not-showing|not-working|not-applied|cannot-join|locked|disappeared|not-received|reflection-timing|coupon-not-applied|promotion-not-applied|google-play-payment-failed|google-play-winning-notice-safety|google-play-purchase-authentication|google-play-error-codes-fix|google-play-digital-gift-not-delivered|google-play-error-codes|google-play-purchase-verification)/.test(stem)
   },
   {
     role: 'retention',
@@ -103,7 +103,7 @@ const ROLE_RULES = Object.freeze([
   },
   {
     role: 'reference',
-    test: stem => /(?:diamond-valley-uk-2026-prize-results|diamond-valley-2026-(?:quiz|vip-quiz|x-quiz|level100|town-map|samsung-house|gameplay-faq|winner-notice|fishing-guide|mining-guide|battle-guide|useful-tips)|google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points|google-play-games-sidekick-guide|google-play-pass-pc-guide)/.test(stem)
+    test: stem => /(?:diamond-valley-uk-2026-prize-results|diamond-valley-2026-(?:quiz|vip-quiz|x-quiz|level100|town-map|samsung-house|gameplay-faq|winner-notice|fishing-guide|mining-guide|battle-guide|useful-tips)|google-play-points-basics|getting-started|check-balance|expiration|family-sharing|family-link|multiple-accounts|movies-books|play-games|games-vs-play-points|refund|subscription|subscriptions|device-change|country-change|country-differences|apps-books-purchases|balance-history-progress|purchase-history-budget|reward-codes|join-eligibility|balance-charge-limit|play-points-renewal|rounding-tax|diamond-vip|premium-support|pc-play-games-points|play-points-pc-redeem|redeemed-item|install-offer|january-rank-reset|levels(?:-guide)?$|play-games-sprint-rewards|iphone-to-android-google-play-points|google-play-receipt-invoice|google-account-delete-play-points|google-play-games-sidekick-guide|google-play-pass-pc-guide|iphone-to-android-play-points|google-play-receipts-invoices)/.test(stem)
   }
 ]);
 
