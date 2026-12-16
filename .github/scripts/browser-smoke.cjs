@@ -310,7 +310,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     assert(header.widgetPath === '/embed.html', `${locale.key} runtime widget path`);
     if (locale.key !== 'JP') assert(hasExplicitTargetMarker(header.widgetLabel, 'ja'), `${locale.key} runtime widget language notice`);
     assert(header.authorPath === expectedAuthorPath(locale), `${locale.key} runtime author path: ${header.authorPath}`);
-    if (locale.key === 'HK') assert(header.authorLabel.includes('繁體中文'), 'HK author fallback language must be visible');
+    if (locale.key === 'HK') assert(hasExplicitTargetMarker(header.authorLabel, 'tw'), 'HK author fallback language must be visible');
     if (locale.key === 'IN') assert(header.authorLabel.includes('English'), 'IN author fallback language must be visible');
 
     const rewardShare = await page.evaluate(async () => {
