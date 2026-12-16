@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
   <title id="title">計算例子</title>
-  <desc id="desc">計算例子：每HK$7累積2點，1,728點需要消費HK$6,048。</desc>
+  <desc id="desc">計算例子：每 HK$7 賺取 2 分，1,728 分需要消費 HK$6,048。</desc>
   <defs>
     <filter id="shadow" x="-12%" y="-20%" width="124%" height="155%">
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3c4043" flood-opacity=".12"/>

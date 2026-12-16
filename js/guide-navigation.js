@@ -484,7 +484,7 @@
   }
   function initBackToTop(doc, el, locale) {
     if (doc.getElementById('back-to-top') || doc.querySelector('.guide-back-to-top')) return;
-    const label = { ja: 'ページの先頭へ戻る', en: 'Back to top', ko: '맨 위로 이동', tw: '回到頂部' }[locale] || 'Back to top';
+    const label = { ja: 'ページの先頭へ戻る', en: 'Back to top', ko: '맨 위로 이동', tw: '回到頁首' }[locale] || 'Back to top';
     const btn = el('button', 'guide-back-to-top');
     btn.type = 'button';
     btn.setAttribute('aria-label', label);

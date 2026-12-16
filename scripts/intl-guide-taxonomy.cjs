@@ -24,7 +24,7 @@ const CATEGORY_LABELS = Object.freeze({
   tw: Object.freeze({
     account: '帳號與基本',
     earn: '積點與使用',
-    games: '遊戲別課金',
+    games: '各遊戲課金',
     levels: '等級與回饋',
     troubleshooting: '問題排解'
   })

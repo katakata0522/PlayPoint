@@ -576,7 +576,7 @@ const INTL_SIDEBAR = Object.freeze({
     quickTitle: '等級與回饋',
     quickLinks: [
       ['/tw/articles/google-play-points-levels.html', '等級', '確認等級制度'],
-      ['/tw/articles/google-play-points-platinum-diamond-cost.html', '白金／鑽石', '規劃剩餘所需金額'],
+      ['/tw/articles/google-play-points-platinum-diamond-cost.html', '白金級／鑽石級', '規劃剩餘所需金額'],
       ['/tw/articles/google-play-points-weekly-reward.html', '每週回饋', '確認資格與時間'],
       ['/tw/articles/google-play-points-balance-history-progress.html', '進度', '查看點數與紀錄']
     ],
@@ -589,7 +589,7 @@ const INTL_SIDEBAR = Object.freeze({
     tipTitle: '快速判斷',
     tipBody: '頁面語言不會改變積點規則。Play 國家或地區、帳號、適用購買與目前活動才是實際條件。',
     categoriesTitle: '瀏覽指南',
-    categories: [['帳號與基本', 'intl-hub-account'], ['積點與使用', 'intl-hub-earn'], ['遊戲別課金', 'intl-hub-game-billing'], ['等級與回饋', 'intl-hub-levels'], ['問題排解', 'intl-hub-trouble']]
+    categories: [['帳號與基本', 'intl-hub-account'], ['積點與使用', 'intl-hub-earn'], ['各遊戲課金', 'intl-hub-game-billing'], ['等級與回饋', 'intl-hub-levels'], ['問題排解', 'intl-hub-trouble']]
   }
 });
 

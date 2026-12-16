@@ -33,8 +33,8 @@ test('calculator top pages keep localized region aria and Japanese-only destinat
 test('localized top-page source copy is natural before post-generation normalization', () => {
   const locales = createLocales();
 
-  assert.equal(locales.en.staticText.tabDiary, 'Weekly Prizes Diary');
-  assert.equal(locales.en.staticText.sectionTitleDiary, 'Weekly Prizes Diary');
+  assert.equal(locales.en.staticText.tabDiary, 'Weekly Prizes Log');
+  assert.equal(locales.en.staticText.sectionTitleDiary, 'Weekly Prizes Log');
   assert.ok(!read('en/index.html').includes('Weekly Awards Diary'));
 
   assert.equal(locales.ko.title, 'Google Play Points 계산기 | 다음 등급까지 얼마가 필요할까?');
@@ -42,11 +42,11 @@ test('localized top-page source copy is natural before post-generation normaliza
   assert.equal(locales.ko.staticText.linkKatakata, '🧪 KatakataLab (일본어)');
   assert.ok(!read('ko/index.html').includes('등급 업까지 얼마 남았지?'));
 
-  assert.equal(locales.tw.staticText.tabReverse, '依金額反推點數');
-  assert.equal(locales.tw.staticText.sectionTitleReverse, '依金額反推點數');
+  assert.equal(locales.tw.staticText.tabReverse, '依消費算點數');
+  assert.equal(locales.tw.staticText.sectionTitleReverse, '依消費算點數');
   assert.equal(locales.tw.staticText.linkLatest, '🆕 最新資訊中心 (日文)');
   assert.equal(locales.tw.staticText.linkKatakata, '🧪 KatakataLab (日文)');
-  assert.ok(read('tw/index.html').includes('依金額反推點數'));
+  assert.ok(read('tw/index.html').includes('依消費算點數'));
   assert.equal(locales.en.staticText.lastCalculationReuse, 'Use last values');
   assert.equal(locales.ko.staticText.lastCalculationReuse, '지난번 조건 사용');
   assert.equal(locales.tw.staticText.lastCalculationReuse, '使用上次條件');

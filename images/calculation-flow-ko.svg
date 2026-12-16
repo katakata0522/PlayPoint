@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
   <title id="title">계산 예시</title>
-  <desc id="desc">계산 예시: ₩1,000당 2포인트로 1,728포인트를 모으려면 ₩864,000가 필요합니다.</desc>
+  <desc id="desc">계산 예시: ₩1,000당 2포인트로 1,728포인트를 모으려면 ₩864,000이 필요합니다.</desc>
   <defs>
     <filter id="shadow" x="-12%" y="-20%" width="124%" height="155%">
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3c4043" flood-opacity=".12"/>

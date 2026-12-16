@@ -159,12 +159,16 @@ function renderSeoPage(localeKey, pageKey, assetVersions, contentModifiedAt = ge
     .filter(([href]) => /\/(?:status\/(?:gold|silver)|amount\/10000)\//.test(href));
   const isDiscoveryPage = ['gold', 'silver', 'amount10000'].includes(pageKey);
   const country = { en: 'US', ko: 'KR', tw: 'TW' }[localeKey];
-  const sourceLabel = { en: 'Google: local levels, earning and rounding rules', ko: 'Google 공식: 한국 등급과 포인트 계산 규칙', tw: 'Google 官方：台灣等級與點數計算規則' }[localeKey];
+  const sourceLabels = {
+    en: { levels: 'Google: official US levels and benefits', earn: 'Google: earning and rounding rules' },
+    ko: { levels: 'Google 공식: 한국 등급별 조건과 혜택', earn: 'Google 공식: 한국 포인트 적립 및 계산 규칙' },
+    tw: { levels: 'Google 官方：台灣各等級門檻與福利', earn: 'Google 官方：台灣積點與計算規則' }
+  }[localeKey];
   const related = [
     ...(isDiscoveryPage ? discoveryLinks.filter(([href]) => href !== '/' + localeKey + '/' + page.slug + '/') : []),
     ...(isDiscoveryPage ? [
-      ['https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3D' + country + '&hl=' + locale.lang, sourceLabel],
-      ['https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3D' + country + '&hl=' + locale.lang, sourceLabel]
+      ['https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3D' + country + '&hl=' + locale.lang, sourceLabels.levels],
+      ['https://support.google.com/googleplay/answer/15776742?co=GENIE.CountryCode%3D' + country + '&hl=' + locale.lang, sourceLabels.earn]
     ] : []),
     ...locale.articles,
     [`/${localeKey}/author/katakata.html`, locale.policyLabel],
@@ -296,9 +300,9 @@ function renderSeoPage(localeKey, pageKey, assetVersions, contentModifiedAt = ge
             <span class="footer-separator">|</span>
             <a href="/${localeKey}/author/katakata.html">${escapeHtml(locale.policyLabel)}</a>
             <span class="footer-separator">|</span>
-            <a href="/privacy.html">${escapeHtml(locale.privacyLabel)}</a>
+            <a href="/${localeKey}/privacy.html">${escapeHtml(locale.privacyLabel)}</a>
             <span class="footer-separator">|</span>
-            <a href="/terms.html">${escapeHtml(locale.termsLabel)}</a>
+            <a href="/${localeKey}/terms.html">${escapeHtml(locale.termsLabel)}</a>
         </p>
         <p class="site-footer-trademark">${escapeHtml(locale.trademarkNotice)}</p>
         <p class="copyright">© 2026 PlayPoint Simulation Tool</p>

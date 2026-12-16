@@ -55,50 +55,56 @@ test('海外LPのGuidesは公開HTMLで各言語の記事一覧を指す', () =>
   }
 });
 
-test('フッターの法務リンクは公開HTMLで言語別の意味と日本語ページ注記を保つ', () => {
+test('フッターの法務リンクは公開HTMLで言語別の意味と適切な参照先を保つ', () => {
   const cases = [
     {
       file: 'status/gold/index.html',
       privacy: /プライバシ/,
       terms: /利用規約/,
+      hrefPrefix: '/',
       marker: null
     },
     {
       file: 'en/status/gold/index.html',
       privacy: /Privacy/i,
       terms: /Terms/i,
-      marker: /\(Japanese\)/
+      hrefPrefix: '/en/',
+      marker: null
     },
     {
       file: 'ko/status/gold/index.html',
       privacy: /개인정보/,
       terms: /약관/,
-      marker: /\(일본어\)/
+      hrefPrefix: '/ko/',
+      marker: null
     },
     {
       file: 'tw/status/gold/index.html',
       privacy: /隱私/,
       terms: /條款/,
-      marker: /\(日文\)/
+      hrefPrefix: '/tw/',
+      marker: null
     },
     {
       file: 'games/genshin/index.html',
       privacy: /プライバシ/,
       terms: /利用規約/,
+      hrefPrefix: '/',
       marker: null
     },
     {
       file: 'en/games/genshin/index.html',
       privacy: /Privacy/i,
       terms: /Terms/i,
-      marker: /\(Japanese\)/
+      hrefPrefix: '/en/',
+      marker: null
     }
   ];
 
-  for (const { file, privacy, terms, marker } of cases) {
+  for (const { file, privacy, terms, hrefPrefix, marker } of cases) {
     const html = read(file);
-    const privacyText = anchorTextForHrefSuffix(html, 'privacy.html');
-    const termsText = anchorTextForHrefSuffix(html, 'terms.html');
+    const privacyText = anchorTextForHrefSuffix(html, `${hrefPrefix}privacy.html`);
+    const termsText = anchorTextForHrefSuffix(html, `${hrefPrefix}terms.html`);
     assert.ok(privacyText, `${file}: privacy link`);
     assert.ok(termsText, `${file}: terms link`);
     assert.match(privacyText, privacy, `${file}: privacy semantics`);
@@ -106,6 +112,9 @@ test('フッターの法務リンクは公開HTMLで言語別の意味と日本�
     if (marker) {
       assert.match(privacyText, marker, `${file}: privacy Japanese-only marker`);
       assert.match(termsText, marker, `${file}: terms Japanese-only marker`);
+    } else if (hrefPrefix !== '/') {
+      assert.doesNotMatch(privacyText, /\(Japanese\)|\(일본어\)|\(日文\)/, `${file}: localized privacy should not carry Japanese marker`);
+      assert.doesNotMatch(termsText, /\(Japanese\)|\(일본어\)|\(日文\)/, `${file}: localized terms should not carry Japanese marker`);
     }
   }
 });
@@ -123,7 +132,7 @@ test('海外points-costの計算機リンクは各言語トップを指す', () 
   const cases = [
     ['en/points-cost/index.html', '/en/', 'Level-up calculator'],
     ['ko/points-cost/index.html', '/ko/', '등급 달성 계산기'],
-    ['tw/points-cost/index.html', '/tw/', '升級金額計算器']
+    ['tw/points-cost/index.html', '/tw/', '升級金額計算機']
   ];
 
   for (const [file, href, label] of cases) {

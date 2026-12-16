@@ -18,7 +18,7 @@ const REGION_PAGES = Object.freeze({
     description: '香港 Play Points 升級要花多少？以鉑金級 4,000 分、鑽石級 15,000 分及每 HK$7 的獲點率，估算尚欠積分與港元消費金額。',
     mainTitle: 'Google Play Points 計算器（香港）',
     siteDescription: "輸入目前等級與尚欠積分，試算香港升級所需的港元消費金額。",
-    factNote: `<div class="region-fact-note" role="note" aria-label="香港 Play Points 官方條件"><p><strong>香港版：</strong>基本獲點率以每 HK$7 計算。香港目前有銅級、銀級、金級、鉑金級、鑽石級五個等級。鉑金級需要一年度內賺取 4,000 分，鑽石級需要 15,000 分；升級看的是年度積分進度，不是兌換後剩下的積分餘額。</p><p><strong>升級要花多少？</strong>例如剛達到金級、年度進度為 1,000 分，升至鉑金級尚欠 3,000 分。按金級每 HK$7 賺 1.5 分計算，約需 HK$14,000。若剛達到鉑金級、年度進度為 4,000 分，升至鑽石級尚欠 11,000 分，按每 HK$7 賺 1.75 分計算，約需 HK$44,000。</p><p>以上是維持該基本獲點率、不計活動或獎賞的稅前試算；Google 會按每筆購買四捨五入。你的年度進度通常不會剛好停在門檻，將 Play Points 畫面顯示的尚欠分數填入下方，會更貼近自己的情況。</p><p><a href="google-play-points-guide.html">香港版 Play Points 完整等級、HK$7 計分與獎賞攻略</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">香港官方等級與獲點率</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">年度進度、兌換與獲點計算方式</a></p></div>`
+    factNote: `<div class="region-fact-note" role="note" aria-label="香港 Play Points 官方條件"><p><strong>香港版：</strong>基本獲點率以每 HK$7 計算。香港目前有銅級、銀級、金級、鉑金級、鑽石級五個等級。鉑金級需要一年度內賺取 4,000 分，鑽石級需要 15,000 分；升級看的是年度積分進度，不是兌換後剩下的積分餘額。</p><p><strong>升級要花多少？</strong>例如剛達到金級、年度進度為 1,000 分，升至鉑金級尚欠 3,000 分。按金級每 HK$7 賺 1.5 分計算，約需 HK$14,000。若剛達到鉑金級、年度進度為 4,000 分，升至鑽石級尚欠 11,000 分，按每 HK$7 賺 1.75 分計算，約需 HK$44,000。</p><p>以上是維持該基本獲點率、不計活動或獎賞的合資格消費試算（香港無消費稅）；Google 會按每宗交易四捨五入。你的年度進度通常不會剛好停在門檻，將 Play Points 畫面顯示的尚欠分數填入下方，會更貼近自己的情況。</p><p><a href="google-play-points-guide.html">香港版 Play Points 完整等級、HK$7 計分與獎賞攻略</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">香港官方等級與獲點率</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">年度進度、兌換與獲點計算方式</a></p></div>`
   },
   in: {
     source: 'en',
@@ -28,8 +28,8 @@ const REGION_PAGES = Object.freeze({
     title: 'Google Play Points Calculator for India | INR level-up estimate',
     description: 'Calculate Play Points earned from Indian rupee spending and the INR needed to level up. Bronze earns 1 point per ₹5 spent; reward redemption values are separate.',
     mainTitle: 'Google Play Points Calculator — India',
-    siteDescription: "Enter your levels and points needed to estimate spending in Indian rupees.",
-    factNote: `<div class="region-fact-note" role="note" aria-label="India Play Points official conditions"><p><strong>India edition:</strong> Bronze earns 1 point per ₹5 of eligible pre-tax spending; ₹5 is the earning unit, not the rupee cash value of a point. Google currently lists Bronze, Silver, Gold, and Platinum for India, with Platinum starting at 4,000 points.</p><p>For example, ₹500 of eligible spending earns about 100 points at Bronze; to value points you already have, compare the reward and required points in your Play Points Use tab. Points cannot be converted to cash.</p><p><a href="google-play-points-guide.html">Read the India Play Points Levels &amp; ₹5 Earning Guide (Bronze–Platinum)</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DIN&hl=en-IN" target="_blank" rel="noopener noreferrer">Check the official Google Play India level and earn-rate table</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DIN&hl=en" target="_blank" rel="noopener noreferrer">India earning and redemption rules</a></p></div>`
+    siteDescription: 'Select your current and target levels and enter the points needed to estimate spending in Indian rupees.',
+    factNote: `<div class="region-fact-note" role="note" aria-label="India Play Points official conditions"><p><strong>India edition:</strong> Bronze earns 1 point per ₹5 of eligible pre-GST spending; ₹5 is the earning unit, not the rupee cash value of a point. Google currently lists Bronze, Silver, Gold, and Platinum for India, with Platinum starting at 4,000 points.</p><p>For example, ₹500 of eligible pre-GST spending earns about 100 points at Bronze; to value points you already have, compare the reward and required points in your Play Points Use tab. Points cannot be converted to cash.</p><p><a href="google-play-points-guide.html">Read the India Play Points Levels &amp; ₹5 Earning Guide (Bronze–Platinum)</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DIN&hl=en-IN" target="_blank" rel="noopener noreferrer">Check the official Google Play India level and earn-rate table</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DIN&hl=en-IN" target="_blank" rel="noopener noreferrer">India earning and redemption rules</a></p></div>`
   }
 });
 
@@ -122,23 +122,39 @@ function buildHongKongPage(source) {
   html = deactivatePrimaryRegion(html, 'TW');
   html = html.replace('href="./articles/" data-lang-key="linkArticles"', 'href="../tw/articles/" data-lang-key="linkArticles"');
   html = labelFallbackGameLink(html, '../tw/games/', '遊戲計算（台灣規則，非香港）');
-  html = labelFallbackAuthorLinks(html, 'tw', '（繁體中文）');
-  html = labelFallbackLegalLinks(html, 'tw', '（繁體中文）');
+  html = labelFallbackAuthorLinks(html, 'tw', '（台灣版）');
+  html = labelFallbackLegalLinks(html, 'tw', '（台灣版）');
   html = html.replace('href="/tw/articles/google-play-points-basics.html" data-lang-key="linkAbout"', 'href="google-play-points-guide.html" data-lang-key="linkAbout"');
+  html = html.replace('什麼是 Play Points？', '甚麼是 Play Points？');
   html = html.replace(/(<h1 id="main-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.mainTitle}$2`);
   html = html.replace(/(<p id="site-description"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.siteDescription}$2`);
   // HK$14などの金額を置換文字列の$1として解釈させず、そのまま挿入する。
   html = html.replace(/(<footer class="page-footer">)/, (_match, footer) => `${config.factNote}\n\n${footer}`);
-  html = html.replace('每 NT$30 獲得點數（自動帶入，可修改）', '每 HK$7 獲得點數（自動帶入，可修改）');
-  html = html.replace('每 NT$30 回饋率（直接輸入）', '每 HK$7 獲得點數（自動帶入，可修改）');
+  html = html.replace(/每 NT\$30 (?:獲得點數|回饋率|積點率)（(?:自動帶入，可修改|直接輸入)）/g, '每 HK$7 賺取積分（自動帶入，可修改）');
   html = html.replace(
-    /計算器會比較 Google Play 顯示的活動特別[獲積]點率與基本[獲積]點率，採用較高者；不會把目前等級的基本[獲積]點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。/g,
+    /計算[器機]會比較 Google Play 顯示的活動特別[獲積]點率與基本[獲積]點率，採用較高者；不會把目前等級的基本[獲積]點率再乘上活動數字。適用商品、上限與啟用條件請以 Google Play 為準。/g,
     '本頁使用香港的等級與基本獲點率。若 Google Play 顯示活動特別獲點率，系統會與基本獲點率比較並採用較高者；資格、上限及啟用條件請以 Google Play 為準。'
   );
   html = html.replace('placeholder="例如：1500" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder"', 'placeholder="例如：350" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder"');
-  html = html.replace(/活動特別[獲積]點率（例：每 NT\$30 3 點）/g, '活動特別獲點率（例：每 HK$7 3 點）');
-  html = html.replace(/調整積點率與活動（選填）/g, '調整獲點率與活動（選填）');
+  html = html.replace(/活動特別[獲積]點率（例：每 NT\$30 3 點）/g, '活動特別獲點率（例：每 HK$7 3 分）');
+  html = html.replace(/調整[積獲]點率與活動（選填）/g, '調整獲點率與活動（選填）');
   html = html.replace(/消費金額 \(NT\$\)/g, '消費金額（HK$）');
+  html = html.replace(/依消費算點數/g, '依消費算積分');
+  html = html.replace(/距離目標所需點數/g, '距離目標尚欠積分');
+  html = html.replace(/輸入 Google Play 顯示的距離目標等級尚需點數，不是可兌換的點數餘額。已達標時可輸入 0。/g, '輸入 Google Play 顯示的距離目標等級尚欠積分，並非可兌換的積分餘額。已達標時可輸入 0。');
+  html = html.replace(/每 NT\$30 累積 2 點，1,728 點需要消費 NT\$25,920。/g, '每 HK$7 賺取 2 分，1,728 分需要消費 HK$6,048。');
+  html = html.replace(/每週獎勵紀錄/g, '每週獎賞紀錄');
+  html = html.replace(/每週獎勵/g, '每週獎賞');
+  html = html.replace(/週五獎勵提醒/g, '週五獎賞提醒');
+  html = html.replace(/指定稅前適用金額（選填）/g, '指定合資格消費金額（選填）');
+  html = html.replace(/稅前點數適用金額/g, '合資格積分計算金額');
+  html = html.replace(/知道稅前價格時才填寫。留空則使用上方金額估算。/g, '香港並無消費稅；如有不計分項目（例如運費或促銷抵用金），可在此輸入合資格商品金額。');
+  html = html.replace(/不會自動移轉/g, '不會自動轉移');
+  html = html.replace(/Google Play Points 計算機可以做什麼？/g, 'Google Play Points 計算器可以做甚麼？');
+  html = html.replace(/Google Play Points 計算機/g, 'Google Play Points 計算器（香港）');
+  html = html.replace(/Google Play 點數計算機/g, 'Google Play 積分計算器');
+  html = html.replace(/社群營運之計算機與攻略指南/g, '社群營運之計算器與攻略指南');
+  html = html.replace(/隱私權政策（台灣版）/g, '私隱政策（台灣版）');
   html = mapOutsideForeignTerminology(html, chunk => chunk
     .replace(/黃金級/g, '金級')
     .replace(/白金級/g, '鉑金級'));
@@ -179,6 +195,9 @@ function buildIndiaPage(source) {
   html = labelFallbackAuthorLinks(html, 'en', ' (English)');
   html = labelFallbackLegalLinks(html, 'en', ' (English)');
   html = html.replace('href="/en/articles/google-play-points-basics.html" data-lang-key="linkAbout"', 'href="google-play-points-guide.html" data-lang-key="linkAbout"');
+  html = html.replace('Set eligible price before tax (optional)', 'Set eligible price before GST (optional)');
+  html = html.replace('Eligible price before tax', 'Eligible price before GST (excluding 18% GST)');
+  html = html.replace('Enter this only if you know the before-tax price. Leave blank to estimate from the amount above.', 'Indian Play Store prices include GST. Enter the pre-GST item price from your receipt if known, or leave blank for a rough estimate from the total above.');
   html = html.replace(/(<h1 id="main-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.mainTitle}$2`);
   html = html.replace(/(<p id="site-description"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.siteDescription}$2`);
   html = html.replace(/(<footer class="page-footer">)/, (_match, footer) => `${config.factNote}\n\n${footer}`);

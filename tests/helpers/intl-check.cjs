@@ -11,14 +11,14 @@ const SITE = 'https://playpoint-sim.com';
 const LOCALES_3 = Object.freeze([
   { dir: 'en', lang: 'en', siteName: 'Google Play Points Calculator' },
   { dir: 'ko', lang: 'ko', siteName: 'Google Play Points 계산기' },
-  { dir: 'tw', lang: 'zh-TW', siteName: 'Google Play Points 計算器' }
+  { dir: 'tw', lang: 'zh-TW', siteName: 'Google Play Points 計算機' }
 ]);
 
 const LOCALES_4 = Object.freeze([
   { key: 'ja', dir: '', lang: 'ja', siteName: 'Google Play Points 計算機' },
   { key: 'en', dir: 'en', lang: 'en', siteName: 'Google Play Points Calculator' },
   { key: 'ko', dir: 'ko', lang: 'ko', siteName: 'Google Play Points 계산기' },
-  { key: 'tw', dir: 'tw', lang: 'zh-TW', siteName: 'Google Play Points 計算器' }
+  { key: 'tw', dir: 'tw', lang: 'zh-TW', siteName: 'Google Play Points 計算機' }
 ]);
 
 function read(relativePath) {

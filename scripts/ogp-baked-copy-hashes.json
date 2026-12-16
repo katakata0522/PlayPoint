@@ -610,7 +610,7 @@
       "source": "en/games/gakumas/index.html",
       "image": "images/ogp/games/en-gakumas.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "99596105807925704a0649c6aa638cab8d267bcdf1e6c0d67e6d8c87eec9646c"
+      "copyHash": "b6bca94816c6428e51c46523954a92a1f068694f047fe050125bdf4762e78173"
     },
     {
       "source": "en/games/genshin/index.html",
@@ -646,7 +646,7 @@
       "source": "en/games/monst/index.html",
       "image": "images/ogp/games/en-monst.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "89ab30729922bcfd23edcbbe20a38741dd183c3e0715b5d57f23d2ee8184df40"
+      "copyHash": "755346cc16be9288f661d1f8724706ff36ab2ccc10f728677325b4a78b200993"
     },
     {
       "source": "en/games/nikke/index.html",
@@ -688,7 +688,7 @@
       "source": "en/games/prospi-a/index.html",
       "image": "images/ogp/games/en-prospi-a.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "9af74bf39869c0bbf56ce1e493fd7d95e93dfd67f114c058f8c478a90adef6fd"
+      "copyHash": "6b56d35d00e6d8b8f105404413b493abf89561e4f8d504974b12f9b2da420bf2"
     },
     {
       "source": "en/games/reverse1999/index.html",
@@ -928,7 +928,7 @@
       "source": "hk/google-play-payment-failed.html",
       "image": "images/ogp/pages/hk-google-play-payment-failed.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "3b7d0c753e82c816e5cd1e35ee7fc03e3b9540e9c23fc2ce4f33de217a062f30"
+      "copyHash": "6a1c04ad16d95e554647f3ff9c04b5288560db38432dbc19e3c6eb17950ef371"
     },
     {
       "source": "hk/google-play-points-guide.html",
@@ -1498,7 +1498,7 @@
       "source": "ko/games/gakumas/index.html",
       "image": "images/ogp/games/ko-gakumas.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "52c88369b46ab0725ef98dd67476328daef5f9e24038cfc8cb697bf46ae3168b"
+      "copyHash": "954dfded22a6d24d70aebd7c6f57eceec2127466e9f74917b6d6e1598fd1b55f"
     },
     {
       "source": "ko/games/genshin/index.html",
@@ -1534,7 +1534,7 @@
       "source": "ko/games/monst/index.html",
       "image": "images/ogp/games/ko-monst.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "8e40eacb7635ce4a6f59e6d1c3d0cba0b934ab37e9fc5c67ba9c2378a7e16edd"
+      "copyHash": "269815548630990071dcb34493beab206e8f6f6caf1d4b1ea1122e18a5fa2d50"
     },
     {
       "source": "ko/games/nikke/index.html",
@@ -1576,7 +1576,7 @@
       "source": "ko/games/prospi-a/index.html",
       "image": "images/ogp/games/ko-prospi-a.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "5bf70da488da880bfc6dcb5c0614400fdb7e8a29b6d578ce425bbefeb575f5f3"
+      "copyHash": "9d6baa68819a2bc95175d458c4201df5512c9d390a50652749d3888ca5310918"
     },
     {
       "source": "ko/games/reverse1999/index.html",
@@ -2122,7 +2122,7 @@
       "source": "tw/articles/pokemon-sleep-premium-pass-plans.html",
       "image": "articles/ogp/tw-pokemon-sleep-premium-pass-plans.png",
       "generator": "intl-article-ogp",
-      "copyHash": "869fda59270e8b1b55cd3bebca4eb6be59a510b0f2ff7b229e8241e73e0b57a2"
+      "copyHash": "10c78204510b966857f67779985dac93149b5046e54593cb4502f6773ce385fe"
     },
     {
       "source": "tw/articles/pokemon-tcg-pocket-premium-pass.html",
@@ -2182,19 +2182,19 @@
       "source": "tw/author/katakata.html",
       "image": "images/ogp/pages/tw-author-katakata.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "e0ef61cda4b3a5fd734dd8ad494ea5c3e040d64a9852e93f6f6201b81af8dc47"
+      "copyHash": "90773c69cdf7a0dfe5a72ed2ec44393f3d8eb2177203e4344c8893bb19811c13"
     },
     {
       "source": "tw/campaign/2x/index.html",
       "image": "images/ogp/pages/tw-campaign-2x.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "972c2197ae1d18094fa6cc0e572acc2d96593818af45e7b90749b1bdb9fe00f4"
+      "copyHash": "b7bef382eda3d4c64b064f143590b978c196d94ab95091a75fae9fb8184e3ad3"
     },
     {
       "source": "tw/campaign/3x/index.html",
       "image": "images/ogp/pages/tw-campaign-3x.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "470e2151276cf62ed797ac4832c7313d1a0142e981c5255f732f7c660fd1d880"
+      "copyHash": "3375a46a5b20eecc04d533f42160a2d4ac50af1567aef95937f91b93697c9581"
     },
     {
       "source": "tw/campaign/wait/index.html",
@@ -2206,169 +2206,169 @@
       "source": "tw/games/arknights/index.html",
       "image": "images/ogp/games/tw-arknights.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "d50ef482df14ecc7f7d7c6a3cbcfcd537b4c4cdd88aaef5ee2b1916cc0c77a7c"
+      "copyHash": "6afcc29af679b93b3ef60c4ebd6f2a37cdf639fbfbf7537e9001e2a5de000f57"
     },
     {
       "source": "tw/games/bluearchive/index.html",
       "image": "images/ogp/games/tw-bluearchive.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "2d9684e0e126390b2e5052e854a74c6c69c00539ccf2b5700c846b439d69faa4"
+      "copyHash": "976c84732d041e59e21f3263323195ef594fad1d5217f512796d7020cc306908"
     },
     {
       "source": "tw/games/dokkan/index.html",
       "image": "images/ogp/games/tw-dokkan.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "d3163ab5ecbf5d8f357cf444685cac5ba48a608810d005415b341ae128d9bd66"
+      "copyHash": "1566b024add7f4ace5a84405fbc4f61f032d9ea57144ead30be45e36e76308fa"
     },
     {
       "source": "tw/games/efootball/index.html",
       "image": "images/ogp/games/tw-efootball.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "93c1a0f6d595da8df2ec1ad6b2476756d3d260996075d17aefd710a9b0e54be0"
+      "copyHash": "4b7888ee5e13edd2300fd75a0a805d2094846c7e5371aa63ff6aaa92e72f3cc3"
     },
     {
       "source": "tw/games/fgo/index.html",
       "image": "images/ogp/games/tw-fgo.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "be3c59f4980dedace7f1efd2df66a38285c77c24a79b38a9a5fed5be6384a03a"
+      "copyHash": "79b1e0df048c630fec09d16656d436ce28ddd6db12f3039f2f47c91fc4fd1930"
     },
     {
       "source": "tw/games/gakumas/index.html",
       "image": "images/ogp/games/tw-gakumas.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "88a3c42f8447d403051236f6c3138e822d6782a73dc78d102f231251e16e5e65"
+      "copyHash": "7b84d50e521b7a59f0cc10907f685be2af2993237526ad8892535a7e5bf42349"
     },
     {
       "source": "tw/games/genshin/index.html",
       "image": "images/ogp/games/tw-genshin.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "2c4d3df995a23f01f401f1100f02695ef6f35c70921f6c1b4165cfa472ac8781"
+      "copyHash": "792e6827e0be07beef19e9a8de7a1e76036f44771f7d8a7d2790fa5cef17566c"
     },
     {
       "source": "tw/games/hbr/index.html",
       "image": "images/ogp/games/tw-hbr.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "caf43e43538b1e55bfb69e27857d270d384cb15f295fa282b3b8f94f32af75e3"
+      "copyHash": "93dfd424205dd1ba3bdfcc5bb60ae596fea67ddea1adb2d9f4afd36f77f566d9"
     },
     {
       "source": "tw/games/honkai3rd/index.html",
       "image": "images/ogp/games/tw-honkai3rd.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "f618f7662fb4e6ef59d73ff0543eaa4dae0fb84706f4cb28143d858077194056"
+      "copyHash": "09518316d7b22c88b046c624e6ab93b71e7828f223fb7f88e16cb5cdb705a572"
     },
     {
       "source": "tw/games/index.html",
       "image": "images/ogp/games/tw-portal.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "baddad5ee40b7a0683321c04c2f2f422b4e69f2b827c41b933af27f23201db41"
+      "copyHash": "f653b4f8ab5f9e4cf49347e00ed0094a2039e526b5e29f0152075f39b9315908"
     },
     {
       "source": "tw/games/mementomori/index.html",
       "image": "images/ogp/games/tw-mementomori.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "47ec076d5e22d33712e77e9a66381b66a95f64cb3d0d74f9c9748887832e0e5f"
+      "copyHash": "ba9528294ee412c0a1f04b2273885bd54aecc8969f5b59562e3d1dbb5b62508c"
     },
     {
       "source": "tw/games/monst/index.html",
       "image": "images/ogp/games/tw-monst.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "6de680cbda0df3ea80e52e020ef3721c9c14c8975bd91f646077c43803410fe1"
+      "copyHash": "103abef705781bf9baec315893769e689cd2015dd35c177175dbb0681003d865"
     },
     {
       "source": "tw/games/nikke/index.html",
       "image": "images/ogp/games/tw-nikke.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "fb617d6dd8bf22316bc002ef5333a59fe6c991ecbdff7d9147bc12183690d827"
+      "copyHash": "6e7a048567fa2eb4d8a00de76ca04ad2774adbf635619f2d5affa033e1de9fe8"
     },
     {
       "source": "tw/games/pad/index.html",
       "image": "images/ogp/games/tw-pad.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "88572252957de6e44119cc7369abb17f583e884375abeb4f61c06897b68f16ec"
+      "copyHash": "6b0277e8d41b0a77c76e96d6396b0492607f3791cab9c0470d784efd13866404"
     },
     {
       "source": "tw/games/phantomparade/index.html",
       "image": "images/ogp/games/tw-phantomparade.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "cef69d241ecf6b6b2a8c8af44f507cc9f64f3fefe8eb1f20725892e47aa4a43e"
+      "copyHash": "d5b0e38c426e17a1cfb41bde26d093c15d29a165efda13dfc0ef8d76bfbc8aee"
     },
     {
       "source": "tw/games/pokemon-go/index.html",
       "image": "images/ogp/games/tw-pokemon-go.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "bf5efbdd41ed8b21b85ab5b069b460c11b2f94a3a61bf83e8b1e03b383942cfa"
+      "copyHash": "f57872a8a5d6dbea54c5cb075b1a38900783ec3551ad8d02ea9c709a281fd74a"
     },
     {
       "source": "tw/games/pokepoke/index.html",
       "image": "images/ogp/games/tw-pokepoke.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "551ceb6093b127c6906a583b685df45c6a696480d54d7f20159f51d77d0a2d8a"
+      "copyHash": "db1326372d9cd0302f01860d3d4c801aa966c8d45ae947a84bf00ad48393909a"
     },
     {
       "source": "tw/games/proseka/index.html",
       "image": "images/ogp/games/tw-proseka.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "bac19870d48bbadbb7a206a2c1526c34b0cf3089554b8eeaf84cc8b8734c9576"
+      "copyHash": "753a18d0ada5323980176355f95e68e4990b321cf552a3d11e114708c6483648"
     },
     {
       "source": "tw/games/prospi-a/index.html",
       "image": "images/ogp/games/tw-prospi-a.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "be5c2e4bc85100c312f66fb7787e5cd3c6e4cf742638c71898813784bf115faf"
+      "copyHash": "2cc9134d9a5e6d491b9b77c37dad4a3cba1c3fe04903e419d7297ec8d773d5b9"
     },
     {
       "source": "tw/games/reverse1999/index.html",
       "image": "images/ogp/games/tw-reverse1999.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "87b4045ec1399b964bde71f75f68b948e54625b3699a66a49368af649167a571"
+      "copyHash": "3eb1faaa9db228fb76baa598cac69417eb6c74e3285e828834cbc996617a056f"
     },
     {
       "source": "tw/games/shadowversewb/index.html",
       "image": "images/ogp/games/tw-shadowversewb.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "0992c2bfd73f391c7fab9d91934525234ed3a881a0cacfa09694e77bed56d82f"
+      "copyHash": "2ec8ff8560f0d00bf48461015b8abcf1465fefbd791d41eaee51697262d59ec5"
     },
     {
       "source": "tw/games/starrail/index.html",
       "image": "images/ogp/games/tw-starrail.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "5d38fc86b6f34b25a78f02a66d46636cacba4e547aef064a0368574360c30275"
+      "copyHash": "44936487dd0d295a3f314bdbcdfb752d5fe8fa0c644629a3fc0489e8712047a5"
     },
     {
       "source": "tw/games/umamusume/index.html",
       "image": "images/ogp/games/tw-umamusume.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "1785bdfd9c1703a4b2f08753de1775fe48e306023a5d91b9c05238a82c9a7901"
+      "copyHash": "7e3ad89fe2b7d1e4a52f38196f7295fae5d8ee711446c76f81636ebb9dc4678a"
     },
     {
       "source": "tw/games/wutheringwaves/index.html",
       "image": "images/ogp/games/tw-wutheringwaves.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "d8fe40ccb7f44e90ddfc6fa8370e793fb1b35f3501a05ab13cae5048ff5ac116"
+      "copyHash": "6ec351c91cbf84458b4283fcd27c7e9ae5d430ae3c8d2337290e8e7a521b2843"
     },
     {
       "source": "tw/games/zzz/index.html",
       "image": "images/ogp/games/tw-zzz.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "012fa179e3c4f9d392b686448841b6499c3d9338d8bce59f807d7a394375a4ae"
+      "copyHash": "71fff7dc6aafc6c82e9652e4261206880bf51d8b02b40063e9f96c0b874b19b1"
     },
     {
       "source": "tw/index.html",
       "image": "images/ogp/pages/tw-home.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "33567ec76cccbb6e233ec603ac6f5d6d62c2c6b4781628b6fe4d4d2bfdae6534"
+      "copyHash": "d42408cc4de41b82e3dc0dbebccb9e3dbfe4553d724cced0444b9518e043edfc"
     },
     {
       "source": "tw/maintenance/diamond/index.html",
       "image": "images/ogp/pages/tw-maintenance-diamond.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "16338378eda5c253f9fdc3eac7989356cf92d0dced084bb26c7bef50792a1f23"
+      "copyHash": "bbcb8b8c5faf00f43445a8dd15ac60fa16b38c9d799b904912cce5fdb1b4413c"
     },
     {
       "source": "tw/maintenance/platinum/index.html",
       "image": "images/ogp/pages/tw-maintenance-platinum.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "e731ac4e21fb20bd231df41393492533bcf81cd13eec8a79c843514e2060f8ce"
+      "copyHash": "ee2cfa8d9856cab9cd5c8956d4addaaed8f4424f68096d40437c8aeae5316876"
     },
     {
       "source": "tw/points-cost/index.html",
@@ -2380,7 +2380,7 @@
       "source": "tw/status/diamond/index.html",
       "image": "images/ogp/pages/tw-status-diamond.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "e13260a60ee7fc2e734724ac7ad6bc3a687ec3a0a50e79e075d36f94ef9384e3"
+      "copyHash": "a7ac5cee154b52453e445bdc06b52cf4d1efa56cdd937a30b93c37a776385a38"
     },
     {
       "source": "tw/status/gold/index.html",
@@ -2392,7 +2392,7 @@
       "source": "tw/status/platinum/index.html",
       "image": "images/ogp/pages/tw-status-platinum.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "3ccefd039dee32cba2909e2257aaf60c9d93904b677841f3ced20e221cedd304"
+      "copyHash": "af0c222b11050b9ca4013d6e3782b8ce8ffca286511c8092e537923e77506430"
     },
     {
       "source": "tw/status/silver/index.html",

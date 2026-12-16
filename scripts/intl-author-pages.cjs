@@ -14,10 +14,10 @@ const AUTHOR_CONTENT = Object.freeze({
     description: 'Editorial standards and calculator verification notes by Katakata: checking first-party Google Play Help docs and country rules before publishing.',
     eyebrow: 'Operator profile',
     lead: 'Katakata builds and runs the Google Play Points Calculator and edits guides on Play Points math, redemptions, regional differences, and troubleshooting. Reaching Diamond tier in September 2026 myself (nobody was more surprised than me!), I maintain these tools and weekly prize logs while actually using Play Points across mobile games and everyday apps.',
-    purposeTitle: 'Make the purchase decision easier', purposeBody: 'PlayPoint brings the product, its timing, and the points calculation into one flow. A monthly pack can work well for rewards you will collect over time; a top-up may fit a deadline today. The guides help you compare those choices before you enter a spending amount.', verificationTitle: 'How guides are verified',
+    purposeTitle: 'Helping you weigh purchases before you spend', purposeBody: 'PlayPoint brings product details, timing, and points math into one place. A monthly pass can fit rewards you collect over weeks; a direct top-up may suit a banner ending today. These guides help you compare those trade-offs before spending.', verificationTitle: 'How guides are verified',
     verification: [
       'Google Play Help and other first-party sources are checked first.',
-      'Rules that can vary by country, account, or time are described with those limits instead of being presented as universal.',
+      'Rules that vary by country, account, or time are clearly scoped instead of being presented as universal.',
       'Calculation examples are checked against the calculator settings used on this site.',
       'When an important rule changes, the affected guide and its verification date are reviewed.'
     ],
@@ -25,10 +25,10 @@ const AUTHOR_CONTENT = Object.freeze({
     calculatorBody: 'Values entered in the calculator are processed in your browser for the calculation and the raw input values are not sent externally. The estimate uses the points you still need and the earning condition you selected. Actual points can differ because of per-purchase rounding, tax treatment, eligible items, and the offer shown to your account; confirm the final conditions in Google Play.',
     workflowTitle: 'Checks before publication',
     workflow: [
-      'Match the claim, source, and verification date against first-party information.',
+      'Match claims, sources, and verification dates against first-party documentation.',
       'Reproduce calculation examples in the calculator and confirm the result.',
       'Check calculation consistency, internal links, and page readability across each language version before publishing.',
-      'After deployment, verify that key production pages and assets are serving the intended revision.'
+      'After updating, spot-check live pages and calculators to confirm everything displays accurately.'
     ],
     correctionsTitle: 'Corrections and updates',
     correctionsBody: 'Google Play Points benefits and rules can change. If a guide is incorrect or outdated, the page is reviewed and corrected rather than silently relying on old assumptions.',
@@ -44,7 +44,7 @@ const AUTHOR_CONTENT = Object.freeze({
     title: '운영자 Katakata와 기사 검증 기준',
     description: 'Google Play Points 계산기와 지역별 가이드의 검증 원칙을 안내합니다. 공식 도움말 대조, 계산 재현, 수정 기준을 확인하세요.',
     eyebrow: '운영자 프로필',
-    lead: 'Katakata는 Google Play Points 계산기를 직접 개발·운영하며 적립 계산, 포인트 사용법, 국가별 차이, 문제 해결 가이드를 편집합니다. 2026년 9월 직접 다이아몬드 등급에 도달한 경험을 바탕으로(제 자신이 가장 놀랐습니다!), 실제 모바일 게임 결제와 주간 특별 혜택 기록에 활용하면서 누구나 쉽게 다음 등급까지 필요한 금액을 가늠할 수 있도록 도구를 가꾸고 있습니다.',
+    lead: 'Katakata는 Google Play Points 계산기를 직접 개발·운영하며 적립 계산, 포인트 사용법, 국가별 차이, 문제 해결 가이드를 편집합니다. 2026년 9월에는 직접 다이아몬드 등급까지 달성했는데요(저 스스로도 정말 놀랐습니다!). 실제 모바일 게임 결제와 주간 혜택 기록에 활용하면서 누구나 쉽게 다음 등급까지 필요한 금액을 가늠할 수 있도록 도구를 가꾸고 있습니다.',
     purposeTitle: '구매 결정을 더 쉽게', purposeBody: 'PlayPoint는 상품 내용, 보상 시점, 포인트 계산을 한 흐름으로 연결합니다. 앞으로 받을 보상에는 월간 상품이 맞을 수 있고 오늘 마감하는 목표에는 즉시 충전이 맞을 수 있습니다. 결제 금액을 입력하기 전에 이 차이를 비교할 수 있도록 안내합니다.', verificationTitle: '기사 검증 원칙',
     verification: [
       'Google Play 공식 도움말 등 1차 정보를 우선 확인합니다.',
@@ -73,24 +73,24 @@ const AUTHOR_CONTENT = Object.freeze({
   },
   tw: {
     title: '營運者 Katakata 與文章驗證標準',
-    description: '說明 Google Play Points 計算器與各地區指南的查證標準：優先核對 Google 官方說明、重現計算並持續更新修正。',
+    description: '說明 Google Play Points 計算機與各地區指南的查證標準：優先核對 Google 官方說明、重現計算並持續更新修正。',
     eyebrow: '營運者簡介',
-    lead: 'Katakata 開發並維護 Google Play Points 計算器，同時撰寫點數計算、兌換方式、各地區規則差異與問題排解指南。自己在 2026 年 9 月實際升上鑽石級（最驚訝的其實是自己！），平時就在手遊課金與每週獎勵紀錄中實際使用這些點數，並把這個個人試算工具持續維護至今。',
+    lead: 'Katakata 開發並維護 Google Play Points 計算機，同時撰寫點數計算、兌換方式、各地區規則差異與問題排解指南。自己在 2026 年 9 月實際升上鑽石級（最驚訝的其實是自己！），平時就在手遊課金與每週獎勵紀錄中實際使用這些點數，並把這個個人試算工具持續維護至今。',
     purposeTitle: '讓消費選擇更容易', purposeBody: 'PlayPoint 把商品內容、獎勵時間與點數計算放在同一條閱讀路線。能慢慢領取的獎勵可以比較月卡；今天就要達成的目標，可能需要立即儲值。指南先幫你比較這些差別，再帶入消費金額。', verificationTitle: '文章驗證原則',
     verification: [
       '優先確認 Google Play 官方說明等第一手資訊。',
       '會因國家、帳號或時間改變的條件，不會寫成所有人都相同的固定規則。',
-      '計算範例會與本站計算器的輸入條件與結果互相核對。',
+      '計算範例會與本站計算機的輸入條件與結果互相核對。',
       '確認重要規則變更後，會重新檢查相關文章與驗證日期。'
     ],
-    calculatorTitle: '計算器如何處理輸入值',
-    calculatorBody: '計算器中的輸入值會在此瀏覽器中處理，不會把原始輸入值傳送到外部。系統會依尚缺點數與所選獲點條件估算所需金額與可獲得點數。實際獲點可能因每筆購買的取整、稅務處理、適用商品及帳號顯示的活動條件而不同，請以 Google Play 畫面顯示的最終條件為準。',
+    calculatorTitle: '計算機如何處理輸入值',
+    calculatorBody: '計算機中的輸入值會在此瀏覽器中處理，不會把原始輸入值傳送到外部。系統會依尚缺點數與所選積點條件估算所需金額與可獲得點數。實際獲點可能因每筆購買的取整、稅務處理、適用商品及帳號顯示的活動條件而不同，請以 Google Play 畫面顯示的最終條件為準。',
     workflowTitle: '發布前檢查流程',
     workflow: [
       '把文章主張、來源與確認日期和官方資訊逐一核對。',
-      '將計算範例實際輸入計算器，確認結果一致。',
+      '將計算範例實際輸入計算機，確認結果一致。',
       '發布前逐一確認各語言版本的計算結果、站內連結與閱讀版面。',
-      '部署後確認主要正式環境頁面與靜態檔案已提供預期版本。'
+      '更新後實際抽查正式環境頁面與計算機，確認各項顯示正確無誤。'
     ],
     correctionsTitle: '更正與更新',
     correctionsBody: 'Google Play Points 的回饋與規則可能改變。若發現文章內容錯誤或過時，會重新檢查並修正，而不是沿用舊的假設。',

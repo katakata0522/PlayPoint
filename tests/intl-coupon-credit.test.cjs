@@ -12,7 +12,7 @@ const locales = [
   { key: 'ja', lang: 'ja', siteName: GUIDE_BRAND, prefix: '' },
   { key: 'en', lang: 'en', siteName: 'Google Play Points Calculator', prefix: 'en/articles/' },
   { key: 'ko', lang: 'ko', siteName: 'Google Play Points 계산기', prefix: 'ko/articles/' },
-  { key: 'tw', lang: 'zh-TW', siteName: 'Google Play Points 計算器', prefix: 'tw/articles/' }
+  { key: 'tw', lang: 'zh-TW', siteName: 'Google Play Points 計算機', prefix: 'tw/articles/' }
 ];
 const topics = [
   {
