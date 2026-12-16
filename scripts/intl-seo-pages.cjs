@@ -372,6 +372,8 @@ function renderArticle(article, assetVersions) {
   const authorName = article.author || 'Katakata';
   const siteName = article.siteName || 'Google Play Points Calculator';
   const ctaHref = article.ctaHref || '/en/';
+  const showPlanningAdvice = article.showPlanningAdvice !== false;
+  const sourceBody = article.officialSourceBody || (showPlanningAdvice ? LOCALES[localeKey].officialSourceBody : '');
   const nextLinks = (article.nextLinks || [
     ['/en/status/diamond/', 'Diamond cost calculator'],
     ['/en/campaign/2x/', '2x promotion calculator'],
@@ -454,15 +456,15 @@ ${jsonLd(faqSchema)}
             ${renderParagraphs(body)}${table ? '\n            ' + renderSectionTable(table) : ''}
         </section>`).join('\n        ')}
 
-        <div class="cta-box">
+        ${showPlanningAdvice ? `<div class="cta-box">
             <h3>${escapeHtml(labels.ctaTitle)}</h3>
             <p>${escapeHtml(labels.ctaBody)}</p>
             <a class="cta-btn" href="${escapeHtml(ctaHref)}">${escapeHtml(labels.ctaLabel)}</a>
-        </div>
+        </div>` : ''}
 
         <aside class="official-source-note">
             <h2>${escapeHtml(article.officialSourceTitle || LOCALES[lang === 'ko' ? 'ko' : (lang === 'zh-TW' ? 'tw' : 'en')].officialSourceTitle)}</h2>
-            <p>${escapeHtml(article.officialSourceBody || LOCALES[lang === 'ko' ? 'ko' : (lang === 'zh-TW' ? 'tw' : 'en')].officialSourceBody)}</p>
+            ${sourceBody ? `<p>${escapeHtml(sourceBody)}</p>` : ''}
             <a href="${escapeHtml(article.officialSourceHref || 'https://support.google.com/googleplay/answer/9077312')}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.officialSourceLink || LOCALES[lang === 'ko' ? 'ko' : (lang === 'zh-TW' ? 'tw' : 'en')].officialSourceLink)}</a>${article.officialProgramLink ? `
             <p><a href="https://support.google.com/googleplay/answer/9077312" target="_blank" rel="noopener noreferrer">${escapeHtml(article.officialProgramLink)}</a></p>` : ''}${(article.officialSourceLinks || []).map(source => `\n            <p><a href="${escapeHtml(source.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}</a></p>`).join('')}
         </aside>

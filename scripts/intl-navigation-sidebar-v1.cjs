@@ -505,17 +505,30 @@ function buildCatalog(rootDir, localeKey) {
     });
 }
 
+// 同じ単語があるだけで、既存記事のトラブル解決リンクや購入手順を置き換えない。
+// この組の関連記事は組内からも選べる。記事一覧、検索、件数や本文リンクには適用しない。
+const PURCHASE_GUIDE_SET = new Set([
+  'google-account-delete-play-points', 'google-play-error-codes',
+  'google-play-gift-card-gifting', 'google-play-purchase-verification',
+  'google-play-receipts-invoices', 'iphone-to-android-play-points',
+  'wuthering-waves-lunite-subscription-play-points', 'shadowverse-worlds-beyond-webstore-vs-google-play',
+  'mementomori-monthly-boost-covenant-play-points', 'reverse-1999-roaring-month-play-points'
+]);
+const isPurchaseGuide = article => PURCHASE_GUIDE_SET.has(path.posix.basename(article.path, '.html'));
+
 function syncIntlNavigationSidebarV1(rootDir) {
   const summary = { checked: 0, changed: 0 };
   for (const localeKey of Object.keys(COPY)) {
     const catalog = buildCatalog(rootDir, localeKey);
+    const otherGuides = catalog.filter(article => !isPurchaseGuide(article));
     for (const article of catalog) {
       const html = fs.readFileSync(path.join(rootDir, article.path), 'utf8');
       const byPath = new Map(catalog.map(item => [item.path, item]));
       const curated = extractRelatedTargets(article.path, html).filter(target => target !== article.path && byPath.has(target));
       // ゲーム課金の記事は、購入・獲得率・税の既存3導線を維持する。
       const game = require('./intl-game-article-discovery.cjs').metadata('/' + article.path);
-      const relatedArticles = selectRelatedArticles(catalog, article.path, game ? 3 : 2, { preferredPaths: curated });
+      const relatedPool = isPurchaseGuide(article) ? catalog : otherGuides;
+      const relatedArticles = selectRelatedArticles(relatedPool, article.path, game ? 3 : 2, { preferredPaths: curated });
       const section = article.section || 'guides';
       const role = classifyArticleRole(article.path) || 'reference';
       summary.checked++;

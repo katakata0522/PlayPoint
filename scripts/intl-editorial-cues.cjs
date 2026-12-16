@@ -19,7 +19,11 @@ const GAME_CUES = {
   phantomparade: ['only rewards available before it ends', '글로벌판 구매 혜택으로 합치지 않습니다', '不當成全球版的付款優惠'],
   'prospi-a': ['Keep store bonuses and Google Play Points separate', '상점 추가 혜택과 Google Play 포인트는 별개', '商店回饋與 Play Points分開'],
   'pokemon-go': ['Reward Road is not a Web-only advantage', '리워드 로드를 웹 전용 장점으로 계산하지 않습니다', '獎勵之路不是網頁商店獨有的優勢'],
-  efootball: ['Google Play Points cannot be converted directly into eFootball Points', 'Google Play 포인트를 직접 전환할 수 없으며', 'Google Play 點數不能直接轉成 eFootball™點數']
+  efootball: ['Google Play Points cannot be converted directly into eFootball Points', 'Google Play 포인트를 직접 전환할 수 없으며', 'Google Play 點數不能直接轉成 eFootball™點數'],
+  wutheringwaves: ['Astrites collectible before your current banner ends', '이번 픽업 마감 전까지 실제로 받을 수량만', '卡池結束前還能領幾次'],
+  shadowversewb: ['unlocking the Premium Pass with Crystals you already own does not generate new points', '이미 보유한 크리스탈로 프리미엄 패스를 여는 것은 새 결제에 포함되지 않습니다', '消耗既有的水晶解鎖高級通行證並不會額外累積點數'],
+  mementomori: ['Right of Covenant renews weekly or monthly', '맹약 특권은 주간 또는 월간 단위로 자동 갱신되며', '盟約特權每週或每月自動續訂'],
+  reverse1999: ['Six claims of 90 Clear Drops give you 540', '오늘 몫을 이미 받았다면 내일부터 세세요', '只算截止前拿得到的份額']
 };
 const CUES = {
   'play-credit-rate-change-2027': {
@@ -260,6 +264,35 @@ const CUES = {
     en:{mark:'cannot earn Google Play Points'},
     ko:{mark:'외부 결제사로 바로 넘어가 결제하는 거래는 Google Play 결제 시스템을 거치지 않습니다'},
     tw:{mark:'這筆交易就沒有走進 Google Play 的計費系統'}
+  },
+  'google-play-purchase-verification': {
+    en:{mark:'check whose fingerprints or faces are enrolled'},
+    ko:{mark:'구매 인증으로 들어가세요'},
+    tw:{mark:'每次驗證，不代表只有你的指紋能通過'}
+  },
+  'google-play-error-codes': {
+    en:{mark:'check Google Play Order History first'},
+    ko:{mark:'먼저 Google Play 주문 내역을 확인하세요'},
+    tw:{mark:'先查訂單是否成立'}
+  },
+  'iphone-to-android-play-points': {
+    en:{mark:'before your very first Android purchase'},
+    ko:{mark:'첫 결제를 하기 전에 Google Play Points에 먼저 무료 가입해 두어야'},
+    tw:{mark:'加入前的歷史消費都不會事後補點數'}
+  },
+  'google-account-delete-play-points': {
+    en:{mark:'Leaving Play Points affects your points and tier'},
+    ko:{mark:'Google 계정 자체가 삭제되지는 않습니다'},
+    tw:{mark:'但不會刪除 Google 帳號'}
+  },
+  'google-play-receipts-invoices': {
+    en:{mark:'print or save a PDF receipt'},
+    ko:{mark:'Google Play 주문번호와 현금영수증 승인번호는 서로 다릅니다'},
+    tw:{mark:'想對獎，要找的是統一發票號碼'}
+  },
+  'google-play-gift-card-gifting': {
+    en:{mark:'save the purchase receipt'},
+    ko:{mark:'만 14세 이상만 사용할 수 있습니다'}
   }
 };
 function applyEditorialCues(html, file) {

@@ -166,6 +166,46 @@ const EDITORIAL = {
       ['Think of them as three completely separate wallets: Coins are your in-game currency, eFootball Points are KONAMI program rewards, and Google Play Points come from eligible Google Play purchases. Seeing which balance your target item actually asks for saves you from buying Coins you do not need.', 'Keep expiry rules straight, too: KONAMI’s claimed eFootball Points expire at the end of the month six months after you claim them, which has nothing to do with Google Play Points rules. Also note that v5.0 replaced the old Match Pass with Campaign Hub, so older Match Pass buying guides no longer reflect current in-game packs.'],
       ['코인은 게임 내 재화, eFootball™ 포인트는 KONAMI 프로그램 보상, Google Play 포인트는 Google의 대상 활동 보상입니다. 얻고자 하는 품목이 어느 잔액을 요구하는지부터 파악하면 불필요하게 코인을 먼저 사는 실수를 막을 수 있습니다.', '만료 규칙 역시 서로 다릅니다. 수령한 KONAMI 포인트는 6개월이 지난 해당 월 말에 만료되므로, 기한 안에 교환하는 일과 Google Play 포인트를 쌓는 일은 별개로 관리해야 합니다. 덧붙여 v5.0 업데이트로 기존 매치 패스가 캠페인 허브로 개편되었으니 예전 매치 패스 기준의 구매 조언을 현재 상품으로 여기지 않는 것이 좋습니다.'],
       ['可以把它們想成三個完全互不相通的錢包：eFootball™ 金幣是遊戲內貨幣，eFootball™ 點數是 KONAMI 官方計劃回饋，Google Play 點數則來自 Google 適用消費。先看清楚目標道具收的是哪一種餘額，才不會白買不需要的金幣包。', '有效期限也各有各的規則：已經領取的 KONAMI 點數會在領取六個月後的該月底到期，這和 Google Play Points 的累積與到期沒有關聯。另外，v5.0 改版後活動中心已經取代了舊的比賽通行證，過去針對舊通行證寫的購買建議已不適用於當期商品。']))]
+  },
+  wutheringwaves: {
+    descriptions: t("Compare Wuthering Waves Lunite Subscription 30-day Astrites against the Kuro Games Top-Up Center and US Google Play Points checkout.", "명조 달빛 관측 카드의 30일 별의 소리 수령량과 Kuro Games 공식 충전 센터, 한국 Google Play Points 적립 조건을 함께 비교합니다.", "比較《鳴潮》月相觀測卡 30 天星聲、庫洛官方儲值中心與台灣 Google Play Points 的回饋計算方式。"),
+    titles: t('Wuthering Waves Lunite Subscription: Top-Up Center vs Google Play Points', '명조: 워더링 웨이브 달빛 관측 카드 vs 공식 충전 센터와 Play Points', '鳴潮月相觀測卡：官方儲值中心與 Google Play Points 比較'),
+    intros: t('Before buying Lunites or renewing your Lunite Subscription in Wuthering Waves, separate what you get for daily logins from what earns Google Play Points. Official Kuro Games Top-Up Center checkouts sit outside Google Play billing.', '명조에서 달빛 관측 카드나 달빛을 충전할 때는 30일 누적 보상과 결제 경로별 포인트 혜택을 나누어 보는 것이 좋습니다. Kuro Games 공식 충전 센터는 편리한 브라우저 상점이지만 Google Play Points는 적립되지 않습니다.', '今天就想把心儀的共鳴者帶回家，買月相觀測卡來得及嗎？這張卡有兩種獎勵，一種結帳後馬上拿，另一種得一天一天領。'),
+    answers: t('Ten daily claims can get you 900 Astrites. Seven leave you 270 short of that goal. Count the Astrites collectible before your current banner ends, then decide whether to use any of the 300 Lunites you get up front.', '픽업이 코앞인데 달빛 관측 카드 한 장이면 충분할까요? 하루에 받는 별의 소리는 90개입니다. 이번 픽업 마감 전까지 실제로 받을 수량만 세고, 바로 받는 달빛 300개는 따로 두세요.', '買卡先拿 300 月相，接下來 30 天每天登入可領 90 星聲。先數數卡池結束前還能領幾次，再乘以 90。想累積台灣 Google Play Points，就走 Google Play 結帳；在庫洛官方儲值中心直接付款不會積點。'),
+    chapters: [chapter(t('Daily Astrites vs. instant Lunite bundles', '한 달치 2,700개 중 이번 픽업에 쓸 수 있는 건?', '標示的 2,700 星聲，這期用得到多少？'), t(
+      ['Saving for the next Resonator? All 30 daily rewards add up to 2,700 Astrites. When the banner closes this weekend, only the rewards you can collect by then belong in your count.', 'If you already collected today’s reward, start with your current balance and count from tomorrow. Otherwise you’ll include the same 90 Astrites twice.'],
+      ['일일 보상을 10번 받으면 별의 소리 900개, 30번이면 2,700개입니다. 같은 카드라도 이번 픽업과 다음 픽업에 쓸 수 있는 수량은 달라요.', '오늘 몫을 이미 받았다면 지금 가진 별의 소리에 내일부터 받을 수량만 더하세요. 달빛으로 사고 싶은 패키지가 있다면 그 몫은 남겨 두고요.'],
+      ['領滿 30 次才有 2,700 星聲。如果卡池截止前只能領 10 次，這期能用的就是 900 星聲。剩下 1,800 星聲留給下一池，之後也別忘了登入領。', '挑儲值管道時，先比同一件商品兩邊各要付多少台幣。網頁商店若多送月相，看看這次用不用得上；Google Play 若有折抵券，就看套用後還要付多少。']))]
+  },
+  shadowversewb: {
+    descriptions: t("Compare Cygames WebStore and Google Play for Shadowverse: Worlds Beyond Crystals and Premium Battle Pass unlocks with US Play Points.", "섀도우버스: 월즈 비욘드 크리스탈 구매 시 Cygames WebStore와 한국 Google Play 결제를 비교하고 프리미엄 패스·Play Points 조건을 정리합니다.", "比較《闇影詩章：凌越世界》在 Cygames WebStore 與台灣 Google Play 購買水晶與高級通行證時的差異與點數規則。"),
+    titles: t('Shadowverse: Worlds Beyond: Cygames WebStore vs Google Play Points', '섀도우버스: 월즈 비욘드 WebStore vs Google Play·프리미엄 패스', '闇影詩章：凌越世界 Cygames WebStore vs Google Play 與通行證'),
+    intros: t('Choosing between Cygames WebStore and Google Play for Shadowverse: Worlds Beyond comes down to bonus Crystal bundles versus Google Play Points boosts and Play balance.', '섀도우버스: 월즈 비욘드에서 크리스탈이나 한정 세트를 살 때는 공식 Cygames WebStore의 추가 구성과 Google Play의 포인트·결제 혜택을 나누어 비교하는 편이 좋습니다.', '只想拿這季的通行證獎勵，真的要買一大包水晶嗎？打開《闇影詩章：凌越世界》的通行證，先看看你已經打到哪一級。'),
+    answers: t('Already have enough Crystals? You can skip both stores. For Play Points, unlocking the Premium Pass with Crystals you already own does not generate new points. If you’re short, compare the smallest pack in each store that actually gets you there.', '프리미엄 패스가 목표라면 상점보다 먼저 보유 크리스탈을 보세요. 이미 보유한 크리스탈로 프리미엄 패스를 여는 것은 새 결제에 포함되지 않습니다. 모자라는 수량이 있을 때만 Cygames WebStore와 Google Play를 비교하면 됩니다.', '手上的水晶夠，就能直接解鎖。還差一點，才需要比較 Cygames WebStore 和 Google Play 的價格。用 Google Play 買水晶時才有機會積點，消耗既有的水晶解鎖高級通行證並不會額外累積點數。'),
+    chapters: [chapter(t('Crystals bought vs. Crystals spent on the Premium Pass', '이번 시즌, 어디까지 보상을 받을 수 있을까?', '先看想要的獎勵，再看本季還剩幾天'), t(
+      ['Start on the Battle Pass screen. Subtract your usable Crystal balance from the unlock cost. If the result is zero or less, there’s nothing to buy.', 'If the result is positive, look for that many Crystals in each shop. The pack with the best price per Crystal can still cost more than a smaller pack that covers the gap.'],
+      ['배틀 패스 화면에서 가장 마음에 드는 보상이 몇 레벨에 있는지 찾아보세요. 목표 레벨까지 5단계가 남았는데 이틀밖에 없다면 남은 미션으로 그만큼 올릴 수 있는지가 먼저입니다.', '목표 레벨에 닿을 수 있다면 이제 패스 가격에서 지금 가진 크리스탈을 빼세요. 이미 충분하다면 추가 결제 없이 열 수 있습니다.'],
+      ['你想要的獎勵是在已經打到的等級，還是得多打好幾級？如果是後者，先算還差幾級，再想想這季剩下幾天、自己能玩多久。', '如果你連下季也打算玩，額外送的水晶就有用武之地。只為了這一期，能用最少的錢補足差額更實在。']))]
+  },
+  mementomori: {
+    descriptions: t('Compare MementoMori Monthly Boost and Right of Covenant: daily rewards, auto-renewal, VIP EXP and Google Play Points.', '메멘토 모리의 월간 부스트와 맹약 특권을 비교합니다. 매일 받는 보상, 자동 갱신, VIP 경험치와 Google Play Points를 확인하세요.', '比較《MementoMori》每月強化組合包與盟約特權的每日獎勵、自動續訂、VIP 經驗值與 Google Play Points。'),
+    titles: t('MementoMori: Monthly Boost vs Right of Covenant & Play Points', '메멘토 모리 월간 부스트 vs 맹약 특권과 Google Play Points 비교', 'MementoMori 每月強化組合包 vs 盟約特權與 Play Points'),
+    intros: t('Choose between a one-off pack and an auto-renewing subscription.', '한 번 구매하는 상품과 자동으로 갱신되는 구독의 차이를 확인하세요.', '「每月強化組合包」名字裡有「每月」，買了就會每個月扣款嗎？不會。真正會自動續訂的是盟約特權。'),
+    answers: t('Missed yesterday’s Monthly Boost reward? Look in your Presents Box. Playing on more than one World? Right of Covenant renews weekly or monthly and covers every World on the same account, but adds no VIP EXP.', '매일 보상을 모으고 싶다면 구매일을 포함해 30일간 이어지는 월간 부스트를, 여러 월드에서 같은 혜택을 쓰고 싶다면 맹약 특권을 먼저 보세요. 맹약 특권은 주간 또는 월간 단위로 자동 갱신되며 VIP 경험치는 오르지 않습니다.', '每月強化組合包是單次購買，從購買當天算起共 30 天。盟約特權每週或每月自動續訂，同一個遊戲帳號下的所有伺服器都能用。'),
+    chapters: [chapter(t('How to stop the next charge', '맹약 특권, 다음 결제일에 취소하면 늦을까요?', '只想試用 3 天，哪天就要取消？'), t(
+      ['On Android, open the Play Store → profile picture → Payments & subscriptions → Subscriptions. Choose Right of Covenant and cancel at least 24 hours before the term ends. The same deadline applies to the three-day trial on your first purchase.', 'You keep the benefits until the current term ends. If you paid through a different store, cancel there. Uninstalling the game won’t stop a renewal.'],
+      ['네. 남은 기간이 24시간 미만이면 다음 요금이 결제될 수 있습니다. 예를 들어 금요일 오후 8시에 만료라면 목요일 오후 8시까지 처음 구독한 스토어에서 취소하세요. 첫 3일 무료 체험도 종료 24시간 전까지입니다.', '이미 결제한 기간의 혜택은 중간에 해지해도 만료 시각까지 이어집니다. 마지막 날까지 기다릴 필요가 없어요.'],
+      ['最晚要在試用結束前 24 小時取消。假設星期五晚上 8 點試用到期，就要在星期四晚上 8 點前辦好。付費後不想續訂，也要提早至少 24 小時取消。', '透過 Google Play 訂閱的話，打開 Play 商店，點右上角的個人資料圖示 →「付款與訂閱」→「訂閱」→《MementoMori》→「取消訂閱」。']))]
+  },
+  reverse1999: {
+    descriptions: t("Plan Reverse: 1999 Roaring Month daily Clear Drops vs banner deadlines and keep external Top-Up portals separate from Google Play Points.", "리버스: 1999 포효의 달과 순수의 빗방울 활용법을 픽업 일정에 맞춰 계산하고, 외부 웹 충전소와 한국 Google Play Points 기준을 분리합니다.", "試算《重返未來：1999》咆哮的一月每日純雨滴、粹雨滴用途與卡池截止日，並區分代理網頁儲值中心與台灣 Google Play Points。"),
+    titles: t('Reverse: 1999 Roaring Month & Crystal Drops: Google Play Points Plan', '리버스: 1999 포효의 달·순수의 빗방울과 Google Play Points 전략', '重返未來：1999 咆哮的一月、粹雨滴與 Google Play Points 比較'),
+    intros: t('What can you spend before the banner ends? Keep the Crystal Drops you want for outfits out of your summon budget.', '픽업이 끝나기 전에 몇 개를 모을 수 있을까요? 의상에 쓸 순수의 빗방울은 모집 예산에서 빼세요.', '新衣著和想抽的角色偏偏同時登場。先別急著把粹雨滴全換掉，算完這幾天能領的純雨滴，也許兩邊都留得住。'),
+    answers: t('Saving Crystal Drops for an outfit? Leave them out of your summon budget for now. Six claims of 90 Clear Drops give you 540. One more claim makes 630, but only if it arrives before the banner ends.', '포효의 달을 샀는데 픽업 끝날 때까지 빗방울이 모자랄까 봐 걱정되나요? 오늘 몫을 이미 받았다면 내일부터 세세요. 의상에 쓸 순수의 빗방울까지 모집 예산에 보탤 필요는 없어요.', '估算「咆哮的一月」這期還能補多少純雨滴，只算截止前拿得到的份額。拿每天 90 純雨滴來算，還能領幾次，就把 90 乘以幾。'),
+    chapters: [chapter(t('Will the last daily reward arrive in time?', '이름이 비슷한 두 빗방울, 어디에 쓸까?', '卡池最後一天，真的還能再領一次嗎？'), t(
+      ['Read the banner countdown and the next daily reset together. A banner ending on Friday morning doesn’t necessarily include Friday’s reward. If the reset comes later, that claim belongs to your next target.', 'Start with your current Clear Drops. If you already claimed today’s reward, it’s in that balance. Only add the claims still to come.'],
+      ['모집에 쓸 수량은 보유한 순결의 빗방울에 마감 전에 더 받을 일일 보상을 더해 계산합니다.', '따로 모아 둔 순수의 빗방울은 교환할 생각일 때만 더하세요. 이때는 교환 화면에서 실제로 받게 될 순결의 빗방울 수를 씁니다.'],
+      ['看兩個時間：下一次能領每日獎勵的時間，以及卡池關閉的時間。假設中午 12 點能領，卡池上午 10 點就關了，這一天的獎勵就得留給下一池。', '還有一種最容易多算的情況：今天的純雨滴已經領了，餘額也更新了。這時候從明天那一份開始算就好。']))]
   }
 };
 
@@ -428,8 +468,66 @@ const EXTRA_FAQ = {
       ['eFootball™ 點數跟 Google Play Points 的過期時間一樣嗎？', '不一樣。已領取的 KONAMI eFootball™ 點數會在領取六個月後的該月底到期；而 Google Play Points 則是在最後一次獲得或使用點數後一年到期。'],
       ['花掉帳號裡本來就有的 eFootball™ 金幣，也能拿 Play Points 嗎？', '不會。只有透過 Google Play 完成新的適用付款購買金幣包時才會累積 Play Points，消耗既有金幣不計點。']
     ]
+  ),
+  wutheringwaves: t(
+    [
+      ['Can I use Lunites without converting them?', 'Yes. Some in-game bundles accept Lunites directly.'],
+      ['What if a daily reset falls on the final day of the banner?', 'Compare the reset time with the Convene countdown. If the banner closes first, save that daily reward for the next one.']
+    ],
+    [
+      ['달빛을 별의 소리로 꼭 바꿔야 하나요?', '아니요. 일부 게임 내 패키지는 달빛으로 살 수 있습니다.'],
+      ['10일 동안 별의 소리를 얼마나 받을 수 있나요?', '일일 보상을 10번 받으면 별의 소리 900개입니다. 달빛 300개는 별도입니다.']
+    ],
+    [
+      ['月相一定要換成星聲嗎？', '不用。部分遊戲內禮包可直接用月相購買。'],
+      ['領 10 天可以拿到多少星聲？', '10 次共 900 星聲。買卡時另拿的 300 月相，不用等到第 10 天。']
+    ]
+  ),
+  shadowversewb: t(
+    [
+      ['What should I check before using the WebStore?', 'Make sure your Cygames ID is linked to the game account you play on.'],
+      ['Does a Play Points boost also apply to the Cygames WebStore?', 'No. A Cygames WebStore purchase is billed outside Google Play. Compare any web extras separately.']
+    ],
+    [
+      ['웹 상점에서 결제하기 전에 무엇을 확인하나요?', '플레이 중인 게임 계정과 Cygames ID가 연동되어 있는지 확인하세요.'],
+      ['Cygames WebStore 결제에도 Google Play Points 배율 이벤트가 적용되나요?', '아니요. WebStore에서 직접 결제하면 Google Play Points도, 추가 적립 행사도 적용되지 않아요.']
+    ],
+    [
+      ['到網頁商店購買前要先確認什麼？', '先確認 Cygames ID 綁定的是你正在用的遊戲帳號。'],
+      ['在 Cygames WebStore 買水晶，能參加台灣 Google Play 的點數加倍活動嗎？', '不能。要參加加倍活動，先在 Play Points 查看適用遊戲和活動期間，有「啟用」按鈕就先點，再透過 Google Play 購買符合活動條件的商品。']
+    ]
+  ),
+  mementomori: t(
+    [['Does Right of Covenant count toward VIP EXP or top-up events?', 'No. The subscription counts toward neither.'], ['When does the next Monthly Boost reward arrive?', 'Daily rewards become available at midnight server time. Use the game clock rather than midnight in your own time zone.']],
+    [['맹약 특권도 VIP 경험치나 충전 이벤트에 반영되나요?', '아니요. 맹약 특권은 두 가지 모두에 반영되지 않습니다.'], ['월간 부스트 보상을 어제 못 받았다면요?', '전날 받지 못한 보상은 선물함으로 지급됩니다.']],
+    [['訂閱盟約特權會增加 VIP 經驗值或計入儲值活動嗎？', '不會，兩者都不計入。'], ['昨天忘了領每月強化組合包的獎勵怎麼辦？', '先去禮物箱找。伺服器時間過了午夜 12 點，前一天沒領的每日獎勵會寄到那裡。']]
+  ),
+  reverse1999: t(
+    [
+      ['What is the difference between Crystal Drops and Clear Drops in Reverse: 1999?', 'Crystal Drops are paid currency. For summons, check how many Clear Drops you can get on the exchange screen.'],
+      ['How much of my paid currency do I actually need to convert?', 'Subtract the Clear Drops you’ll have by the deadline from your target. If the gap is 60, look for the smallest exchange that covers 60, not the full cost of your summons.']
+    ],
+    [
+      ['리버스: 1999의 순수의 빗방울과 순결의 빗방울은 무엇이 다른가요?', '순수의 빗방울은 유료 재화입니다. 모집에 쓸 때는 교환 화면에서 받을 순결의 빗방울 수를 확인하세요.'],
+      ['픽업 마지막 날 보상도 넣을 수 있나요?', '보상을 받을 수 있는 시각과 픽업 종료 시각을 비교하세요. 보상을 먼저 받을 수 있을 때만 한 번 더 셉니다.']
+    ],
+    [
+      ['《重返未來：1999》的粹雨滴跟純雨滴差別在哪裡？', '粹雨滴是付費貨幣。要用來抽卡時，先到兌換畫面確認能換到多少純雨滴。'],
+      ['差一點就能抽了，要把粹雨滴全換掉嗎？', '不用。先扣掉卡池結束前能領到的純雨滴，再看還差多少。能用任務獎勵補齊，就不必動用留給衣著的那一份。']
+    ]
   )
 };
+
+// 記事の参考リンクだけを正規形にする。計算機と共有する台帳のURLは変更しない。
+function articleOffers(gameId, locale, offers) {
+  if (gameId !== 'reverse1999' || locale !== 'en') return offers;
+  return offers.map(offer => {
+    const url = new URL(offer.evidence.url);
+    if (url.hostname !== 'apps.apple.com' || !url.searchParams.has('at')) return offer;
+    url.searchParams.delete('at');
+    return { ...offer, evidence: { ...offer.evidence, url: url.href } };
+  });
+}
 
 function enrichGuide(guide) {
   const editorial = EDITORIAL[guide.gameId];
@@ -445,7 +543,7 @@ function enrichGuide(guide) {
       description: editorial.descriptions?.[locale],
       answer: editorial.answers[locale],
       chapters: editorial.chapters.map(item => ({ title: item.headings[locale], paragraphs: item.paragraphs[locale] })),
-      offers: game.offers[locale],
+      offers: articleOffers(guide.gameId, locale, game.offers[locale]),
       edition: game.editions[locale],
       faqQ,
       faqA,
@@ -453,7 +551,12 @@ function enrichGuide(guide) {
       reference: (game.referenceLocales || []).includes(locale)
     }];
   }));
-  return { ...guide, content, modifiedAt: t('2026-10-14', '2026-10-14', '2026-10-14'), verifiedAt: guide.gameId === 'pokepoke' ? '2026-10-08' : REVIEWED_AT };
+  return {
+    ...guide,
+    content,
+    modifiedAt: guide.publishedAt && guide.modifiedAt ? guide.modifiedAt : t('2026-10-14', '2026-10-14', '2026-10-14'),
+    verifiedAt: guide.verifiedAt || (guide.gameId === 'pokepoke' ? '2026-10-08' : REVIEWED_AT)
+  };
 }
 
 module.exports = { EDITORIAL, enrichGuide };
