@@ -464,21 +464,61 @@
                 select.dispatchEvent(new Event('change', { bubbles: true }));
             });
         }
+        let pendingFacetClick = 0;
         document.querySelectorAll('.sidebar-browse-category, .sidebar-game-list a[data-game]').forEach(link => {
             bindWake(link, ['pointerdown', 'focus'], () => { void ensureLoaded(); });
             link.addEventListener('click', async event => {
                 if (link.dataset.filterBound || link.dataset.gameBound) return;
                 if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
-                await ensureLoaded();
-                link.click();
+                const request = ++pendingFacetClick;
+                const activeAtClick = document.activeElement;
+                const menu = link.closest('dialog[open]');
+                const pendingInteraction = new AbortController();
+                const invalidate = () => pendingInteraction.abort();
+                const options = { capture: true, signal: pendingInteraction.signal };
+                document.addEventListener('focusin', invalidate, options);
+                document.addEventListener('pointerdown', invalidate, options);
+                document.addEventListener('keydown', invalidate, options);
+                document.addEventListener('wheel', invalidate, options);
+                document.addEventListener('touchmove', invalidate, options);
+                menu?.addEventListener('cancel', invalidate, options);
+                menu?.addEventListener('close', invalidate, options);
+                let keepContext;
+                try {
+                    await ensureLoaded();
+                    keepContext = !pendingInteraction.signal.aborted;
+                } finally {
+                    pendingInteraction.abort();
+                }
+                if (request !== pendingFacetClick || !keepContext) return;
+                if (link.dataset.filterBound || link.dataset.gameBound) {
+                    link.click();
+                    return;
+                }
+                if (!event.isTrusted || document.activeElement !== activeAtClick ||
+                    document.querySelector('dialog:modal') !== menu || (menu && !menu.open)) return;
+                const action = dom.grid?.querySelector('.error-state button');
+                if (!action || !action.getClientRects().length) return;
+                const r = action.getBoundingClientRect();
+                const viewport = window.visualViewport;
+                const x = viewport?.offsetLeft ?? 0;
+                const y = viewport?.offsetTop ?? 0;
+                const inView = r.top >= y && r.bottom <= y + (viewport?.height ?? window.innerHeight) &&
+                    r.left >= x && r.right <= x + (viewport?.width ?? window.innerWidth);
+                if (!menu && inView) return;
+                menu?.close();
+                action.focus({ preventScroll: true });
+                action.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
             });
         });
         const scheduleIdleLoad = () => {
+            // 明示的な選択を試した後は、失敗表示を裏の再取得で消さない。
+            const loadOnIdle = () => { if (pendingFacetClick === 0) void ensureLoaded(); };
             if (typeof window.requestIdleCallback === 'function') {
-                window.requestIdleCallback(() => { void ensureLoaded(); }, { timeout: 1500 });
+                window.requestIdleCallback(loadOnIdle, { timeout: 1500 });
             } else {
-                window.setTimeout(() => { void ensureLoaded(); }, 300);
+                window.setTimeout(loadOnIdle, 300);
             }
         };
         if (document.readyState === 'complete') scheduleIdleLoad();
