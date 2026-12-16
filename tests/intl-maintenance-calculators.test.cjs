@@ -34,7 +34,7 @@ function lastModified(file) {
   return match[1];
 }
 
-function executeMaintenanceCalculator({ progress = '200', target = 1000, rate = 1.5, spendUnit = 1 } = {}) {
+function executeMaintenanceCalculator({ progress = '200', target = 1000, rate = 1.5, spendUnit = 1, locale = 'en-US', currency = 'USD' } = {}) {
   const outputs = new Map(
     ['year', 'target', 'remaining', 'base', 'double', 'triple', 'monthly', 'weekly', 'daily', 'days']
       .map(name => [name, [{ textContent: '' }]])
@@ -55,8 +55,8 @@ function executeMaintenanceCalculator({ progress = '200', target = 1000, rate = 
       target: String(target),
       rate: String(rate),
       spendUnit: String(spendUnit),
-      locale: 'en-US',
-      currency: 'USD',
+      locale,
+      currency,
       completionText: 'Complete',
       invalidText: 'Invalid'
     },
@@ -187,6 +187,18 @@ test('維持計算ロジックは不足点・通常時・倍率・年末ペー�
   fixture.listeners.input();
   assert.equal(fixture.error.hidden, false);
   assert.equal(fixture.error.textContent, 'Invalid');
+
+  const twFixture = executeMaintenanceCalculator({
+    progress: '1000',
+    target: 4000,
+    rate: 1.75,
+    spendUnit: 30,
+    locale: 'zh-TW',
+    currency: 'TWD'
+  });
+  for (const key of ['base', 'double', 'triple', 'monthly', 'weekly', 'daily']) {
+    assert.ok(twFixture.value(key).startsWith('NT$'), `${key} should start with NT$: ${twFixture.value(key)}`);
+  }
 });
 
 test('日本語既存ページと海外6ページは完全なhreflangで相互接続する', () => {

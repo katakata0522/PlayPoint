@@ -97,11 +97,17 @@ function roundSpend(value, precision) {
 }
 
 function formatMoney(value, config) {
+  const numberOptions = {
+    minimumFractionDigits: config.precision,
+    maximumFractionDigits: config.precision
+  };
+  if (config.currency === 'TWD') {
+    return 'NT$' + new Intl.NumberFormat(config.locale, numberOptions).format(value);
+  }
   return new Intl.NumberFormat(config.locale, {
     style: 'currency',
     currency: config.currency,
-    minimumFractionDigits: config.precision,
-    maximumFractionDigits: config.precision
+    ...numberOptions
   }).format(value);
 }
 

@@ -264,6 +264,9 @@ background-position: right 12px center;
 background-size: 14px 14px;
 padding-right: 38px;
 }
+.input-field select::picker-icon {
+display: none;
+}
 .game-result-container {
 background: #ffffff;
 border: 1.5px solid #0284c7;
@@ -809,6 +812,7 @@ body .global-nav .global-nav-inner { display:grid; grid-template-columns:repeat(
 body .global-nav .nav-item { min-width:0; min-height:44px; padding:8px 4px; white-space:normal; font-size:12px; text-align:center; }
 html:is(:lang(ko),:lang(zh-TW)) body .global-nav .nav-item { padding-inline:1px; word-break:keep-all; overflow-wrap:normal; }
 html:lang(zh-TW) body .global-nav .global-nav-inner { grid-template-columns:1fr 1.3fr 1fr 1fr; }
+html:lang(en) body .global-nav .global-nav-inner { grid-template-columns:.9fr 1.45fr .85fr .8fr; }
 body .breadcrumbs-wrapper { margin-block:10px; }
 .game-main-content { padding:16px 12px; }
 .games-grid { gap:10px; }

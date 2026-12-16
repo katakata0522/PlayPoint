@@ -108,10 +108,10 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
             `;
 
             const monthlyPace = remainingMonths > 0
-                ? `<span>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel}) ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth}</span>`
+                ? `<span>${texts.resultLabelMonthlyYen} (${remainingMonthsLabel}) <span class="result-pace-value">${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingMonths), config)}${texts.perMonth}</span></span>`
                 : '';
             const dailyPace = remainingDays > 0
-                ? `<span>${texts.resultLabelDailyYen} ${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay}</span>`
+                ? `<span>${texts.resultLabelDailyYen} <span class="result-pace-value">${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay}</span></span>`
                 : '';
             const paceHtml = (monthlyPace || dailyPace)
                 ? `<p class="result-hero__pace">${monthlyPace}${dailyPace}</p>`

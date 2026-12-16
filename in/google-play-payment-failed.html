@@ -87,16 +87,12 @@
     .region-nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 4px 14px;
       flex: 1 1 auto;
       min-width: 0;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      flex-wrap: wrap;
       font-size: 0.9rem;
     }
-    .region-nav-links::-webkit-scrollbar { display: none; }
     .region-nav-links a {
       display: inline-flex;
       align-items: center;
@@ -108,6 +104,11 @@
       text-decoration: none;
     }
     .region-nav-links a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .region-header-inner { align-items: flex-start; gap: 8px; }
+      .region-nav-links { gap: 2px 12px; font-size: 0.85rem; }
+      .region-nav-links a { min-height: 40px; white-space: normal; line-height: 1.35; }
+    }
     .region-main {
       max-width: 860px;
       margin: 20px auto 32px;
