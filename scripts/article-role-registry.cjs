@@ -107,9 +107,46 @@ const ROLE_RULES = Object.freeze([
   }
 ]);
 
+// 日付・決済の異なる個別の季節記事は読者の主目的を明示する。
+const SEASONAL_ROLES = Object.freeze({
+  'ko/articles/seven-deadly-sins-origin-hana.html': 'decision_support',
+  'tw/articles/taiwan-carrier-december.html': 'decision_support',
+  'ko/articles/temppal-8x-boost.html': 'decision_support',
+  'ko/articles/temppal-pc-75.html': 'decision_support',
+  'en/articles/genshin-free-blazing-lionfang.html': 'retention',
+  'tw/articles/mabinogi-paladin-packs-tw.html': 'decision_support',
+  'en/articles/pokemon-unite-library.html': 'troubleshooting',
+  'tw/articles/wuthering-waves-mycard-2026-12.html': 'decision_support',
+  'en/articles/colorful-stage-december-2026-premium-mission-pass.html': 'decision_support',
+  'en/articles/fgo-na-christmas-2026-santa-abigail-advent-deadlines.html': 'retention',
+  'en/articles/hsr-4-7-nameless-honor-deadline.html': 'decision_support',
+  'en/articles/hsr-4-8-fleeting-glow-shards-and-bangboo-jade.html': 'decision_support',
+  'en/articles/hsr-free-astra-yao.html': 'retention',
+  'en/articles/zzz-3-4-filmgoer-6480-7000-ticket-stubs.html': 'decision_support',
+  'en/articles/pokemon-go-december-pass-web-store.html': 'decision_support',
+  'en/articles/pokemon-go-winter-holiday-pass-2026.html': 'decision_support',
+  'en/articles/pokemon-go-chingling-hatch-day-ticket-2026.html': 'decision_support',
+  'en/articles/pokemon-go-armored-mewtwo-clone-raid-day-2026.html': 'retention',
+  'en/articles/pokemon-go-lucky-trades-new-year-2027.html': 'retention',
+  'en/articles/pokemon-sleep-holiday-2026-candy-boost.html': 'retention',
+  'en/articles/pokemon-masters-ex-new-year-masters-fest-free-rewards.html': 'retention',
+  'en/articles/pokemon-tcg-pocket-silver-ocean-rental-decks.html': 'retention',
+  'en/articles/pokemon-go-choose-your-path-daydream.html': 'retention',
+  'en/articles/black-desert-calpheon-codes.html': 'retention',
+  'en/articles/black-desert-calpheon-step-up.html': 'decision_support',
+  'en/articles/clash-blizzard-axe.html': 'decision_support',
+  'en/articles/codmobile-holiday.html': 'decision_support',
+  'en/articles/dispatch-android.html': 'decision_support',
+  'en/articles/fortnite-crew.html': 'decision_support',
+  'en/articles/kotor-google-play-sale.html': 'decision_support',
+  'en/articles/replaced-android.html': 'decision_support',
+  'en/articles/warframe-tennobaum-free.html': 'retention',
+});
+
 function classifyArticleRole(relativePath, { listed = true } = {}) {
   if (listed === false) return 'hold';
   const normalizedPath = normalizeArticlePath(relativePath);
+  if (SEASONAL_ROLES[normalizedPath]) return SEASONAL_ROLES[normalizedPath];
   if (isGameGuideArticlePath(normalizedPath) || isLocalizedGameGuideArticlePath(normalizedPath)) return 'game_decision';
   const stem = stemOf(normalizedPath);
   for (const rule of ROLE_RULES) {

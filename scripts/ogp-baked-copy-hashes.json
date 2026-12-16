@@ -79,6 +79,36 @@
       "copyHash": "2a8e195b1c44e7e064f6860cd7abf6eb9a3e4f1a41156475fad3171a02fca28b"
     },
     {
+      "source": "en/articles/black-desert-calpheon-codes.html",
+      "image": "articles/ogp/en-black-desert-calpheon-codes.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d4bd800e3e08b91b887c22099e79ecef6e8f9cdb9223922c6b7409928020b900"
+    },
+    {
+      "source": "en/articles/black-desert-calpheon-step-up.html",
+      "image": "articles/ogp/en-black-desert-calpheon-step-up.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "27574da3b6fe60af01773a975398b3d1084f01a9b87d215bd17d68bdedf85f69"
+    },
+    {
+      "source": "en/articles/clash-blizzard-axe.html",
+      "image": "articles/ogp/en-clash-blizzard-axe.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "481a26f97007f9c4122ae02ead5ed120abc663a1d46801e4367b983c031dff24"
+    },
+    {
+      "source": "en/articles/codmobile-holiday.html",
+      "image": "articles/ogp/en-codmobile-holiday.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "4a05d8568818a579c2952dbd874a328de80ebdbf8d691a46473acb4ba03db714"
+    },
+    {
+      "source": "en/articles/colorful-stage-december-2026-premium-mission-pass.html",
+      "image": "articles/ogp/en-colorful-stage-december-2026-premium-mission-pass.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "be4946b05380794b7ff404a6b7e1c1c36f08d410f1a9972d73a684ca38016e92"
+    },
+    {
       "source": "en/articles/colorful-stage-google-play-vs-web-store.html",
       "image": "articles/ogp/en-colorful-stage-google-play-vs-web-store.png",
       "generator": "intl-article-ogp",
@@ -89,6 +119,12 @@
       "image": "articles/ogp/en-diamond-valley-uk-2026-prize-results.png",
       "generator": "intl-article-ogp",
       "copyHash": "6dcea28a2d0e17cd001b5b19c2d75d5af2bd0d26c42248bdd60f7811a6006223"
+    },
+    {
+      "source": "en/articles/dispatch-android.html",
+      "image": "articles/ogp/en-dispatch-android.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a1e12ef8a7da23a02b9371d097649d1e12db264aa9de7e1f57f0816e86de92d3"
     },
     {
       "source": "en/articles/dokkan-google-play-vs-web-store.html",
@@ -107,6 +143,24 @@
       "image": "articles/ogp/en-fgo-guaranteed-summon-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "20b256a83842df58f36ddda93e8087c772c83a31b94005c3b4f8643156f81370"
+    },
+    {
+      "source": "en/articles/fgo-na-christmas-2026-santa-abigail-advent-deadlines.html",
+      "image": "articles/ogp/en-fgo-na-christmas-2026-santa-abigail-advent-deadlines.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a3a7f013df3fc1edd7c79d528b8de0158986c84996ac749b7934338f10320d9c"
+    },
+    {
+      "source": "en/articles/fortnite-crew.html",
+      "image": "articles/ogp/en-fortnite-crew.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "5927b2932e64f477c73b4c0f3b7e174e478a970d8a47f3544008036a439735ec"
+    },
+    {
+      "source": "en/articles/genshin-free-blazing-lionfang.html",
+      "image": "articles/ogp/en-genshin-free-blazing-lionfang.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7aeb5ea44706e72e3822f5bb6f3a60938dca872bd12bfdb4aeddb515599f4659"
     },
     {
       "source": "en/articles/genshin-welkin-moon-play-points.html",
@@ -445,6 +499,24 @@
       "copyHash": "869e2ec8e06fc48e757a336a2804e3ca47446b82b5ece74bc9a0a736a6e32edb"
     },
     {
+      "source": "en/articles/hsr-4-7-nameless-honor-deadline.html",
+      "image": "articles/ogp/en-hsr-4-7-nameless-honor-deadline.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "84dadd3272d5e15fdfbd90232374fae5390f60afedb54386deb6dc315f381327"
+    },
+    {
+      "source": "en/articles/hsr-4-8-fleeting-glow-shards-and-bangboo-jade.html",
+      "image": "articles/ogp/en-hsr-4-8-fleeting-glow-shards-and-bangboo-jade.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "d83f3794c35ad4ca07168656b1f12bccee4be07e98fb2ec9078d74f52153a929"
+    },
+    {
+      "source": "en/articles/hsr-free-astra-yao.html",
+      "image": "articles/ogp/en-hsr-free-astra-yao.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "4477b7f0c739ef3a53978eca75a317d8b2f421224e89b0352f5bda86d8380f68"
+    },
+    {
       "source": "en/articles/index.html",
       "image": "images/ogp/pages/en-articles-hub.jpg",
       "generator": "site-ogp-cards",
@@ -461,6 +533,12 @@
       "image": "articles/ogp/en-jujutsu-kaisen-phantom-parade-google-play-vs-web-shop.png",
       "generator": "intl-article-ogp",
       "copyHash": "e76fe3fc5cd8d9f65b67ff5076675d8e92da916b3c31cc114ade12706e697ca6"
+    },
+    {
+      "source": "en/articles/kotor-google-play-sale.html",
+      "image": "articles/ogp/en-kotor-google-play-sale.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "0902336c70edd32c94f7fbd35d580d522a6f68982a78897f282ff44b1bd801ff"
     },
     {
       "source": "en/articles/mementomori-monthly-boost-covenant-play-points.html",
@@ -487,10 +565,58 @@
       "copyHash": "327c859152ffbbdd238cc51c104e5639e1414ca7a980f4bc5a93d98d484cb6ee"
     },
     {
+      "source": "en/articles/pokemon-go-armored-mewtwo-clone-raid-day-2026.html",
+      "image": "articles/ogp/en-pokemon-go-armored-mewtwo-clone-raid-day-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "dfd2122a22d8798985c8df6cb2f7b51c3d2aa065a03f6c7f3b850fc94a7578ed"
+    },
+    {
+      "source": "en/articles/pokemon-go-chingling-hatch-day-ticket-2026.html",
+      "image": "articles/ogp/en-pokemon-go-chingling-hatch-day-ticket-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "721f9224a9b4a35b5159ec8807728f00324fbff6f69ecff236d93330a1e955d0"
+    },
+    {
+      "source": "en/articles/pokemon-go-choose-your-path-daydream.html",
+      "image": "articles/ogp/en-pokemon-go-choose-your-path-daydream.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "98f50b7cb294834d69ac3ec53a2aa009302f3f8e6773c703ec734b018ac86b7e"
+    },
+    {
+      "source": "en/articles/pokemon-go-december-pass-web-store.html",
+      "image": "articles/ogp/en-pokemon-go-december-pass-web-store.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "554b9d888530b379621323e253bb55ab7c67c47222b75920272e7888df9f3463"
+    },
+    {
       "source": "en/articles/pokemon-go-google-play-vs-web-store.html",
       "image": "articles/ogp/en-pokemon-go-google-play-vs-web-store.png",
       "generator": "intl-article-ogp",
       "copyHash": "6b55e42eb3fafa8b609c9068904e1353bd13d33769e3bd567d21e79464bb85d0"
+    },
+    {
+      "source": "en/articles/pokemon-go-lucky-trades-new-year-2027.html",
+      "image": "articles/ogp/en-pokemon-go-lucky-trades-new-year-2027.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "7817e845973008c9f8f97f71bbbfea4080e95f38483410ca509f2d6bc9a4ca1d"
+    },
+    {
+      "source": "en/articles/pokemon-go-winter-holiday-pass-2026.html",
+      "image": "articles/ogp/en-pokemon-go-winter-holiday-pass-2026.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "65155f43f46ffb85903459b4bcad5c8e1a460ccd556cc89a685f4f3d4cb7a7d0"
+    },
+    {
+      "source": "en/articles/pokemon-masters-ex-new-year-masters-fest-free-rewards.html",
+      "image": "articles/ogp/en-pokemon-masters-ex-new-year-masters-fest-free-rewards.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "289b6cf5f152ee9a55d3c42b88e8cc83a406d8ab2cd105533d4b6b2ffc2f413d"
+    },
+    {
+      "source": "en/articles/pokemon-sleep-holiday-2026-candy-boost.html",
+      "image": "articles/ogp/en-pokemon-sleep-holiday-2026-candy-boost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "e0418b0ed7c87157c37c573f95967b4629217b7abbb2b119a42a7f92e35dae8a"
     },
     {
       "source": "en/articles/pokemon-sleep-premium-pass-plans.html",
@@ -505,6 +631,18 @@
       "copyHash": "7424ca3d3c31964f28ef11da1e45809707b14d4b66fbb4dc710c5367c0c3ccff"
     },
     {
+      "source": "en/articles/pokemon-tcg-pocket-silver-ocean-rental-decks.html",
+      "image": "articles/ogp/en-pokemon-tcg-pocket-silver-ocean-rental-decks.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "330087f783d9ec2248e6609839ed20feeb2de7c36e4d01ccac6a9df6c66190eb"
+    },
+    {
+      "source": "en/articles/pokemon-unite-library.html",
+      "image": "articles/ogp/en-pokemon-unite-library.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "54ff0d6d9d7855c2a40b54d2b918892ed015e90110fc57fa72d62842c16e199a"
+    },
+    {
       "source": "en/articles/prospi-a-google-play-vs-konami-store.html",
       "image": "articles/ogp/en-prospi-a-google-play-vs-konami-store.png",
       "generator": "intl-article-ogp",
@@ -515,6 +653,12 @@
       "image": "articles/ogp/en-puzzle-and-dragons-pass.png",
       "generator": "intl-article-ogp",
       "copyHash": "65fc3b01034192070949a8b977f9dfb573be1d02eb6ffc98207acc01c784bf3b"
+    },
+    {
+      "source": "en/articles/replaced-android.html",
+      "image": "articles/ogp/en-replaced-android.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "3d524ea4d41a0409bc906c16b4e153e83c14a6cee544048bbf4f928d19c369a6"
     },
     {
       "source": "en/articles/reverse-1999-roaring-month-play-points.html",
@@ -535,6 +679,12 @@
       "copyHash": "bd2e6272f0d178e43a4f2fb3bc2cda886021caa20ca90d46e15cfe860cf379ea"
     },
     {
+      "source": "en/articles/warframe-tennobaum-free.html",
+      "image": "articles/ogp/en-warframe-tennobaum-free.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "ad5f1ba0cc278cb65ccef9c7974f4217189771b89a4239cb29bc46521e8790c3"
+    },
+    {
       "source": "en/articles/web-store-external-billing-play-points.html",
       "image": "articles/ogp/en-web-store-external-billing-play-points.png",
       "generator": "intl-article-ogp",
@@ -551,6 +701,12 @@
       "image": "articles/ogp/en-zenless-inter-knot-membership.png",
       "generator": "intl-article-ogp",
       "copyHash": "5421ba5aa9c8179b127ee43373b3e9eb75465eb61af0ec92cbbd54951aefcd85"
+    },
+    {
+      "source": "en/articles/zzz-3-4-filmgoer-6480-7000-ticket-stubs.html",
+      "image": "articles/ogp/en-zzz-3-4-filmgoer-6480-7000-ticket-stubs.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "8efee36bef2b4150d885f7c0e89848be3362b5af0f584ca3f6181fdc905c0b4f"
     },
     {
       "source": "en/author/katakata.html",
@@ -1411,10 +1567,28 @@
       "copyHash": "0789fa547d511afa75e300ba130e7182216e967f4bccfffda1f73c4ddf7f10d9"
     },
     {
+      "source": "ko/articles/seven-deadly-sins-origin-hana.html",
+      "image": "articles/ogp/ko-seven-deadly-sins-origin-hana.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "3d2d2ccb2211e93da2cfd8d398a6dfc163906d39fe26e1c49f953b0f0eed46fa"
+    },
+    {
       "source": "ko/articles/shadowverse-worlds-beyond-webstore-vs-google-play.html",
       "image": "articles/ogp/ko-shadowverse-worlds-beyond-webstore-vs-google-play.png",
       "generator": "intl-article-ogp",
       "copyHash": "8d6566b4652e1d222470dbf038902c5a272386fd9c874ce2786ddedd18131e9b"
+    },
+    {
+      "source": "ko/articles/temppal-8x-boost.html",
+      "image": "articles/ogp/ko-temppal-8x-boost.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "25253684105f7aabb5fac8c9a2c938a01344e4500db45ad70600091711757844"
+    },
+    {
+      "source": "ko/articles/temppal-pc-75.html",
+      "image": "articles/ogp/ko-temppal-pc-75.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "31034cc2f0f6c4f992493daa6c5e7844abbd2d960247411dec6e88bcae0d08db"
     },
     {
       "source": "ko/articles/umamusume-umasuku-google-play-vs-webstore.html",
@@ -2089,6 +2263,12 @@
       "copyHash": "d1ad18e537f0dcf14d07dc59823e4c1809b5299d1a8b6954827e641be69873e8"
     },
     {
+      "source": "tw/articles/mabinogi-paladin-packs-tw.html",
+      "image": "articles/ogp/tw-mabinogi-paladin-packs-tw.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "4f1875148bc799a5ffdab14f7b319630aefa380a98c6f07b6a9c5ee9a5993f3c"
+    },
+    {
       "source": "tw/articles/mementomori-monthly-boost-covenant-play-points.html",
       "image": "articles/ogp/tw-mementomori-monthly-boost-covenant-play-points.png",
       "generator": "intl-article-ogp",
@@ -2155,6 +2335,12 @@
       "copyHash": "676ddd16094877971b2b722aa492569bc2a02a2123bc86f746dc45a166dba1e3"
     },
     {
+      "source": "tw/articles/taiwan-carrier-december.html",
+      "image": "articles/ogp/tw-taiwan-carrier-december.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2b725c9bdf9a400a517dcaae3e443643a62bd4b52c2c824bd273dc42eb2272a2"
+    },
+    {
       "source": "tw/articles/umamusume-umasuku-google-play-vs-webstore.html",
       "image": "articles/ogp/tw-umamusume-umasuku-google-play-vs-webstore.png",
       "generator": "intl-article-ogp",
@@ -2171,6 +2357,12 @@
       "image": "articles/ogp/tw-wuthering-waves-lunite-subscription-play-points.png",
       "generator": "intl-article-ogp",
       "copyHash": "31b6d927dee662fa82afa02b839c07d625f285b718bec5151dea70b550e6b042"
+    },
+    {
+      "source": "tw/articles/wuthering-waves-mycard-2026-12.html",
+      "image": "articles/ogp/tw-wuthering-waves-mycard-2026-12.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "a4d0a3476130567ad8be7900fbfc0df3cd5dd3991632d59a8f873403247f4543"
     },
     {
       "source": "tw/articles/zenless-inter-knot-membership.html",
