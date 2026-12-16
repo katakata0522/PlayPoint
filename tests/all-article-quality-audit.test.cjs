@@ -19,6 +19,42 @@ const { REGIONAL_ARTICLE_DATES } = require('../scripts/content-dates.cjs');
 const articles = [...new Set([...japanese, ...international, ...Object.keys(REGIONAL_ARTICLE_DATES)])].sort();
 const articleSet = new Set(articles);
 
+// 作品固有の条件・日程は運営元で確認する。既存のGoogle Play制度記事の検査は変更しない。
+const seasonalPublisherByFile = new Map([
+  ["ko/articles/seven-deadly-sins-origin-hana.html", "7origin.netmarble.com"],
+  ["tw/articles/taiwan-carrier-december.html", "aaaservice.hinet.net"],
+  ["ko/articles/temppal-8x-boost.html", "temppal.nexon.com"],
+  ["ko/articles/temppal-pc-75.html", "temppal.nexon.com"],
+  ["en/articles/genshin-free-blazing-lionfang.html", "www.hoyolab.com"],
+  ["tw/articles/mabinogi-paladin-packs-tw.html", "tw.nexon.com"],
+  ["en/articles/pokemon-unite-library.html", "unite.pokemon.com"],
+  ["tw/articles/wuthering-waves-mycard-2026-12.html", "wutheringwaves.kurogames.com"],
+  ["en/articles/colorful-stage-december-2026-premium-mission-pass.html", "www.colorfulstage.com"],
+  ["en/articles/fgo-na-christmas-2026-santa-abigail-advent-deadlines.html", "webview.fate-go.us"],
+  ["en/articles/hsr-4-7-nameless-honor-deadline.html", "www.hoyolab.com"],
+  ["en/articles/hsr-4-8-fleeting-glow-shards-and-bangboo-jade.html", "www.hoyolab.com"],
+  ["en/articles/hsr-free-astra-yao.html", "www.hoyolab.com"],
+  ["en/articles/zzz-3-4-filmgoer-6480-7000-ticket-stubs.html", "zenless.hoyoverse.com"],
+  ["en/articles/pokemon-go-december-pass-web-store.html", "pokemongo.com"],
+  ["en/articles/pokemon-go-winter-holiday-pass-2026.html", "pokemongo.com"],
+  ["en/articles/pokemon-go-chingling-hatch-day-ticket-2026.html", "www.pokemongo.com"],
+  ["en/articles/pokemon-go-armored-mewtwo-clone-raid-day-2026.html", "www.pokemongo.com"],
+  ["en/articles/pokemon-go-lucky-trades-new-year-2027.html", "pokemongo.com"],
+  ["en/articles/pokemon-sleep-holiday-2026-candy-boost.html", "www.pokemonsleep.net"],
+  ["en/articles/pokemon-masters-ex-new-year-masters-fest-free-rewards.html", "pokemonmasters-game.com"],
+  ["en/articles/pokemon-tcg-pocket-silver-ocean-rental-decks.html", "www.pokemonkorea.co.kr"],
+  ["en/articles/pokemon-go-choose-your-path-daydream.html", "pokemongo.com"],
+  ["en/articles/black-desert-calpheon-codes.html", "www.world.blackdesertm.com"],
+  ["en/articles/black-desert-calpheon-step-up.html", "www.world.blackdesertm.com"],
+  ["en/articles/clash-blizzard-axe.html", "supercell.com"],
+  ["en/articles/codmobile-holiday.html", "www.callofduty.com"],
+  ["en/articles/dispatch-android.html", "adhocstudio.com"],
+  ["en/articles/fortnite-crew.html", "www.fortnite.com"],
+  ["en/articles/kotor-google-play-sale.html", "play.google.com"],
+  ["en/articles/replaced-android.html", "blog.google"],
+  ["en/articles/warframe-tennobaum-free.html", "www.warframe.com"],
+]);
+
 function sitePathToFile(sitePath) {
   const normalized = String(sitePath || '').replace(/^\/+/, '');
   return normalized.endsWith('/') ? `${normalized}index.html` : normalized;
@@ -82,12 +118,14 @@ test('registered Japanese and international articles keep structural quality sig
       try {
         const url = new URL(node.attrs.href);
         if (url.protocol !== 'https:') return false;
+        const publisher = seasonalPublisherByFile.get(file);
+        if (publisher) return url.hostname === publisher && url.pathname !== '/';
         return (url.hostname === 'support.google.com' && url.pathname.startsWith('/googleplay/'))
           || (url.hostname === 'play.google.com' && url.pathname === '/store/apps/editorial')
           || (festivalGuide && url.origin === 'https://diamondvalley.withgoogle.com'
             && /^\/intl\/ALL_jp\/(?:faq\/|prizes\/|terms\/)?$/.test(url.pathname));
       } catch { return false; }
-    }), file + ': actual Google source anchor');
+    }), file + ': primary source anchor');
     assert.ok(tags.some(node => classes(node).includes('related-links-section') || (node.tag === 'nav' && classes(node).includes('article-nav'))), file + ': related navigation');
 
     const paragraphs = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]

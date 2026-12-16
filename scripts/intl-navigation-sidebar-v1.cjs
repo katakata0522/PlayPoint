@@ -515,6 +515,9 @@ const PURCHASE_GUIDE_SET = new Set([
   'mementomori-monthly-boost-covenant-play-points', 'reverse-1999-roaring-month-play-points'
 ]);
 const isPurchaseGuide = article => PURCHASE_GUIDE_SET.has(path.posix.basename(article.path, '.html'));
+// 季節限定記事の追加は既存ガイドの常設導線を置き換えない。新規記事同士と本文のリンクは維持する。
+const seasonalArticlePaths = new Set(require('./manual-intl-articles.cjs').SEASONAL_INTL_ARTICLE_FILES);
+
 
 function syncIntlNavigationSidebarV1(rootDir) {
   const summary = { checked: 0, changed: 0 };
@@ -527,7 +530,10 @@ function syncIntlNavigationSidebarV1(rootDir) {
       const curated = extractRelatedTargets(article.path, html).filter(target => target !== article.path && byPath.has(target));
       // ゲーム課金の記事は、購入・獲得率・税の既存3導線を維持する。
       const game = require('./intl-game-article-discovery.cjs').metadata('/' + article.path);
-      const relatedPool = isPurchaseGuide(article) ? catalog : otherGuides;
+      const candidates = isPurchaseGuide(article) ? catalog : otherGuides;
+      const relatedPool = seasonalArticlePaths.has(article.path)
+        ? candidates
+        : candidates.filter(candidate => !seasonalArticlePaths.has(candidate.path) || curated.includes(candidate.path));
       const relatedArticles = selectRelatedArticles(relatedPool, article.path, game ? 3 : 2, { preferredPaths: curated });
       const section = article.section || 'guides';
       const role = classifyArticleRole(article.path) || 'reference';

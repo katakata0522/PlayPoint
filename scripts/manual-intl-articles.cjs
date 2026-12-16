@@ -3,7 +3,43 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const SEASONAL_INTL_ARTICLE_FILES = Object.freeze([
+  'en/articles/black-desert-calpheon-codes.html',
+  'en/articles/black-desert-calpheon-step-up.html',
+  'en/articles/clash-blizzard-axe.html',
+  'en/articles/codmobile-holiday.html',
+  'en/articles/colorful-stage-december-2026-premium-mission-pass.html',
+  'en/articles/dispatch-android.html',
+  'en/articles/fgo-na-christmas-2026-santa-abigail-advent-deadlines.html',
+  'en/articles/fortnite-crew.html',
+  'en/articles/genshin-free-blazing-lionfang.html',
+  'en/articles/hsr-4-7-nameless-honor-deadline.html',
+  'en/articles/hsr-4-8-fleeting-glow-shards-and-bangboo-jade.html',
+  'en/articles/hsr-free-astra-yao.html',
+  'en/articles/kotor-google-play-sale.html',
+  'en/articles/pokemon-go-armored-mewtwo-clone-raid-day-2026.html',
+  'en/articles/pokemon-go-chingling-hatch-day-ticket-2026.html',
+  'en/articles/pokemon-go-choose-your-path-daydream.html',
+  'en/articles/pokemon-go-december-pass-web-store.html',
+  'en/articles/pokemon-go-lucky-trades-new-year-2027.html',
+  'en/articles/pokemon-go-winter-holiday-pass-2026.html',
+  'en/articles/pokemon-masters-ex-new-year-masters-fest-free-rewards.html',
+  'en/articles/pokemon-sleep-holiday-2026-candy-boost.html',
+  'en/articles/pokemon-tcg-pocket-silver-ocean-rental-decks.html',
+  'en/articles/pokemon-unite-library.html',
+  'en/articles/replaced-android.html',
+  'en/articles/warframe-tennobaum-free.html',
+  'en/articles/zzz-3-4-filmgoer-6480-7000-ticket-stubs.html',
+  'ko/articles/seven-deadly-sins-origin-hana.html',
+  'ko/articles/temppal-8x-boost.html',
+  'ko/articles/temppal-pc-75.html',
+  'tw/articles/mabinogi-paladin-packs-tw.html',
+  'tw/articles/taiwan-carrier-december.html',
+  'tw/articles/wuthering-waves-mycard-2026-12.html',
+]);
+
 const MANUAL_INTL_ARTICLE_FILES = Object.freeze([
+  ...SEASONAL_INTL_ARTICLE_FILES,
   'en/articles/google-play-pass-guide.html',
   'ko/articles/bluearchive-recruitment-stack-update-2026.html',
   'tw/articles/google-play-points-reward-codes.html',
@@ -126,5 +162,6 @@ function readManualIntlArticleDates(rootDir, relativePath) {
 
 module.exports = {
   MANUAL_INTL_ARTICLE_FILES,
+  SEASONAL_INTL_ARTICLE_FILES,
   readManualIntlArticleDates
 };
