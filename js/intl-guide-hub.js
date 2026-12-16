@@ -251,7 +251,7 @@
       const { card } = item;
       const categoryMatches = activeCategory === 'all' || card.dataset.category === activeCategory;
       const game = card.querySelector('[data-game]');
-      const gameMatches = !gameFilter || gameFilter.value === 'all' || (gameFilter.value === 'games' ? Boolean(game) : game?.dataset.game === gameFilter.value);
+      const gameMatches = !gameFilter || gameFilter.value === 'all' || (gameFilter.value === 'games' ? card.dataset.category === 'games' : game?.dataset.game === gameFilter.value);
       const topicMatches = !topicFilter || topicFilter.value === 'all' || (game?.dataset.topics || '').split(' ').includes(topicFilter.value);
       const queryMatches = !query || (engine ? engine.matches(item.searchable, query, locale) : card.dataset.search.toLowerCase().includes(query.toLowerCase()));
       const isMatch = categoryMatches && queryMatches && gameMatches && topicMatches;
