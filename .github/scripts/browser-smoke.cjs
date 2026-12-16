@@ -5,6 +5,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require('playwright-core');
 const { withNavigationRetry } = require('./browser-navigation-retry.cjs');
+const { retryableBlogImages, RetryableBlogImagesError, verifyBlogWithOneImageRetry } = require('./blog-image-retry.cjs');
 const { writeJson } = require('./ci-evidence.cjs');
 const navigationAttempts = [];
 const { hasExplicitTargetMarker } = require('../../scripts/navigation-source-map.cjs');
@@ -144,8 +145,16 @@ async function blockExternalRequests(context, origin) {
 
 function observeBrowser(page, origin) {
   const errors = [];
+  const failedImageRequests = [];
+  const failedImageConsolePaths = [];
   page.on('console', message => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    if (message.type() !== 'error') return;
+    errors.push(`console: ${message.text()}`);
+    if (message.text() !== 'Failed to load resource: net::ERR_FAILED') return;
+    try {
+      const url = new URL(message.location().url);
+      if (url.origin === origin && !url.search && !url.hash) failedImageConsolePaths.push(url.pathname);
+    } catch {}
   });
   page.on('pageerror', error => errors.push(`pageerror: ${error.message}`));
   page.on('response', response => {
@@ -161,11 +170,18 @@ function observeBrowser(page, origin) {
     if (reason.includes('err_aborted') || reason === 'csp') return;
     try {
       const url = new URL(request.url());
-      if (url.origin === origin) errors.push(`request: ${failure.errorText} ${url.pathname}`);
+      if (url.origin === origin) {
+        errors.push(`request: ${failure.errorText} ${url.pathname}`);
+        if (request.method() === 'GET' && request.resourceType() === 'image' && failure.errorText === 'net::ERR_FAILED' && !url.search && !url.hash) {
+          failedImageRequests.push(url.pathname);
+        }
+      }
     } catch {}
   });
   return {
     values: errors,
+    failedImageRequests,
+    failedImageConsolePaths,
     verify(label) {
       assert(errors.length === 0, `${label}: ${errors.join(' | ')}`);
     }
@@ -546,7 +562,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
   }
 }
 
-async function verifyBlogPage(browser, baseUrl) {
+async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = false) {
   const origin = new URL(baseUrl).origin;
   const context = await browser.newContext({
     locale: 'ja-JP',
@@ -783,10 +799,35 @@ async function verifyBlogPage(browser, baseUrl) {
     await page.screenshot({ path:path.join(ARTIFACT_DIR,'blog-first-view-390.png'), fullPage:false });
 
     const readingUi = await verifyReadingUi(browser, baseUrl, blockExternalRequests, ARTIFACT_DIR, { syntheticFixtures: !RELEASE });
+    if (recheckPaths.length) {
+      await page.evaluate(async paths => {
+        for (const pathname of paths) {
+          const response = await fetch(pathname, {
+            mode: 'same-origin', credentials: 'same-origin', redirect: 'error',
+            cache: 'no-store', signal: AbortSignal.timeout(4_000)
+          });
+          if (!response.ok || !/^image\/webp(?:;|$)/i.test(response.headers.get('content-type') || '')) {
+            throw new Error('Blog image recheck failed: ' + pathname);
+          }
+          const image = await createImageBitmap(await response.blob());
+          try {
+            if (image.width < 1 || image.height < 1) throw new Error('Blog image could not be decoded: ' + pathname);
+          } finally {
+            image.close();
+          }
+        }
+      }, recheckPaths);
+    }
+    if (canRetry) {
+      const paths = retryableBlogImages(browserState.values, browserState.failedImageRequests, browserState.failedImageConsolePaths);
+      if (paths.length) {
+        throw new RetryableBlogImagesError(paths, 'Blog browser errors: ' + browserState.values.join(' | '));
+      }
+    }
     browserState.verify('Blog browser errors');
     return { initial, resetState, topic, readingUi, errors: browserState.values };
   } catch (error) {
-    await saveScreenshot(page, 'blog.png');
+    await saveScreenshot(page, recheckPaths.length ? 'blog-image-recheck-failed.png' : 'blog.png');
     throw error;
   } finally {
     await context.close();
@@ -826,11 +867,19 @@ async function main() {
     });
     stage = 'verification';
     report.locales = new Array(LOCALES.length);
+    const runBlog = () => RELEASE && REQUESTED_BASE_URL && EXPECTED_REVISION
+      ? verifyBlogWithOneImageRetry(
+        (paths, canRetry) => verifyBlogPage(browser, baseUrl, paths, canRetry),
+        (paths, message) => {
+          writeJson(path.join(ARTIFACT_DIR, 'blog-image-recheck.json'), { paths, message });
+          console.warn('Blog image load failed; rerunning Blog in a separate browser context once');
+        })
+      : verifyBlogPage(browser, baseUrl);
     const verificationTasks = BLOG_ONLY
       ? [
           async () => {
             try {
-              report.blog = { passed: true, details: await verifyBlogPage(browser, baseUrl) };
+              report.blog = { passed: true, details: await runBlog() };
               console.log('ok - Blog initial render, search, reset, pagination, category and sidebar');
             } catch (error) {
               report.blog = { passed: false, error: error.message };
@@ -861,7 +910,7 @@ async function main() {
           },
           async () => {
             try {
-              report.blog = { passed: true, details: await verifyBlogPage(browser, baseUrl) };
+              report.blog = { passed: true, details: await runBlog() };
               console.log('ok - Blog initial render, search, reset, pagination, category and sidebar');
             } catch (error) {
               report.blog = { passed: false, error: error.message };
