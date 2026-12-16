@@ -154,6 +154,24 @@ function createLocales() {
         </details>
     </section>
     <!-- FAQ_SECTION_END -->`,
+        articleDrawerSection: `    <!-- ARTICLE_DRAWER_START -->
+    <section class="section home-secondary-section home-guides-section">
+      <h2 data-lang-key="articleDrawerTitle">Find Articles by Common Concerns</h2>
+      <p class="home-guides-lead">Browse practical guides from level-up costs to how to spend your points.</p>
+      <ul class="article-link-list home-rank-links" aria-label="Recommended guides by goal">
+        <li><a class="article-link-card home-rank-card home-rank-card--diamond" href="articles/google-play-points-platinum-diamond-cost.html"><span class="article-link-tag">Level up</span><span class="article-link-title">Platinum &amp; Diamond<wbr> Cost</span><span class="home-rank-hint">Thresholds, spend<wbr> &amp; pacing</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--gold" href="articles/google-play-points-basics.html"><span class="article-link-tag">Basics</span><span class="article-link-title">Play Points<wbr> Basics</span><span class="home-rank-hint">Levels, earn rates<wbr> &amp; perks</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--platinum" href="articles/google-play-points-use-coupons.html"><span class="article-link-tag">Spending points</span><span class="article-link-title">How to Spend<wbr> Points</span><span class="home-rank-hint">Coupons, Play<wbr> credit &amp; tips</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--silver" href="articles/google-play-points-level-maintenance-reset.html"><span class="article-link-tag">Maintenance</span><span class="article-link-title">Annual Reset &amp;<wbr> Maintenance</span><span class="home-rank-hint">How level status<wbr> carries over</span></a></li>
+      </ul>
+      <nav class="home-guide-shortcuts" aria-label="More guides">
+        <a href="points-cost/">Points cost calculator</a>
+        <a href="maintenance/platinum/">Platinum maintenance</a>
+        <a href="games/">Game calculators</a>
+        <a href="articles/">All guides</a>
+      </nav>
+    </section>
+    <!-- ARTICLE_DRAWER_END -->`,
         descriptionSection: `    <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>What You Can Do with Google Play Points Calculator</h2>
@@ -317,6 +335,24 @@ function createLocales() {
         </details>
     </section>
     <!-- FAQ_SECTION_END -->`,
+        articleDrawerSection: `    <!-- ARTICLE_DRAWER_START -->
+    <section class="section home-secondary-section home-guides-section">
+      <h2 data-lang-key="articleDrawerTitle">고민별 가이드 찾기</h2>
+      <p class="home-guides-lead">등급 승급 비용부터 포인트 활용법까지, 궁금한 주제부터 바로 확인해 보세요.</p>
+      <ul class="article-link-list home-rank-links" aria-label="목적별 추천 가이드">
+        <li><a class="article-link-card home-rank-card home-rank-card--diamond" href="articles/google-play-points-platinum-diamond-cost.html"><span class="article-link-tag">등급 승급</span><span class="article-link-title">플래티넘·다이아몬드<wbr> 비용</span><span class="home-rank-hint">달성 기준·<wbr>필요 결제액 확인</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--gold" href="articles/google-play-points-basics.html"><span class="article-link-tag">기본 가이드</span><span class="article-link-title">Play Points<wbr> 기본 안내</span><span class="home-rank-hint">등급별 적립률·<wbr>혜택 정리</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--platinum" href="articles/google-play-points-use-coupons.html"><span class="article-link-tag">포인트 사용</span><span class="article-link-title">모은 포인트<wbr> 사용법</span><span class="home-rank-hint">쿠폰·Play 크레딧<wbr> 활용 팁</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--silver" href="articles/google-play-points-level-maintenance-reset.html"><span class="article-link-tag">등급 유지</span><span class="article-link-title">연간 초기화·<wbr>등급 유지</span><span class="home-rank-hint">새해 등급 산정<wbr> 규칙 확인</span></a></li>
+      </ul>
+      <nav class="home-guide-shortcuts" aria-label="기타 가이드">
+        <a href="points-cost/">포인트별 필요 결제액</a>
+        <a href="maintenance/platinum/">플래티넘 유지 계산</a>
+        <a href="games/">게임별 계산</a>
+        <a href="articles/">가이드 전체 보기</a>
+      </nav>
+    </section>
+    <!-- ARTICLE_DRAWER_END -->`,
         descriptionSection: `    <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>Google Play Points 계산기로 할 수 있는 것</h2>
@@ -480,6 +516,24 @@ function createLocales() {
         </details>
     </section>
     <!-- FAQ_SECTION_END -->`,
+        articleDrawerSection: `    <!-- ARTICLE_DRAWER_START -->
+    <section class="section home-secondary-section home-guides-section">
+      <h2 data-lang-key="articleDrawerTitle">從常見問題尋找指南</h2>
+      <p class="home-guides-lead">從升級所需金額到點數用法，依你最在意的主題快速查看。</p>
+      <ul class="article-link-list home-rank-links" aria-label="依目的推薦指南">
+        <li><a class="article-link-card home-rank-card home-rank-card--diamond" href="articles/google-play-points-platinum-diamond-cost.html"><span class="article-link-tag">等級升級</span><span class="article-link-title">白金級・鑽石級<wbr>成本比較</span><span class="home-rank-hint">門檻、消費金額<wbr>與差異比較</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--gold" href="articles/google-play-points-basics.html"><span class="article-link-tag">基礎說明</span><span class="article-link-title">Play Points<wbr> 完整基礎</span><span class="home-rank-hint">等級門檻、積點率<wbr>與福利介紹</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--platinum" href="articles/google-play-points-use-coupons.html"><span class="article-link-tag">點數用法</span><span class="article-link-title">點數怎麼用<wbr>最划算？</span><span class="home-rank-hint">折價券、抵用金<wbr>兌換技巧</span></a></li>
+        <li><a class="article-link-card home-rank-card home-rank-card--silver" href="articles/google-play-points-level-maintenance-reset.html"><span class="article-link-tag">等級維持</span><span class="article-link-title">年度重置與<wbr>保級規則</span><span class="home-rank-hint">確認隔年資格<wbr>認定方式</span></a></li>
+      </ul>
+      <nav class="home-guide-shortcuts" aria-label="其他指南">
+        <a href="points-cost/">依點數算金額</a>
+        <a href="maintenance/platinum/">白金級維持計算</a>
+        <a href="games/">遊戲專屬計算</a>
+        <a href="articles/">所有指南</a>
+      </nav>
+    </section>
+    <!-- ARTICLE_DRAWER_END -->`,
         descriptionSection: `    <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>Google Play Points 計算機可以做什麼？</h2>

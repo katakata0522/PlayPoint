@@ -563,7 +563,10 @@ display: none;
 #reverseMode>.section:has(>#reverseResult):not(:has(.has-result)) {
 display: none;
 }
-/* 両計算モードで実行ボタンの幅を揃える。 */
+/* 両計算モードで実行ボタンの幅・高さを揃える。 */
+#calculateButton, #reverseCalculateButton {
+min-height: 48px;
+}
 #reverseMode #reverseCalculateButton {
 display: block;
 width: 100%;
@@ -642,6 +645,9 @@ color: var(--text-color);
 .result-hero__meta .result-amount__value,
 .result-hero__pace .result-amount__value {
 font-size: 1.05em;
+}
+.result-pace-value {
+white-space: nowrap;
 }
 .result-free-clear {
 padding: 0.75em;
@@ -1180,7 +1186,10 @@ gap: 0.55em;
 align-items: center;
 margin: 0.15em 0 0.75em;
 }
-.result-actions button {
+.result-actions button,
+.result-actions #copyButton,
+.result-actions #tweetButton,
+.result-actions #share-twitter-reverse {
 min-height: 44px;
 margin-top: 0;
 margin-left: 0;
@@ -1590,6 +1599,14 @@ background: rgba(11, 87, 208, 0.04);
 }
 .lp-comparison-table tr:last-child td {
 border-bottom: 0;
+}
+.lp-comparison-table--prose {
+min-width: 560px;
+}
+.lp-comparison-table--prose td:not(:first-child) {
+white-space: normal;
+word-break: normal;
+overflow-wrap: break-word;
 }
 .lp-warning-box {
 margin-top: 1.2rem;

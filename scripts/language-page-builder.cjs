@@ -199,8 +199,8 @@ function buildLocalizedHtml(indexHtml, langDir, config) {
 
   output = output.replace(/\s*<link rel="stylesheet" href="\/articles\/home-screen\.css(?:\?[^"]*)?">/, '');
 
-  // 9. 多言語版では日本語記事ドロワーを削除
-  output = output.replace(/<!-- ARTICLE_DRAWER_START -->[\s\S]*?<!-- ARTICLE_DRAWER_END -->/, '');
+  // 9. 多言語版では翻訳済みの記事導線ブロック（または空）を挿入
+  output = output.replace(/<!-- ARTICLE_DRAWER_START -->[\s\S]*?<!-- ARTICLE_DRAWER_END -->/, config.articleDrawerSection || '');
 
   // 10. 「できること」セクションの置換
   output = output.replace(/<!-- DESCRIPTION_SECTION_START -->[\s\S]*?<!-- DESCRIPTION_SECTION_END -->/, config.descriptionSection);

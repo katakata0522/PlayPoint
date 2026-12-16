@@ -24,6 +24,11 @@ function anchorTextForHref(html, href) {
   return match ? visibleText(match[1]) : null;
 }
 
+function anchorTextsForHref(html, href) {
+  return [...html.matchAll(new RegExp(`<a\\b[^>]*\\bhref="${escapeRegExp(href)}"[^>]*>([\\s\\S]*?)<\\/a>`, 'gi'))]
+    .map(match => visibleText(match[1]));
+}
+
 function anchorTextForHrefSuffix(html, suffix) {
   const match = html.match(new RegExp(`<a\\b[^>]*\\bhref="[^"]*${escapeRegExp(suffix)}"[^>]*>([\\s\\S]*?)<\\/a>`, 'i'));
   return match ? visibleText(match[1]) : null;
@@ -137,8 +142,8 @@ test('海外points-costの計算機リンクは各言語トップを指す', () 
 
   for (const [file, href, label] of cases) {
     const html = read(file);
-    assert.equal(anchorTextForHref(html, href), label, `${file}: localized calculator link`);
-    assert.notEqual(anchorTextForHref(html, '/'), label, `${file}: must not fall back to Japanese root`);
+    assert.ok(anchorTextsForHref(html, href).includes(label), `${file}: localized calculator link`);
+    assert.ok(!anchorTextsForHref(html, '/').includes(label), `${file}: must not fall back to Japanese root`);
   }
 });
 

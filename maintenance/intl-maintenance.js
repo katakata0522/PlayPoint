@@ -22,6 +22,11 @@
     currency,
     maximumFractionDigits: currency === 'USD' ? 0 : 0
   });
+  const formatCurrency = (value) => (
+    currency === 'TWD'
+      ? 'NT$' + pointFormatter.format(value)
+      : currencyFormatter.format(value)
+  );
 
   const setText = (name, value) => {
     root.querySelectorAll('[data-output="' + name + '"]').forEach((node) => {
@@ -55,12 +60,12 @@
     setText('year', String(now.getFullYear()));
     setText('target', pointFormatter.format(target));
     setText('remaining', pointFormatter.format(remaining));
-    setText('base', currencyFormatter.format(baseSpend));
-    setText('double', currencyFormatter.format(estimateSpend(remaining, 2)));
-    setText('triple', currencyFormatter.format(estimateSpend(remaining, 3)));
-    setText('monthly', currencyFormatter.format(Math.ceil(baseSpend / remainingMonths)));
-    setText('weekly', currencyFormatter.format(Math.ceil(baseSpend / remainingWeeks)));
-    setText('daily', currencyFormatter.format(Math.ceil(baseSpend / remainingDays)));
+    setText('base', formatCurrency(baseSpend));
+    setText('double', formatCurrency(estimateSpend(remaining, 2)));
+    setText('triple', formatCurrency(estimateSpend(remaining, 3)));
+    setText('monthly', formatCurrency(Math.ceil(baseSpend / remainingMonths)));
+    setText('weekly', formatCurrency(Math.ceil(baseSpend / remainingWeeks)));
+    setText('daily', formatCurrency(Math.ceil(baseSpend / remainingDays)));
     setText('days', pointFormatter.format(remainingDays));
 
     complete.hidden = remaining !== 0;

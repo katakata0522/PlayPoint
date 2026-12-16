@@ -89,3 +89,17 @@ test('計算機系モジュールは同期scriptを増やさず計測コアを�
 // T0455: .github/scripts/ui-contract-browser.cjs へ統合。監査IDと理由は履歴台帳へ保持。
 
 // T0456: tests/runtime-module-guards.test.cjs へ統合。監査IDと理由は履歴台帳へ保持。
+
+test('points-cost.js の台湾(TWD)通貨表記は NT$ プレフィックスを使う', () => {
+  const vm = require('node:vm');
+  const source = read('js/points-cost.js').replace(/^import\s+[^;]+;\s*/m, '');
+  const context = {
+    Intl,
+    Math,
+    Number,
+    document: { addEventListener() {} }
+  };
+  vm.runInNewContext(`${source}\nthis.__test = { REGIONS, formatMoney };`, context, { filename: 'points-cost.js' });
+  assert.equal(context.__test.formatMoney(15000, context.__test.REGIONS.TW), 'NT$15,000');
+  assert.equal(context.__test.formatMoney(100, context.__test.REGIONS.US), '$100.00');
+});
