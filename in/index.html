@@ -49,7 +49,7 @@
     <meta name="twitter:image" content="https://playpoint-sim.com/images/ogp/pages/in-home.jpg">
 
     <link rel="stylesheet" href="../style.css?v=8eb666b394">
-    <link rel="modulepreload" href="../js/main.js?v=99cec8ba22">
+    <link rel="modulepreload" href="../js/main.js?v=5e6af3e97f">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -59,7 +59,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=3bbe17f707">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=dea20d91ee">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -177,7 +177,7 @@
           "name": "How is the spending goal calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "By inputting your current points and target status, the calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate. It does not multiply the two rates."
+            "text": "Enter the points you still need and choose your target level. The calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate—it never multiplies the two rates together."
           }
         },
         {
@@ -185,7 +185,7 @@
           "name": "How does 'Points from spending' work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "By inputting the spending amount, the tool simulates expected points using the higher of your base earn rate and any special earn rate shown in Google Play."
+            "text": "Enter your planned spending amount to estimate the points you'll earn using the higher of your base earn rate and any special earn rate shown in Google Play."
           }
         },
         {
@@ -193,15 +193,15 @@
           "name": "Is this an official Google page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. This site is an unofficial personal tool and is not operated by Google. Use the calculation result as an estimate, and check the official Google Play screen for the latest status conditions and benefits."
+            "text": "No. This site is an unofficial independent tool and is not operated by Google. Treat the calculation result as an estimate, and check the official Google Play screen for the latest level requirements and benefits."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my weekly prize diary data saved?",
+          "name": "Is my weekly prize log data saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Diary data is stored only in this browser's local storage. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed."
+            "text": "Your weekly log is stored only in this browser on this device. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed."
           }
         }
       ]
@@ -264,17 +264,17 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <div class="header-links">
             <a href="../en/articles/google-play-points-country-differences.html" class="country-rules-link" data-country-notes-link data-lang-key="linkAttention">Country rules</a>
             <a href="../en/games/" data-lang-key="linkGames">Game calculators (U.S. rules, not India)</a>
-            <a href="../en/articles/" data-lang-key="linkArticles">English guides</a>
+            <a href="../en/articles/" data-lang-key="linkArticles">U.S. English guides</a>
         </div>
     </div>
 
 <h1 id="main-title" data-lang-key="mainTitle">Google Play Points Calculator — India</h1>
-    <p id="site-description" class="site-description" data-lang-key="siteDescription">Enter your levels and points needed to estimate spending in Indian rupees.</p>
+    <p id="site-description" class="site-description" data-lang-key="siteDescription">Select your current and target levels and enter the points needed to estimate spending in Indian rupees.</p>
 
     <div class="tab-switch" role="tablist">
         <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">Spending for a goal</button>
         <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">Points from spending</button>
-        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">Weekly Prizes Diary</button>
+        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">Weekly Prizes Log</button>
     </div>
 
     <div id="mainMode" role="tabpanel" aria-labelledby="tab-main" aria-hidden="false" data-visible-base-rate-layout="true">
@@ -352,10 +352,10 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             </label>
             <input type="number" id="amountYen" min="0.01" step="0.01" placeholder="e.g. 500" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder">
             <details id="reverse-basis-settings" class="calculator-basis-settings">
-                <summary data-lang-key="eligibleAmountSummary">Set eligible price before tax (optional)</summary>
-                <label for="reverseEligibleAmount" data-lang-key="eligibleAmountLabel">Eligible price before tax</label>
+                <summary data-lang-key="eligibleAmountSummary">Set eligible price before GST (optional)</summary>
+                <label for="reverseEligibleAmount" data-lang-key="eligibleAmountLabel">Eligible price before GST (excluding 18% GST)</label>
                 <input type="number" id="reverseEligibleAmount" min="0" step="0.01" inputmode="decimal" aria-describedby="reverse-points-basis">
-                <p id="reverse-points-basis" class="calculator-basis-note" data-lang-key="eligibleAmountHelp">Enter this only if you know the before-tax price. Leave blank to estimate from the amount above.</p>
+                <p id="reverse-points-basis" class="calculator-basis-note" data-lang-key="eligibleAmountHelp">Indian Play Store prices include GST. Enter the pre-GST item price from your receipt if known, or leave blank for a rough estimate from the total above.</p>
             </details>
 
             <label for="reverseStatus" class="label-with-tooltip">
@@ -429,9 +429,9 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <p data-lang-key="yearlyChartDescription">Compare monthly recorded points only on this device.</p>
             <div id="diary-year-chart" class="diary-year-chart" role="img" aria-label="Compare monthly recorded points only on this device." data-lang-aria="yearlyChartDescription"></div>
         </section>
-        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">[!] Diary data is stored only in this browser’s local storage. It will not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</div>
+        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">Note: Your weekly log is stored only in this browser on this device. Clearing site data, using private browsing, or switching devices will erase it—keep an exported copy if needed.</div>
         <div class="diary-reminder-section">
-            <h4 data-lang-key="reminderTitle">Friday Reward Notification (Calendar)</h4>
+            <h4 data-lang-key="reminderTitle">Weekly Prize Friday Reminder (Calendar)</h4>
             <p data-lang-key="reminderDesc">For eligible accounts with regular weekly prizes, set a Friday reminder to check the Perks screen.</p>
             <div class="reminder-btn-group">
                 <a id="register-google-cal-btn" class="calendar-btn google" href="#" target="_blank" rel="noopener noreferrer" data-lang-key="btnGoogleCal">Add to Google Calendar</a>
@@ -447,7 +447,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <div id="backup-input-wrapper" class="hidden" hidden aria-hidden="true">
                 <label for="diaryBackupData" class="visually-hidden" data-lang-key="backupDataLabel">Data to restore</label>
                 <textarea id="diaryBackupData" placeholder="Paste your exported data here" data-lang-placeholder="backupPlaceholder"></textarea>
-                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">Execute Restore</button>
+                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">Restore data</button>
             </div>
         </div>
     </div>
@@ -469,24 +469,24 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <h2>❓ Frequently Asked Questions (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. How is the spending goal calculated?</summary>
-            <p>A. By inputting your current points and target status, the calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate. It does not multiply the two rates.</p>
+            <p>A. Enter the points you still need and choose your target level. The calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate—it never multiplies the two rates together.</p>
         </details>
         <details class="faq-item">
             <summary>Q. How does 'Points from spending' work?</summary>
-            <p>A. By inputting the spending amount, the tool simulates expected points using the higher of your base earn rate and any special earn rate shown in Google Play.</p>
+            <p>A. Enter your planned spending amount to estimate the points you'll earn using the higher of your base earn rate and any special earn rate shown in Google Play.</p>
         </details>
         <details class="faq-item">
             <summary>Q. Is this an official Google page?</summary>
-            <p>A. No. This site is an unofficial personal tool and is not operated by Google. Use the calculation result as an estimate, and check the official Google Play screen for the latest status conditions and benefits.</p>
+            <p>A. No. This site is an unofficial independent tool and is not operated by Google. Treat the calculation result as an estimate, and check the official Google Play screen for the latest level requirements and benefits.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. Is my weekly prize diary data saved?</summary>
-            <p>A. Diary data is stored only in this browser's local storage. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</p>
+            <summary>Q. Is my weekly prize log data saved?</summary>
+            <p>A. Your weekly log is stored only in this browser on this device. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</p>
         </details>
     </section>
     <!-- FAQ_SECTION_END -->
 
-    <div class="region-fact-note" role="note" aria-label="India Play Points official conditions"><p><strong>India edition:</strong> Bronze earns 1 point per ₹5 of eligible pre-tax spending; ₹5 is the earning unit, not the rupee cash value of a point. Google currently lists Bronze, Silver, Gold, and Platinum for India, with Platinum starting at 4,000 points.</p><p>For example, ₹500 of eligible spending earns about 100 points at Bronze; to value points you already have, compare the reward and required points in your Play Points Use tab. Points cannot be converted to cash.</p><p><a href="google-play-points-guide.html">Read the India Play Points Levels &amp; ₹5 Earning Guide (Bronze–Platinum)</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DIN&hl=en-IN" target="_blank" rel="noopener noreferrer">Check the official Google Play India level and earn-rate table</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DIN&hl=en" target="_blank" rel="noopener noreferrer">India earning and redemption rules</a></p></div>
+    <div class="region-fact-note" role="note" aria-label="India Play Points official conditions"><p><strong>India edition:</strong> Bronze earns 1 point per ₹5 of eligible pre-GST spending; ₹5 is the earning unit, not the rupee cash value of a point. Google currently lists Bronze, Silver, Gold, and Platinum for India, with Platinum starting at 4,000 points.</p><p>For example, ₹500 of eligible pre-GST spending earns about 100 points at Bronze; to value points you already have, compare the reward and required points in your Play Points Use tab. Points cannot be converted to cash.</p><p><a href="google-play-points-guide.html">Read the India Play Points Levels &amp; ₹5 Earning Guide (Bronze–Platinum)</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DIN&hl=en-IN" target="_blank" rel="noopener noreferrer">Check the official Google Play India level and earn-rate table</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DIN&hl=en-IN" target="_blank" rel="noopener noreferrer">India earning and redemption rules</a></p></div>
 
 <footer class="page-footer">
         <p class="footer-nav-links">
@@ -531,7 +531,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/main.js?v=99cec8ba22"></script>
+<script type="module" src="../js/main.js?v=5e6af3e97f"></script>
 <script src="../js/third-party.js?v=0539c17639" defer></script>
 
 </body>

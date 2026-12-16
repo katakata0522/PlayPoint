@@ -19,8 +19,8 @@ const LOCALES = {
     lastUpdatedLabel: 'Last updated',
     referenceLabel: 'Japanese reference page',
     policyLabel: 'Editorial policy',
-    privacyLabel: 'Privacy Policy (Japanese)',
-    termsLabel: 'Terms of Service (Japanese)',
+    privacyLabel: 'Privacy Policy',
+    termsLabel: 'Terms of Service',
     estimateTitle: 'How to read this estimate',
     estimateBody: 'Use the result to match planned purchases with the confirmed earning rate available to your account. Check eligible items and the offer period in Google Play, then recalculate the remaining progress after points are credited.',
     disclaimer: 'This page provides a planning estimate. Google Play Points terms, eligibility, promotions, and timing can differ by country or account, so check the Google Play app before purchasing.',
@@ -47,8 +47,8 @@ const LOCALES = {
     lastUpdatedLabel: '업데이트',
     referenceLabel: '일본어 참고 페이지',
     policyLabel: '운영 및 검증 방침',
-    privacyLabel: '개인정보처리방침 (일본어)',
-    termsLabel: '이용약관 (일본어)',
+    privacyLabel: '개인정보처리방침',
+    termsLabel: '이용약관',
     estimateTitle: '예상치를 읽는 방법',
     estimateBody: '계산 결과는 예정된 결제를 계정에 확인된 적립률과 맞추는 기준입니다. Google Play 앱에서 대상 상품과 오퍼 기간을 확인하고, 포인트 반영 후 남은 진행도를 다시 계산하세요.',
     disclaimer: '이 페이지는 계획용 예상치입니다. Google Play Points 조건, 대상 결제, 프로모션, 반영 시점은 국가와 계정에 따라 달라질 수 있으므로 결제 전 Google Play 앱에서 확인하세요.',
@@ -68,15 +68,15 @@ const LOCALES = {
     blog: '指南',
     back: '返回計算機',
     author: 'Katakata',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     trademarkNotice: 'Google Play、Google Play 標誌及 Android 均為 Google LLC 的商標。本網站為獨立營運的非官方計算工具，與 Google LLC 及所提及遊戲的開發或發行商無隸屬或認可關係。',
     relatedTitle: '相關指南',
     regionNoteTitle: '地區確認',
     lastUpdatedLabel: '更新日期',
     referenceLabel: '日文參考頁',
     policyLabel: '營運與驗證方針',
-    privacyLabel: '隱私權政策 (日文)',
-    termsLabel: '服務條款 (日文)',
+    privacyLabel: '隱私權政策',
+    termsLabel: '服務條款',
     estimateTitle: '如何閱讀這個估算',
     estimateBody: '計算結果可用來把原本規劃的購買與帳號確認適用的積點率相配合。請在 Google Play App 確認適用商品與活動期間，點數入帳後再計算剩餘進度。',
     disclaimer: '本頁提供規劃用估算。Google Play Points 的適用付款、活動特別積點率、回饋時間與條款可能因國家、地區或帳號而不同，購買前請先在 Google Play App 內確認。',
@@ -142,24 +142,24 @@ const PAGE_TYPES = {
       ]
     },
     tw: {
-      title: 'Google Play Points 鑽石等級需要多少？',
+      title: 'Google Play Points 鑽石級需要多少？',
       description: '估算台灣 Google Play Points 鑽石級（15,000 點）所需點數與未稅消費金額，並比較目前等級積點率、活動特別積點率與美日韓地區規則差異。',
-      eyebrow: '鑽石等級規劃',
-      h1: 'Google Play Points 鑽石等級需要多少？',
-      lead: '想衝鑽石等級時，先確認還差多少點、是否有活動特別積點率，以及所在地區的規則是否相同，會比直接估總金額更安全。',
-      cta: '計算鑽石等級進度',
+      eyebrow: '鑽石級規劃',
+      h1: 'Google Play Points 鑽石級需要多少？',
+      lead: '想衝鑽石級時，先確認還差多少點、是否有活動特別積點率，以及所在地區的規則是否相同，會比直接估總金額更安全。',
+      cta: '計算鑽石級進度',
       secondary: '查看台灣各等級權益',
       secondaryHref: '/tw/articles/google-play-points-levels.html',
-      summary: ['預設: 白金到鑽石', '適合: 接近最高等級的使用者', '確認: 剩餘點數與活動條件'],
+      summary: ['預設: 白金級到鑽石級', '適合: 接近最高等級的使用者', '確認: 剩餘點數與活動條件'],
       sections: [
         ['先看剩餘點數', '請以 Google Play App 顯示的剩餘點數為準。若輸入累積總點數，估算金額可能會失真。'],
         ['地區差異', '台灣、日本、韓國、美國的活動顯示與回饋條件可能不同。計算後仍要回到 App 確認。'],
         ['是否等待活動', '如果估算金額高於平常消費，請比較目前等級的基本積點率與 Google Play 顯示的活動特別積點率，不要為了等級增加不必要支出。']
       ],
       faq: [
-        ['這能保證官方鑽石條件嗎？', '不能。這是依輸入值估算，官方進度仍以 Google Play App 顯示為準。'],
+        ['這個試算能代表官方鑽石級標準嗎？', '不能。這是依輸入值估算，官方進度仍以 Google Play App 顯示為準。'],
         ['可以輸入活動特別積點率嗎？', '可以，但請輸入 Google Play 顯示的最終特別積點率，並且只用於實際符合活動資格的消費。'],
-        ['鑽石等級一定值得嗎？', '不一定，取決於你是否真的會使用相關回饋。']
+        ['鑽石級一定值得嗎？', '不一定，取決於你是否真的會使用相關回饋。']
       ]
     }
   },
@@ -214,25 +214,25 @@ const PAGE_TYPES = {
       ]
     },
     tw: {
-      title: 'Google Play Points 白金等級需要多少？',
-      description: '估算台灣 Google Play Points 白金等級所需點數與大約課金金額，並整理台灣、美國、韓國與日本的等級門檻及回饋差異。',
-      eyebrow: '白金等級規劃',
-      h1: 'Google Play Points 白金等級需要多少？',
-      lead: '白金是許多使用者會先規劃的等級。請先確認還差多少點，再比較目前等級回饋、活動特別積點率與所在地區的適用條件。',
-      cta: '計算白金等級進度',
-      secondary: '比較鑽石等級',
+      title: 'Google Play Points 白金級需要多少？',
+      description: '估算台灣 Google Play Points 白金級所需點數與大約課金金額，並整理台灣、美國、韓國與日本的等級門檻及回饋差異。',
+      eyebrow: '白金級規劃',
+      h1: 'Google Play Points 白金級需要多少？',
+      lead: '白金級是許多使用者會先規劃的等級。請先確認還差多少點，再比較目前等級回饋、活動特別積點率與所在地區的適用條件。',
+      cta: '計算白金級進度',
+      secondary: '比較鑽石級',
       secondaryHref: '/tw/status/diamond/',
-      summary: ['預設: 黃金級到白金', '適合: 規劃下一個等級', '確認: 剩餘點數、特別積點率、地區條件'],
+      summary: ['預設: 黃金級到白金級', '適合: 規劃下一個等級', '確認: 剩餘點數、特別積點率、地區條件'],
       sections: [
         ['從剩餘點數開始', '請輸入 Google Play App 顯示的目標剩餘點數，而不是累積總點數。'],
-        ['確認台灣適用條件', 'Google Play Points 的回饋率、優惠與活動可能因國家或帳號不同。計算結果應作為規劃參考，最終仍以 App 為準。'],
-        ['比較一般與活動特別積點率', '先以目前等級基本積點率建立基準，只有在該筆消費確定符合活動時，才輸入 Google Play 顯示的最終特別積點率進行估算。'],
-        ['判斷白金是否值得', '如果金額接近原本計畫的消費，白金可能值得考慮；如果只是為了等級而新增支出，應先比較回饋價值。']
+        ['確認台灣適用條件', 'Google Play Points 的積點率、優惠與活動可能因國家或帳號不同。計算結果應作為規劃參考，最終仍以 App 為準。'],
+        ['比較一般與活動特別積點率', '先以目前等級基本積點率建立基準，只有在該筆消費確定符合活動時，才輸入 Google Play 顯示的最終特別積點率估算。'],
+        ['判斷白金級是否值得', '如果金額接近原本計畫的消費，白金級可能值得考慮；如果只是為了等級而新增支出，應先比較回饋價值。']
       ],
       faq: [
-        ['這能用來估算台灣 Google Play Points 白金嗎？', '可以作為估算，但官方進度與適用條件仍以 Google Play App 顯示為準。'],
+        ['這能用來估算台灣 Google Play Points 白金級嗎？', '可以作為估算，但官方進度與適用條件仍以 Google Play App 顯示為準。'],
         ['美國或韓國也能參考嗎？', '可以參考計算方式，但國家與帳號條件可能不同，請不要直接套用同一數字。'],
-        ['應該等活動再衝白金嗎？', '如果原本就有計畫消費，且活動資格明確，比較目前等級基本積點率與 Google Play 顯示的最終特別積點率會更好判斷。']
+        ['應該等活動再衝白金級嗎？', '如果原本就有計畫消費，且活動資格明確，比較目前等級基本積點率與 Google Play 顯示的最終特別積點率會更好判斷。']
       ]
     }
   },
@@ -293,7 +293,7 @@ const PAGE_TYPES = {
       h1: 'Google Play Points 黃金級需要多少？',
       lead: '黃金級通常是第一個比較容易規劃的目標。請輸入還差多少點，再比較一般回饋、活動特別積點率與地區條件。',
       cta: '計算黃金級進度',
-      secondary: '比較白金等級',
+      secondary: '比較白金級',
       secondaryHref: '/tw/status/platinum/',
       summary: ['預設: 銀級到黃金級', '適合: 第一個實際目標', '確認: 剩餘點數與地區條件'],
       sections: [
@@ -303,9 +303,9 @@ const PAGE_TYPES = {
         ['避免為等級硬買', '如果估算金額高於平常消費，維持目前等級可能更合理。']
       ],
       faq: [
-        ['黃金級適合作為第一個目標嗎？', '通常適合，因為比白金或鑽石更容易用平常消費來比較。'],
+        ['黃金級適合作為第一個目標嗎？', '通常適合，因為比白金級或鑽石級更容易用平常消費來比較。'],
         ['可以輸入活動特別積點率嗎？', '可以，但必須是實際符合活動資格的消費。'],
-        ['這能取代官方進度嗎？', '不能。官方進度仍以 Google Play App 顯示為準。']
+        ['這能取代 Google Play 內的官方進度嗎？', '不能。官方進度仍以 Google Play App 顯示為準。']
       ]
     }
   },
@@ -396,7 +396,7 @@ const PAGE_TYPES = {
       description: 'Compare regular Google Play Points earning with a 2x promotion and estimate the spending needed for status progress.',
       eyebrow: '2x promotion estimate',
       h1: 'How much does a Google Play Points 2x promotion help?',
-      lead: 'This legacy “2x” page models a final special earn rate of 2 points per $1 when Google Play shows that rate for an eligible purchase. It does not multiply your tier base rate by 2.',
+      lead: 'This calculator models a final special earn rate of 2 points per $1 when Google Play shows that rate for an eligible purchase. It does not double your current level base rate.',
       cta: 'Calculate with 2 pt / $1',
       secondary: 'Compare 3x promotion',
       secondaryHref: '/en/campaign/3x/',
@@ -417,7 +417,7 @@ const PAGE_TYPES = {
       description: 'Google Play Points 2배 프로모션에서 필요한 결제 금액을 비교하고, 일반 적립과 프로모션 적용 시 차이를 한국어로 확인합니다.',
       eyebrow: '2배 프로모션 예상',
       h1: 'Google Play Points 2배 프로모션은 얼마나 도움이 될까요?',
-      lead: '2배 프로모션은 필요한 금액을 낮출 수 있지만, 대상 결제일 때만 의미가 있습니다. 이 기존 “2배” 페이지는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 2pt로 표시될 때 그 값을 사용하며, 등급 기본 적립률에 2를 곱하지 않습니다.',
+      lead: '2배 프로모션은 필요한 금액을 낮출 수 있지만, 대상 결제일 때만 의미가 있습니다. 이 페이지에서는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 2pt로 표시되는 경우를 기준으로 계산하며, 등급 기본 적립률에 2를 곱하지 않습니다.',
       cta: '1,000원당 2pt로 계산하기',
       secondary: '3배 프로모션 비교',
       secondaryHref: '/ko/campaign/3x/',
@@ -438,20 +438,20 @@ const PAGE_TYPES = {
       description: '使用 Google Play Points 2 倍活動估算所需消費，並和一般 1 倍累積比較，判斷活動是否值得等待。',
       eyebrow: '2 倍活動估算',
       h1: 'Google Play Points 2 倍活動能省多少？',
-      lead: '2 倍活動可能降低達成目標所需金額，但前提是該筆消費符合資格。這個保留「2 倍」搜尋名稱的頁面，僅在 Google Play 對符合資格的消費顯示最終特別積點率為每 NT$30 2 點時使用 2，不會把等級基本積點率乘以 2。',
+      lead: '2 倍活動有機會降低達成目標所需的消費金額，但前提是該筆消費符合活動資格。當 Google Play 對符合資格的消費顯示最終特別積點率為「每 NT$30 2 點」時，請直接以 2 試算（不會把你原本的等級基本積點率乘以 2）。',
       cta: '以每 NT$30 2 點計算',
       secondary: '比較 3 倍活動',
       secondaryHref: '/tw/campaign/3x/',
       summary: ['預設：特別積點率每 NT$30 2 點', '適合: 已計畫的消費', '確認: 適用 App、上限、回饋時間'],
       sections: [
-        ['比較基本積點率與每 NT$30 2 點', '先以目前等級基本積點率為基準，只有 Google Play 對該筆消費顯示最終特別積點率為每 NT$30 2 點時，才輸入 2 進行比較。'],
+        ['比較基本積點率與每 NT$30 2 點', '先以目前等級基本積點率為基準，只有 Google Play 對該筆消費顯示最終特別積點率為每 NT$30 2 點時，才輸入 2 來試算比較。'],
         ['資格條件很重要', '活動可能限制 App、付款方式或加碼點數上限。'],
         ['避免為活動硬買', '活動適合調整原本就要買的項目，不適合為了等級增加不必要支出。']
       ],
       faq: [
         ['2 倍會讓成本剛好減半嗎？', '不會直接減半。每 NT$30 2 點的特別積點率是與會員等級基本積點率比較，不是把基本積點率乘以 2；上限與適用條件也要確認。'],
         ['禮物卡也算嗎？', '可能與直覺不同，請確認所在地區的規則。'],
-        ['2 倍足夠升白金或鑽石嗎？', '取決於剩餘點數，請搭配 Google Play App 的進度查看。']
+        ['2 倍足夠升白金級或鑽石級嗎？', '取決於剩餘點數，請搭配 Google Play App 的進度查看。']
       ]
     }
   },
@@ -466,7 +466,7 @@ const PAGE_TYPES = {
       description: 'Compare regular Google Play Points earning with a 3x promotion and estimate whether waiting changes the required spending.',
       eyebrow: '3x promotion estimate',
       h1: 'How much does a Google Play Points 3x promotion help?',
-      lead: 'This legacy “3x” page models a final special earn rate of 3 points per $1 when Google Play shows that rate for an eligible purchase. It does not multiply your tier base rate by 3.',
+      lead: 'This calculator models a final special earn rate of 3 points per $1 when Google Play shows that rate for an eligible purchase. It does not multiply your current level base rate by 3.',
       cta: 'Calculate with 3 pt / $1',
       secondary: 'Should I wait for a promotion?',
       secondaryHref: '/en/campaign/wait/',
@@ -488,7 +488,7 @@ const PAGE_TYPES = {
       description: 'Google Play Points 3배 프로모션 기준으로 필요한 결제 금액을 비교하고, 보너스 조건과 일반 적립 기준의 차이를 한국어로 점검합니다.',
       eyebrow: '3배 프로모션 예상',
       h1: 'Google Play Points 3배 프로모션은 얼마나 도움이 될까요?',
-      lead: '이 기존 “3배” 페이지는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 3pt로 표시될 때 그 값을 사용합니다. 현재 등급의 기본 적립률에 3을 곱하지 않습니다.',
+      lead: '이 페이지에서는 Google Play에 대상 결제의 최종 특별 적립률이 1,000원당 3pt로 표시되는 경우를 기준으로 계산하며, 현재 등급의 기본 적립률에 3을 곱하지 않습니다.',
       cta: '1,000원당 3pt로 계산하기',
       secondary: '프로모션을 기다릴지 보기',
       secondaryHref: '/ko/campaign/wait/',
@@ -510,7 +510,7 @@ const PAGE_TYPES = {
       description: '使用 Google Play Points 3 倍活動估算所需消費，並檢查活動條件、剩餘點數與一般累積時的差異。',
       eyebrow: '3 倍活動估算',
       h1: 'Google Play Points 3 倍活動能省多少？',
-      lead: '這個保留「3 倍」搜尋名稱的頁面，僅在 Google Play 對符合資格的消費顯示最終特別積點率為每 NT$30 3 點時使用 3；不會把會員等級的基本積點率再乘以 3。',
+      lead: '當 Google Play 對符合資格的消費顯示最終特別積點率為「每 NT$30 3 點」時，請直接以 3 試算，系統不會把會員等級的基本積點率再乘以 3。',
       cta: '以每 NT$30 3 點計算',
       secondary: '判斷是否等待活動',
       secondaryHref: '/tw/campaign/wait/',
@@ -902,7 +902,7 @@ const ARTICLE_LABELS = {
     nextStep: '下一步',
     authorAria: '文章作者',
     authorLabel: '文章作者',
-    authorNameSuffix: 'Google Play Points 計算器編輯',
+    authorNameSuffix: 'Google Play Points 計算機編輯',
     authorBody: '這篇文章是為了協助實際判斷而寫的規劃筆記。Google Play 條款、回饋、活動與適用資格可能因國家、地區或帳號而不同，最終仍以官方畫面為準。',
     backToGuides: '返回指南',
     calculatorTop: '計算機首頁',
@@ -1137,7 +1137,7 @@ const TW_ARTICLES = [
     file: 'tw/articles/google-play-points-not-showing.html',
     jaAlternate: '/articles/2026-03-10-play-points-reflection-timing.html',
     lang: 'zh-TW',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     labels: ARTICLE_LABELS.tw,
     ctaHref: '/tw/',
     faqStructuredData: true,
@@ -1175,7 +1175,7 @@ const TW_ARTICLES = [
   {
     file: 'tw/articles/google-play-points-levels.html',
     lang: 'zh-TW',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     labels: ARTICLE_LABELS.tw,
     ctaHref: '/tw/',
     nextLinks: [
@@ -1208,7 +1208,7 @@ const TW_ARTICLES = [
     file: 'tw/articles/google-play-points-gift-cards.html',
     jaAlternate: '/articles/2025-12-25-gift-card.html',
     lang: 'zh-TW',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     labels: ARTICLE_LABELS.tw,
     ctaHref: '/tw/',
     officialSourceTitle: 'Google Play 禮物卡提供國家與限制',
@@ -1245,7 +1245,7 @@ const TW_ARTICLES = [
   {
     file: 'tw/articles/google-play-points-promotion-not-applied.html',
     lang: 'zh-TW',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     labels: ARTICLE_LABELS.tw,
     ctaHref: '/tw/',
     faqStructuredData: true,
@@ -1269,21 +1269,21 @@ const TW_ARTICLES = [
     intro: '活動加碼比預期少，或購買後遲遲沒看到額外點數入帳嗎？這時候先別急著再買一單測試，建議先分清一般點數與活動加碼，再依序核對活動啟用狀態、購買日期、適用 App、付款方式與加碼上限。直接把這幾項對照原本的訂單紀錄，往往能更快找出落差出在哪裡。',
     sections: [
       ['先看一般點數是否已入帳', ['如果帳號裡已經看得到這筆消費的一般點數，只是少了活動加碼，通常代表交易本身有成功被系統記錄，問題多半出在活動套用條件或兩者的入帳時間差，而不一定是整筆購買失敗。', '想算出實際少了多少點數時，可以先打開計算機，用同一筆消費金額分別依目前等級的一般積點率與 Google Play 顯示的最終活動特別積點率估算一次。把兩邊算出來的差額拿去對照點數記錄明細，就能清楚鎖定缺少的加碼部分。']],
-      ['確認活動是否需要事前啟用', ['Google Play 的加碼活動並不全都是看到頁面就會自動套用，有不少優惠必須先點擊參加或按下啟用按鈕才算生效。這時不妨回到 Google Play App 內的點數與優惠頁面，檢查該活動目前是不是已經處於啟用狀態。', '還要特別留意時間先後順序：如果在點擊啟用之前就已經完成結帳，事後才按下啟用按鈕，這筆訂單通常不會被溯及既往補發加碼點數。把電子收據上的結帳時間和實際啟用活動的時間分開比對，經常就能解開為什麼沒有加碼的疑問。']],
+      ['確認活動是否需要事前啟用', ['Google Play 的加碼活動並不全都是看到頁面就會自動套用，有不少優惠必須先點選參加或按下啟用按鈕才算生效。這時不妨回到 Google Play App 內的點數與優惠頁面，檢查該活動目前是不是已經處於啟用狀態。', '還要特別留意時間先後順序：如果在點選啟用之前就已經完成結帳，事後才按下啟用按鈕，這筆訂單通常不會被溯及既往補發加碼點數。把電子收據上的結帳時間和實際啟用活動的時間分開比對，經常就能解開為什麼沒有加碼的疑問。']],
       ['檢查期間、App 與付款條件', ['活動可能只適用特定 App、遊戲、商品、期間或付款方式。訂閱續約、試用轉付費、促銷餘額或禮物卡餘額，也可能需要特別確認。', '把收據上的購買日期、商品名稱和活動條件對照，可以更快排除不適用的原因。', '也要核對實際購買時使用的裝置。「電腦點數倍增」只適用於電腦購買，手機消費不適用；即使已啟用這項加碼，手機訂單也不會因此改用電腦限定的積點率。', '手機與電腦皆適用的點數倍增不會特別標示「電腦」。適用範圍可能是單一遊戲，也可能是 Google Play 消費；仍需查看自己優惠中的遊戲範圍、啟用要求與到期日。這項裝置規則不代表每個台灣帳號目前都有同一個活動。']],
       ['留意加碼上限與點數入帳時間差', ['許多加碼優惠會設定每個帳號的單次或活動期間最高點數上限，一旦累積到的額外點數已達上限，超過部分的消費就不會再繼續給予加碼。若入帳點數比預期少了一截，可以先回頭看看條款裡有沒有註明加碼上限。', '此外，一般點數與活動加碼不見得會同時出現在總餘額上，有時還會因請款或內容處理進度而稍微延後顯示。只盯著剛結帳完那一瞬間的餘額變化容易太早下結論，打開 Google Play 的「點數記錄」查看逐筆明細會更準確。']],
       ['聯絡支援前先整理訂單紀錄與估算明細', ['如果上面所有積點條件都核對過確定符合，點數記錄裡卻還是找不到加碼點數，在聯繫官方支援前可以先把手邊資料整理成一份清單，包含實際購買日期與時間、活動名稱、依一般積點率估算的結果、依最終活動特別積點率估算的結果，以及畫面上實際顯示的點數。', '記得切勿把完整的訂單編號或付款資訊公開張貼在社群或討論區。PlayPoint 計算機無法直接查詢帳號或替你補發點數，但把這些數字先整理清楚，就能在向 Google Play 支援團隊說明狀況時省下不少來回溝通的時間。']]
     ],
     faq: [
       ['為什麼 2 倍活動不是剛好兩倍？', '實際入帳點數不一定是表面數字的剛好兩倍，常見原因包括觸及單次或活動總加碼上限，或是消費金額中有部分項目不在適用範圍內。此外，Google Play 會依商品逐項處理稅額與四捨五入，一般點數和活動加碼有時也會分開顯示在點數記錄裡。先比對明細中的一般點數與加碼項目，通常就能看出差額是怎麼來的。'],
-      ['沒有先啟用活動就購買，還會套用嗎？', '多數需要點擊參加的加碼活動都不會回溯套用在啟用前完成的消費，因此先買後按通常拿不到額外點數。不過每檔活動的規則不完全相同，仍有部分優惠屬於符合條件即自動生效的類型。最保險的做法是回到 Google Play App 內的該活動頁面，核對活動是否要求事前啟用，並把收據上的結帳時間與啟用時間拿來比對。'],
+      ['沒有先啟用活動就購買，還會套用嗎？', '多數需要點選參加的加碼活動都不會回溯套用在啟用前完成的消費，因此先買後按通常拿不到額外點數。不過每檔活動的規則不完全相同，仍有部分優惠屬於符合條件即自動生效的類型。最保險的做法是回到 Google Play App 內的該活動頁面，核對活動是否要求事前啟用，並把收據上的結帳時間與啟用時間拿來比對。'],
       ['活動沒套用應該立刻退款嗎？', '剛結帳完沒看到加碼時不建議馬上申請退款，因為有時只是點數入帳較慢，或是某個參與條件沒有對上。一旦進行退款，除了這筆消費原本賺到的一般點數可能被扣回之外，也可能影響後續的等級進度或優惠資格。先查清楚點數記錄、訂單明細與活動條款，確認無誤卻仍未入帳時再聯絡官方支援會比較穩妥。']
     ]
   },
   {
     file: 'tw/articles/google-play-points-country-differences.html',
     lang: 'zh-TW',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     labels: ARTICLE_LABELS.tw,
     ctaHref: '/tw/',
     faqStructuredData: true,
@@ -1310,7 +1310,7 @@ const TW_ARTICLES = [
       ['先確認是否符合變更資格', ['官方說明表示，兩次變更之間至少要相隔 90 天，你必須位於新地區並擁有當地可用的付款方式。Google 家庭群組成員無法直接變更 Play 國家/地區。', '符合條件後，新付款資料可能需要最長 48 小時才會反映。畫面沒有立即更新時，先確認目前國家與付款資料，不要急著重複購買。']],
       ['舊地區的 Play 餘額無法在新地區使用', ['舊地區的 Google Play 餘額不能在新地區使用，但會繼續連結在舊地區。不要把這筆餘額直接換算成新地區可用的購買預算。', '禮物卡、促銷餘額與幣別都有明顯地區限制。為了清空餘額而臨時消費，也不一定比保留更划算。']],
       ['既有訂閱不會自動轉到新付款資料', ['未取消的既有訂閱可能繼續使用舊付款資料扣款。若內容在新地區沒有提供，使用方式也可能改變。', '請逐一查看下一次扣款日、付款方式與服務提供地區。在新地區重新訂閱前，先避免舊訂閱仍在運作造成重複付款。']],
-      ['變更前檢查清單', ['記錄 Play Points 餘額與等級、尚未使用的優惠券、Play 餘額、有效訂閱，以及是否加入家庭群組。畫面截圖只供自己保存，不要公開訂單編號。', '變更後若點數沒有顯示，依序確認 Google 帳號、國家/地區是否已更新，以及購買使用哪個付款資料。計算器只能協助比較，無法讀取帳號的實際移轉狀態。']]
+      ['變更前檢查清單', ['記錄 Play Points 餘額與等級、尚未使用的優惠券、Play 餘額、有效訂閱，以及是否加入家庭群組。畫面截圖只供自己保存，不要公開訂單編號。', '變更後若點數沒有顯示，依序確認 Google 帳號、國家/地區是否已更新，以及購買使用哪個付款資料。計算機只能協助比較，無法讀取帳號的實際移轉狀態。']]
     ],
     faq: [
       ['變更國家/地區後可以保留 Play Points 嗎？', '依官方說明，既有點數會失去，等級也不會移轉。操作前請再次確認最新規則。'],
@@ -1322,7 +1322,7 @@ const TW_ARTICLES = [
     file: 'tw/articles/google-play-points-subscriptions.html',
     jaAlternate: '/articles/2025-12-25-subscription.html',
     lang: 'zh-TW',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     labels: ARTICLE_LABELS.tw,
     ctaHref: '/tw/',
     faqStructuredData: true,
@@ -1349,7 +1349,7 @@ const TW_ARTICLES = [
       ['首次加碼與每月積點要分開算', ['畫面若顯示首次訂閱額外點數，可能僅限首次訂閱。把這項加碼套用到每個月，會讓預估結果明顯偏高。', '請把一般回饋與首次加碼分成兩列。計算時先看目前等級的一般積點率，只有官方畫面明確顯示最終活動特別積點率時才加入比較。']],
       ['確認試用結束與實際扣款時間', ['免費試用開始日不一定是點數產生的日期。檢查時應以 Google Play 訂單實際完成的付費日期為準。', '續訂若處於保留、付款失敗、取消或退款狀態，點數也可能受到影響。不要只看總餘額，請一起查看 Play Points 活動與訂單狀態。']],
       ['帳號與國家/地區變更會讓流程更複雜', ['點數要在實際付款的 Google 帳號查看。使用多個帳號時，請確認訂閱管理、收據與 Play Points 畫面都是同一個帳號。', '變更 Play 國家/地區後，舊訂閱可能繼續使用原付款資料。重新加入前，先查看舊訂閱與下次扣款日，避免重複付款。']],
-      ['先決定月支出，再考慮點數', ['訂閱會自動重複扣款。為了升級而新增用不到的服務，可能讓小額支出長期累積，遠高於獲得的點數價值。', 'Play Points 應是附加回饋。計算器適合整理原本就需要的訂閱，不適合用來合理化不會使用的月費。']]
+      ['先決定月支出，再考慮點數', ['訂閱會自動重複扣款。為了升級而新增用不到的服務，可能讓小額支出長期累積，遠高於獲得的點數價值。', 'Play Points 應是附加回饋。計算機適合整理原本就需要的訂閱，不適合用來合理化不會使用的月費。']]
     ],
     faq: [
       ['所有訂閱都會累積 Play Points 嗎？', '不能一概而論。請確認是否由 Google Play 處理，以及所在地區與帳號的官方資格。'],
@@ -1648,7 +1648,7 @@ const POINT_VALUE_100_ARTICLES = [
         ]
       ]
     ],
-    "siteName": "Google Play Points 計算器",
+    "siteName": "Google Play Points 計算機",
     "title": "Google Play Points 100 點要花多少？"
   }
 ];
@@ -1976,8 +1976,8 @@ const ARTICLE_HUB_CONTENT = {
       ['/tw/campaign/2x/', '2 倍活動點數計算機'],
       ['/tw/campaign/3x/', '3 倍活動點數計算機'],
       ['/tw/campaign/wait/', '該等活動加碼再儲值嗎？'],
-      ['/tw/maintenance/platinum/', '白金級維持計算器'],
-      ['/tw/maintenance/diamond/', '鑽石級維持計算器']
+      ['/tw/maintenance/platinum/', '白金級維持計算機'],
+      ['/tw/maintenance/diamond/', '鑽石級維持計算機']
     ]
   }
 };

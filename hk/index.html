@@ -21,8 +21,8 @@
     <link rel="alternate" hreflang="zh-HK" href="https://playpoint-sim.com/hk/">
     <link rel="alternate" hreflang="en-IN" href="https://playpoint-sim.com/in/">
     <link rel="alternate" hreflang="x-default" href="https://playpoint-sim.com/en/">
-    <link rel="alternate" type="application/rss+xml" title="Google Play Points 計算器 RSS" href="https://playpoint-sim.com/tw/feed.xml">
-    <link rel="alternate" type="application/atom+xml" title="Google Play Points 計算器 Atom" href="https://playpoint-sim.com/tw/atom.xml">
+    <link rel="alternate" type="application/rss+xml" title="Google Play Points 計算器（香港） RSS" href="https://playpoint-sim.com/tw/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Google Play Points 計算器（香港） Atom" href="https://playpoint-sim.com/tw/atom.xml">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../icon-192.png">
     <link rel="manifest" href="../manifest.json">
@@ -50,7 +50,7 @@
 
     <link rel="stylesheet" href="../style.css?v=8eb666b394">
     <link rel="stylesheet" href="../visitor-thanks.css?v=d8a0258873">
-    <link rel="modulepreload" href="../js/main.js?v=99cec8ba22">
+    <link rel="modulepreload" href="../js/main.js?v=5e6af3e97f">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=3bbe17f707">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=dea20d91ee">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -124,8 +124,8 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Google Play Points 計算器",
-      "alternateName": "Google Play 點數計算器",
+      "name": "Google Play Points 計算器（香港）",
+      "alternateName": "Google Play 積分計算器",
       "operatingSystem": "Web",
       "applicationCategory": "UtilitiesApplication",
       "inLanguage": "zh-HK",
@@ -148,8 +148,8 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Google Play Points 計算器",
-      "alternateName": "Google Play 點數計算器",
+      "name": "Google Play Points 計算器（香港）",
+      "alternateName": "Google Play 積分計算器",
       "url": "https://playpoint-sim.com/hk/",
       "inLanguage": "zh-HK",
       "publisher": {
@@ -183,7 +183,7 @@
         },
         {
           "@type": "Question",
-          "name": "「依金額反推點數」是如何計算的？",
+          "name": "「依消費算積分」是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。"
@@ -199,10 +199,10 @@
         },
         {
           "@type": "Question",
-          "name": "每週獎勵日記的資料會被儲存嗎？",
+          "name": "每週獎賞紀錄的資料會被儲存嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "日記資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動移轉；如有需要請保留匯出資料。"
+            "text": "紀錄資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動轉移；如有需要請保留匯出資料。"
           }
         }
       ]
@@ -273,9 +273,9 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <p id="site-description" class="site-description" data-lang-key="siteDescription">輸入目前等級與尚欠積分，試算香港升級所需的港元消費金額。</p>
 
     <div class="tab-switch" role="tablist">
-        <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">估算所需金額</button>
-        <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">依金額反推點數</button>
-        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">每週獎勵日記</button>
+        <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">目標等級所需金額</button>
+        <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">依消費算積分</button>
+        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">每週獎賞紀錄</button>
     </div>
 
     <div id="mainMode" role="tabpanel" aria-labelledby="tab-main" aria-hidden="false" data-visible-base-rate-layout="true">
@@ -302,18 +302,18 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <select id="targetStatus"><option value="250" data-status-label="銀級" data-rank-key="silver" data-target-kind="upgrade" selected>銀級 (升級) (250pt)</option><option value="1000" data-status-label="金級" data-rank-key="gold" data-target-kind="upgrade">金級 (升級) (1,000pt)</option><option value="4000" data-status-label="鉑金級" data-rank-key="platinum" data-target-kind="upgrade">鉑金級 (升級) (4,000pt)</option><option value="15000" data-status-label="鑽石級" data-rank-key="diamond" data-target-kind="upgrade">鑽石級 (升級) (15,000pt)</option></select>
 
             <label for="neededPoints" class="label-with-tooltip">
-                <span id="neededPoints-caption" data-lang-key="labelNeededPoints">距離目標所需點數</span>
+                <span id="neededPoints-caption" data-lang-key="labelNeededPoints">距離目標尚欠積分</span>
                 <span class="info-btn" id="neededPoints-help" aria-labelledby="neededPoints-caption neededPoints-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-needed-points">?</span>
                 <div class="tooltip-box" id="tooltip-needed-points" hidden></div>
             </label>
             <input type="number" id="neededPoints" min="1" step="1" placeholder="例如：125" inputmode="numeric" data-lang-placeholder="neededPointsPlaceholder" aria-describedby="needed-points-hint">
-            <p id="needed-points-hint" class="rounding-assumption-note" data-simplified-calculator-copy="neededPointsHint">輸入 Google Play 顯示的距離目標等級尚需點數，不是可兌換的點數餘額。已達標時可輸入 0。</p>
+            <p id="needed-points-hint" class="rounding-assumption-note" data-simplified-calculator-copy="neededPointsHint">輸入 Google Play 顯示的距離目標等級尚欠積分，並非可兌換的積分餘額。已達標時可輸入 0。</p>
             <button id="calculateButton" data-lang-key="calculateButton">計算消費金額</button>
             <div id="calculator-advanced-settings" class="calculator-advanced-settings">
     <button type="button" class="calculator-advanced-settings__toggle" aria-controls="calculator-advanced-settings-body" aria-expanded="false"><span data-simplified-calculator-copy="advancedSettingsLabel">調整獲點率與活動（選填）</span><span class="calculator-advanced-settings__chevron" aria-hidden="true">⌄</span></button>
     <div id="calculator-advanced-settings-body" class="calculator-advanced-settings__body" role="group">
 <label for="baseRate" class="label-with-tooltip">
-                <span id="baseRate-caption" data-simplified-calculator-copy="baseRateLabel">每 HK$7 獲得點數（自動帶入，可修改）</span>
+                <span id="baseRate-caption" data-simplified-calculator-copy="baseRateLabel">每 HK$7 賺取積分（自動帶入，可修改）</span>
                 <span class="info-btn" id="baseRate-help" aria-labelledby="baseRate-caption baseRate-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-base-rate">?</span>
                 <div class="tooltip-box" id="tooltip-base-rate" hidden></div>
             </label>
@@ -321,7 +321,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <input type="number" id="baseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="multiplier" class="label-with-tooltip">
-                <span id="multiplier-caption" data-simplified-calculator-copy="multiplierLabel">活動特別獲點率（例：每 HK$7 3 點）</span>
+                <span id="multiplier-caption" data-simplified-calculator-copy="multiplierLabel">活動特別獲點率（例：每 HK$7 3 分）</span>
                 <span class="info-btn" id="multiplier-help" aria-labelledby="multiplier-caption multiplier-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-multiplier" hidden></div>
             </label>
@@ -345,7 +345,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
 
     <div id="reverseMode" class="hidden" hidden role="tabpanel" aria-labelledby="tab-reverse" aria-hidden="true">
         <div class="section">
-            <h2 data-lang-key="sectionTitleReverse">依金額反推點數</h2>
+            <h2 data-lang-key="sectionTitleReverse">依消費算積分</h2>
             <label for="amountYen" class="label-with-tooltip">
                 <span id="amountYen-caption" data-lang-key="labelAmountYen">消費金額（HK$）</span>
                 <span class="info-btn" id="amountYen-help" aria-labelledby="amountYen-caption amountYen-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-amount-yen">?</span>
@@ -353,10 +353,10 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             </label>
             <input type="number" id="amountYen" min="0.01" step="0.01" placeholder="例如：350" inputmode="decimal" data-lang-placeholder="amountYenPlaceholder">
             <details id="reverse-basis-settings" class="calculator-basis-settings">
-                <summary data-lang-key="eligibleAmountSummary">指定稅前適用金額（選填）</summary>
-                <label for="reverseEligibleAmount" data-lang-key="eligibleAmountLabel">稅前點數適用金額</label>
+                <summary data-lang-key="eligibleAmountSummary">指定合資格消費金額（選填）</summary>
+                <label for="reverseEligibleAmount" data-lang-key="eligibleAmountLabel">合資格積分計算金額</label>
                 <input type="number" id="reverseEligibleAmount" min="0" step="0.01" inputmode="decimal" aria-describedby="reverse-points-basis">
-                <p id="reverse-points-basis" class="calculator-basis-note" data-lang-key="eligibleAmountHelp">知道稅前價格時才填寫。留空則使用上方金額估算。</p>
+                <p id="reverse-points-basis" class="calculator-basis-note" data-lang-key="eligibleAmountHelp">香港並無消費稅；如有不計分項目（例如運費或促銷抵用金），可在此輸入合資格商品金額。</p>
             </details>
 
             <label for="reverseStatus" class="label-with-tooltip">
@@ -370,14 +370,14 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <details id="reverse-rate-settings" class="calculator-basis-settings">
                 <summary><span data-simplified-calculator-copy="advancedSettingsLabel">調整獲點率與活動（選填）</span></summary>
             <label for="reverseBaseRate" class="label-with-tooltip">
-                <span id="reverseBaseRate-caption" data-lang-key="labelBaseRate">每 HK$7 獲得點數（自動帶入，可修改）</span>
+                <span id="reverseBaseRate-caption" data-lang-key="labelBaseRate">每 HK$7 賺取積分（自動帶入，可修改）</span>
                 <span class="info-btn" id="reverseBaseRate-help" aria-labelledby="reverseBaseRate-caption reverseBaseRate-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-base-rate">?</span>
                 <div class="tooltip-box" id="tooltip-reverse-base-rate" hidden></div>
             </label>
             <input type="number" id="reverseBaseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="reverseMultiplier" class="label-with-tooltip">
-                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">活動特別獲點率（例：每 HK$7 3 點）</span>
+                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">活動特別獲點率（例：每 HK$7 3 分）</span>
                 <span class="info-btn" id="reverseMultiplier-help" aria-labelledby="reverseMultiplier-caption reverseMultiplier-help" role="button" tabindex="0" aria-label="顯示說明" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-reverse-multiplier" hidden></div>
             </label>
@@ -407,7 +407,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         </div>
         <div class="diary-summary" aria-live="polite">
             <div class="summary-box">
-                <h4 data-lang-key="monthlySummaryTitle">月度統計</h4>
+                <h4 data-lang-key="monthlySummaryTitle">每月統計</h4>
                 <dl>
                     <dt data-lang-key="totalLabel">合計:</dt>
                     <dd><span id="monthlyTotal">0</span> <span data-lang-key="pointsUnit">pt</span></dd>
@@ -416,7 +416,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
                 </dl>
             </div>
             <div class="summary-box">
-                <h4 data-lang-key="yearlySummaryTitle">年度統計</h4>
+                <h4 data-lang-key="yearlySummaryTitle">全年統計</h4>
                 <dl>
                     <dt data-lang-key="totalLabel">合計:</dt>
                     <dd><span id="yearlyTotal">0</span> <span data-lang-key="pointsUnit">pt</span></dd>
@@ -426,14 +426,14 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             </div>
         </div>
         <section class="diary-year-chart-section">
-            <h4 data-lang-key="yearlyChartTitle">年度記錄圖表</h4>
+            <h4 data-lang-key="yearlyChartTitle">年度紀錄圖表</h4>
             <p data-lang-key="yearlyChartDescription">只在此裝置上比較每月記錄的點數。</p>
             <div id="diary-year-chart" class="diary-year-chart" role="img" aria-label="只在此裝置上比較每月記錄的點數。" data-lang-aria="yearlyChartDescription"></div>
         </section>
-        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">[!] 日記資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動移轉；如有需要請保留匯出資料。</div>
+        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">提醒：每週獎賞紀錄僅儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動轉移；如有需要請保留匯出資料。</div>
         <div class="diary-reminder-section">
-            <h4 data-lang-key="reminderTitle">週五獎勵提醒 (日曆)</h4>
-            <p data-lang-key="reminderDesc">若帳號顯示一般每週獎勵，可設定每週五檢查獎勵頁面的提醒。</p>
+            <h4 data-lang-key="reminderTitle">週五獎賞提醒 (日曆)</h4>
+            <p data-lang-key="reminderDesc">若帳號顯示一般每週獎賞，可設定每週五檢查獎勵頁面的提醒。</p>
             <div class="reminder-btn-group">
                 <a id="register-google-cal-btn" class="calendar-btn google" href="#" target="_blank" rel="noopener noreferrer" data-lang-key="btnGoogleCal">新增至 Google 日曆</a>
                 <button id="download-ical-btn" class="calendar-btn ical" data-lang-key="btnICal">新增至日曆 App (iCal)</button>
@@ -447,18 +447,18 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             </div>
             <div id="backup-input-wrapper" class="hidden" hidden aria-hidden="true">
                 <label for="diaryBackupData" class="visually-hidden" data-lang-key="backupDataLabel">要還原的資料</label>
-                <textarea id="diaryBackupData" placeholder="請將匯出的資料貼至此處" data-lang-placeholder="backupPlaceholder"></textarea>
-                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">執行還原</button>
+                <textarea id="diaryBackupData" placeholder="請將匯出的資料貼到這裡" data-lang-placeholder="backupPlaceholder"></textarea>
+                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">確認還原</button>
             </div>
         </div>
     </div>
 
         <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
-        <h2>Google Play 點數計算器可以做什麼？</h2>
+        <h2>Google Play Points 計算器可以做甚麼？</h2>
         <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別積點率後的預估結果</strong>。</p>
         <figure class="calculation-flow-figure">
-            <img src="../images/calculation-flow-hk.svg" width="960" height="360" loading="lazy" decoding="async" alt="計算例子：每HK$7累積2點，1,728點需要消費HK$6,048。">
+            <img src="../images/calculation-flow-hk.svg" width="960" height="360" loading="lazy" decoding="async" alt="計算例子：每 HK$7 賺取 2 分，1,728 分需要消費 HK$6,048。">
             <figcaption>所需點數 → 積點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
         </figure>
     </section>
@@ -473,7 +473,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 「依金額反推點數」是如何計算的？</summary>
+            <summary>Q. 「依消費算積分」是如何計算的？</summary>
             <p>A. 輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。</p>
         </details>
         <details class="faq-item">
@@ -481,28 +481,28 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <p>A. 不是。本站不是 Google 官方營運的頁面，而是個人製作的非官方試算工具。計算結果請作為參考，最新等級條件與優惠內容請以 Google Play 官方畫面為準。</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 每週獎勵日記的資料會被儲存嗎？</summary>
-            <p>A. 日記資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動移轉；如有需要請保留匯出資料。</p>
+            <summary>Q. 每週獎賞紀錄的資料會被儲存嗎？</summary>
+            <p>A. 紀錄資料只儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動轉移；如有需要請保留匯出資料。</p>
         </details>
     </section>
     <!-- FAQ_SECTION_END -->
-<div class="region-fact-note" role="note" aria-label="香港 Play Points 官方條件"><p><strong>香港版：</strong>基本獲點率以每 HK$7 計算。香港目前有銅級、銀級、金級、鉑金級、鑽石級五個等級。鉑金級需要一年度內賺取 4,000 分，鑽石級需要 15,000 分；升級看的是年度積分進度，不是兌換後剩下的積分餘額。</p><p><strong>升級要花多少？</strong>例如剛達到金級、年度進度為 1,000 分，升至鉑金級尚欠 3,000 分。按金級每 HK$7 賺 1.5 分計算，約需 HK$14,000。若剛達到鉑金級、年度進度為 4,000 分，升至鑽石級尚欠 11,000 分，按每 HK$7 賺 1.75 分計算，約需 HK$44,000。</p><p>以上是維持該基本獲點率、不計活動或獎賞的稅前試算；Google 會按每筆購買四捨五入。你的年度進度通常不會剛好停在門檻，將 Play Points 畫面顯示的尚欠分數填入下方，會更貼近自己的情況。</p><p><a href="google-play-points-guide.html">香港版 Play Points 完整等級、HK$7 計分與獎賞攻略</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">香港官方等級與獲點率</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">年度進度、兌換與獲點計算方式</a></p></div>
+<div class="region-fact-note" role="note" aria-label="香港 Play Points 官方條件"><p><strong>香港版：</strong>基本獲點率以每 HK$7 計算。香港目前有銅級、銀級、金級、鉑金級、鑽石級五個等級。鉑金級需要一年度內賺取 4,000 分，鑽石級需要 15,000 分；升級看的是年度積分進度，不是兌換後剩下的積分餘額。</p><p><strong>升級要花多少？</strong>例如剛達到金級、年度進度為 1,000 分，升至鉑金級尚欠 3,000 分。按金級每 HK$7 賺 1.5 分計算，約需 HK$14,000。若剛達到鉑金級、年度進度為 4,000 分，升至鑽石級尚欠 11,000 分，按每 HK$7 賺 1.75 分計算，約需 HK$44,000。</p><p>以上是維持該基本獲點率、不計活動或獎賞的合資格消費試算（香港無消費稅）；Google 會按每宗交易四捨五入。你的年度進度通常不會剛好停在門檻，將 Play Points 畫面顯示的尚欠分數填入下方，會更貼近自己的情況。</p><p><a href="google-play-points-guide.html">香港版 Play Points 完整等級、HK$7 計分與獎賞攻略</a> · <a href="https://support.google.com/googleplay/answer/9080348?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">香港官方等級與獲點率</a> · <a href="https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DHK&hl=zh-HK" target="_blank" rel="noopener noreferrer">年度進度、兌換與獲點計算方式</a></p></div>
 
 <footer class="page-footer">
         <p class="footer-nav-links">
-          <a href="google-play-points-guide.html" data-lang-key="linkAbout">什麼是 Play Points？</a>
+          <a href="google-play-points-guide.html" data-lang-key="linkAbout">甚麼是 Play Points？</a>
           <span class="footer-separator">|</span>
           <a href="../latest/" data-lang-key="linkLatest">🆕 最新資訊中心 (日文)</a>
           <span class="footer-separator">|</span>
           <a href="../info.html" data-lang-key="linkQA">後記與更新資訊 (日文)</a>
           <span class="footer-separator">|</span>
-          <a href="/tw/author/katakata.html" rel="author" data-lang-key="linkAuthor">營運者與政策（繁體中文）</a>
+          <a href="/tw/author/katakata.html" rel="author" data-lang-key="linkAuthor">營運者與政策（台灣版）</a>
           <span class="footer-separator">|</span>
-          <a href="../embed.html" data-lang-key="linkWidget">免費小工具（日文）</a>
+          <a href="../embed.html" data-lang-key="linkWidget">免費小工具 (日文)</a>
           <span class="footer-separator">|</span>
-          <a href="/tw/privacy.html" data-lang-key="linkPrivacy">隱私權政策（繁體中文）</a>
+          <a href="/tw/privacy.html" data-lang-key="linkPrivacy">私隱政策（台灣版）</a>
           <span class="footer-separator">|</span>
-          <a href="/tw/terms.html" data-lang-key="linkTerms">服務條款（繁體中文）</a>
+          <a href="/tw/terms.html" data-lang-key="linkTerms">服務條款（台灣版）</a>
           <span class="footer-separator">|</span>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0HDPLt-jfNXuiGmJ3gxlxUtgeGJ5-AM16Bz2yNw5bk3irNw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" data-lang-key="linkFeedback">意見回饋</a>
         </p>
@@ -518,7 +518,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
           <a href="/in/" hreflang="en-IN">印度 (IN)</a>
         </p>
                 <!-- META_LINE_START -->
-        <p class="meta-line">營運者: <a href="/tw/author/katakata.html" rel="author">katakata（繁體中文）</a> / 內容更新: 2026-10-13</p>
+        <p class="meta-line">營運者: <a href="/tw/author/katakata.html" rel="author">katakata（台灣版）</a> / 內容更新: 2026-10-13</p>
         <!-- META_LINE_END -->
                 <!-- TRADEMARK_DISCLAIMER_START -->
         <p class="site-footer-trademark">Google Play、Google Play 標誌及 Android 均為 Google LLC 的商標。本網站為非官方社群營運之計算器與攻略指南，與 Google LLC 及各遊戲開發/發行商無關。</p>
@@ -531,7 +531,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/main.js?v=99cec8ba22"></script>
+<script type="module" src="../js/main.js?v=5e6af3e97f"></script>
 <script src="../js/third-party.js?v=0539c17639" defer></script>
 
 </body>

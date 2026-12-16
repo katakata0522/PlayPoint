@@ -19,8 +19,8 @@ const LP_FOOTER_PROFILES = Object.freeze({
       Object.freeze({ href: '/en/games/', label: 'Game Calculators' }),
       Object.freeze({ href: '/en/articles/', label: 'Guides' }),
       Object.freeze({ href: '/en/author/katakata.html', label: 'About / Verification' }),
-      Object.freeze({ href: '/privacy.html', label: 'Privacy Policy (Japanese)' }),
-      Object.freeze({ href: '/terms.html', label: 'Terms of Service (Japanese)' })
+      Object.freeze({ href: '/en/privacy.html', label: 'Privacy Policy' }),
+      Object.freeze({ href: '/en/terms.html', label: 'Terms of Service' })
     ]),
     disclaimer: 'Google Play, the Google Play logo, and Android are trademarks of Google LLC. This website is an unofficial community calculator and guide, not affiliated with or endorsed by Google LLC or any game publishers mentioned.',
     copyright: '© 2026 Google Play Points Calculator All Rights Reserved.'
@@ -31,8 +31,8 @@ const LP_FOOTER_PROFILES = Object.freeze({
       Object.freeze({ href: '/ko/games/', label: '게임별 계산기' }),
       Object.freeze({ href: '/ko/articles/', label: '가이드' }),
       Object.freeze({ href: '/ko/author/katakata.html', label: '운영자 / 검증방침' }),
-      Object.freeze({ href: '/privacy.html', label: '개인정보처리방침 (일본어)' }),
-      Object.freeze({ href: '/terms.html', label: '이용약관 (일본어)' })
+      Object.freeze({ href: '/ko/privacy.html', label: '개인정보처리방침' }),
+      Object.freeze({ href: '/ko/terms.html', label: '이용약관' })
     ]),
     disclaimer: 'Google Play, Google Play 로고 및 Android는 Google LLC의 상표입니다. 본 사이트는 개인이 운영하는 비공식 계산기 및 가이드 사이트이며, Google LLC 및 각 게임 개발사/배급사와 제휴 또는 승인 관계가 없습니다.',
     copyright: '© 2026 Google Play Points 계산기 All Rights Reserved.'
@@ -42,12 +42,12 @@ const LP_FOOTER_PROFILES = Object.freeze({
       Object.freeze({ href: '/tw/', label: '綜合計算機' }),
       Object.freeze({ href: '/tw/games/', label: '遊戲專屬計算' }),
       Object.freeze({ href: '/tw/articles/', label: '攻略指南' }),
-      Object.freeze({ href: '/tw/author/katakata.html', label: '營運團隊 / 驗證方針' }),
-      Object.freeze({ href: '/privacy.html', label: '隱私權政策 (日文)' }),
-      Object.freeze({ href: '/terms.html', label: '服務條款 (日文)' })
+      Object.freeze({ href: '/tw/author/katakata.html', label: '營運者與驗證方針' }),
+      Object.freeze({ href: '/tw/privacy.html', label: '隱私權政策' }),
+      Object.freeze({ href: '/tw/terms.html', label: '服務條款' })
     ]),
-    disclaimer: 'Google Play、Google Play 標誌及 Android 均為 Google LLC 的商標。本網站為非官方社群營運之計算器與攻略指南，與 Google LLC 及各遊戲開發/發行商無關。',
-    copyright: '© 2026 Google Play Points 計算器 All Rights Reserved.'
+    disclaimer: 'Google Play、Google Play 標誌及 Android 均為 Google LLC 的商標。本網站為非官方社群營運之計算機與攻略指南，與 Google LLC 及各遊戲開發/發行商無關。',
+    copyright: '© 2026 Google Play Points 計算機 All Rights Reserved.'
   })
 });
 
@@ -165,7 +165,7 @@ const CALCULATOR_HEADER_PROFILES = Object.freeze({
   'in/index.html': calculatorHeaderProfile(null, 'Play country or region', [
     { href: '../en/articles/google-play-points-country-differences.html', label: 'Country rules', className: 'country-rules-link', countryNotes: true, langKey: 'linkAttention' },
     { href: '../en/games/', label: 'Game calculators (U.S. rules, not India)', langKey: 'linkGames' },
-    { href: '../en/articles/', label: 'English guides', langKey: 'linkArticles' },
+    { href: '../en/articles/', label: 'U.S. English guides', langKey: 'linkArticles' },
   ], { ...MORE_REGION_LOCALE_COPY.en, activeExpandedRegion: 'IN', activeExpandedName: 'India' })
 });
 

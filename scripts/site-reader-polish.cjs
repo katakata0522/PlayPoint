@@ -153,14 +153,14 @@ function polishPage(html, file) {
     tools = true;
   }
   if (/^(?:en\/|ko\/|tw\/)?games\/index\.html$/.test(file)) {
-    if (!html.includes('class="game-directory-notes"')) html = html.replace(/(<p class="game-portal-lead">[\s\S]*?<\/p>)/, '<details class="game-directory-notes"><summary>' + ({ja:'この計算機について',en:'About these calculators',ko:'계산기 이용 안내',tw:'關於這些計算器'})[locale] + '</summary>$1</details>');
+    if (!html.includes('class="game-directory-notes"')) html = html.replace(/(<p class="game-portal-lead">[\s\S]*?<\/p>)/, '<details class="game-directory-notes"><summary>' + ({ja:'この計算機について',en:'About these calculators',ko:'계산기 이용 안내',tw:'關於這些計算機'})[locale] + '</summary>$1</details>');
     if (!html.includes('data-game-directory-search')) {
       html = html.replace(/(<div class="games-grid">)/, `<div class="game-search" data-game-directory-search><label for="game-search">${copy.search}</label><input id="game-search" type="search" placeholder="${copy.placeholder}" autocomplete="off"><p class="game-search-count" aria-live="polite"></p><button type="button" data-game-search-clear hidden>${copy.clear}</button></div>$1`);
     }
     if (locale !== 'ja') html = html.replace(/(<a class="game-portal-card" href="\/games\/[^"#?]+\/">)(?!<span class="game-edition-badge")/g, '$1<span class="game-edition-badge">' + copy.edition + '</span>');
     html = html.replace(/<a class="game-portal-card" href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (card, href) => {
       const id = href.split('/').filter(Boolean).at(-1);
-      if (locale !== 'ja' && href.startsWith('/games/')) card = card.replace(/(<div class="game-card-action">)[\s\S]*?(<\/div>)/, '$1' + ({en:'Japan calculator ➔',ko:'일본판 계산기 ➔',tw:'日版計算器 ➔'})[locale] + '$2');
+      if (locale !== 'ja' && href.startsWith('/games/')) card = card.replace(/(<div class="game-card-action">)[\s\S]*?(<\/div>)/, '$1' + ({en:'Japan calculator ➔',ko:'일본판 계산기 ➔',tw:'日版計算機 ➔'})[locale] + '$2');
       return card.replace(/(<p class="game-card-desc">)([\s\S]*?)(<\/p>)/, (_match, before, description, after) => {
         let brief = description;
         if (locale === 'ja') brief = id === 'umamusume'

@@ -40,6 +40,7 @@ const REGIONS = {
     rateLabel: 'Applied earn rate',
     note: 'Google rounds points for each item, so the actual total can vary with item prices, taxes, and eligibility.',
     error: 'Enter valid points and a valid special earn rate.',
+    rateError: 'Enter a special earn rate between 1 and {max} points per $1 (in 0.1 steps).',
     copied: 'Calculation link copied'
   },
   KR: {
@@ -59,6 +60,7 @@ const REGIONS = {
     rateLabel: '적용 적립률',
     note: '포인트는 구매 건별로 반올림되므로 상품 가격, 세금, 적립 대상 여부에 따라 실제 합계가 달라질 수 있습니다.',
     error: '포인트와 특별 적립률을 올바르게 입력하세요.',
+    rateError: '특별 적립률은 ₩1,000당 1~{max}포인트 범위에서 0.1 단위로 입력하세요.',
     copied: '계산 조건 링크를 복사했습니다'
   },
   TW: {
@@ -78,6 +80,7 @@ const REGIONS = {
     rateLabel: '套用積點率',
     note: '點數會依每筆商品價格四捨五入，因此實際結果可能因購買拆分、稅金與適用資格而不同。',
     error: '請輸入有效點數與活動特別積點率。',
+    rateError: '活動特別積點率請輸入每 NT$30 1 至 {max} 點之間的數值（以 0.1 為單位）。',
     copied: '已複製計算條件連結'
   }
 };

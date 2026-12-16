@@ -49,7 +49,7 @@
     <meta name="twitter:image" content="https://playpoint-sim.com/images/ogp/pages/en-home.jpg">
 
     <link rel="stylesheet" href="../style.css?v=8eb666b394">
-    <link rel="modulepreload" href="../js/main.js?v=99cec8ba22">
+    <link rel="modulepreload" href="../js/main.js?v=5e6af3e97f">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -59,7 +59,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=3bbe17f707">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=dea20d91ee">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -128,7 +128,7 @@
       "operatingSystem": "Web",
       "applicationCategory": "UtilitiesApplication",
       "inLanguage": "en",
-      "description": "An unofficial simulation tool to calculate required spending to reach Google Play Points goals based on your current status.",
+      "description": "An unofficial calculator to estimate required spending to reach Google Play Points goals based on your current level.",
       "url": "https://playpoint-sim.com/en/",
       "author": {
         "@type": "Person",
@@ -177,7 +177,7 @@
           "name": "How is the spending goal calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "By inputting your current points and target status, the calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate. It does not multiply the two rates."
+            "text": "Enter the points you still need and choose your target level. The calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate—it never multiplies the two rates together."
           }
         },
         {
@@ -185,7 +185,7 @@
           "name": "How does 'Points from spending' work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "By inputting the spending amount, the tool simulates expected points using the higher of your base earn rate and any special earn rate shown in Google Play."
+            "text": "Enter your planned spending amount to estimate the points you'll earn using the higher of your base earn rate and any special earn rate shown in Google Play."
           }
         },
         {
@@ -193,15 +193,15 @@
           "name": "Is this an official Google page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. This site is an unofficial personal tool and is not operated by Google. Use the calculation result as an estimate, and check the official Google Play screen for the latest status conditions and benefits."
+            "text": "No. This site is an unofficial independent tool and is not operated by Google. Treat the calculation result as an estimate, and check the official Google Play screen for the latest level requirements and benefits."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my weekly prize diary data saved?",
+          "name": "Is my weekly prize log data saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Diary data is stored only in this browser's local storage. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed."
+            "text": "Your weekly log is stored only in this browser on this device. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed."
           }
         }
       ]
@@ -274,7 +274,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div class="tab-switch" role="tablist">
         <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">Spending for a goal</button>
         <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">Points from spending</button>
-        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">Weekly Prizes Diary</button>
+        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">Weekly Prizes Log</button>
     </div>
 
     <div id="mainMode" role="tabpanel" aria-labelledby="tab-main" aria-hidden="false" data-visible-base-rate-layout="true">
@@ -429,9 +429,9 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <p data-lang-key="yearlyChartDescription">Compare monthly recorded points only on this device.</p>
             <div id="diary-year-chart" class="diary-year-chart" role="img" aria-label="Compare monthly recorded points only on this device." data-lang-aria="yearlyChartDescription"></div>
         </section>
-        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">[!] Diary data is stored only in this browser’s local storage. It will not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</div>
+        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">Note: Your weekly log is stored only in this browser on this device. Clearing site data, using private browsing, or switching devices will erase it—keep an exported copy if needed.</div>
         <div class="diary-reminder-section">
-            <h4 data-lang-key="reminderTitle">Friday Reward Notification (Calendar)</h4>
+            <h4 data-lang-key="reminderTitle">Weekly Prize Friday Reminder (Calendar)</h4>
             <p data-lang-key="reminderDesc">For eligible accounts with regular weekly prizes, set a Friday reminder to check the Perks screen.</p>
             <div class="reminder-btn-group">
                 <a id="register-google-cal-btn" class="calendar-btn google" href="#" target="_blank" rel="noopener noreferrer" data-lang-key="btnGoogleCal">Add to Google Calendar</a>
@@ -447,7 +447,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <div id="backup-input-wrapper" class="hidden" hidden aria-hidden="true">
                 <label for="diaryBackupData" class="visually-hidden" data-lang-key="backupDataLabel">Data to restore</label>
                 <textarea id="diaryBackupData" placeholder="Paste your exported data here" data-lang-placeholder="backupPlaceholder"></textarea>
-                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">Execute Restore</button>
+                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">Restore data</button>
             </div>
         </div>
     </div>
@@ -469,19 +469,19 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <h2>❓ Frequently Asked Questions (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. How is the spending goal calculated?</summary>
-            <p>A. By inputting your current points and target status, the calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate. It does not multiply the two rates.</p>
+            <p>A. Enter the points you still need and choose your target level. The calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate—it never multiplies the two rates together.</p>
         </details>
         <details class="faq-item">
             <summary>Q. How does 'Points from spending' work?</summary>
-            <p>A. By inputting the spending amount, the tool simulates expected points using the higher of your base earn rate and any special earn rate shown in Google Play.</p>
+            <p>A. Enter your planned spending amount to estimate the points you'll earn using the higher of your base earn rate and any special earn rate shown in Google Play.</p>
         </details>
         <details class="faq-item">
             <summary>Q. Is this an official Google page?</summary>
-            <p>A. No. This site is an unofficial personal tool and is not operated by Google. Use the calculation result as an estimate, and check the official Google Play screen for the latest status conditions and benefits.</p>
+            <p>A. No. This site is an unofficial independent tool and is not operated by Google. Treat the calculation result as an estimate, and check the official Google Play screen for the latest level requirements and benefits.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. Is my weekly prize diary data saved?</summary>
-            <p>A. Diary data is stored only in this browser's local storage. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</p>
+            <summary>Q. Is my weekly prize log data saved?</summary>
+            <p>A. Your weekly log is stored only in this browser on this device. It does not move to another device or browser and can be lost when site data is cleared or private browsing ends. Keep an exported copy if needed.</p>
         </details>
     </section>
     <!-- FAQ_SECTION_END -->
@@ -529,8 +529,8 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/intl-copy-overrides.js?v=cd3f54badf"></script>
-<script type="module" src="../js/main.js?v=99cec8ba22"></script>
+<script type="module" src="../js/intl-copy-overrides.js?v=4ca75f2191"></script>
+<script type="module" src="../js/main.js?v=5e6af3e97f"></script>
 <script src="../js/third-party.js?v=0539c17639" defer></script>
 
 </body>

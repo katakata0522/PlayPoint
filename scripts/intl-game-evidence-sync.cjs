@@ -11,11 +11,11 @@ const COPY = {
     region: 'United States · USD', code: 'US', lang: 'en', hreflang: 'en-US',
     heading: 'Before you top up', offers: 'Passes & special purchases', skip: 'Go to calculator ↓', action: 'Enter checkout amount',
     type: 'Offer details', subscription: 'Subscription · auto-renews', price: 'Use the Google Play checkout price',
-    lead: 'Choose the reward you actually need, then check the points on your purchase.',
+    lead: 'Compare in-game passes and estimate your Google Play Points before checkout.',
     noOffer: 'The regional sources below confirm the edition or purchase route. Specific local pass benefits are not confirmed here; the Japanese guide stays available separately.',
     input: 'Enter one Google Play transaction in US dollars. The optional eligible-amount field lets you exclude tax or amounts paid with promotional Play credit.',
     source: 'Sources & regional scope', checked: 'Public information reviewed', reference: 'Japanese edition reference',
-    referenceNote: 'A current US edition and its Google Play products could not be confirmed. Use the Japanese page for Japan purchases. The USD calculator below is a general US estimate, not a verified local product catalog.',
+    referenceNote: 'We have not confirmed a current US edition or US Google Play products for this title. If you play on a Japan account, use the Japanese calculator below; the USD calculator on this page is for general US estimates only.',
     japan: 'Open the Japanese calculator & guide', boundary: 'Product contents and checkout prices are checked separately. Publisher Web Stores, Epic, console stores and Apple purchases do not earn Google Play Points merely because they offer the same item.',
     faqQ: 'What should I check before buying?', faqPayQ: 'Which payment amount earns Google Play Points?',
     faqPay: 'Use an eligible Google Play transaction on your US Play account. Enter the amount excluding tax and promotional Play-credit payments when known. Spending currency already owned in the game is not a new payment. Subscription renewals normally use your base level rate; first-time and selected-subscription bonuses have their own conditions in Google Play.',
@@ -31,7 +31,7 @@ const COPY = {
     noOffer: '아래 지역별 출처로 서비스 버전이나 구매 경로를 확인했습니다. 이 페이지에서 확인하지 못한 현지 패스 특전은 일본어 가이드와 분리해 둡니다.',
     input: 'Google Play 거래 한 건의 원화 금액을 입력하세요. 선택 입력란에서는 세금이나 프로모션 Play 크레딧으로 낸 금액을 제외할 수 있습니다.',
     source: '출처와 지역별 확인 범위', checked: '공개 정보 확인', reference: '일본판 참고 안내',
-    referenceNote: '현재 한국판과 해당 Google Play 상품을 확인하지 못했습니다. 일본 계정의 구매는 일본어 페이지를 이용하세요. 아래 원화 계산기는 한국 계정의 일반 예상치이며 일본 가격을 환산한 상품표가 아닙니다.',
+    referenceNote: '현재 한국 서비스 버전과 해당 Google Play 상품은 확인되지 않았습니다. 일본 계정으로 결제한다면 일본어 페이지를 이용해 주세요. 아래 원화 계산기는 한국 계정의 일반 예상치이며, 일본판 가격을 환산한 상품표가 아닙니다.',
     japan: '일본어 계산기와 가이드 보기', boundary: '상품 내용과 결제 가격은 따로 확인합니다. 공식 Web Store·Epic·콘솔·Apple에서 같은 상품을 판매해도 Google Play Points가 적립되는 거래라는 뜻은 아닙니다.',
     faqQ: '구매 전에 어떤 내용을 확인하면 되나요?', faqPayQ: '어떤 결제 금액으로 Google Play Points를 계산하나요?',
     faqPay: '한국 Play 계정의 적격 Google Play 거래를 사용하세요. 확인할 수 있다면 세금과 프로모션 Play 크레딧 결제액을 제외합니다. 이미 보유한 게임 재화의 사용은 새로운 결제가 아닙니다. 구독 갱신은 기본 적립률로 계산하되 첫 구독·특정 구독 보너스는 Google Play의 개별 조건을 확인하세요.',
@@ -41,17 +41,17 @@ const COPY = {
   },
   tw: {
     region: '台灣 · TWD', code: 'TW', lang: 'zh-TW', hreflang: 'zh-TW',
-    heading: '儲值前，先看看', offers: '通行證與特別商品', skip: '前往計算器 ↓', action: '輸入結帳金額計算',
+    heading: '儲值前，先看看', offers: '通行證與特別商品', skip: '前往計算機 ↓', action: '輸入結帳金額計算',
     type: '商品內容', subscription: '訂閱 · 自動續訂', price: '採用 Google Play 結帳畫面的價格',
     lead: '先挑需要的獎勵，再看看這次購買能累積多少點數。',
-    noOffer: '下方地區來源可確認版本或購買管道。本頁未核實的當地通行證特典，不會直接套用日本版；日文指南可另外參考。',
-    input: '輸入一筆Google Play交易的新台幣金額。選填欄位可排除稅額，以及使用促銷Play抵用金支付的部分。',
+    noOffer: '下方地區來源可確認版本或購買管道。本頁未確認的當地通行證特典，不會直接套用日本版；日文指南可另外參考。',
+    input: '輸入一筆 Google Play 交易的新台幣金額。選填欄位可排除稅額，以及使用促銷 Play 抵用金支付的部分。',
     source: '來源與地區核對範圍', checked: '公開資訊核對', reference: '日本版參考資訊',
-    referenceNote: '尚未確認目前有台灣版及對應Google Play商品。日本帳號的購買請看日文頁。下方新台幣計算器是台灣帳號的一般估算，不是日本售價的換算商品表。',
-    japan: '開啟日本計算器與指南', boundary: '商品內容與結帳價格分開核對。官方Web商店、Epic、主機及Apple即使販售相同商品，也不代表交易能累積Google Play Points。',
-    faqQ: '購買前，應先確認哪些內容？', faqPayQ: '哪一部分付款可以計算Google Play Points？',
-    faqPay: '採用台灣Play帳號符合資格的Google Play交易。若可確認，排除稅額及促銷Play抵用金支付的部分。使用已持有的遊戲貨幣不是一筆新付款。訂閱續費通常採一般積點率；首次訂閱或指定訂閱的額外點數，請看Google Play各別條件。',
-    bodyTitle: '選好商品，再計算付款金額', guide: '遊戲計算器', more: '其他遊戲計算器',
+    referenceNote: '目前尚未確認台灣版及對應 Google Play 商品。若要以日本帳號購買，請看日文頁；下方新台幣計算機僅供台灣帳號一般估算，不會將日圓價格直接換算成台幣商品表。',
+    japan: '開啟日本計算機與指南', boundary: '商品內容與結帳價格分開核對。官方 Web 商店、Epic、主機及 Apple 即使販售相同商品，也不代表交易能累積 Google Play Points。',
+    faqQ: '購買前，應先確認哪些內容？', faqPayQ: '哪一部分付款可以計算 Google Play Points？',
+    faqPay: '採用台灣 Play 帳號符合資格的 Google Play 交易。若已知未稅金額，請排除稅額及促銷 Play 抵用金支付的部分；花用帳號內既有的遊戲貨幣不算新的消費，不會另外累積點數。訂閱續訂通常採基本積點率；首次訂閱或指定方案的額外點數，請以 Google Play 個別活動條件為準。',
+    bodyTitle: '選好商品，再計算付款金額', guide: '遊戲計算機', more: '其他遊戲計算機',
     labels: { 'publisher-help': '官方說明', 'publisher-notice': '官方公告', 'publisher-store-content': '官方商店商品頁 · 僅核對內容', 'publisher-ios-listing': '發行商 iOS 商品列表 · 僅核對名稱', 'publisher-site': '地區營運方與版本資訊' },
     regionNames: { US: '美國版', KR: '韓國版', TW: '台灣版', global: '國際版', Japan: '日本版' }
   }
@@ -66,7 +66,7 @@ function description(name, entry, locale, id) {
   if (entry.descriptions?.[locale]) return entry.descriptions[locale];
   const sep = locale === 'en' ? ', ' : locale === 'tw' ? '、' : '·';
   const names = entry.offers[locale].map(item => item.names[locale]).join(sep);
-  if (isReference(locale, id)) return locale === 'en' ? `${name}: Japanese edition reference and Japan calculator link. Regional products are unconfirmed; no converted yen prices are published.` : locale === 'ko' ? `${name} 일본판 안내와 일본 계산기 링크. 현지 상품은 미확인으로, 일본 가격을 원화로 환산하지 않습니다.` : `${name.includes('日本版參考') ? name : `${name}（日本版參考）`}與日本計算器連結。當地商品未確認，不會把日圓價格換算為新台幣商品表。`;
+  if (isReference(locale, id)) return locale === 'en' ? `${name}: Japan-edition reference and link to the Japanese calculator. US Google Play products are not confirmed here, so yen prices are not converted.` : locale === 'ko' ? `${name} 일본판 참고 안내와 일본 계산기 링크입니다. 한국 상품은 확인되지 않아 일본판 가격을 원화로 환산해 표기하지 않습니다.` : `${name.includes('日本版參考') ? name : `${name}（日本版參考）`}與日版計算機連結。目前尚未確認台灣版商品，不會直接將日圓價格換算成台幣商品表。`;
   if (locale === 'en') {
     const firstOffer = entry.offers.en[0]?.names.en || '';
     const candidates = [
@@ -186,7 +186,7 @@ function syncIntlGameEvidence(rootDir) {
     portal = portal.replace(/(<p class="site-tagline">)[\s\S]*?(<\/p>)/, (_m, a, b) => a + c.lead + b);
     portal = portal.replace(/<p class="(?:game-meta|game-portal-lead)">[\s\S]*?<\/p>/g, '');
     // 一覧の検索説明も計算機が提供する機能に合わせる。
-    const portalDesc = locale === 'en' ? 'Game-by-game Google Play Points calculators for US dollar purchases. Compare verified passes, official sources and billing differences.' : locale === 'ko' ? '한국 원화 Google Play Points 게임별 계산기. 지역별 패스·특별 상품과 공식 출처를 확인하고 실제 결제액으로 계산하세요. 일본판 참고 링크는 별도로 표시합니다.' : '台灣新台幣Google Play Points遊戲計算器。先看各版本通行證與特別商品、官方來源，再依實際結帳金額計算；日本版參考另行標示。';
+    const portalDesc = locale === 'en' ? 'Game-by-game Google Play Points calculators for US dollar purchases. Compare verified passes, official sources and billing differences.' : locale === 'ko' ? '한국 원화 Google Play Points 게임별 계산기. 지역별 패스·특별 상품과 공식 출처를 확인하고 실제 결제액으로 계산하세요. 일본판 참고 링크는 별도로 표시합니다.' : '台灣新台幣 Google Play Points 遊戲計算機。先看各版本通行證與特別商品、官方來源，再依實際結帳金額計算；日本版參考另行標示。';
     portal = portal.replace(/(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*("[^>]*>)/g, (_m, a, b) => a + escape(portalDesc) + b);
     portal = portal.replace(/(<header class="game-header">[\s\S]*?<\/header>)/, (_m, h) => `${h}<p class="game-meta">${c.region}</p><p class="game-portal-lead">${escape(portalDesc)}</p>`);
     portal = portal.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_m, raw) => {

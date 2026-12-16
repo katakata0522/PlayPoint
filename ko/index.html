@@ -50,7 +50,7 @@
 
     <link rel="stylesheet" href="../style.css?v=8eb666b394">
     <link rel="stylesheet" href="../visitor-thanks.css?v=d8a0258873">
-    <link rel="modulepreload" href="../js/main.js?v=99cec8ba22">
+    <link rel="modulepreload" href="../js/main.js?v=5e6af3e97f">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=3bbe17f707">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=dea20d91ee">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -178,20 +178,20 @@
           "name": "등급 달성 계산은 어떻게 진행되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "현재 상태와 목표 등급까지 부족한 포인트를 입력하면, 기본 적립률과 Google Play에 표시된 특별 적립률을 비교해 높은 값을 사용하여 필요한 결제 금액을 계산합니다. 두 적립률을 서로 곱하지 않습니다."
+            "text": "현재 등급과 목표 등급까지 부족한 포인트를 입력하면, 기본 적립률과 Google Play에 표시된 특별 적립률을 비교해 높은 값을 사용하여 필요한 결제 금액을 계산합니다. 두 적립률을 서로 곱하지 않습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "‘금액으로 포인트’ 탭은 어떻게 계산하나요?",
+          "name": "‘결제액으로 포인트’ 탭은 어떻게 계산하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "결제할 금액을 입력하면, 현재 등급의 기본 적립률과 Google Play에 표시된 특별 적립률 중 높은 값을 사용해 획득 예상 포인트를 시뮬레이션합니다."
+            "text": "결제할 금액을 입력하면, 현재 등급의 기본 적립률과 Google Play에 표시된 특별 적립률 중 높은 값을 사용해 획득 예상 포인트를 계산합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "이 콘텐츠는 공식 페이지인가요?",
+          "name": "이 사이트는 공식 페이지인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "아니요. 이 사이트는 Google이 운영하는 공식 페이지가 아니라 개인이 운영하는 비공식 계산 도구입니다. 계산 결과는 참고용으로만 사용하고, 최신 등급 조건과 혜택은 Google Play 공식 화면에서 확인해 주세요."
@@ -199,10 +199,10 @@
         },
         {
           "@type": "Question",
-          "name": "주간 혜택 일기 데이터는 저장되나요?",
+          "name": "주간 혜택 기록 데이터는 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "일기 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요."
+            "text": "기록 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 시크릿 모드 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요."
           }
         }
       ]
@@ -273,9 +273,9 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <p id="site-description" class="site-description" data-lang-key="siteDescription">현재 등급과 목표까지 남은 포인트로 필요한 결제 금액을 계산하세요.</p>
 
     <div class="tab-switch" role="tablist">
-        <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">필요 금액 계산</button>
-        <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">금액으로 포인트</button>
-        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">주간 혜택 일기</button>
+        <button id="tab-main" role="tab" aria-selected="true" aria-controls="mainMode" data-mode="main" class="active" tabindex="0" data-lang-key="tabMain">목표 등급까지 금액</button>
+        <button id="tab-reverse" role="tab" aria-selected="false" aria-controls="reverseMode" data-mode="reverse" tabindex="-1" data-lang-key="tabReverse">결제액으로 포인트</button>
+        <button id="tab-diary" role="tab" aria-selected="false" aria-controls="diaryMode" data-mode="diary" tabindex="-1" data-lang-key="tabDiary">주간 혜택 기록</button>
     </div>
 
     <div id="mainMode" role="tabpanel" aria-labelledby="tab-main" aria-hidden="false" data-visible-base-rate-layout="true">
@@ -345,7 +345,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
 
     <div id="reverseMode" class="hidden" hidden role="tabpanel" aria-labelledby="tab-reverse" aria-hidden="true">
         <div class="section">
-            <h2 data-lang-key="sectionTitleReverse">금액으로 포인트 계산</h2>
+            <h2 data-lang-key="sectionTitleReverse">결제액으로 포인트 계산</h2>
             <label for="amountYen" class="label-with-tooltip">
                 <span id="amountYen-caption" data-lang-key="labelAmountYen">결제 금액 (₩)</span>
                 <span class="info-btn" id="amountYen-help" aria-labelledby="amountYen-caption amountYen-help" role="button" tabindex="0" aria-label="설명 보기" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-amount-yen">?</span>
@@ -370,14 +370,14 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <details id="reverse-rate-settings" class="calculator-basis-settings">
                 <summary><span data-simplified-calculator-copy="advancedSettingsLabel">적립률·프로모션 조정 (선택)</span></summary>
             <label for="reverseBaseRate" class="label-with-tooltip">
-                <span id="reverseBaseRate-caption" data-lang-key="labelBaseRate">1,000원당 적립률(직접 입력)</span>
+                <span id="reverseBaseRate-caption" data-lang-key="labelBaseRate">₩1,000당 적립률 (자동 입력·수정 가능)</span>
                 <span class="info-btn" id="reverseBaseRate-help" aria-labelledby="reverseBaseRate-caption reverseBaseRate-help" role="button" tabindex="0" aria-label="설명 보기" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-base-rate">?</span>
                 <div class="tooltip-box" id="tooltip-reverse-base-rate" hidden></div>
             </label>
             <input type="number" id="reverseBaseRate" value="1.0" step="0.01" min="0.1" max="100" inputmode="decimal">
 
             <label for="reverseMultiplier" class="label-with-tooltip">
-                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">프로모션 특별 적립률(예: 1,000원당 3pt)</span>
+                <span id="reverseMultiplier-caption" data-lang-key="labelMultiplierReverse">프로모션 특별 적립률 (예: ₩1,000당 3pt)</span>
                 <span class="info-btn" id="reverseMultiplier-help" aria-labelledby="reverseMultiplier-caption reverseMultiplier-help" role="button" tabindex="0" aria-label="설명 보기" data-lang-aria="showHelpAria" aria-expanded="false" aria-controls="tooltip-reverse-multiplier">?</span>
                 <div class="tooltip-box" id="tooltip-reverse-multiplier" hidden></div>
             </label>
@@ -430,7 +430,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <p data-lang-key="yearlyChartDescription">월별 기록 포인트를 이 기기 안에서만 비교합니다.</p>
             <div id="diary-year-chart" class="diary-year-chart" role="img" aria-label="월별 기록 포인트를 이 기기 안에서만 비교합니다." data-lang-aria="yearlyChartDescription"></div>
         </section>
-        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">[!] 일기 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기·브라우저로 이동할 때는 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</div>
+        <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">안내: 주간 혜택 기록은 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 시크릿 모드 종료, 다른 기기·브라우저로 이동할 때는 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</div>
         <div class="diary-reminder-section">
             <h4 data-lang-key="reminderTitle">금요 주간 혜택 알림 (캘린더)</h4>
             <p data-lang-key="reminderDesc">일반 주간 특별 혜택이 표시되는 대상 계정이라면 매주 금요일 확인 알림을 등록할 수 있습니다.</p>
@@ -448,17 +448,17 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             <div id="backup-input-wrapper" class="hidden" hidden aria-hidden="true">
                 <label for="diaryBackupData" class="visually-hidden" data-lang-key="backupDataLabel">복원할 데이터</label>
                 <textarea id="diaryBackupData" placeholder="내보낸 데이터를 여기에 붙여넣어 주세요" data-lang-placeholder="backupPlaceholder"></textarea>
-                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">복원 실행</button>
+                <button id="confirmImportBtn" data-lang-key="confirmImportBtn">복원하기</button>
             </div>
         </div>
     </div>
 
         <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
-        <h2>구글 플레이 포인트 계산기로 할 수 있는 것</h2>
+        <h2>Google Play Points 계산기로 할 수 있는 것</h2>
         <p class="home-description-lead">이 페이지에서 <strong>등급 업까지 필요한 결제 금액</strong>, <strong>결제 금액으로 획득 가능한 포인트</strong>, <strong>Google Play에 표시된 특별 적립률을 사용한 예상치</strong>를 바로 확인할 수 있습니다.</p>
         <figure class="calculation-flow-figure">
-            <img src="../images/calculation-flow-ko.svg" width="960" height="360" loading="lazy" decoding="async" alt="계산 예시: ₩1,000당 2포인트로 1,728포인트를 모으려면 ₩864,000가 필요합니다.">
+            <img src="../images/calculation-flow-ko.svg" width="960" height="360" loading="lazy" decoding="async" alt="계산 예시: ₩1,000당 2포인트로 1,728포인트를 모으려면 ₩864,000이 필요합니다.">
             <figcaption>필요 포인트 → 적립 조건 → 예상 결제 금액. 그림의 1,728pt는 입력 예시입니다.</figcaption>
         </figure>
     </section>
@@ -470,19 +470,19 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <h2>❓ 자주 묻는 질문 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 등급 달성 계산은 어떻게 진행되나요?</summary>
-            <p>A. 현재 상태와 목표 등급까지 부족한 포인트를 입력하면, 기본 적립률과 Google Play에 표시된 특별 적립률을 비교해 높은 값을 사용하여 필요한 결제 금액을 계산합니다. 두 적립률을 서로 곱하지 않습니다.</p>
+            <p>A. 현재 등급과 목표 등급까지 부족한 포인트를 입력하면, 기본 적립률과 Google Play에 표시된 특별 적립률을 비교해 높은 값을 사용하여 필요한 결제 금액을 계산합니다. 두 적립률을 서로 곱하지 않습니다.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. ‘금액으로 포인트’ 탭은 어떻게 계산하나요?</summary>
-            <p>A. 결제할 금액을 입력하면, 현재 등급의 기본 적립률과 Google Play에 표시된 특별 적립률 중 높은 값을 사용해 획득 예상 포인트를 시뮬레이션합니다.</p>
+            <summary>Q. ‘결제액으로 포인트’ 탭은 어떻게 계산하나요?</summary>
+            <p>A. 결제할 금액을 입력하면, 현재 등급의 기본 적립률과 Google Play에 표시된 특별 적립률 중 높은 값을 사용해 획득 예상 포인트를 계산합니다.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 이 콘텐츠는 공식 페이지인가요?</summary>
+            <summary>Q. 이 사이트는 공식 페이지인가요?</summary>
             <p>A. 아니요. 이 사이트는 Google이 운영하는 공식 페이지가 아니라 개인이 운영하는 비공식 계산 도구입니다. 계산 결과는 참고용으로만 사용하고, 최신 등급 조건과 혜택은 Google Play 공식 화면에서 확인해 주세요.</p>
         </details>
         <details class="faq-item">
-            <summary>Q. 주간 혜택 일기 데이터는 저장되나요?</summary>
-            <p>A. 일기 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 비공개 탐색 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</p>
+            <summary>Q. 주간 혜택 기록 데이터는 저장되나요?</summary>
+            <p>A. 기록 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다. 사이트 데이터 삭제, 시크릿 모드 종료, 다른 기기나 브라우저로 이동할 때는 자동으로 이어지지 않으므로 필요하면 내보낸 데이터를 보관하세요.</p>
         </details>
     </section>
     <!-- FAQ_SECTION_END -->
@@ -536,8 +536,8 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/intl-copy-overrides.js?v=cd3f54badf"></script>
-<script type="module" src="../js/main.js?v=99cec8ba22"></script>
+<script type="module" src="../js/intl-copy-overrides.js?v=4ca75f2191"></script>
+<script type="module" src="../js/main.js?v=5e6af3e97f"></script>
 <script src="../js/third-party.js?v=0539c17639" defer></script>
 
 </body>

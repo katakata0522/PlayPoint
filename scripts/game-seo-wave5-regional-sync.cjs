@@ -18,9 +18,10 @@ const REGION = Object.freeze({
     ...calculationFields('US'),
     baseCopy: 'Standard',
     specialCopy: 'Special earn rate',
-    siteName: 'PlayPoint Calculator',
+    siteName: 'Google Play Points Calculator',
     authorName: 'Katakata',
-    authorUrl: 'https://playpoint-sim.com/en/author/katakata.html'
+    authorUrl: 'https://playpoint-sim.com/en/author/katakata.html',
+    formatRate: (rate, label) => `${label}: ${rate} pt / $1`
   },
   ko: {
     amountLabel: 'Google Play 결제 예정 총액 (원)',
@@ -30,17 +31,19 @@ const REGION = Object.freeze({
     specialCopy: '특별 적립률',
     siteName: 'Google Play Points 계산기',
     authorName: 'Katakata',
-    authorUrl: 'https://playpoint-sim.com/ko/author/katakata.html'
+    authorUrl: 'https://playpoint-sim.com/ko/author/katakata.html',
+    formatRate: (rate, label) => `${label}: 1,000원당 ${rate}pt`
   },
   tw: {
     amountLabel: '預計 Google Play 課金總額（新台幣）',
     base: 'NT$30',
     ...calculationFields('TW'),
     baseCopy: '基本參考',
-    specialCopy: '特殊積點率',
-    siteName: 'Google Play Points 計算器',
+    specialCopy: '特別積點率',
+    siteName: 'Google Play Points 計算機',
     authorName: 'Katakata',
-    authorUrl: 'https://playpoint-sim.com/tw/author/katakata.html'
+    authorUrl: 'https://playpoint-sim.com/tw/author/katakata.html',
+    formatRate: (rate, label) => `${label}：每 NT$30 ${rate} 點`
   }
 });
 
@@ -54,7 +57,7 @@ function replaceSelect(html, id, options, file) {
 
 function rateOptions(cfg) {
   return [1, 2, 3, 4, 5, 7]
-    .map(rate => `<option value="${rate}">${rate === 1 ? cfg.baseCopy : cfg.specialCopy}: ${cfg.base} ${rate}pt</option>`)
+    .map(rate => `<option value="${rate}">${cfg.formatRate(rate, rate === 1 ? cfg.baseCopy : cfg.specialCopy)}</option>`)
     .join('');
 }
 

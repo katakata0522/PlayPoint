@@ -44,8 +44,9 @@ test('footer profiles are immutable and preserve locale, author and legal naviga
     assert.equal(new Set(hrefs).size, hrefs.length, locale + ': footer hrefs must stay unique');
     assert.ok(hrefs.includes(locale === 'ja' ? '/' : '/' + locale + '/'), locale + ': locale home is missing');
     assert.ok(hrefs.includes(locale === 'ja' ? '/author/katakata.html' : '/' + locale + '/author/katakata.html'), locale + ': author/verification link is missing');
-    assert.ok(hrefs.includes('/privacy.html'), locale + ': privacy link is missing');
-    assert.ok(hrefs.includes('/terms.html'), locale + ': terms link is missing');
+    const legalPrefix = locale === 'ja' ? '/' : `/${locale}/`;
+    assert.ok(hrefs.includes(`${legalPrefix}privacy.html`), locale + ': privacy link is missing');
+    assert.ok(hrefs.includes(`${legalPrefix}terms.html`), locale + ': terms link is missing');
     assert.match(profile.disclaimer, /Google/);
     assert.match(profile.copyright, /^©\s+\d{4}\s+/);
   }

@@ -109,7 +109,7 @@ test('Wave 5 English parent pages contain no accidental Japanese-script metadata
     const leakingLines = html.split(/\r?\n/).filter(line => japaneseLeakPattern.test(line));
     assert.deepEqual(leakingLines, [], `${slug} English page leaked Japanese text:\n${leakingLines.join('\n')}`);
     assert.match(html, /<meta name="author" content="Katakata"/);
-    assert.match(html, /<meta property="og:site_name" content="PlayPoint Calculator"/);
+    assert.match(html, /<meta property="og:site_name" content="Google Play Points Calculator"/);
   }
 });
 

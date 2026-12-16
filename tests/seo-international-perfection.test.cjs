@@ -42,7 +42,7 @@ test('Wave 5 game pages and attention.html contain zero Japanese metadata leaks 
   assert.ok(!/hreflang="zh-Hant"/i.test(twEfootball));
   assert.ok(!/"inLanguage":"zh-Hant"/i.test(twEfootball));
   assert.match(twEfootball, /<meta name="author" content="Katakata"\s*\/?>/i);
-  assert.match(twEfootball, /<meta property="og:site_name" content="Google Play Points 計算器"\s*\/?>/i);
+  assert.match(twEfootball, /<meta property="og:site_name" content="Google Play Points 計算機"\s*\/?>/i);
   assert.match(twEfootball, new RegExp(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/en/games/efootball/"\\s*/?>`));
 
   const attention = read('attention.html');
@@ -131,7 +131,7 @@ test('overseas pages keep synced titles, descriptions, JSON-LD descriptions, can
   const expectedSiteName = rel => {
     if (rel === 'attention.html' || rel.startsWith('en/') || rel.startsWith('in/')) return 'Google Play Points Calculator';
     if (rel.startsWith('ko/')) return 'Google Play Points 계산기';
-    if (rel.startsWith('tw/')) return 'Google Play Points 計算器';
+    if (rel.startsWith('tw/')) return 'Google Play Points 計算機';
     if (rel.startsWith('hk/')) return 'Google Play Points 計算器（香港）';
     throw new Error(`Unexpected path for canonical site name: ${rel}`);
   };

@@ -168,7 +168,7 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
 const EXPECTED_REGION_TEXT = {
   JP: { hero: '約1,000円', one: '月平均目安 (1ヶ月) 約 1,000円/月', other: '月平均目安 (3ヶ月) 約 334円/月', free: '🎉 課金不要' },
   US: { hero: 'Approx. 1,000 USD', one: 'Monthly average (1 month) Approx. 1,000 USD/month', other: 'Monthly average (3 months) Approx. 334 USD/month', free: '🎉 No spending needed' },
-  KR: { hero: '약1,000₩', one: '월 평균 기준 (1개월) 약 1,000₩/월', other: '월 평균 기준 (3개월) 약 334₩/월', free: '🎉 결제 불필요' },
+  KR: { hero: '약₩1,000', one: '월 평균 기준 (1개월) 약 ₩1,000/월', other: '월 평균 기준 (3개월) 약 ₩334/월', free: '🎉 결제 불필요' },
   TW: { hero: '約NT$1,000', one: '月平均參考 (1個月) 約 NT$1,000/月', other: '月平均參考 (3個月) 約 NT$334/月', free: '🎉 無需消費' },
   HK: { hero: '約HK$1,000', one: '月平均參考 (1個月) 約 HK$1,000/月', other: '月平均參考 (3個月) 約 HK$334/月', free: '🎉 無需消費' },
   IN: { hero: 'Approx. ₹1,000', one: 'Monthly average (1 month) Approx. ₹1,000/month', other: 'Monthly average (3 months) Approx. ₹334/month', free: '🎉 No spending needed' }

@@ -173,7 +173,7 @@ test('地域レート補正は記事ハブがない環境でも完了し、対�
   assert.equal(fs.readFileSync(path.join(root, 'articles/unrelated.html'), 'utf8'), 'untouched');
 
   const en = fs.readFileSync(path.join(root, 'en/games/prospi-a/index.html'), 'utf8');
-  assert.ok(en.includes('Standard: $1 1pt'));
+  assert.ok(en.includes('Standard: 1 pt / $1'));
   assert.ok(en.includes('"priceCurrency":"USD"'));
   const ko = fs.readFileSync(path.join(root, 'ko/games/prospi-a/index.html'), 'utf8');
   assert.ok(ko.includes('골드 (1,000원 = 1.3pt)'));

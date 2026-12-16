@@ -14,7 +14,7 @@ test('地域別の公式レート・年間しきい値・通貨単位を固定�
   const expected = {
     JP: { rates: [1, 1.25, 1.5, 1.75, 2], thresholds: [250, 1000, 4000, 15000], spendUnit: 100, rateUnit: '100円' },
     US: { rates: [1, 1.1, 1.2, 1.4, 1.6], thresholds: [150, 600, 3000, 10000], spendUnit: 1, rateUnit: '$1' },
-    KR: { rates: [1, 1.1, 1.3, 1.6, 2], thresholds: [150, 600, 2400, 15000], spendUnit: 1000, rateUnit: '1,000₩' },
+    KR: { rates: [1, 1.1, 1.3, 1.6, 2], thresholds: [150, 600, 2400, 15000], spendUnit: 1000, rateUnit: '₩1,000' },
     TW: { rates: [1, 1.25, 1.5, 1.75, 2], thresholds: [250, 1000, 4000, 15000], spendUnit: 30, rateUnit: '30元' },
     HK: { rates: [1, 1.25, 1.5, 1.75, 2], thresholds: [250, 1000, 4000, 15000], spendUnit: 7, rateUnit: 'HK$7' },
     IN: { rates: [1, 1.1, 1.2, 1.4], thresholds: [250, 1000, 4000], spendUnit: 5, rateUnit: '₹5' }
@@ -56,7 +56,7 @@ test('トップは通常率と特別獲得率の意味を公開HTMLで示す', (
 test('4言語トップは対象条件・保存範囲・aria-labelを初期表示から翻訳する', () => {
   const pages = {
     'index.html': ['このブラウザのローカルストレージ', 'aria-label="前の年へ"'],
-    'en/index.html': ["this browser's local storage", 'aria-label="Previous year"'],
+    'en/index.html': ['stored only in this browser', 'aria-label="Previous year"'],
     'ko/index.html': ['이 브라우저의 로컬 저장소', 'aria-label="이전 연도"'],
     'tw/index.html': ['此瀏覽器的本機儲存空間', 'aria-label="上一年"']
   };

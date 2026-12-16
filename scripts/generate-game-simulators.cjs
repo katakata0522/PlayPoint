@@ -129,8 +129,8 @@ const LOCALES = {
     navAriaLabel: 'Main navigation',
     breadcrumbAriaLabel: 'Breadcrumb',
     adLabel: 'Sponsored',
-    privacyLabel: 'Privacy Policy (Japanese)',
-    termsLabel: 'Terms of Service (Japanese)',
+    privacyLabel: 'Privacy Policy',
+    termsLabel: 'Terms of Service',
     currencySymbol: '$',
     currencyPrefix: '$',
     currencySuffix: '',
@@ -202,7 +202,7 @@ const LOCALES = {
     rewardCreditDesc: 'Google Play credit is the most flexible option when no game coupon is available or when you want to spend across any app or game (Play credit earned from points expires after 1 year).',
     faqHeading: 'Frequently Asked Questions (FAQ)',
     otherGamesHeading: 'Other Popular Game Points Calculators',
-    ctaTitle: 'Reverse Mode & Target Status Calculator',
+    ctaTitle: 'Points-from-Spending & Level Goal Calculator',
     ctaDesc: 'Need to find out how much spending is required for Silver, Gold, or Platinum? Use our main Google Play Points calculator.',
     ctaBtn: 'Open Main Calculator ➔',
     sidebarCalcTitle: '🧮 Main Calculator',
@@ -232,11 +232,11 @@ const LOCALES = {
     navAriaLabel: '주 메뉴',
     breadcrumbAriaLabel: '탐색 경로',
     adLabel: '광고',
-    privacyLabel: '개인정보처리방침 (일본어)',
-    termsLabel: '이용약관 (일본어)',
+    privacyLabel: '개인정보처리방침',
+    termsLabel: '이용약관',
     currencySymbol: '원',
     currencyPrefix: '₩',
-    currencySuffix: '원',
+    currencySuffix: '',
     pointValuePrefix: '약 ₩',
     pointValueSuffix: ' 상당',
     unitSpend: 1000,
@@ -324,22 +324,22 @@ const LOCALES = {
     lang: 'zh-TW',
     langCode: 'zh-TW',
     dir: 'tw',
-    siteName: 'Google Play Points 計算器',
+    siteName: 'Google Play Points 計算機',
     authorName: 'Katakata',
     homeTitle: '計算機',
     portalTitle: '遊戲專屬計算',
     blogTitle: '攻略指南',
     authorTitle: '營運團隊',
     breadcrumbsHome: '首頁',
-    breadcrumbsPortal: '熱門遊戲點數計算器',
+    breadcrumbsPortal: '熱門遊戲點數計算機',
     navAriaLabel: '主要導覽',
     breadcrumbAriaLabel: '導覽路徑',
     adLabel: '廣告',
-    privacyLabel: '隱私權政策 (日文)',
-    termsLabel: '服務條款 (日文)',
+    privacyLabel: '隱私權政策',
+    termsLabel: '服務條款',
     currencySymbol: 'NT$',
     currencyPrefix: 'NT$',
-    currencySuffix: ' 元',
+    currencySuffix: '',
     pointValuePrefix: '約 NT$',
     pointValueSuffix: ' 等值',
     unitSpend: 30,
@@ -347,11 +347,11 @@ const LOCALES = {
     verifiedDate: 'Play Points 積點率確認：2026年8月（遊戲價格／保底為參考值）',
     badgeText: '熱門手遊點數試算工具',
     portalBadge: '🎮 手遊課金專區',
-    portalTitleTag: '手遊課金 Google Play Points 計算器總覽',
-    portalH1: '手遊課金 Google Play Points 計算器',
+    portalTitleTag: '手遊課金 Google Play Points 計算機總覽',
+    portalH1: '手遊課金 Google Play Points 計算機',
     portalMeta: '針對原神、崩壞：星穹鐵道、絕區零、蔚藍檔案、寶可夢卡牌、妮姬、鳴潮等熱門遊戲，快速計算課金禮包與保底可獲得的 Play Points。',
-    portalLead: '支援 Google Play 商店熱門手機遊戲（創世結晶、古老夢華、菲林底片、青輝石、寶可金塊、月相、付費珠寶、龍石、至純源石等）價格匯率！一鍵計算大保底能拿多少點數回饋、距離白金與鑽石等級還差多少。',
-    openCalc: '開啟計算器 ➔',
+    portalLead: '支援 Google Play 商店熱門手機遊戲（創世結晶、古老夢華、菲林底片、青輝石、寶可金塊、月相、付費珠寶、龍石、至純源石等）價格匯率！一鍵計算大保底能拿多少點數回饋、距離白金級與鑽石級還差多少。',
+    openCalc: '開啟計算機 ➔',
     presetHeading: '▼ 快速試算目標：',
     approxText: '約 ',
     customAmountLabel: '預計課金總額（新台幣）：',
@@ -383,7 +383,7 @@ const LOCALES = {
     shareBtnText: '𝕏 分享試算結果',
     copyLinkText: '🔗 複製結果連結',
     copiedAlert: '結果連結已成功複製至剪貼簿！',
-    disclaimerText: '※點數為依目前台灣官方基本回饋率與 Google Play 四捨五入規則計算的參考值。等級顯示僅以年度累積 0 點起算，不包含你目前的年度進度；付款前請以 Google Play 畫面的預計點數與等級進度為準。',
+    disclaimerText: '※點數為依目前台灣官方基本積點率與 Google Play 四捨五入規則計算的參考值。等級顯示僅以年度累積 0 點起算，不包含你目前的年度進度；付款前請以 Google Play 畫面的預計點數與等級進度為準。',
     giftCardCtaTitle: '💳 禮物卡儲值與點數累積重點',
     giftCardCtaText: '使用 Google Play 禮物卡前，請先確認你的 Play Points 帳戶條件、付款畫面與當期活動規則。',
     giftCardCtaBtn: '查看禮物卡攻略 ➔',
@@ -407,18 +407,18 @@ const LOCALES = {
     rewardCreditRate: '所需點數與額度請以 Play Points 畫面為準',
     rewardCreditDesc: '可兌換 Google Play 餘額時，請以 Play Points「使用」頁面顯示的所需點數與額度為準。使用點數取得的 Play 餘額會在一年後到期。',
     faqHeading: '常見問題（FAQ）',
-    otherGamesHeading: '其他熱門遊戲計算器',
-    ctaTitle: '目標點數逆算計算器',
-    ctaDesc: '想知道還需要多少課金金額才能升級至黃金級或白金級？請使用綜合計算器。',
-    ctaBtn: '前往 Play Points 綜合計算器 ➔',
-    sidebarCalcTitle: '🧮 綜合計算器',
+    otherGamesHeading: '其他熱門遊戲計算機',
+    ctaTitle: '目標點數逆算計算機',
+    ctaDesc: '想知道還需要多少課金金額才能升級至黃金級或白金級？請使用綜合計算機。',
+    ctaBtn: '前往 Play Points 綜合計算機 ➔',
+    sidebarCalcTitle: '🧮 綜合計算機',
     sidebarCalcHeading: '還差多少點數升級？',
     sidebarCalcDesc: '即時試算達成目標等級所需的課金金額！',
-    sidebarCalcBtn: '使用計算器 ➔',
+    sidebarCalcBtn: '使用計算機 ➔',
     sidebarArticlesTitle: '📚 推薦攻略',
     sidebarArticles: [
       { title: 'Play Points 等級結構與升級攻略', href: 'tw/articles/google-play-points-levels.html' },
-      { title: '點數未正常顯示的排查步驟', href: 'tw/articles/google-play-points-not-showing.html' },
+      { title: '點數未正常顯示的確認步驟', href: 'tw/articles/google-play-points-not-showing.html' },
       { title: '禮物卡與點數回饋條件整理', href: 'tw/articles/google-play-points-gift-cards.html' }
     ],
     trademarkNotice: 'Google Play、Google Play 標誌及 Android 均為 Google LLC 的商標。本網站為非官方社群營運之計算與攻略站，與 Google LLC 及各遊戲開發/發行商無關。所提及之所有遊戲名稱、商標及版權均歸其各自權利人所有。'
@@ -2163,7 +2163,7 @@ ${gameDetailV4 ? renderJapaneseGameDetailHeader(rootRelative, portalRelative) : 
           <header class="game-header">
               <span class="game-badge">${game.icon} ${loc.badgeText}</span>
               <h1 class="game-title">${gameTitle}</h1>
-              <p class="game-meta">${amountOnly ? 'Google Playでの購入額からPlayポイントを計算' : `${loc.verifiedDate} ｜ Google Play Points (${loc.rateText})`}</p>
+              <p class="game-meta">${amountOnly ? 'Google Playでの購入額からPlayポイントを計算' : `${loc.verifiedDate}${localeKey === 'ja' ? ' ｜ ' : ' | '}Google Play Points (${loc.rateText})`}</p>
           </header>
 
           <p>${gameDesc}</p>
@@ -2393,11 +2393,11 @@ ${readingGuidesHtml}          <section class="section game-source-section">
   <!-- サイトフッター -->
   <footer class="site-footer">
       <div class="site-footer-links">
-          <a href="${rootRelative}">${loc.homeTitle}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${portalRelative}">${loc.portalTitle}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${articlesRelative}">${loc.blogTitle}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${assetsRelative}privacy.html">${loc.privacyLabel}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${assetsRelative}terms.html">${loc.termsLabel}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
+          <a href="${rootRelative}">${loc.homeTitle}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${portalRelative}">${loc.portalTitle}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${articlesRelative}">${loc.blogTitle}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${localeKey === 'ja' ? '/privacy.html' : `/${localeKey}/privacy.html`}">${loc.privacyLabel}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${localeKey === 'ja' ? '/terms.html' : `/${localeKey}/terms.html`}">${loc.termsLabel}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
           <a href="${authorRelative}">${loc.authorTitle}</a>
       </div>
       <p class="site-footer-trademark">${loc.trademarkNotice}</p>
@@ -2598,11 +2598,11 @@ function generatePortalPageHtml(localeKey) {
   <!-- サイトフッター -->
   <footer class="site-footer">
       <div class="site-footer-links">
-          <a href="${rootRelative}">${loc.homeTitle}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="./">${loc.portalTitle}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${articlesRelative}">${loc.blogTitle}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${assetsRelative}privacy.html">${loc.privacyLabel}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
-          <a href="${assetsRelative}terms.html">${loc.termsLabel}</a>${loc.lang === 'en' || loc.lang === 'ko' ? ' | ' : ' ｜ '}
+          <a href="${rootRelative}">${loc.homeTitle}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="./">${loc.portalTitle}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${articlesRelative}">${loc.blogTitle}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${localeKey === 'ja' ? '/privacy.html' : `/${localeKey}/privacy.html`}">${loc.privacyLabel}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
+          <a href="${localeKey === 'ja' ? '/terms.html' : `/${localeKey}/terms.html`}">${loc.termsLabel}</a>${localeKey === 'ja' ? ' ｜ ' : ' | '}
           <a href="${authorRelative}">${loc.authorTitle}</a>
       </div>
       <p class="site-footer-trademark">${loc.trademarkNotice}</p>

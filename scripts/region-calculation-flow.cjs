@@ -12,9 +12,9 @@ function regionFlowExample(locale) {
   const money = value => symbol + value.toLocaleString('en-US');
   const description = {
     en: `Example: 1,728 points at 2 points per ${money(spendUnit)} requires ${money(totalAmountNeeded)}.`,
-    ko: `계산 예시: ${money(spendUnit)}당 2포인트로 1,728포인트를 모으려면 ${money(totalAmountNeeded)}가 필요합니다.`,
-    tw: `計算範例：每${money(spendUnit)}累積2點，1,728點需要消費${money(totalAmountNeeded)}。`,
-    hk: `計算例子：每${money(spendUnit)}累積2點，1,728點需要消費${money(totalAmountNeeded)}。`,
+    ko: `계산 예시: ${money(spendUnit)}당 2포인트로 1,728포인트를 모으려면 ${money(totalAmountNeeded)}이 필요합니다.`,
+    tw: `計算範例：每 ${money(spendUnit)} 累積 2 點，1,728 點需要消費 ${money(totalAmountNeeded)}。`,
+    hk: `計算例子：每 ${money(spendUnit)} 賺取 2 分，1,728 分需要消費 ${money(totalAmountNeeded)}。`,
     in: `Example: 1,728 points at 2 points per ${money(spendUnit)} requires ${money(totalAmountNeeded)}.`
   }[locale];
   return { description, unit:money(spendUnit), amount:money(totalAmountNeeded) };

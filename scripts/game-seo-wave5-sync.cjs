@@ -25,13 +25,13 @@ const COPY = Object.freeze({
   },
   en: {
     htmlLang: 'en', dir: 'en/', home: 'Home', games: 'Game calculators', guides: 'Guides', operator: 'About',
-    siteName: 'PlayPoint Calculator', authorName: 'Katakata', authorUrl: 'https://playpoint-sim.com/en/author/katakata.html',
+    siteName: 'Google Play Points Calculator', authorName: 'Katakata', authorUrl: 'https://playpoint-sim.com/en/author/katakata.html',
     badge: '🔎 Verified against official sources', verified: 'Last checked', input: 'Enter the amount shown by Google Play',
     pack: 'Purchase amount', count: 'Purchases', amount: 'Planned Google Play spend', earnRate: 'Special earn rate', status: 'Current Play Points tier',
     total: 'Total spend', points: 'Estimated Play Points', value: 'Redemption value (check Play)', rank: 'Reference tier from 0 pts', progress: 'Reference progress from 0 pts',
     share: 'Share result on 𝕏', copy: '🔗 Copy result link', source: 'Official sources',
     boundary: 'Web stores and publisher-specific reward programs are separate from Google Play. Do not add them to Google Play Points. Current prices are taken from the checkout screen rather than hard-coded here.',
-    ad: 'Advertisement', open: 'Open calculator ➔', currentAmount: 'Check Google Play and enter the current amount', related: 'Decision guide',
+    ad: 'Advertisement', open: 'Open Calculator ➔', currentAmount: 'Check Google Play and enter the current amount', related: 'Decision guide',
     faqQ: 'Can purchases for this game earn Google Play Points?',
     faqA: 'Use the Google Play checkout as the final authority. If the purchase is processed as an eligible Google Play purchase and an expected-points amount is shown, use that amount. Web-store purchases are separate.'
   },
@@ -49,13 +49,13 @@ const COPY = Object.freeze({
   },
   tw: {
     htmlLang: 'zh-TW', dir: 'tw/', home: '首頁', games: '遊戲計算', guides: '攻略', operator: '營運者',
-    siteName: 'Google Play Points 計算器', authorName: 'Katakata', authorUrl: 'https://playpoint-sim.com/tw/author/katakata.html',
+    siteName: 'Google Play Points 計算機', authorName: 'Katakata', authorUrl: 'https://playpoint-sim.com/tw/author/katakata.html',
     badge: '🔎 依官方資訊驗證', verified: '最後確認', input: '輸入 Google Play 顯示的金額',
-    pack: '課金金額', count: '購買次數', amount: '預計 Google Play 課金總額', earnRate: '活動特殊積點率', status: '目前 Play Points 等級',
+    pack: '課金金額', count: '購買次數', amount: '預計 Google Play 課金總額', earnRate: '活動特別積點率', status: '目前 Play Points 等級',
     total: '課金總額', points: '預估 Play Points', value: '兌換價值（請在 Play 確認）', rank: '從 0pt 起算的參考等級', progress: '從 0pt 起算的參考進度',
     share: '分享到 𝕏', copy: '🔗 複製結果連結', source: '官方確認來源',
     boundary: '官方 Web 商店與遊戲商自有點數屬於 Google Play 之外的付款／回饋制度，不可與 Google Play Points 合併計算。現行價格以實際結帳畫面為準。',
-    ad: '廣告', open: '開啟計算器 ➔', currentAmount: '在 Google Play 確認現行價格後輸入', related: '延伸判斷指南',
+    ad: '廣告', open: '開啟計算機 ➔', currentAmount: '在 Google Play 確認現行價格後輸入', related: '延伸判斷指南',
     faqQ: '這款遊戲的課金可以累積 Google Play Points 嗎？',
     faqA: '請以 Google Play 結帳畫面為最終依據。若交易屬於符合資格的 Google Play 購買且顯示預估積點，即可用該金額計算；Web 商店付款屬於另一條路徑。'
   }
@@ -66,7 +66,7 @@ const GAME_COPY = Object.freeze({
     ja: { name: 'プロ野球スピリッツA (プロスピA)', short: 'プロスピA', description: 'プロスピAのAndroid/Google Play課金予定額からPlay Pointsを計算。KONAMI Gamesストアは別決済として分離し、パワスピ・ゴールドやdポイントとの違いも確認できます。', note: 'Androidのアプリ内エナジー購入はGoogleアカウントの支払い方法でストア決済されます。KONAMI Gamesストアは別のWEB決済です。', guide: 'Google PlayとKONAMI Gamesストアはどっちがお得？' },
     en: { name: 'Pro Yakyuu Spirits A (Prospi A)', short: 'Prospi A', description: 'Japan-reference Google Play Points calculator for Pro Yakyuu Spirits A. Enter the current Google Play checkout amount and keep KONAMI Games Store rewards separate.', note: 'This page documents the Japan Android purchase flow. The calculator below uses US dollars and US Play country rates; it does not convert Japanese prices. For yen purchases on a Japan Play account, use the <a href="/games/prospi-a/" hreflang="ja">Japan calculator</a>. Availability outside Japan is not guaranteed. KONAMI confirms in-app Energy purchases use the OS account payment method, while KONAMI Games Store is a separate web checkout.' },
     ko: { name: '프로야구 스피리츠 A (프로스피A)', short: '프로스피 A', description: '일본판 프로스피 A의 Google Play 결제액으로 Play Points를 계산합니다. KONAMI Games 스토어의 자체 보상은 Google Play Points와 분리합니다.', note: '이 페이지는 일본판 Android 결제 흐름을 기준으로 합니다. 아래 계산기는 한국 Play 계정의 원화 기준이며 일본 가격을 환산하지 않습니다. 일본 계정의 엔화 결제는 <a href="/games/prospi-a/" hreflang="ja">일본어 계산기</a>를 사용하세요. 한국 계정에서의 구매 가능 여부는 보장하지 않습니다. 앱 내 에너지 구매와 KONAMI Games 스토어는 서로 다른 결제 경로입니다.' },
-    tw: { name: '職業棒球之魂 A (Prospi A)', short: 'Prospi A', description: '以日本版職業棒球之魂 A 的 Google Play 實際結帳金額估算 Play Points，並將 KONAMI Games 商店的自有回饋分開處理。', note: '本頁以日本版 Android 購買流程作為參考。下方計算器採用台灣 Play 帳號與新台幣規則，不會換算日本售價。日本帳號的日圓購買請使用<a href="/games/prospi-a/" hreflang="ja">日本計算器</a>，本頁不保證台灣帳號可購買。App 內 Energy 購買與 KONAMI Games 商店是不同付款路徑。' }
+    tw: { name: '職業棒球之魂 A (Prospi A)', short: 'Prospi A', description: '以日本版職業棒球之魂 A 的 Google Play 實際結帳金額估算 Play Points，並將 KONAMI Games 商店的自有回饋分開處理。', note: '本頁以日本版 Android 購買流程作為參考。下方計算機採用台灣 Play 帳號與新台幣規則，不會換算日本售價。日本帳號的日圓購買請使用<a href="/games/prospi-a/" hreflang="ja">日本計算機</a>，本頁不保證台灣帳號可購買。App 內 Energy 購買與 KONAMI Games 商店是不同付款路徑。' }
   },
   'pokemon-go': {
     ja: { name: 'Pokémon GO', short: 'Pokémon GO', description: 'Pokémon GOのGoogle Play課金予定額からPlay Pointsを計算。AndroidはGoogle PlayとGalaxy Storeを区別し、Web Storeのボーナスポケコイン・Reward Roadも別軸で比較できます。', note: 'Androidのアプリ内購入はGoogle PlayまたはGalaxy Storeで完了します。Play Pointsを数えるのはGoogle Play決済として表示される購入だけです。', guide: 'Google PlayとWeb Storeはどっちがお得？' },
@@ -139,7 +139,7 @@ function statusOptions(locale) {
 
 function earnRateOptions(locale) {
   const base = locale === 'ja' ? '通常' : locale === 'ko' ? '기본' : locale === 'tw' ? '一般' : 'Standard';
-  const special = locale === 'ja' ? '特別獲得率' : locale === 'ko' ? '특별 적립률' : locale === 'tw' ? '特殊積點率' : 'Special earn rate';
+  const special = locale === 'ja' ? '特別獲得率' : locale === 'ko' ? '특별 적립률' : locale === 'tw' ? '特別積點率' : 'Special earn rate';
   return `<option value="1">${base} / 100円あたり1pt</option>${[2,3,4,5,7].map(rate => `<option value="${rate}">${special}: 100円あたり${rate}pt</option>`).join('')}`;
 }
 
@@ -153,6 +153,7 @@ function parentPage(slug, locale) {
   const g = GAME_COPY[slug][locale];
   const cfg = GAME_SEO_WAVE5[slug];
   const root = pageRootPrefix(locale);
+  const localeHome = locale === 'ja' ? root : '../../';
   const gameDetailV4 = locale === 'ja';
   const canonical = canonicalFor(locale, slug);
   const totalResultHtml = `        <div class="result-stat-box"><span class="result-stat-label">${c.total}</span><strong id="res-total-amount" class="result-stat-value">-</strong></div>
@@ -167,6 +168,15 @@ function parentPage(slug, locale) {
     { '@type': 'ListItem', position: 2, name: c.games, item: `https://playpoint-sim.com/${localePrefix(locale)}games/` },
     { '@type': 'ListItem', position: 3, name: g.name, item: canonical }
   ] };
+  const breadcrumbAria = { ja: 'パンくずリスト', en: 'Breadcrumb', ko: '탐색 경로', tw: '導覽路徑' }[locale] || 'Breadcrumb';
+  const footerCopy = {
+    ja: { privacy: 'プライバシーポリシー', terms: '利用規約', trademark: 'Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および各ゲームの配信元・開発会社とは一切関係ありません。', sep: ' ｜ ' },
+    en: { privacy: 'Privacy Policy', terms: 'Terms of Service', trademark: 'Google Play, the Google Play logo, and Android are trademarks of Google LLC. This website is an unofficial community calculator and guide, not affiliated with or endorsed by Google LLC or any game publishers mentioned.', sep: ' | ' },
+    ko: { privacy: '개인정보처리방침', terms: '이용약관', trademark: 'Google Play, Google Play 로고 및 Android는 Google LLC의 상표입니다. 본 사이트는 개인이 운영하는 비공식 계산기 및 가이드 사이트이며, Google LLC 및 각 게임 개발사/배급사와 제휴 또는 승인 관계가 없습니다.', sep: ' | ' },
+    tw: { privacy: '隱私權政策', terms: '服務條款', trademark: 'Google Play、Google Play 標誌及 Android 均為 Google LLC 的商標。本網站為非官方社群營運之計算機與攻略指南，與 Google LLC 及各遊戲開發/發行商無關。', sep: ' | ' }
+  }[locale];
+  const legalPrefix = locale === 'ja' ? '/' : `/${locale}/`;
+  const footerHtml = `<footer class="site-footer"><div class="site-footer-links"><a href="${localeHome}">${c.home}</a>${footerCopy.sep}<a href="../">${c.games}</a>${footerCopy.sep}<a href="${root}${locale === 'ja' ? 'blog/' : `${locale}/articles/`}">${c.guides}</a>${footerCopy.sep}<a href="${legalPrefix}privacy.html">${footerCopy.privacy}</a>${footerCopy.sep}<a href="${legalPrefix}terms.html">${footerCopy.terms}</a>${footerCopy.sep}<a href="${c.authorUrl}">${c.operator}</a></div><p class="site-footer-trademark">${footerCopy.trademark}</p><p>© 2026 ${c.siteName} All Rights Reserved.</p></footer>`;
   return `<!doctype html>
 <html lang="${c.htmlLang}">
 <head>
@@ -201,10 +211,10 @@ ${gameDetailV4 ? `  <link rel="stylesheet" href="${root}games/game-detail-v4.css
 </head>
 <body${gameDetailV4 ? ' class="game-detail-v4"' : ''}>
 ${gameDetailV4 ? renderJapaneseGameDetailHeader(root, '../') : `  <header class="site-header"><div class="site-header-inner"><a class="site-logo" href="${root}"><span class="site-logo-icon">🎮</span><span class="site-logo-text">PlayPoint</span></a></div></header>
-  <nav class="global-nav" aria-label="${c.games}"><div class="global-nav-inner"><a class="nav-item" href="${root}"><span>${c.home}</span></a><a class="nav-item active" href="../"><span>${c.games}</span></a><a class="nav-item" href="${root}${locale === 'ja' ? 'blog/' : `${locale}/articles/`}"><span>${c.guides}</span></a><a class="nav-item" href="${root}${locale === 'ja' ? 'author/katakata.html' : `${locale}/author/katakata.html`}"><span>${c.operator}</span></a></div></nav>
-`}  <div class="breadcrumbs-wrapper"><nav aria-label="Breadcrumb"><a href="${root}">${c.home}</a> <span>&gt;</span> <a href="../">${c.games}</a> <span>&gt;</span> <span>${g.name}</span></nav></div>
+  <nav class="global-nav" aria-label="${c.games}"><div class="global-nav-inner"><a class="nav-item" href="${localeHome}"><span>${c.home}</span></a><a class="nav-item active" href="../"><span>${c.games}</span></a><a class="nav-item" href="${root}${locale === 'ja' ? 'blog/' : `${locale}/articles/`}"><span>${c.guides}</span></a><a class="nav-item" href="${root}${locale === 'ja' ? 'author/katakata.html' : `${locale}/author/katakata.html`}"><span>${c.operator}</span></a></div></nav>
+`}  <div class="breadcrumbs-wrapper"><nav aria-label="${breadcrumbAria}"><a href="${localeHome}">${c.home}</a> <span>&gt;</span> <a href="../">${c.games}</a> <span>&gt;</span> <span>${g.name}</span></nav></div>
   <div class="game-page-container"><main class="game-main-content">
-    <header class="game-header"><span class="game-badge">${c.badge}</span><h1 class="game-title">${g.name}</h1><p class="game-meta">${locale === 'ja' ? 'Google Playでの購入額からPlayポイントを計算' : `${c.verified}: ${VERIFIED_AT} ｜ Google Play Points`}</p></header>
+    <header class="game-header"><span class="game-badge">${c.badge}</span><h1 class="game-title">${g.name}</h1><p class="game-meta">${locale === 'ja' ? 'Google Playでの購入額からPlayポイントを計算' : `${c.verified} ${VERIFIED_AT} | Google Play Points`}</p></header>
     <p>${g.description}</p>
     <p>${g.note}</p>
 ${gameDetailV4 ? '' : '\n'}    <section class="game-sim-card" id="game-calculator"><h2 class="game-sim-title">🧮 ${g.short}</h2>
@@ -234,7 +244,7 @@ ${gameCompareHtml}    ${adMarkup(locale)}
     ${guide}
     <section class="section"><h2>FAQ</h2><details><summary>${c.faqQ}</summary><p>${c.faqA}</p></details></section>
   </main></div>
-  <footer class="site-footer"><p>© 2026 PlayPoint / Independent unofficial calculator.</p></footer>
+  ${footerHtml}
   <script defer src="${root}js/analytics-core.js?v=96fa25c428"></script>
   <script defer src="${root}js/third-party.js?v=742c5cb45a"></script>
   <script defer src="${root}games/game-sim.js?v=7d3ab36020"></script>

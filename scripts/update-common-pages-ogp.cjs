@@ -16,8 +16,8 @@ const SITE_NAME_BY_LANG = {
   'en-gb': 'Google Play Points Calculator',
   'en-au': 'Google Play Points Calculator',
   ko: 'Google Play Points 계산기',
-  'zh-tw': 'Google Play Points 計算器',
-  'zh-hant': 'Google Play Points 計算器',
+  'zh-tw': 'Google Play Points 計算機',
+  'zh-hant': 'Google Play Points 計算機',
   'zh-hk': 'Google Play Points 計算器（香港）'
 };
 const INLANGUAGE_SCHEMA_TYPES = new Set([

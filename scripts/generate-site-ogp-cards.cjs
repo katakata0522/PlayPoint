@@ -24,7 +24,7 @@ const LOCALE_META = Object.freeze({
   ja: { brand: 'PlayPoint 計算ツール', domainLabel: 'Japan · JPY', accent: '#0d9488', accentSoft: '#99f6e4', bg: '#0d1b26' },
   en: { brand: 'PlayPoint Calculator', domainLabel: 'United States · USD', accent: '#2563eb', accentSoft: '#bfdbfe', bg: '#0f172a' },
   ko: { brand: 'PlayPoint 계산기', domainLabel: '대한민국 · KRW', accent: '#0284c7', accentSoft: '#bae6fd', bg: '#0f1829' },
-  tw: { brand: 'PlayPoint 計算器', domainLabel: '台灣 · TWD', accent: '#059669', accentSoft: '#a7f3d0', bg: '#0d1f1c' },
+  tw: { brand: 'PlayPoint 計算機', domainLabel: '台灣 · TWD', accent: '#059669', accentSoft: '#a7f3d0', bg: '#0d1f1c' },
   hk: { brand: 'PlayPoint 計算器（香港）', domainLabel: 'Hong Kong · HKD', accent: '#0d9488', accentSoft: '#99f6e4', bg: '#0c1b29' },
   in: { brand: 'PlayPoint Calculator India', domainLabel: 'India · INR', accent: '#d97706', accentSoft: '#fde68a', bg: '#161b2a' }
 });
@@ -144,7 +144,7 @@ function extractPageInfo(rootDir, rel) {
   let gameIconDataUri = null;
   const gameMatch = rel.match(/^(?:(en|ko|tw)\/)?games\/([^/]+)\/index\.html$/);
   if (gameMatch) {
-    category = { ja: 'ゲーム別 Play Points 計算', en: 'Game Play Points Calculator', ko: '게임별 포인트 계산기', tw: '遊戲課金點數計算器' }[loc];
+    category = { ja: 'ゲーム別 Play Points 計算', en: 'Game Play Points Calculator', ko: '게임별 포인트 계산기', tw: '遊戲課金點數計算機' }[loc];
     const gameId = gameMatch[2];
     const icon2x = path.join(rootDir, 'images', 'game-icons', `${gameId}-2x.webp`);
     const icon1x = path.join(rootDir, 'images', 'game-icons', `${gameId}.webp`);
@@ -156,9 +156,9 @@ function extractPageInfo(rootDir, rel) {
   } else if (rel === 'attention.html') {
     category = 'Country & Region Guide';
   } else if (/^(?:en|ko|tw|hk|in)\/index\.html$/.test(rel)) {
-    category = { en: 'Google Play Points Calculator', ko: 'Google Play Points 계산기', tw: 'Google Play Points 計算器', hk: '香港版 Google Play Points 計算器', in: 'India Google Play Points Calculator' }[loc];
+    category = { en: 'Google Play Points Calculator', ko: 'Google Play Points 계산기', tw: 'Google Play Points 計算機', hk: '香港版 Google Play Points 計算器', in: 'India Google Play Points Calculator' }[loc];
   } else if (/games\/index\.html$/.test(rel)) {
-    category = { ja: '対応ゲーム計算機一覧', en: 'Mobile Game Calculators', ko: '게임별 계산기 모음', tw: '手遊計算器總覽' }[loc];
+    category = { ja: '対応ゲーム計算機一覧', en: 'Mobile Game Calculators', ko: '게임별 계산기 모음', tw: '手遊計算機總覽' }[loc];
   } else if (/\/status\/|^status\//.test(rel)) {
     category = { ja: '会員ランク別 必要額シミュレーター', en: 'Tier Cost Estimator', ko: '등급 도달 비용 계산', tw: '會員等級試算' }[loc];
   } else if (/\/maintenance\/|^maintenance\//.test(rel)) {

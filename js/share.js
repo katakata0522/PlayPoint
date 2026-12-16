@@ -184,8 +184,10 @@ export const SHARE = {
             tweetText = `Got ${validPoints} Play Points from this week's Google Play Weekly Prize! 🎉 #GooglePlay #PlayPoints #PlayPointCalc`;
         } else if (region === 'KR') {
             tweetText = `이번 주 Google Play 주간 혜택으로 ${validPoints}pt를 받았습니다! 🎉 #구글플레이 #플레이포인트 #PlayPoint계산기`;
-        } else if (region === 'TW' || region === 'HK') {
-            tweetText = `這週的 Google Play 每週獎勵抽到了 ${validPoints} 點！🎉 #GooglePlay #Play點數 #PlayPoint計算器`;
+        } else if (region === 'TW') {
+            tweetText = `這週的 Google Play 每週獎勵抽到了 ${validPoints} 點！🎉 #GooglePlay #PlayPoints #PlayPoint計算機`;
+        } else if (region === 'HK') {
+            tweetText = `這週的 Google Play 每週獎賞抽到了 ${validPoints} 分！🎉 #GooglePlay #PlayPoints #PlayPoint計算器`;
         } else {
             tweetText = `今週のGoogle Playウィークリーリワードは【${validPoints}pt】でした！🎉 #Playポイント #GooglePlay #Playポイント計算機`;
         }

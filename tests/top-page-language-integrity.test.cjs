@@ -26,7 +26,7 @@ const generatedLocaleCases = {
   },
   tw: {
     expectedWidget: '免費小工具',
-    expectedFeedName: 'Google Play Points 計算器',
+    expectedFeedName: 'Google Play Points 計算機',
     expectedChartAria: '只在此裝置上比較每月記錄的點數。',
     forbiddenScripts: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
   }
@@ -36,7 +36,7 @@ const trackedLocaleCases = {
   ...generatedLocaleCases,
   hk: {
     expectedWidget: '免費小工具',
-    expectedFeedName: 'Google Play Points 計算器',
+    expectedFeedName: 'Google Play Points 計算器（香港）',
     expectedChartAria: '只在此裝置上比較每月記錄的點數。',
     forbiddenScripts: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
   },

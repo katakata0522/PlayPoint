@@ -65,9 +65,10 @@ test('海外手書きLPは共通フッターに同期し、本文・法務リン
   assert.equal(fs.readFileSync(unrelated, 'utf8'), '<p>Do not touch.</p>');
   for (const file of paths) {
     const html = fs.readFileSync(file, 'utf8');
+    const loc = path.relative(dir, file).split(/[\\/]/)[0];
     assert.equal((html.match(/<footer\b/g) || []).length, 1);
-    assert.ok(html.includes('href="/privacy.html"'));
-    assert.ok(html.includes('href="/terms.html"'));
+    assert.ok(html.includes(`href="/${loc}/privacy.html"`));
+    assert.ok(html.includes(`href="/${loc}/terms.html"`));
   }
   fs.writeFileSync(paths[0], '<main>Missing managed footer</main>');
   assert.throws(() => syncIntlManualLpFooters(dir), /Expected one managed footer/);
@@ -90,7 +91,7 @@ test('記事の旧二階層相対著者リンクを生成元で直し、外部�
 
 test('香港・インドの著者参照は既存言語版へ向き、地域計算条件を流用しない', () => {
   for (const [locale, sourceLocale, build, lang] of [
-    ['hk', 'tw', buildHongKongPage, '繁體中文'],
+    ['hk', 'tw', buildHongKongPage, '台灣版'],
     ['in', 'en', buildIndiaPage, 'English']
   ]) {
     const html = build(read(`${sourceLocale}/index.html`));

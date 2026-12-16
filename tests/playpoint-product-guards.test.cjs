@@ -111,7 +111,7 @@ test('日本語トップの3タブはユーザー指定の操作名を維持す�
 });
 
 test('多言語トップはJS実行前の主要文言も翻訳済みにする', () => {
-  for (const [file, expected] of [['en/index.html', 'Google Play Points Calculator'], ['ko/index.html', 'Google Play Points 계산기'], ['tw/index.html', 'Google Play Points 計算器']]) {
+  for (const [file, expected] of [['en/index.html', 'Google Play Points Calculator'], ['ko/index.html', 'Google Play Points 계산기'], ['tw/index.html', 'Google Play Points 計算機']]) {
     const html = read(file), tags = openingTags(html);
     const headings = tags.filter(node => node.tag === 'h1' && node.attrs.id === 'main-title');
     assert.equal(headings.length, 1, file);
@@ -338,7 +338,7 @@ test('計算と検証の説明責任はトップを占有せず運営・検証�
   assert.match(read('author/katakata.html'), /計算機の扱い[\s\S]*入力値そのものを外部へ送信しません/);
   assert.match(read('en/author/katakata.html'), /How the calculator handles inputs[\s\S]*raw input values are not sent externally/);
   assert.match(read('ko/author/katakata.html'), /계산기 입력값 처리 방식[\s\S]*입력값 자체를 외부로 전송하지 않습니다/);
-  assert.match(read('tw/author/katakata.html'), /計算器如何處理輸入值[\s\S]*原始輸入值傳送到外部/);
+  assert.match(read('tw/author/katakata.html'), /計算機如何處理輸入值[\s\S]*原始輸入值傳送到外部/);
 });
 
 // T0839: tests/third-party-resilience.test.cjs + .github/scripts/browser-revenue-smoke.cjs へ統合。監査IDと理由は履歴台帳へ保持。

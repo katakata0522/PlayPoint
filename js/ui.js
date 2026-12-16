@@ -11,7 +11,7 @@ let homeExperienceScrollBound = false;
 
 function loadHomeExperience() {
     if (!homeExperiencePromise) {
-        homeExperiencePromise = import('/js/home-experience.js?v=7c5eeff1c6').catch((error) => {
+        homeExperiencePromise = import('/js/home-experience.js?v=e612b103ca').catch((error) => {
             homeExperiencePromise = null;
             throw error;
         });
@@ -75,7 +75,7 @@ function updateLocalizedLink(element, value, isSubDir) {
 
     const rawHref = value.href;
     const isAbsolute = rawHref.startsWith('http') || rawHref.startsWith('/') || rawHref.startsWith('../');
-    const isLocalizedFile = rawHref.startsWith('articles/');
+    const isLocalizedFile = rawHref.startsWith('articles/') || rawHref === 'google-play-points-guide.html';
     const prefix = (isSubDir && !isLocalizedFile) ? '../' : './';
     element.href = isAbsolute ? rawHref : (prefix + rawHref.replace(/^\.\//, ''));
 }

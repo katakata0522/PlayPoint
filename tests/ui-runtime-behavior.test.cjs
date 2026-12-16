@@ -213,7 +213,7 @@ test('著者導線は実ランタイムの文言更新後も各言語版を保�
     assert.ok(staticLink, `${region}: static author link must remain present`);
     assert.equal(new URL(staticLink[1], 'https://playpoint-sim.com' + pathname).pathname, target, region);
     assert.equal(staticLink[2], link.textContent, `${region}: static/runtime author label`);
-    if (region === 'HK') assert.match(link.textContent, /繁體中文/);
+    if (region === 'HK') assert.match(link.textContent, /台灣版|繁體中文/);
     if (region === 'IN') assert.match(link.textContent, /English/);
     if (['US', 'KR', 'TW'].includes(region)) assert.doesNotMatch(link.textContent, /Japanese|일본어|日文/);
   }
@@ -227,6 +227,8 @@ test('絶対パス・外部URL・既存の相対リンクを文言更新で混�
     ['/ko/', '//example.com/guide', '//example.com/guide'],
     ['/en/', 'privacy.html', '../privacy.html'],
     ['/en/', 'articles/example.html', './articles/example.html'],
+    ['/hk/', 'google-play-points-guide.html', './google-play-points-guide.html'],
+    ['/in/', 'google-play-points-guide.html', './google-play-points-guide.html'],
     ['/', 'author/katakata.html', './author/katakata.html']
   ]) {
     const link = { tagName: 'A', dataset: { langKey: 'linkAuthor' } };
