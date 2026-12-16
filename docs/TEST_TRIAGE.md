@@ -1694,6 +1694,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `blog-listing-ux.test.cjs` | UI・導線 | listed blog search indexes title, description, tags, and category in memory |
 | `blog-runtime-regressions.test.cjs` | ブラウザ検証 | 本番browser entrypointは期待SHA不足を起動前に拒否し失敗reportを保存する |
 | `browser-revision-evidence.test.cjs` | ブラウザ検証 | 本番SHA未指定・短縮・不正値を拒否し、ローカル未検査とは区別する |
+| `blog-image-retry.test.cjs` | ブラウザ検証 | ブログ画像の一時失敗だけを再検査し、他の異常と継続的な失敗は拒否する |
 | `browser-runtime-ssot.test.cjs` | ブラウザ検証 | Playwright対応Chromium・固定依存・日本語fontは単一helperが所有する |
 | `build-io-boundaries.test.cjs` | 生成・再現性 | 記事変換はI/Oなしで本文・既存アンカー・入力レコードを保つ |
 | `build-output-equivalence.test.cjs` | 生成・再現性 | generated text comparison ignores only line-ending and final-newline differences |
