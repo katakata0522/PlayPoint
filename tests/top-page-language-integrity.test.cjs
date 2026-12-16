@@ -74,8 +74,8 @@ function getUserFacingSurface(html) {
   const withoutNonContent = html
     .replace(/<div\b(?=[^>]*\bclass=["'][^"']*\bregion-switch\b[^"']*["'])[^>]*>[\s\S]*?<\/div>/i, ' ')
     .replace(/<!--([\s\S]*?)-->/g, ' ')
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ');
 
   const accessibilityText = Array.from(
     withoutNonContent.matchAll(/\b(?:alt|aria-label|placeholder|title)="([^"]*)"/gi),
