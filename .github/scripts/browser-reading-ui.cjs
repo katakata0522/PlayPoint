@@ -803,10 +803,12 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       await goto(ip,`${locale}/articles/`);
       const visibleGuides=ip.locator('[data-guide-grid] [data-guide-card]:visible');
       const initialCount=await visibleGuides.count();
-      const allGuides=ip.locator('[data-guide-grid] [data-guide-card]');
-      const gamePaths=await allGuides.filter({has:ip.locator('[data-game]')})
-        .evaluateAll(cards=>cards.map(card=>card.getAttribute('href')).sort());
+      const gameGuides=ip.locator('[data-guide-grid] [data-guide-card][data-category="games"]');
+      const gamePaths=await gameGuides.evaluateAll(cards=>cards.map(card=>card.getAttribute('href')).sort());
       assert(gamePaths.some(href=>href.endsWith('/monster-hunter-now-web-store-vs-google-play.html')),locale+': Monster Hunter Now is in the game catalog');
+      const noGameIdGuide=gameGuides.and(ip.locator('[href="/'+locale+'/articles/pokemon-sleep-premium-pass-plans.html"]'));
+      assert.equal(await noGameIdGuide.count(),1,locale+': Pokémon Sleep is in the game category');
+      assert.equal(await noGameIdGuide.locator('[data-game]').count(),0,locale+': Pokémon Sleep exercises games without a named-game ID');
       const game=ip.locator('[data-guide-game]'),topic=ip.locator('[data-guide-topic]');
       await ip.locator('[data-guide-more] > summary').click();
       assert.equal(await game.isVisible(),true,locale+': additional filters open on request');
@@ -828,6 +830,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       }
       assert.equal(new Set(filteredPages).size,filteredPages.length,locale+': keyboard game filter has duplicate hrefs across pages');
       const filteredPaths=filteredPages.sort();
+      assert(filteredPaths.includes('/'+locale+'/articles/pokemon-sleep-premium-pass-plans.html'),locale+': All game guides includes Pokémon Sleep without a named-game ID');
       assert.deepEqual(filteredPaths,gamePaths,locale+': keyboard game filter shows all and only game guides');
       await game.selectOption('pokepoke');await topic.selectOption('trial');
       assert.equal(await visibleGuides.count(),1,locale+': game + trial');
