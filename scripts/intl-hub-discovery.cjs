@@ -261,7 +261,7 @@ function collectLinkMetadata(rootDir, links) {
     const source = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
     const datePublished = source.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || '';
     const dateModified = source.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] || datePublished;
-    const rawDesc = source.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] || '';
+    const rawDesc = source.match(/<meta\s+name=(["'])description\1\s+content=(["'])([\s\S]*?)\2\s*\/?>/i)?.[3] || '';
     const description = decodeHtmlText(rawDesc).replace(/\s+/g, ' ').trim();
     const thumb = resolveCardThumbnail(rootDir, link.href, link.category, source, blogThumbByFile);
     metaByHref.set(link.href, { datePublished, dateModified, description, thumb });

@@ -44,7 +44,7 @@ const HUB_CONTENT = {
     description: '대한민국 공식 조건을 확인한 Google Play Points 등급표, 적립·사용법, 프로모션, 계정 문제 해결과 게임별 결제 비교 가이드 모음입니다.',
     links: [
       ["/ko/articles/seven-deadly-sins-origin-hana.html", "일곱 개의 대죄: Origin 최대 2만원 캐시백, Google Play에서 결제해도 받을까?"],
-      ["/ko/articles/temppal-8x-boost.html", "템빨 구글 플레이 포인트 8배: 12월 22일은 적립 종료일이 아닙니다"],
+      ["/ko/articles/temppal-8x-boost.html", "템빨 구글 플레이 포인트 8배: 12월 22일까지 시작, 적립은 시작일부터 7일"],
       ["/ko/articles/temppal-pc-75.html", "템빨 PC 75% 할인: 차원 여행자 STEP3까지 사면 얼마일까?"],
       ['/ko/articles/google-play-points-super-weekly-reward.html', 'Super Weekly Prize 대상·재고·슈퍼 티켓'],
       ['/ko/articles/google-play-quests.html', 'Google Play 퀘스트가 표시되지 않거나 완료되지 않을 때']
