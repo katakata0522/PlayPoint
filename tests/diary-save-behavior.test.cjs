@@ -10,6 +10,14 @@ const source = fs.readFileSync(path.resolve(__dirname, '../js/diary.js'), 'utf8'
   .replace(/^import[^\n]+\n/gm, '')
   .replace(/^export\s+/gm, '');
 
+const guardSource = fs.readFileSync(path.join(__dirname, '../js/language-suggestion.js'), 'utf8')
+  .replace(/\nexport \{[\s\S]*?\} from '\.\/first-view\.js';\s*$/, '\n')
+  .replace(/^export\s+/gm, '');
+
+function validateStoredDiaryInFixture() {
+  return vm.runInNewContext(guardSource + '\nvalidateDiaryStore');
+}
+
 const toPlain = (value) => JSON.parse(JSON.stringify(value));
 
 function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
@@ -70,6 +78,7 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
       showToast(message, type) { toastCalls.push({ message, type }); }
     },
     SHARE: {},
+    validateDiaryStore: validateStoredDiaryInFixture(),
     localStorage: {
       getItem() { return null; },
       setItem(key, value) {
@@ -300,3 +309,115 @@ test('年間集計は月合計に加えて第1〜第5週の積み上げ値を保
   assert.deepEqual(summary.monthlyTotals.slice(0, 2), [80, 0]);
   assert.deepEqual(summary.monthlyWeeks[0], [10, 20, 0, 0, 50]);
 });
+
+const key = 'hokuhokuDiaryData';
+const recovery = 'hokuhokuDiaryDataRecoveryV1';
+const existing = JSON.stringify({2026:{8:{2:{points:'0042', prize:'マウス'},3:{points:0, prize:'（景品なし）'},4:{prize:'イヤホン'}}}});
+const backupText = JSON.stringify({2026:{8:{1:{points:'11', prize:'マウス'}}}});
+
+function createGuardedStorageRuntime(raw, { failRead = false } = {}) {
+  const writes = [], toasts = [], events = [];
+  let renders = 0;
+  class Storage {
+    constructor() { this.data = new Map(raw === null ? [] : [[key, raw]]); }
+    getItem(k) {
+      if (k === key && failRead) { failRead = false; throw Error('temporary read failure'); }
+      return this.data.get(k) ?? null;
+    }
+    setItem(k, v) { writes.push(k); this.data.set(k, v); }
+  }
+  const storage = new Storage();
+  const points = {value:'10'};
+  const prize = {value:'（景品なし）'};
+  const button = {tagName:'BUTTON', classList:{contains:n=>n==='diary-save-btn'}, dataset:{week:'1'}};
+  const paste = {value:backupText};
+  const wrapper = {hidden:false, classList:{add(){}}, setAttribute(){}};
+  const context = {
+    console:{error(){}}, Storage, localStorage:storage,
+    STATE:{currentRegion:'JP',diaryState:{currentYear:2026,currentMonth:8},dom:{
+      weekInputs:{querySelector:q=>q.endsWith('_points')?points:prize},
+      diaryBackupData:paste, backupInputWrapper:wrapper
+    }},
+    CONFIGS:{JP:{uiText:{
+      prizeOptions:['（景品なし）','マウス','イヤホン'], toastDiaryLoadError:'read-error',
+      toastDiarySaveError:'save-error', toastDiarySaveSuccess:'saved', toastCopyError:'copy-error',
+      importSuccess:'imported', exportSuccess:'exported', importError:'import-error'
+    }}},
+    CONSTANTS:{DIARY_DATA_KEY:key,CLASS_HIDDEN:'hidden'},
+    UI:{showToast:(message,type)=>toasts.push([message,type])}, document:{dispatchEvent:e=>events.push(e)},
+    ANALYTICS:{track:name=>events.push(name),markEngaged(){}}, CustomEvent:class {}, navigator:{}, setTimeout(){},
+  };
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(guardSource+'\n'+source+'\nglobalThis.diary=DIARY;', context, { timeout: 500 });
+  const diary = context.diary;
+  diary.updateSummary = () => {};
+  diary.refreshWeeklyAchievement = () => {};
+  diary.renderDiary = () => { renders++; };
+  return {
+    diary, storage, writes, toasts, events, points, paste, wrapper, get renders() { return renders; },
+    save: () => diary.handleDiarySave({target:button}), restore: () => diary.executeImport(),
+    read: k => storage.data.get(k) ?? null,
+  };
+}
+
+
+for (const op of ['save','restore']) {
+  test(op + ' は最初の読み込みだけ失敗しても保存済みデータや入力を保ち、再試行できる', () => {
+    const r = createGuardedStorageRuntime(existing,{failRead:true});
+    r[op]();
+    assert.deepEqual(r.writes, []);
+    assert.deepEqual(r.toasts, [['read-error','error']]);
+    assert.deepEqual(r.events, []);
+    assert.equal(r.renders, 0);
+    assert.equal(r.read(key), existing);
+    assert.equal(r.read(recovery), null);
+    assert.equal(r.points.value,'10');
+    assert.equal(r.paste.value,backupText);
+    assert.equal(r.wrapper.hidden,false);
+    r[op]();
+    assert.deepEqual(r.writes, [key]);
+    const data = JSON.parse(r.read(key));
+    assert.deepEqual(data[2026][8][2],{points:'0042',prize:'マウス'});
+    assert.deepEqual(data[2026][8][3],{points:0,prize:'（景品なし）'});
+    assert.deepEqual(data[2026][8][4],{prize:'イヤホン'});
+    assert.equal(data[2026][8][1].points,op==='save'?'10':'11');
+  });
+
+  test(op + ' は壊れた原本と別に保管済みの復旧枠を書き換えない', () => {
+    for (const raw of ['','{broken','null','[{}]','"log"','{"2026":{"8":[]}}','{"2026":{"8":{"1":{"points":"不明"}}}}']) {
+      const r = createGuardedStorageRuntime(raw);
+      r[op]();
+      assert.deepEqual(r.writes, [], raw);
+      assert.equal(r.read(key),raw);
+      assert.equal(r.read(recovery),null);
+      r.storage.data.set(recovery,'既存の別の復旧枠');
+      r.toasts.length = 0;
+      r[op]();
+      assert.deepEqual(r.writes, [], raw);
+      assert.deepEqual(r.events, [], raw);
+      assert.deepEqual(r.toasts, [['read-error','error']], raw);
+      assert.equal(r.read(key),raw);
+      assert.equal(r.read(recovery),'既存の別の復旧枠');
+      assert.equal(r.renders,0);
+      assert.equal(r.points.value,'10');
+      assert.equal(r.paste.value,backupText);
+    }
+  });
+
+  test(op + ' は正常な空データと過去形式の記録を保存できる', () => {
+    for (const raw of [null,'{}',existing,'{"2020":{"1":{"5":{"points":"0004","prize":null}}}}','{"2026":{"2":{"5":{"points":"40"}}}}']) {
+      const r = createGuardedStorageRuntime(raw);
+      r[op]();
+      assert.deepEqual(r.writes,[key],raw);
+      assert.equal(r.toasts[0][0],op==='save'?'saved':'imported');
+      const result = JSON.parse(r.read(key));
+      assert.equal(result[2026][8][1].points,op==='save'?'10':'11');
+      for (const [year, months] of Object.entries(JSON.parse(raw ?? '{}'))) {
+        for (const [month, weeks] of Object.entries(months)) {
+          for (const [week, entry] of Object.entries(weeks)) assert.deepEqual(result[year][month][week],entry);
+        }
+      }
+    }
+  });
+}

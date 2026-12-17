@@ -56,6 +56,13 @@ test('日記ポイントは0以上の整数だけを正規化し、0を記録と
   assert.equal(summary.average, 5);
 });
 
+function validateStoredDiaryInFixture() {
+  const source = fs.readFileSync(path.join(__dirname, '../js/language-suggestion.js'), 'utf8')
+    .replace(/\nexport \{[\s\S]*?\} from '\.\/first-view\.js';\s*$/, '\n')
+    .replace(/^export\s+/gm, '');
+  return vm.runInNewContext(source + '\nvalidateDiaryStore');
+}
+
 test('空・無関係な復元データは既存日記を上書きせず、有効な0pt記録はマージする', () => {
   const source = stripEsm(fs.readFileSync(path.join(root, 'js/diary.js'), 'utf8'));
   const toastCalls = [];
@@ -83,6 +90,7 @@ test('空・無関係な復元データは既存日記を上書きせず、有�
     CONSTANTS: { DIARY_DATA_KEY: 'hokuhokuDiaryData', CLASS_HIDDEN: 'hidden' },
     ANALYTICS: {},
     UI: { showToast(message, type) { toastCalls.push({ message, type }); } },
+    validateDiaryStore: validateStoredDiaryInFixture(),
     SHARE: {},
     localStorage: {
       getItem() { return storageValue; },
