@@ -19,6 +19,35 @@ function loadHomeExperience() {
     return homeExperiencePromise;
 }
 
+// モバイルはラベル基準。広い画面では計算欄基準のヒントが画面から外れる場合だけ補正する。
+let stopRateHintTracking = null;
+function trackRateHint(btn, tooltip) {
+    if (tooltip.id !== 'tooltip-base-rate' && tooltip.id !== 'tooltip-multiplier') return;
+    const place = () => {
+        tooltip.style.top = '';
+        if (window.matchMedia('(max-width: 760px)').matches) return;
+        const parent = tooltip.offsetParent;
+        if (!parent) return;
+        // 表示中のアニメーションの transform に影響されない寸法を使う。
+        const origin = parent.getBoundingClientRect().top + parent.clientTop - parent.scrollTop;
+        const top = origin + tooltip.offsetTop;
+        const height = tooltip.offsetHeight;
+        const viewport = document.documentElement.clientHeight;
+        if (top >= 0 && top + height <= viewport) return;
+        const button = btn.getBoundingClientRect();
+        const below = button.bottom + 4;
+        const above = button.top - 4 - height;
+        const target = below + height <= viewport - 4 ? below : Math.max(4, Math.min(above, viewport - 4 - height));
+        tooltip.style.top = `${target - origin}px`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    stopRateHintTracking = () => {
+        window.removeEventListener('resize', place);
+        tooltip.style.top = '';
+    };
+}
+
 function resetMainDescription() {
     const description = document.getElementById('site-description');
     const value = CONFIGS[STATE.currentRegion]?.uiText?.siteDescription;
@@ -317,6 +346,8 @@ export const UI = {
 
     // ツールチップを閉じるメソッド
     closeAllTooltips() {
+        stopRateHintTracking?.();
+        stopRateHintTracking = null;
         document.querySelectorAll(`${CONSTANTS.SELECTOR_TOOLTIP_BOX}.${CONSTANTS.CLASS_VISIBLE}`).forEach(box => {
             box.classList.remove(CONSTANTS.CLASS_VISIBLE);
             box.hidden = true;
@@ -338,6 +369,7 @@ export const UI = {
             tooltip.hidden = false;
             tooltip.classList.add(CONSTANTS.CLASS_VISIBLE);
             btn.setAttribute('aria-expanded', 'true');
+            trackRateHint(btn, tooltip);
         }
     }
 };
