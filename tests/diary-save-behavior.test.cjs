@@ -111,6 +111,41 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
   };
 }
 
+
+test('incomplete browser number does not erase a saved diary entry', () => {
+  const storedDiary = JSON.stringify({ 2026: { 8: { 1: { points: '125', prize: '' } } } });
+  const runtime = createRuntime({ pointsValue: '' });
+  runtime.diary.loadDiaryData = () => JSON.parse(storedDiary);
+  runtime.prizeSelect.value = '';
+  runtime.pointsInput.validity = { badInput: true };
+
+  runtime.diary.handleDiarySave({ target: runtime.button });
+
+  assert.deepEqual(runtime.savedValues, []);
+  assert.deepEqual(runtime.analyticsEvents, []);
+  assert.equal(runtime.summaryCalls, 0);
+  assert.deepEqual(runtime.dispatchedEvents, []);
+  assert.deepEqual(runtime.toastCalls.map(call => call.type), ['error']);
+});
+
+test('actually blank points clear the record; zero saves a valid record', () => {
+  const storedDiary = JSON.stringify({ 2026: { 8: { 1: { points: '125', prize: '' } } } });
+  for (const pointsValue of ['', '0']) {
+    const runtime = createRuntime({ pointsValue });
+    runtime.diary.loadDiaryData = () => JSON.parse(storedDiary);
+    runtime.prizeSelect.value = '';
+    runtime.pointsInput.validity = { badInput: false };
+
+    runtime.diary.handleDiarySave({ target: runtime.button });
+
+    assert.equal(runtime.savedValues.length, 1);
+    assert.deepEqual(JSON.parse(runtime.savedValues[0].value), pointsValue === '' ? {} : {
+      2026: { 8: { 1: { points: '0', prize: '' } } }
+    });
+    assert.equal(runtime.toastCalls.some(call => call.type === 'error'), false);
+  }
+});
+
 test('保存失敗時は成功扱いの計測・通知・UI更新を一切行わない', () => {
   const runtime = createRuntime({ saveFails: true });
 
