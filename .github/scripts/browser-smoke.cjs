@@ -454,7 +454,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     let serviceWorker = { checked: false };
     let lazyDiary = { checked: false };
     if (locale.key === 'JP') {
-      assert(!firstPartyRequests.some(pathname => pathname.endsWith('/js/diary.js')), 'Diary module loaded before diary tab was used');
+      const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js'];
       const ready = await page.evaluate(() => Promise.race([
         navigator.serviceWorker?.ready.then(() => true).catch(() => false),
         new Promise(resolve => setTimeout(() => resolve(false), 12_000))
@@ -468,20 +468,17 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       ));
       const controlled = await page.evaluate(() => Boolean(navigator.serviceWorker.controller));
       assert(controlled, 'Service Worker did not control the reloaded page');
-      const diaryPrecached = await page.evaluate(async () => {
-        const cacheNames = await caches.keys();
-        for (const cacheName of cacheNames) {
+      const diaryPrecached = await page.evaluate(async modulePaths => {
+        const cachesForApp = (await caches.keys()).filter(name => name.startsWith('playpoint-calc-v'));
+        for (const cacheName of cachesForApp) {
           const cache = await caches.open(cacheName);
-          const requests = await cache.keys();
-          if (requests.some(request => new URL(request.url).pathname.endsWith('/js/diary.js'))) return true;
+          const paths = new Set((await cache.keys()).map(request => new URL(request.url).pathname));
+          if (modulePaths.every(path => paths.has(path))) return true;
         }
         return false;
-      });
-      assert(!diaryPrecached, 'Service Worker precached diary.js before diary use');
-
-      await page.locator('#tab-diary').click();
-      await waitForStage(page, 'JP lazy diary render', () => Boolean(document.querySelector('#weekInputs .week-row')));
-      assert(firstPartyRequests.some(pathname => pathname.endsWith('/js/diary.js')), 'Diary module was not fetched on first diary use');
+      }, diaryModules);
+      assert(diaryPrecached, 'Service Worker must precache both diary modules');
+      assert(!firstPartyRequests.some(path => diaryModules.includes(path)), 'Page loaded a diary module before the diary tab was used');
 
       await context.setOffline(true);
       await page.reload({ waitUntil: 'commit', timeout: 45_000 });
@@ -490,12 +487,14 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
         (document.documentElement.dataset.playpointReady === 'true' || Boolean(document.querySelector('#tooltip-reverse-status')?.textContent?.trim())) &&
         document.querySelector('#currentStatus')?.options.length >= 2
       ));
+      assert(!firstPartyRequests.some(path => diaryModules.includes(path)), 'Offline reload loaded a diary module before the diary tab was used');
       await page.locator('#tab-diary').click();
-      await waitForStage(page, 'JP offline diary after first use', () => Boolean(document.querySelector('#weekInputs .week-row')));
+      await waitForStage(page, 'JP offline diary before any online use', () => Boolean(document.querySelector('#weekInputs .week-row')));
+      assert(diaryModules.every(path => firstPartyRequests.includes(path)), 'Page did not load both diary modules on first use');
       await context.setOffline(false);
 
       serviceWorker = { checked: true, ready, controlled, offlineCore: true };
-      lazyDiary = { checked: true, deferredUntilUse: true, offlineAfterUse: true };
+      lazyDiary = { checked: true, deferredUntilUse: true, offlineOnFirstUse: true };
     }
 
     // 計算・オフライン検証後に実際のリンクを押し、著者ページ到達まで確認する。
