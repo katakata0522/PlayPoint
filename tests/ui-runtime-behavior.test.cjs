@@ -254,3 +254,63 @@ test('日本語の埋め込み案内へのリンクは6地域で静的・実行�
     if (region !== 'JP') assert.ok(hasExplicitTargetMarker(link.textContent, 'ja'), region);
   }
 });
+
+test('任意設定の説明は広い画面で見切れる時だけ、押した位置の近くへ戻す', () => {
+  const { UI, document, window } = loadUi();
+  const handlers = new Set();
+  let compact = false;
+  window.matchMedia = query => ({ matches: query === '(max-width: 760px)' && compact });
+  window.addEventListener = (key, fn) => { if (key === 'resize') handlers.add(fn); };
+  window.removeEventListener = (key, fn) => { if (key === 'resize') handlers.delete(fn); };
+  const opened = new Set();
+  const style = { top: '' };
+  let origin = -276, buttonTop = 293;
+  document.documentElement.clientHeight = 768;
+  const tooltip = {
+    id: 'tooltip-multiplier', hidden: true, style,
+    offsetParent: { getBoundingClientRect: () => ({ top: origin }), clientTop: 0, scrollTop: 0 },
+    offsetTop: 33, offsetHeight: 241,
+    classList: { add: key => opened.add(key), remove: key => opened.delete(key), contains: key => opened.has(key) }
+  };
+  const button = {
+    getBoundingClientRect: () => ({ top: buttonTop, bottom: buttonTop + 22 }),
+    setAttribute(k, v) { this[k] = v; }
+  };
+  tooltip.parentElement = button.parentElement = {
+    querySelector: sel => sel === '.info-btn' ? button : tooltip
+  };
+  document.querySelectorAll = () => opened.has('visible') ? [tooltip] : [];
+  const toggle = () => UI.toggleTooltip({ currentTarget: button, preventDefault() {}, stopPropagation() {} });
+  const refresh = () => handlers.forEach(fn => fn());
+  const top = () => origin + (style.top === '' ? tooltip.offsetTop : parseFloat(style.top));
+
+  // 1024×768、ヒント全体がタップ前の画面より上にあるケース。
+  toggle();
+  assert.equal(button['aria-expanded'], 'true');
+  assert(top() >= buttonTop + 22 && top() + tooltip.offsetHeight <= 768);
+  buttonTop = 661;
+  refresh();
+  assert(top() >= 0 && top() + tooltip.offsetHeight <= buttonTop);
+  compact = true;
+  refresh();
+  assert.equal(style.top, '', '縦向きでスマホ用CSSと競合しない');
+  compact = false;
+  refresh();
+  UI.closeAllTooltips();
+  assert.equal(style.top, '');
+  assert.equal(handlers.size, 0);
+  assert.equal(button['aria-expanded'], 'false');
+
+  // 760px以下と、元から完全に見えているPCのヒントは動かさない。
+  tooltip.id = 'tooltip-base-rate';
+  compact = true;
+  toggle();
+  assert.equal(style.top, '');
+  UI.closeAllTooltips();
+  compact = false;
+  origin = 90;
+  toggle();
+  assert.equal(style.top, '');
+  UI.closeAllTooltips();
+  assert.equal(handlers.size, 0);
+});
