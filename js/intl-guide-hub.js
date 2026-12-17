@@ -131,20 +131,20 @@
     choices.forEach(article => { const li = document.createElement('li'), link = document.createElement('a'); link.href = article.path; link.textContent = article.title; li.append(link); list.append(li); });
     recovery.append(list);
   }
-  function renderPagination(totalItems, totalPages) {
+  function renderPagination(totalItems, totalPages, page) {
     if (pageSummary) {
       if (totalItems === 0) {
         pageSummary.hidden = true;
       } else {
         pageSummary.hidden = false;
-        const startItem = (currentPage - 1) * PAGE_SIZE + 1;
-        const endItem = Math.min(currentPage * PAGE_SIZE, totalItems);
+        const startItem = (page - 1) * PAGE_SIZE + 1;
+        const endItem = Math.min(page * PAGE_SIZE, totalItems);
         const tpl = grid.dataset.pageSummaryTemplate || '{start}-{end} / {total}';
         pageSummary.textContent = tpl
           .replace('{start}', String(startItem))
           .replace('{end}', String(endItem))
           .replace('{total}', String(totalItems))
-          .replace('{page}', String(currentPage))
+          .replace('{page}', String(page))
           .replace('{pages}', String(totalPages));
       }
     }
@@ -171,12 +171,12 @@
     prev.type = 'button';
     prev.className = 'pagination-nav pagination-box';
     prev.textContent = grid.dataset.prevLabel || '← Prev';
-    prev.disabled = currentPage <= 1;
-    if (currentPage > 1) prev.addEventListener('click', () => goToPage(currentPage - 1));
+    prev.disabled = page <= 1;
+    if (page > 1) prev.addEventListener('click', () => goToPage(page - 1));
     nav.append(prev);
 
     for (let p = 1; p <= totalPages; p += 1) {
-      if (p === currentPage) {
+      if (p === page) {
         const current = document.createElement('span');
         current.className = 'pagination-box pagination-page is-current';
         current.setAttribute('aria-current', 'page');
@@ -196,8 +196,8 @@
     next.type = 'button';
     next.className = 'pagination-nav pagination-box';
     next.textContent = grid.dataset.nextLabel || 'Next →';
-    next.disabled = currentPage >= totalPages;
-    if (currentPage < totalPages) next.addEventListener('click', () => goToPage(currentPage + 1));
+    next.disabled = page >= totalPages;
+    if (page < totalPages) next.addEventListener('click', () => goToPage(page + 1));
     nav.append(next);
 
     paginationEl.replaceChildren(nav);
@@ -262,9 +262,10 @@
     }
     const visible = matched.length;
     const totalPages = Math.max(1, Math.ceil(visible / PAGE_SIZE));
-    if (currentPage > totalPages) currentPage = totalPages;
-    if (currentPage < 1) currentPage = 1;
-    const pageStart = (currentPage - 1) * PAGE_SIZE;
+    const page = Math.max(1, Math.min(currentPage, totalPages));
+    // 仮のタイトル検索件数で、URLから受け取ったページ番号を上書きしない。
+    if (!query || bodySearchStatus === 'ready' || bodySearchStatus === 'failed') currentPage = page;
+    const pageStart = (page - 1) * PAGE_SIZE;
     const pageEnd = pageStart + PAGE_SIZE;
     matched.forEach(({ card, article }, index) => {
       const inPage = index >= pageStart && index < pageEnd;
@@ -281,7 +282,7 @@
     });
     grid.dataset.paginationReady = 'true';
     updateResult(visible);
-    renderPagination(visible, totalPages);
+    renderPagination(visible, totalPages, page);
     if (!visible) recover();
   }
   function selectCategory(category, { focus = false, preservePage = false } = {}) {
@@ -322,9 +323,14 @@
     updateSortControl();
     applyFilters();
     writeUrl();
-    if (hasQuery) loadBodySearch();
+    const retryBodySearch = hasQuery && bodySearchStatus === 'failed';
+    if (hasQuery && !retryBodySearch) loadBodySearch();
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length }), 400);
+    searchTimer = setTimeout(() => {
+      // 障害中の再取得は入力が止まってから。入力のたびに通信し直さない。
+      if (retryBodySearch && search.value.trim()) loadBodySearch();
+      window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length });
+    }, 400);
   });
   sidebarForm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -350,14 +356,37 @@
   window.addEventListener('popstate', () => { readUrl(); selectCategory(activeCategory, { preservePage: true }); if (search.value.trim()) loadBodySearch(); });
   readUrl(); applyHash(); selectCategory(activeCategory, { preservePage: true });
   let bodySearchPromise;
+  let bodySearchNotice;
+  async function fetchBodySearchIndex() {
+    const request = () => fetch('article-search-index.json');
+    const first = await request().catch(() => null);
+    // 一時的な通信エラー・サーバー障害だけを1回再試行する。
+    const response = !first || first.status >= 500
+      ? await new Promise(resolve => setTimeout(resolve, 350)).then(request)
+      : first;
+    if (!response.ok) throw Error('Unavailable');
+    return response.json();
+  }
   function loadBodySearch() {
     if (bodySearchPromise) return bodySearchPromise;
+    bodySearchNotice?.remove();
+    bodySearchNotice = null;
     bodySearchStatus = 'loading';
     updateResult(cards.filter(card => !card.hidden).length);
-    bodySearchPromise = fetch('article-search-index.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); }).then(index => {
-    const byPath = new Map(index.articles.map(article => [article.path, article]));
-    articles = articles.map(article => byPath.get(article.path) || article); bodySearchStatus = 'ready'; applyFilters();
-  }).catch(() => { bodySearchStatus = 'failed'; applyFilters(); const notice = document.createElement('p'); notice.setAttribute('role', 'status'); notice.textContent = copy[4]; search.after(notice); });
+    bodySearchPromise = fetchBodySearchIndex().then(index => {
+      const byPath = new Map(index.articles.map(article => [article.path, article]));
+      articles = articles.map(article => byPath.get(article.path) || article);
+      bodySearchStatus = 'ready';
+      applyFilters();
+    }).catch(() => {
+      bodySearchPromise = null;
+      bodySearchStatus = 'failed';
+      applyFilters();
+      bodySearchNotice = document.createElement('p');
+      bodySearchNotice.setAttribute('role', 'status');
+      bodySearchNotice.textContent = copy[4];
+      search.after(bodySearchNotice);
+    });
     return bodySearchPromise;
   }
   if (search.value.trim()) loadBodySearch();

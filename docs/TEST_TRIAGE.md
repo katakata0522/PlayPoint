@@ -22,6 +22,7 @@ PR Gateでは実カタログの操作に加え、架空の長い表、画像・�
 | テストファイル | 分類 | 保証 |
 | --- | --- | --- |
 | `seo-international-perfection.test.cjs` | 国際SEO・Head完全性統合 | 全送信URLのHead監査（`errors=0, warnings=0`）、`x-default` の英語版優先、全対応言語の `og:locale:alternate`、台湾版 `zh-TW` 統一・非日本語メタの日本語混入排除、Gakumas 日台相互 `hreflang`、内部リンク末尾 `index.html` 除去、サイドバー画像の `width`/`height` 指定を保証 |
+| `intl-guide-hub-pagination-recovery.test.cjs` | 海外記事の全文検索・ページ復元 | 索引取得中は共有URLのページを保持し、取得後の範囲を反映する。通信エラー・5xxの一回再試行、失敗時のタイトル検索と再検索での回復、恒久エラーの自動連打防止を確認する |
 
 ## 2026-11-17 終了企画の注目解除・役割別の次の行動
 
