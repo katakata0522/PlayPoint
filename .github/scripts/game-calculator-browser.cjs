@@ -125,6 +125,14 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
                 await page.screenshot({ path: path.join(artifactDir, `game-${target.pathname.includes('nikke') ? 'nikke' : 'portal'}-${width}.png`), fullPage: true });
               }
             }
+            if (target.pathname === '/en/games/genshin/') {
+              await page.locator('#sim-multiplier').selectOption('1');
+              await page.locator('#sim-status').selectOption('1.4');
+              for (const [amount, points] of [['22.49', '31 pt'], ['22.50', '32 pt'], ['22.51', '32 pt']]) {
+                await page.locator('#sim-custom-amount').fill(amount);
+                assert.equal(await page.locator('#res-earned-points').innerText(), points, 'USDの端数も正しく四捨五入する');
+              }
+            }
             // 実際にパックを提供するFGOで回数を検証する。NIKKE日本語版へ架空のパックを作らない。
             if (target.pathname === '/games/fgo/') {
               const firstPack = await page.locator('#sim-pack-select').evaluate(el => [...el.options].find(o => o.value !== 'custom')?.value);
@@ -171,15 +179,31 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
                 const index = await page.locator('#sim-pack-select').evaluate((el, product) => [...el.options].findIndex(o => o.dataset.productId === product), id);
                 assert.ok(index >= 0);
                 await page.locator('#sim-pack-select').selectOption({ index });
-                await page.locator('#sim-pack-count').fill('2');
+                const singlePurchase = id === 'starter-premium';
+                const count = page.locator('#sim-pack-count');
+                if (singlePurchase) {
+                  assert.equal(await count.getAttribute('max'), '1');
+                  assert.equal(await count.inputValue(), '1', '直前に複数回を選んでいても1回限りの商品には引き継がない');
+                  await count.fill('2');
+                  assert.equal(await count.getAttribute('aria-invalid'), 'true');
+                  assert.equal(await page.locator('.game-result-container').isVisible(), false);
+                } else {
+                  assert.equal(await count.getAttribute('max'), '999');
+                }
+                await count.fill(singlePurchase ? '1' : '2');
                 const url = await copyUrl();
                 assert.equal(new URL(url).searchParams.get('product'), id);
                 await page.goto(url, { waitUntil: 'load' });
                 await readyCalculator(page);
                 assert.equal(await selectedProduct(), id, '同額でも共有前と同じ商品へ戻る');
-                assert.equal(await page.locator('#sim-pack-count').inputValue(), '2');
+                assert.equal(await page.locator('#sim-pack-count').inputValue(), singlePurchase ? '1' : '2');
                 assert.equal(await page.locator('.game-result-container').isVisible(), true);
               }
+              await page.goto(new URL(target.pathname + '?product=starter-premium&pack=1000&amount=2000&count=2', baseUrl).href, { waitUntil: 'load' });
+              await readyCalculator(page);
+              assert.equal(await page.locator('#sim-pack-count').getAttribute('aria-invalid'), 'true', '過去の2回分の共有を有効な購入額として表示しない');
+              await page.locator('#sim-pack-count').fill('1');
+              assert.equal(await page.locator('.game-result-container').isVisible(), true);
               await page.locator('.preset-btn[data-amount="480"]').click();
               const budgetUrl = await copyUrl();
               await page.goto(budgetUrl, { waitUntil: 'load' });
@@ -218,6 +242,11 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
               assert.equal(await page.locator('#sim-multiplier').isEnabled(), true);
               await page.locator('#sim-multiplier').selectOption('3');
               assert.equal(await page.locator('#res-earned-points').innerText(), '30 pt', '都度購入では対象キャンペーン率を選べる');
+              await page.locator('#sim-pack-select').selectOption({ label: 'モンパス (月額480円)' });
+              assert.equal(await page.locator('#sim-multiplier').inputValue(), '1');
+              await page.locator('#sim-pack-select').selectOption({ label: 'オーブ 14個 (1,000円)' });
+              assert.equal(await page.locator('#sim-multiplier').inputValue(), '3', '定期購入から都度購入に戻ったら選択済み獲得率を復元');
+              assert.equal(await page.locator('#res-earned-points').innerText(), '30 pt');
               row.distinctProductsAndBudgetSharing = true;
               row.subscriptionRateAndShare = true;
             }

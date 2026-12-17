@@ -148,6 +148,29 @@
         return Number(value);
     }
 
+    // 入力の十進表記を整数比に直し、四捨五入の境界まで浮動小数点を使わない。
+    function decimalRatio(value) {
+        const [mantissa, exponent = '0'] = String(value).toLowerCase().split('e');
+        const [whole, fraction = ''] = mantissa.split('.');
+        const scale = fraction.length - Number(exponent);
+        const digits = BigInt(whole + fraction);
+        return scale < 0
+            ? [digits * 10n ** BigInt(-scale), 1n]
+            : [digits, 10n ** BigInt(scale)];
+    }
+
+    // 検証済みの非負の入力について、value × multiplier ÷ divisor を一度だけ丸める。
+    function roundGamePoints(value, multiplier, divisor) {
+        const [v, vd] = decimalRatio(value);
+        const [m, md] = decimalRatio(multiplier);
+        const [d, dd] = decimalRatio(divisor);
+        const numerator = v * m * dd;
+        const denominator = vd * md * d;
+        const remainder = numerator % denominator;
+        const increment = remainder * 2n >= denominator;
+        return Number(numerator / denominator + (increment ? 1n : 0n));
+    }
+
     function calculateGamePoints(amount, multiplier, currentStatusRate, cfg, options = {}) {
         const limits = getInputLimits(cfg);
         const invalid = (field, max) => ({ valid: false, error: { field, max } });
@@ -174,7 +197,7 @@
             && !(typeof rawEligible === 'string' && rawEligible.trim() === '');
         const eligibleAmountPerPurchase = hasEligibleAmount ? numericValue(rawEligible) : amountPerPurchase;
         if (!validMoney(eligibleAmountPerPurchase, amountPerPurchase)) return invalid('eligible', amountPerPurchase);
-        const pointsPerPurchase = Math.round((eligibleAmountPerPurchase / cfg.unitSpend) * rate);
+        const pointsPerPurchase = roundGamePoints(eligibleAmountPerPurchase, rate, cfg.unitSpend);
         const points = pointsPerPurchase * purchaseCount;
         if (!Number.isSafeInteger(pointsPerPurchase) || !Number.isSafeInteger(points)) return invalid('amount', limits.amount);
 
@@ -328,6 +351,8 @@
         const errorNodes = new Map();
         const urlErrors = new Map();
         let hasUrlAmount = false;
+        let subscriptionRateLocked = false;
+        let normalPromotionRate;
         if (customAmountInput) customAmountInput.max = String(limits.amount);
         if (countInput) { countInput.max = String(limits.count); countInput.step = '1'; }
         for (const [key, input] of Object.entries(fields)) {
@@ -485,12 +510,21 @@
         }
         refreshEligibleField();
 
+        function packPurchaseLimit() {
+            return packSelect?.options[packSelect.selectedIndex]?.dataset.maxPurchases === '1' ? 1 : limits.count;
+        }
+
         function getCurrentCalculation() {
             const isPack = packSelect && countInput && packSelect.value !== 'custom';
+            const maxPurchases = isPack ? packPurchaseLimit() : limits.count;
+            if (countInput) countInput.max = String(maxPurchases);
             const purchaseCount = isPack ? numericValue(countInput.value) : 1;
             const isSubscription = cfg.lang === 'ja' && isPack
                 && packSelect.options[packSelect.selectedIndex]?.dataset.billing === 'subscription';
             if (cfg.lang === 'ja' && multSelect) {
+                if (isSubscription && !subscriptionRateLocked) normalPromotionRate = multSelect.value;
+                else if (!isSubscription && subscriptionRateLocked) multSelect.value = normalPromotionRate;
+                subscriptionRateLocked = Boolean(isSubscription);
                 multSelect.disabled = isSubscription;
                 if (isSubscription) multSelect.value = '1';
             }
@@ -500,8 +534,8 @@
             refreshEligibleField();
             // 非表示の購入回数は自由金額モードの計算条件に含めない。
             let error = [...urlErrors.values()].find(item => item.field !== 'count' || isPack);
-            if (!error && isPack && (!Number.isInteger(purchaseCount) || purchaseCount < 1 || purchaseCount > limits.count)) {
-                error = { field: 'count', max: limits.count };
+            if ((error?.field === 'count') || (!error && isPack && (!Number.isInteger(purchaseCount) || purchaseCount < 1 || purchaseCount > maxPurchases))) {
+                error = { field: 'count', max: maxPurchases };
             }
             if (!error && eligibleAmountInput?.validity?.badInput) error = { field: 'eligible', max: amountPerPurchase };
             const result = error ? { valid: false, error } : calculateGamePoints(amount,
@@ -673,7 +707,6 @@
                     const targetMult = btn.getAttribute('data-mult');
                     if (customAmountInput) customAmountInput.value = targetAmount;
                     if (eligibleAmountInput) eligibleAmountInput.value = '';
-                    if (targetMult && multSelect) multSelect.value = targetMult;
 
                     if (packSelect) {
                         let matched = false;
@@ -699,6 +732,10 @@
                         }
                     }
 
+                    if (targetMult && multSelect && packSelect?.options[packSelect.selectedIndex]?.dataset.billing !== 'subscription') {
+                        if (subscriptionRateLocked) normalPromotionRate = targetMult;
+                        else multSelect.value = targetMult;
+                    }
                     refreshEligibleField();
                     update(true);
                 });
@@ -708,6 +745,10 @@
         // パックセレクト変更
         if (packSelect) {
             packSelect.addEventListener('change', () => {
+                if (countInput && packPurchaseLimit() === 1) {
+                    countInput.value = '1';
+                    urlErrors.delete('count');
+                }
                 // パックを選び直した操作は、URL由来の旧合計額に優先する。
                 urlErrors.delete('amount');
                 presetBtns.forEach(b => {
@@ -735,7 +776,7 @@
                 urlErrors.clear();
                 if (countInput) countInput.value = '1';
                 if (eligibleAmountInput) eligibleAmountInput.value = '';
-                if (link.dataset.offerSubscription && multSelect) multSelect.value = '1';
+                if (link.dataset.offerSubscription && index < 0 && multSelect) multSelect.value = '1';
                 if (packSelect) {
                     if (index >= 0) packSelect.selectedIndex = index;
                     else packSelect.value = 'custom';
