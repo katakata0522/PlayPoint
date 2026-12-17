@@ -142,8 +142,8 @@ export const SHARE = {
             restoreRateInput(dom.reverseMultiplier, multiplier, 1, maxPromotionRate);
             UI.switchMode(CONSTANTS.MODE_REVERSE);
 
-            // 共有URLからの復元時に自動計算を実行
-            CALC.reverseCalculate();
+            // 入力例を持つ共有URLだけを自動計算し、タブだけのリンクでは入力を待つ。
+            if (params.get('amount')?.trim()) CALC.reverseCalculate();
             return;
         }
 
@@ -160,16 +160,19 @@ export const SHARE = {
         }
         restoreRateInput(dom.multiplier, multiplier, 1, maxPromotionRate);
         if ((multiplier > 1 || this.getNumber(params, 'baseRate', 0.1, 100) > 0) && typeof document !== 'undefined') {
-            document.documentElement?.setAttribute?.('data-playpoint-advanced-settings', 'open');
             const advancedWrapper = document.getElementById?.('calculator-advanced-settings');
             const advancedToggle = advancedWrapper?.querySelector?.('.calculator-advanced-settings__toggle');
+            const advancedBody = document.getElementById?.('calculator-advanced-settings-body');
             advancedWrapper?.classList?.add('is-open');
             advancedToggle?.setAttribute?.('aria-expanded', 'true');
+            // 一時プリセットでは、初期表示で折りたたまれた本文も同時に開く。
+            advancedBody?.setAttribute('aria-hidden', 'false');
+            if (advancedBody && 'inert' in advancedBody) advancedBody.inert = false;
         }
         UI.switchMode(CONSTANTS.MODE_MAIN);
 
-        // 共有URLからの復元時に自動計算を実行
-        CALC.calculate();
+        // 0ptも有効な共有条件。未入力のタブ切り替えでは計算しない。
+        if (params.get('points')?.trim()) CALC.calculate();
     },
 
     buildRewardShareUrl(points, prize) {
