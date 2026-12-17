@@ -313,7 +313,8 @@ test('同じ状態の定期確認はDOMを書き換えず、開始・終了時�
     '.benefit-count': count, '.benefit-empty': empty, '[data-filter-note]': node(), '[role="tablist"]': node() };
   const board = { querySelector: key => nodes[key], querySelectorAll: key => key === '[role="tab"]' ? tabs : [card] };
   const boot = search => vm.runInNewContext(fs.readFileSync(path.join(root, 'latest/hub.js'), 'utf8'), {
-    Date: { now: () => now, parse: Date.parse }, window: { location: { search }, setInterval(callback) { timer = callback; } },
+    Date: { now: () => now, parse: Date.parse }, window: { location: { search }, addEventListener() {},
+      setTimeout(callback) { timer = callback; return 1; }, clearTimeout() {} },
     document: { hidden: false, querySelector: () => board, addEventListener() {} }
   });
   boot('?filter=upcoming');
@@ -384,4 +385,71 @@ test('秋から12月の特典は終了後の申込を促さず、応募済みの
   assert.doesNotMatch(lawson, /Google Playへ登録できます/);
   assert.match(lawson, /class="benefit-action" href="https:\/\/www\.lawson\.co\.jp\/lab\/campaign\/googlemileage2609\/"/);
   assert.doesNotMatch(lawson, /11月2日23:59までに特典を取得できます/);
+});
+
+
+test('実際の年越し後の締切は開いたタブでも1分待たず切り替わり、非表示からの復帰で予約を重複させない', () => {
+  function openCard(id, at) {
+    const raw = latestHtml.match(new RegExp('<article[^>]*data-benefit-id="' + id + '"[^>]*>'))[0];
+    const data = key => raw.match(new RegExp('data-' + key + '="([^"]+)"'))?.[1];
+    const handlers = {}, tab = { dataset: { filter: 'active' }, setAttribute() {}, addEventListener() {} };
+    const badge = {}, grid = {}, current = {
+      dataset: { kind: data('kind'), category: data('category'), start: data('start'), eventStart: data('event-start'), end: data('end') },
+      querySelector: () => badge, parentElement: grid
+    };
+    grid.children = [current];
+    const values = { '#benefit-panel .benefit-grid': grid, '#benefit-panel': { setAttribute() {} }, '.benefit-count': {},
+      '.benefit-empty': { querySelector: () => ({}) }, '[data-filter-note]': {}, '[role="tablist"]': {} };
+    const doc = { hidden: false, addEventListener(key, callback) { handlers[key] = callback; },
+      querySelector: () => ({ querySelector: key => values[key], querySelectorAll: key => key === '[role="tab"]' ? [tab] : [current] }) };
+    const timers = new Map();
+    let now = Date.parse(at), idSequence = 0;
+    function schedule(callback, ms, repeat) {
+      const timerId = ++idSequence;
+      timers.set(timerId, { callback, start: now + ms, repeat: repeat ? ms : null });
+      return timerId;
+    }
+    const testWindow = { location: { search: '' }, addEventListener(key, callback) { handlers[key] = callback; },
+      setTimeout: (callback, ms) => schedule(callback, ms, false), clearTimeout: timerId => timers.delete(timerId),
+      setInterval: (callback, ms) => schedule(callback, ms, true) };
+    vm.runInNewContext(fs.readFileSync(path.join(root, 'latest/hub.js'), 'utf8'), {
+      Date: { now: () => now, parse: Date.parse }, window: testWindow, document: doc
+    });
+    function advance(iso) {
+      now = Date.parse(iso);
+      for (const [timerId, timer] of [...timers]) if (timer.start <= now) {
+        if (timer.repeat === null) timers.delete(timerId); else timer.start += timer.repeat;
+        timer.callback();
+      }
+    }
+    function setHidden(hidden) { doc.hidden = hidden; handlers.visibilitychange(); }
+    return { current, badge, timers, advance, setHidden, jump: iso => { now = Date.parse(iso); }, resume: () => handlers.pageshow?.() };
+  }
+  const store = openCard('lawson-gift-card-2026-winter', '2027-01-06T23:59:58.766+09:00');
+  assert.equal(store.badge.textContent, 'まもなく終了');
+  assert.equal(store.current.hidden, false);
+  store.advance('2027-01-06T23:59:59.999+09:00');
+  assert.equal(store.current.hidden, false);
+  store.advance('2027-01-07T00:00:00.000+09:00');
+  assert.equal(store.badge.textContent, '終了');
+  assert.equal(store.current.hidden, true);
+  assert.equal(store.timers.size, 1);
+
+  const campaign = openCard('diamond-valley-2026', '2027-01-11T08:59:58.766+09:00');
+  assert.equal(campaign.badge.textContent, 'まもなく終了');
+  campaign.setHidden(true);
+  assert.equal(campaign.timers.size, 0);
+  campaign.advance('2027-01-11T09:00:00.000+09:00');
+  assert.equal(campaign.badge.textContent, 'まもなく終了', '非表示中は画面を更新しない');
+  campaign.setHidden(false);
+  assert.equal(campaign.badge.textContent, '終了', '再度見た瞬間に期限を反映');
+  campaign.resume();
+  campaign.setHidden(false);
+  assert.equal(campaign.timers.size, 1, 'visibilitychange と pageshow の両方を受けても予約は1つ');
+
+  const restored = openCard('diamond-valley-2026', '2027-01-11T08:59:58.766+09:00');
+  restored.jump('2027-01-11T09:15:00.000+09:00');
+  restored.resume();
+  assert.equal(restored.badge.textContent, '終了', 'タイマーが停止した履歴復元でも、再表示した時点で判定');
+  assert.equal(restored.timers.size, 1);
 });

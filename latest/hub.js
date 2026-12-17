@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  const MAX_REFRESH_MS = 60000;
   const SOON_MS = 7 * 24 * 60 * 60 * 1000;
   // 終了時刻は排他的な境界。地域や端末のタイムゾーンには依存しない。
   function classifyBenefit(offer, now = Date.now()) {
@@ -65,9 +66,8 @@
   const initial = /(?:^|[?&])filter=(all|active|ended|points|gift|soon|upcoming|other)(?:&|$)/.exec(window.location?.search || '')?.[1] || 'active';
   let selected = initial === 'soon' ? 'active' : ['points', 'gift', 'other'].includes(initial) ? 'all' : initial;
   let lastRender = '';
-  function render(filter, focus = false) {
+  function render(filter, focus = false, now = Date.now()) {
     selected = filter;
-    const now = Date.now();
     const states = cards.map(card => classifyBenefit(card.dataset, now));
     const rank = rankSelect?.value || '', pass = passSelect?.value || '';
     const signature = JSON.stringify([filter, states, rank, pass, cards.map(card => card.dataset.kind)]);
@@ -132,12 +132,27 @@
   [rankSelect, passSelect].forEach(control => control?.addEventListener('change', changeAudience));
   clearAudience?.addEventListener('click', () => { rankSelect.value = ''; passSelect.value = ''; changeAudience(); });
   if (audience) audience.hidden = false;
-  render(selected);
+  // 次の境界が1分以内ならそこで更新し、時刻設定が変わった場合の定期確認も維持する。
+  const boundaries = cards.flatMap(({ dataset }) => {
+    const end = Date.parse(dataset.end);
+    return [Date.parse(dataset.start), Date.parse(dataset.eventStart), end - SOON_MS, end];
+  }).filter(Number.isFinite).sort((a, b) => a - b);
+  let refreshTimer;
+  function refreshTimedBenefits() {
+    if (refreshTimer !== undefined) window.clearTimeout(refreshTimer);
+    refreshTimer = undefined;
+    if (document.hidden) return;
+    const now = Date.now();
+    render(selected, false, now);
+    const next = boundaries.find(time => time > now) ?? Infinity;
+    const delay = Math.min(MAX_REFRESH_MS, Math.max(0, next - Date.now()));
+    refreshTimer = window.setTimeout(refreshTimedBenefits, delay);
+  }
+  refreshTimedBenefits();
   board.querySelector('[role="tablist"]').hidden = false;
   count.hidden = false;
-  // 開いたままのタブでも期限を過ぎた企画を開催中に残さない。
-  window.setInterval(() => { if (!document.hidden) render(selected); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(selected); });
+  document.addEventListener('visibilitychange', refreshTimedBenefits);
+  window.addEventListener('pageshow', refreshTimedBenefits);
 
   // 折りたたんだ情報への従来のアンカーも、対象を開いてから案内する。
   function revealHash() {
