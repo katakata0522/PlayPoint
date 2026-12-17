@@ -6,6 +6,7 @@ const path = require('node:path');
 const { chromium } = require('playwright-core');
 const { measureTextContrast } = require('./accessibility-browser.cjs');
 const { resolveBrowserConcurrency, runWithConcurrency } = require('./browser-concurrency.cjs');
+const { runCalculatorHintDiagnostics } = require('./calculator-hints-diagnostics.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const ARTIFACT_DIR = path.join(ROOT, 'browser-smoke-artifacts');
@@ -462,6 +463,22 @@ async function main() {
       report.locales[index] = result;
     });
     report.passed = report.locales.every(result => result.passed);
+    // 既存の合否は変えず、ローカルのcoreジョブで追加診断を別の結果として残す。
+    if (localServer) {
+      let diagnostics;
+      try {
+        diagnostics = await runCalculatorHintDiagnostics({ browser, baseUrl, blockExternalRequests, artifactDir: ARTIFACT_DIR });
+      } catch (error) {
+        diagnostics = { diagnosticOnly: true, status: 'blocked', error: error.message };
+      }
+      const diagnosticsFile = path.join(ARTIFACT_DIR, 'calculator-hints-diagnostics-report.json');
+      try {
+        fs.writeFileSync(diagnosticsFile, JSON.stringify(diagnostics, null, 2) + '\n', 'utf8');
+        console.log('Calculator hint diagnostics (not a gate): ' + JSON.stringify(diagnostics.counts || { blocked: diagnostics.error }));
+      } catch (error) {
+        console.warn('Calculator hint diagnostics report could not be saved: ' + error.message);
+      }
+    }
   } finally {
     await browser.close();
     if (localServer) await localServer.close();
