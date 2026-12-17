@@ -952,6 +952,7 @@ export const DIARY = {
                     const month = Number(monthStr);
                     if (!Number.isInteger(month) || month < 1 || month > 12) continue;
                     if (typeof weekData !== 'object' || weekData === null || Array.isArray(weekData)) continue;
+                    const calendarWeekCount = this.getFridays(year, month).length;
 
                     for (const [weekStr, valueObj] of Object.entries(weekData)) {
                         const week = Number(weekStr);
@@ -967,6 +968,7 @@ export const DIARY = {
                         const prize = this.normalizePrizeValue(valueObj.prize ?? '');
                         const entry = { points, prize };
                         if (!DIARY_PURE.hasMeaningfulEntry(entry, defaultPrize)) continue;
+                        if (week > calendarWeekCount) throw new Error('Invalid calendar week');
 
                         if (!validatedData[year]) validatedData[year] = {};
                         if (!validatedData[year][month]) validatedData[year][month] = {};

@@ -12,7 +12,7 @@ const source = fs.readFileSync(path.resolve(__dirname, '../js/diary.js'), 'utf8'
 
 const toPlain = (value) => JSON.parse(JSON.stringify(value));
 
-function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
+function createRuntime({ saveFails = false, pointsValue = '125', storedDiary = null } = {}) {
   const analyticsEvents = [];
   const dispatchedEvents = [];
   const toastCalls = [];
@@ -22,6 +22,7 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
 
   const pointsInput = { value: pointsValue };
   const prizeSelect = { value: 'Silver reward' };
+  const importInput = { value: '' };
   const button = {
     tagName: 'BUTTON',
     dataset: { week: '1' },
@@ -39,7 +40,9 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
         uiText: {
           toastDiarySaveSuccess: '保存しました',
           toastDiarySaveError: '保存に失敗しました',
-          saveButton: '保存'
+          saveButton: '保存',
+          importError: '復元に失敗しました',
+          importSuccess: '復元しました'
         }
       }
     },
@@ -47,6 +50,7 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
       currentRegion: 'JP',
       diaryState: { currentYear: 2026, currentMonth: 8 },
       dom: {
+        diaryBackupData: importInput,
         weekInputs: {
           querySelector(selector) {
             if (selector === '#week1_points') return pointsInput;
@@ -71,7 +75,7 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
     },
     SHARE: {},
     localStorage: {
-      getItem() { return null; },
+      getItem() { return storedDiary; },
       setItem(key, value) {
         if (saveFails) throw new Error('storage unavailable');
         savedValues.push({ key, value });
@@ -100,6 +104,7 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
     analyticsEvents,
     pointsInput,
     prizeSelect,
+    importInput,
     button,
     diary: context.__DIARY,
     pure: context.__DIARY_PURE,
@@ -264,4 +269,49 @@ test('年間集計は月合計に加えて第1〜第5週の積み上げ値を保
 
   assert.deepEqual(summary.monthlyTotals.slice(0, 2), [80, 0]);
   assert.deepEqual(summary.monthlyWeeks[0], [10, 20, 0, 0, 50]);
+});
+
+test('復元では存在しない第5週が混ざると有効な記録も保存しない', () => {
+  const storedDiary = JSON.stringify({ 2026: { 12: { 4: { points: '10', prize: '' } } } });
+  const runtime = createRuntime({ storedDiary });
+  runtime.diary.renderDiary = () => assert.fail('失敗した復元で再描画しない');
+  const input = JSON.stringify({
+    2026: { 12: { 5: { points: '40', prize: '' } } },
+    2027: { 1: { 1: { points: '12', prize: '' } } }
+  });
+  runtime.importInput.value = input;
+
+  runtime.diary.executeImport();
+
+  assert.deepEqual(runtime.savedValues, [], '正しい週も含めて復元全体を止める');
+  assert.deepEqual(toPlain(runtime.diary.loadDiaryData()), JSON.parse(storedDiary));
+  assert.equal(runtime.importInput.value, input);
+  assert.deepEqual(runtime.toastCalls, [{ message: '復元に失敗しました', type: 'error' }]);
+});
+
+test('復元は実在する第5週の0pt・年またぎを保持し、空欄の週を無視する', () => {
+  const earlier = { 2025: { 12: { 4: { points: '6', prize: '' } } } };
+  const runtime = createRuntime({ storedDiary: JSON.stringify(earlier) });
+  let renders = 0;
+  runtime.diary.renderDiary = () => { renders++; };
+  runtime.importInput.value = JSON.stringify({
+    2026: {
+      10: { 5: { points: '0', prize: '' } },
+      12: { 5: { points: '', prize: '' } }
+    },
+    2027: { 1: { 1: { points: '', prize: 'テスト景品' }, 5: { points: '12', prize: '' } } }
+  });
+
+  runtime.diary.executeImport();
+
+  assert.equal(runtime.savedValues.length, 1);
+  assert.deepEqual(JSON.parse(runtime.savedValues[0].value), {
+    ...earlier,
+    2026: { 10: { 5: { points: '0', prize: '' } } },
+    2027: { 1: { 1: { points: '', prize: 'テスト景品' }, 5: { points: '12', prize: '' } } }
+  });
+  assert.deepEqual(toPlain(runtime.pure.currentWeek(new Date(2027, 0, 1, 12))), { year: 2027, month: 1, week: 1 });
+  assert.equal(renders, 1);
+  assert.equal(runtime.importInput.value, '');
+  assert.equal(runtime.toastCalls[0].message, '復元しました');
 });
