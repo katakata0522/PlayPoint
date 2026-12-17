@@ -770,7 +770,7 @@ export const DIARY = {
 
         const texts = CONFIGS[STATE.currentRegion].uiText;
         const normalizedPoints = DIARY_PURE.normalizePointsValue(pointsInput.value);
-        if (normalizedPoints === null) {
+        if (pointsInput.validity?.badInput || normalizedPoints === null) {
             UI.showToast(texts.errorDiaryPoints || texts.errorInput || 'ポイントは0以上の整数で入力してください。', 'error');
             return;
         }

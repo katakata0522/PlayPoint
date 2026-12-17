@@ -97,6 +97,39 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
       await page.waitForFunction(({year,month,week}) => JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week]?.points === '20', {year,month,week});
 
       // 現在週を含まない月でも、展開した行に保存ボタンが見える。
+
+      // Native number fields can expose value="" before invalid typing is finished.
+      const storedBeforeInvalid = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+      await current.locator('.weekly-record-edit').click();
+      for (const [value, viaEnter] of [['-', false], ['1e', true]]) {
+        await page.locator('#toast.show.error').waitFor({ state: 'detached' });
+        await field.fill('');
+        await field.pressSequentially(value);
+        assert.deepEqual(await field.evaluate(input => [input.value, input.validity.badInput]), ['', true]);
+        if (viaEnter) await field.press('Enter');
+        else await current.locator('.diary-save-btn').click();
+        await page.locator('#toast.show.error').waitFor({ state: 'attached' });
+        assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), storedBeforeInvalid);
+        assert.equal(await field.isEnabled(), true);
+      }
+      await field.fill('0');
+      await field.press('Enter');
+      await page.waitForFunction(({ year, month, week }) =>
+        JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week]?.points === '0',
+      { year, month, week });
+      await current.locator('.weekly-record-edit').click();
+      await field.fill('');
+      assert.equal(await field.evaluate(input => input.validity.badInput), false);
+      await current.locator('.diary-save-btn').click();
+      await page.waitForFunction(({ year, month, week }) =>
+        !JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week],
+      { year, month, week });
+      await field.fill('20');
+      await current.locator('.diary-save-btn').click();
+      await page.waitForFunction(({ year, month, week }) =>
+        JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week]?.points === '20',
+      { year, month, week });
+
       const otherMonth = month === 11 ? 10 : 11;
       await page.locator('.weekly-month-picker > summary').click();
       await page.locator('#monthSelector button[data-month="' + otherMonth + '"]').click();
@@ -130,7 +163,7 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
         fs.mkdirSync(artifactDir, { recursive: true });
         await page.screenshot({ path: path.join(artifactDir, 'diary-' + date.slice(0, 10) + '-' + width + '.png'), fullPage: true });
       }
-      scenarioResults[index] = { locale: locale.key, date, width, currentWeek: { year, month, week }, saveEditReload: true, otherMonthSave: true, invalidInputPreserved: true };
+      scenarioResults[index] = { locale: locale.key, date, width, currentWeek: { year, month, week }, saveEditReload: true, otherMonthSave: true, invalidInputPreserved: true, nativeBadInputPreserved: true };
     } catch (error) {
       error.message = locale.key + '/' + date + '/' + width + ': ' + error.message;
       if (artifactDir) {
