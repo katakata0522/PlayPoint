@@ -90,6 +90,7 @@ export const DIARY_PURE = {
 
 const WEEKLY_EXPLICIT_STYLE_ID = 'weekly-explicit-save-style';
 let diaryViewInitialized = false;
+const savedWeekSnapshots = new WeakMap();
 
 export const DIARY = {
     openCurrentWeek() {
@@ -347,6 +348,7 @@ export const DIARY = {
 
     setSavedWeek(row, entry) {
         if (!row) return;
+        savedWeekSnapshots.set(row, JSON.stringify(entry ?? null));
         const defaultPrize = CONFIGS[STATE.currentRegion].uiText.prizeOptions?.[0] || '';
         if (DIARY_PURE.hasMeaningfulEntry(entry, defaultPrize)) {
             row.dataset.savedPoints = DIARY_PURE.normalizePointsValue(entry.points) ?? '';
@@ -612,12 +614,13 @@ export const DIARY = {
         fridays.forEach((friday, index) => {
             const weekNum = index + 1;
             const dateString = `${friday.getMonth() + 1}/${friday.getDate()}`;
-            const weekData = monthData[weekNum] || { points: '', prize: texts.prizeOptions[0] };
+            const storedEntry = monthData[weekNum];
+            const weekData = storedEntry || { points: '', prize: texts.prizeOptions[0] };
             const normalizedPoints = DIARY_PURE.normalizePointsValue(weekData.points);
             const displayPoints = normalizedPoints === null ? '' : normalizedPoints;
             const row = document.createElement('div');
             row.className = 'week-row';
-            this.setSavedWeek(row, weekData);
+            this.setSavedWeek(row, storedEntry);
             const prizeOptions = Array.isArray(texts.prizeOptions) ? texts.prizeOptions : [];
             const savedPrize = this.normalizePrizeValue(weekData.prize);
             const hasSavedCustomPrize = Boolean(savedPrize) && !prizeOptions.includes(savedPrize);
@@ -788,10 +791,22 @@ export const DIARY = {
         const yearKey = STATE.diaryState.currentYear;
         const monthKey = STATE.diaryState.currentMonth;
         const previousEntry = data?.[yearKey]?.[monthKey]?.[weekNum];
+        const hasMeaningfulEntry = DIARY_PURE.hasMeaningfulEntry(nextEntry, defaultPrize);
+        const isUnchanged = previousEntry
+            && DIARY_PURE.normalizePointsValue(previousEntry.points) === normalizedPoints
+            && String(previousEntry.prize ?? '') === String(nextEntry.prize ?? '');
+        const row = pointsInput.closest?.('.week-row');
+        const savedSnapshot = row ? savedWeekSnapshots.get(row) : undefined;
+        // 別のタブで更新された同じ週を、古い画面の内容で上書きしない。
+        // 入力と最新記録が同じで書き込みが不要なときは、そのまま確定表示に戻す。
+        if (savedSnapshot !== undefined && savedSnapshot !== JSON.stringify(previousEntry ?? null)
+            && !(hasMeaningfulEntry && isUnchanged)) {
+            if (!isSilent) UI.showToast(texts.toastDiarySaveError || "日記データの保存に失敗しました。", 'error');
+            return;
+        }
         const yearDataBeforeSave = data?.[yearKey] || {};
         const isYearBest = normalizedPoints !== ''
             && DIARY_PURE.isNewYearBest(yearDataBeforeSave, normalizedPoints);
-        const hasMeaningfulEntry = DIARY_PURE.hasMeaningfulEntry(nextEntry, defaultPrize);
 
         if (!hasMeaningfulEntry) {
             if (!previousEntry) {
@@ -817,16 +832,9 @@ export const DIARY = {
             return;
         }
 
-        const normalizedPreviousPoints = previousEntry
-            ? DIARY_PURE.normalizePointsValue(previousEntry.points)
-            : null;
-        const isUnchanged = previousEntry
-            && normalizedPreviousPoints === normalizedPoints
-            && String(previousEntry.prize ?? '') === String(nextEntry.prize ?? '');
-
         if (isUnchanged) {
             if (!isSilent) {
-                this.reflectSavedWeek(weekNum, nextEntry);
+                this.reflectSavedWeek(weekNum, previousEntry);
                 this.refreshWeeklyAchievement(weekNum, normalizedPoints, data[yearKey] || {}, true);
                 UI.showToast(texts.toastDiarySaveSuccess);
                 if (!this.isCurrentDiaryWeek(weekNum)) this.showSaveConfirmation(e.target, texts);
