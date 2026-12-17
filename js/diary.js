@@ -3,6 +3,7 @@
 import { CONFIGS, STATE, CONSTANTS, ANALYTICS } from './config.js';
 import { UI } from './ui.js';
 import { SHARE } from './share.js';
+import { validateDiaryStore } from './language-suggestion.js';
 import { getWeeklyExperienceCopy as resolveWeeklyExperienceCopy } from './weekly-experience-copy.js';
 
 export const DIARY_PURE = {
@@ -109,16 +110,21 @@ export const DIARY = {
         input?.focus({ preventScroll: true });
     },
     // ローカルストレージから日記データを取得するメソッド
-    loadDiaryData() {
+    loadDiaryData({ forWrite = false } = {}) {
         try {
-            const data = localStorage.getItem(CONSTANTS.DIARY_DATA_KEY);
-            const parsed = data ? JSON.parse(data) : {};
-            return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+            const raw = localStorage.getItem(CONSTANTS.DIARY_DATA_KEY);
+            if (raw === null) return {};
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (forWrite && !validateDiaryStore(parsed))) {
+                throw new TypeError('Invalid diary storage');
+            }
+            return parsed;
         } catch (e) {
             console.error("日記データの読み込みに失敗しました:", e);
             const texts = CONFIGS[STATE.currentRegion]?.uiText || {};
             UI.showToast(texts.toastDiaryLoadError || "日記データの読み込みに失敗しました。", 'error');
-            return {};
+            // 読めない記録を、保存・復元時に空の日記として扱わない。
+            return forWrite ? null : {};
         }
     },
 
@@ -777,7 +783,8 @@ export const DIARY = {
 
         const defaultPrize = texts.prizeOptions?.[0] || '';
         const nextEntry = { points: normalizedPoints, prize: prizeSelect.value };
-        const data = this.loadDiaryData();
+        const data = this.loadDiaryData({ forWrite: true });
+        if (data === null) return;
         const yearKey = STATE.diaryState.currentYear;
         const monthKey = STATE.diaryState.currentMonth;
         const previousEntry = data?.[yearKey]?.[monthKey]?.[weekNum];
@@ -981,7 +988,8 @@ export const DIARY = {
                 throw new Error("No valid diary entries");
             }
 
-            const existingData = this.loadDiaryData();
+            const existingData = this.loadDiaryData({ forWrite: true });
+            if (existingData === null) return;
             const mergedData = JSON.parse(JSON.stringify(existingData));
             for (const [year, monthData] of Object.entries(validatedData)) {
                 if (!mergedData[year]) mergedData[year] = {};
