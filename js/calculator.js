@@ -19,11 +19,7 @@ export const CALC = {
         return getResultNavigationConfig(STATE.currentRegion);
     },
 
-    getProgressCheer(neededPoints) {
-        const texts = CONFIGS[STATE.currentRegion]?.uiText || {};
-        if (!Number.isFinite(neededPoints) || neededPoints <= 0) return '';
-        if (neededPoints <= 100) return texts.resultCheerLast100 || '';
-        if (neededPoints < 500) return texts.resultCheerUnder500 || '';
+    getProgressCheer() {
         return '';
     },
 
@@ -382,7 +378,7 @@ export const CALC = {
         if (!details) return '';
         if (details.source === 'direct') return texts.resultRateSourceDirect || '';
         if (details.source === 'multiplier') return texts.resultRateSourceMultiplier || '';
-        return texts.resultRateSourceSame || '';
+        return '';
     },
 
     // 課金シミュレーション計算の実行

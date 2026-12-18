@@ -128,7 +128,7 @@ test('ゲーム計算機のコピー完了表示は言語別設定を利用す�
   const sim = read('games/game-sim.js');
   // The simulator is an IIFE without an exported locale helper. Keep a narrow
   // wiring guard instead of restructuring production solely for testability.
-  assert.match(sim, /copiedAlert: '✅ Copied!'/);
+  assert.match(sim, /copiedAlert: 'Copied!'/);
   assert.match(sim, /cfg\.copiedAlert/);
   assert.ok(!sim.includes("btnCopyLink.innerHTML = '<span>✅ コピー完了！</span>'"));
 });

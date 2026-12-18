@@ -97,7 +97,7 @@ export function createExpansionConfigs(configs) {
             guestNotice: '提醒：每週獎賞紀錄僅儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動轉移；如有需要請保留匯出資料。',
             reminderTitle: '週五獎賞提醒 (日曆)',
             reminderDesc: '若帳號顯示一般每週獎賞，可設定每週五檢查獎賞頁面的提醒。',
-            linkLatest: { text: '🆕 最新資訊中心 (日文)', href: '../latest/' },
+            linkLatest: { text: '最新資訊中心 (日文)', href: '../latest/' },
             linkArticles: { text: '繁體中文指南', href: '../tw/articles/' },
             linkGames: { text: '遊戲計算（台灣規則，非香港）', href: '../tw/games/' },
             linkPrivacy: { text: '私隱政策（台灣版）', href: '/tw/privacy.html' },
@@ -105,7 +105,7 @@ export function createExpansionConfigs(configs) {
             linkQA: { text: '後記與更新資訊 (日文)', href: '../info.html' },
             linkAbout: { text: '甚麼是 Play Points？', href: 'google-play-points-guide.html' },
             linkWidget: { text: '免費小工具 (日文)', href: '../embed.html' },
-            linkDiscount: { text: '💡 優惠儲值指南（繁中）', href: '../tw/articles/2026-06-20-discount-gift-cards.html' },
+            linkDiscount: { text: '優惠儲值指南（繁中）', href: '../tw/articles/2026-06-20-discount-gift-cards.html' },
             linkAuthor: { text: '營運者與政策（台灣版）', href: '/tw/author/katakata.html' },
             linkAttention: { text: '各國規則比較', href: '../tw/articles/google-play-points-country-differences.html' },
             calSubject: '[Google Play] 領取每週獎賞的日子！',
@@ -113,8 +113,8 @@ export function createExpansionConfigs(configs) {
             icsFilename: 'play-point-reward-reminder-hk.ics',
             tweetHashtags: '#GooglePlay積分計算器\n#PlayPoints',
             copyResultTemplate: 'Play Points 計算結果\n目標等級：{status}\n預估消費金額：約 {symbol}{yen}\n\n計算來源：Google Play Points 計算器（香港）( {url} )',
-            tweetTextMain: '【Google Play 積分計算器】\n距離我的目標「{status}」還需要 {symbol}{yen}！💰',
-            tweetTextReverse: '【Google Play 積分計算器】\n消費 {symbol}{yen} 大約可以獲得 {points} 分！✨'
+            tweetTextMain: '【Google Play 積分計算器】\n距離我的目標「{status}」還需要 {symbol}{yen}！',
+            tweetTextReverse: '【Google Play 積分計算器】\n消費 {symbol}{yen} 大約可以獲得 {points} 分！'
         }
     });
 
@@ -155,7 +155,7 @@ export function createExpansionConfigs(configs) {
             calculationNote: 'This estimate uses India Play Points conditions and the remaining period through December 31. Check Google Play for the latest eligible purchases, promotion terms, and earn rates.',
             // 米国版の単数形注記を引き継がず、インドの条件を書いた注記を1か月でも使う。
             calculationNoteOne: 'This estimate uses India Play Points conditions and the remaining period through December 31. Check Google Play for the latest eligible purchases, promotion terms, and earn rates.',
-            linkLatest: { text: '🆕 Latest Hub (Japanese)', href: '../latest/' },
+            linkLatest: { text: 'Latest Hub (Japanese)', href: '../latest/' },
             linkArticles: { text: 'U.S. English guides', href: '../en/articles/' },
             linkGames: { text: 'Game calculators (U.S. rules, not India)', href: '../en/games/' },
             linkPrivacy: { text: 'Privacy Policy (English)', href: '/en/privacy.html' },
@@ -164,14 +164,14 @@ export function createExpansionConfigs(configs) {
             linkAbout: { text: 'What are Play Points?', href: 'google-play-points-guide.html' },
             articleDrawerTitle: 'Popular India Play Points Guides',
             linkWidget: { text: 'Free widget (Japanese)', href: '../embed.html' },
-            linkDiscount: { text: '💡 Gift Card & Discount Guide (English)', href: '../en/articles/google-play-points-gift-cards.html' },
+            linkDiscount: { text: 'Gift Card & Discount Guide (English)', href: '../en/articles/google-play-points-gift-cards.html' },
             linkAuthor: { text: 'Operator & Policy (English)', href: '/en/author/katakata.html' },
             linkAttention: { text: 'Country rules', href: '../en/articles/google-play-points-country-differences.html' },
             calDetails: 'Claim your Google Play Points Weekly Prize and log it!\nhttps://playpoint-sim.com/in/',
             icsFilename: 'google-play-reward-reminder-in.ics',
             copyResultTemplate: 'Google Play Points Calculator Estimate\nTarget Level: {status}\nEstimated Spending: Approx. {symbol}{yen}\n\nCalculated at {url}',
-            tweetTextMain: '[Google Play Points Calculator]\nI need approx. {symbol}{yen} to reach my goal “{status}”! 💰',
-            tweetTextReverse: '[Google Play Points Calculator]\nIf I spend {symbol}{yen}, I can earn approx. {points} points! ✨'
+            tweetTextMain: '[Google Play Points Calculator]\nI need approx. {symbol}{yen} to reach my goal “{status}”!',
+            tweetTextReverse: '[Google Play Points Calculator]\nIf I spend {symbol}{yen}, I can earn approx. {points} points!'
         }
     });
 

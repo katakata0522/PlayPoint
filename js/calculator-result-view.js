@@ -57,17 +57,12 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
         let resultDetailsContent = '';
 
         if (neededPoints === 0) {
-            resultContent = `
-                <div class="result-free-clear">
-                    🎉 ${texts.resultLabelFreeClear}
-                </div>
-                ${renderResultHero({
-                    label: texts.resultLabelTotalYen,
-                    approxLabel: texts.approxLabel,
-                    amountHtml: renderCurrencyAmount(0, config),
-                    metaHtml: `<p class="result-hero__meta">${texts.resultLabelNeededPoints} ${renderPointsAmount(0)}</p>`
-                })}
-            `;
+            resultContent = renderResultHero({
+                label: texts.resultLabelTotalYen,
+                approxLabel: texts.approxLabel,
+                amountHtml: renderCurrencyAmount(0, config),
+                metaHtml: `<p class="result-hero__meta">${texts.resultLabelNeededPoints} ${renderPointsAmount(0)}</p>`
+            });
             // 追加支出が不要な状態では、購入導線や追加の支出判断リンクを出さない。
             resultDetailsContent = '';
         } else {

@@ -166,12 +166,12 @@ test('英語計算結果はApprox.とUSDの空白および1 month単複数を正
 // 6地域の本番設定で、利用者に見える主な文字列を固定する。
 // 通貨の位置・空白、単数/複数、表示言語の取り違えをここで検出する。
 const EXPECTED_REGION_TEXT = {
-  JP: { hero: '約1,000円', one: '月平均目安 (1ヶ月) 約 1,000円/月', other: '月平均目安 (3ヶ月) 約 334円/月', free: '🎉 課金不要' },
-  US: { hero: 'Approx. 1,000 USD', one: 'Monthly average (1 month) Approx. 1,000 USD/month', other: 'Monthly average (3 months) Approx. 334 USD/month', free: '🎉 No spending needed' },
-  KR: { hero: '약₩1,000', one: '월 평균 기준 (1개월) 약 ₩1,000/월', other: '월 평균 기준 (3개월) 약 ₩334/월', free: '🎉 결제 불필요' },
-  TW: { hero: '約NT$1,000', one: '月平均參考 (1個月) 約 NT$1,000/月', other: '月平均參考 (3個月) 約 NT$334/月', free: '🎉 無需消費' },
-  HK: { hero: '約HK$1,000', one: '月平均參考 (1個月) 約 HK$1,000/月', other: '月平均參考 (3個月) 約 HK$334/月', free: '🎉 無需消費' },
-  IN: { hero: 'Approx. ₹1,000', one: 'Monthly average (1 month) Approx. ₹1,000/month', other: 'Monthly average (3 months) Approx. ₹334/month', free: '🎉 No spending needed' }
+  JP: { hero: '約1,000円', one: '月平均目安 (1ヶ月) 約 1,000円/月', other: '月平均目安 (3ヶ月) 約 334円/月', free: '約0円' },
+  US: { hero: 'Approx. 1,000 USD', one: 'Monthly average (1 month) Approx. 1,000 USD/month', other: 'Monthly average (3 months) Approx. 334 USD/month', free: 'Approx. 0 USD' },
+  KR: { hero: '약₩1,000', one: '월 평균 기준 (1개월) 약 ₩1,000/월', other: '월 평균 기준 (3개월) 약 ₩334/월', free: '약₩0' },
+  TW: { hero: '約NT$1,000', one: '月平均參考 (1個月) 約 NT$1,000/月', other: '月平均參考 (3個月) 約 NT$334/月', free: '約NT$0' },
+  HK: { hero: '約HK$1,000', one: '月平均參考 (1個月) 約 HK$1,000/月', other: '月平均參考 (3個月) 約 HK$334/月', free: '約HK$0' },
+  IN: { hero: 'Approx. ₹1,000', one: 'Monthly average (1 month) Approx. ₹1,000/month', other: 'Monthly average (3 months) Approx. ₹334/month', free: 'Approx. ₹0' }
 };
 
 function renderRegion(view, config, overrides = {}) {
@@ -201,7 +201,9 @@ test('6地域の本番設定で計算結果の表示文字列が固定値と一�
     assert.equal(singleHero, expected.hero, `${key} hero`);
     assert.ok(visibleText(single.resultDetailsContent, config).includes(expected.one), `${key} 1か月: ${visibleText(single.resultDetailsContent, config)}`);
     assert.ok(visibleText(multi.resultDetailsContent, config).includes(expected.other), `${key} 3か月: ${visibleText(multi.resultDetailsContent, config)}`);
-    assert.ok(visibleText(free.resultContent, config).startsWith(expected.free), `${key} 課金不要`);
+    assert.ok(visibleText(free.resultContent, config).includes(expected.free), `${key} 0円通常表示`);
+    assert.ok(visibleText(free.resultContent, config).includes('0pt'), `${key} 0pt表示`);
+    assert.doesNotMatch(free.resultContent, /result-free-clear|🎉/);
   }
   // 英語の注記は1か月だけ単数形の文言へ切り替え、インドは自国の条件を書いた注記を保つ。
   const usOne = visibleText(renderRegion(view, REGION_CONFIGS.US, { remainingMonths: 1 }).resultDetailsContent, REGION_CONFIGS.US);

@@ -149,7 +149,7 @@
             : (hasPrize ? prize : copy.noRecord);
         const toggle = compact.querySelector('button');
         const expanded = row.classList.contains('is-weekly-expanded');
-        toggle.textContent = expanded ? copy.close : (row.classList.contains('is-weekly-future') && !points && !hasPrize ? copy.input : copy.edit);
+        toggle.textContent = expanded ? copy.close : (!points && !hasPrize ? copy.input : copy.edit);
         toggle.setAttribute('aria-expanded', String(expanded));
     }
 
