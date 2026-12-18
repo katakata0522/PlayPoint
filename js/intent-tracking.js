@@ -30,6 +30,7 @@
         const analytics = window.PlayPointAnalytics;
         const linkContext = getLinkContext(link);
         if (analytics && analytics.isCalculatorDestination(url) && linkContext !== 'related_link') {
+            if (analytics.handlesArticleCalculatorClicks === true) return;
             const context = {
                 source_path: window.location.pathname,
                 source_surface: getSourceSurface(),

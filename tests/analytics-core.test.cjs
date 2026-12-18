@@ -49,7 +49,7 @@ function createRuntime(consentStatus) {
 }
 
 function eventItems(context, eventName) {
-  return context.dataLayer
+  return Array.from(context.dataLayer || [])
     .filter(item => item && item[0] === 'event' && item[1] === eventName);
 }
 
@@ -482,4 +482,272 @@ test('内部プリセット遷移はsessionStorageへ退避してUTMだけを残
   assert.equal(context.PlayPointAnalytics.handoffCalculatorPresetNavigation(throwingEvent, validLink), false);
   assert.equal(throwingEvent.defaultPrevented, false);
   assert.deepEqual(assigned, []);
+});
+
+function createArticleIntegrationRuntime({
+  pathname = '/ko/articles/google-play-points-cash-conversion.html',
+  search = '',
+  articleRole = 'decision_support',
+  articleCategory = 'earn',
+  consentStatus = 'granted',
+  loadArticleJs = false,
+  loadIntentTracking = false
+} = {}) {
+  const storage = new Map();
+  const docListeners = new Map();
+  const winListeners = new Map();
+  const assigned = [];
+  const localeMatch = pathname.match(/^\/(en|ko|tw)\/articles\//);
+  const roleWidget = { className: `sidebar-widget sidebar-widget--next sidebar-widget--role-${articleRole}` };
+  const jaSidebar = {
+    getAttribute(name) {
+      if (name === 'data-article-role') return articleRole;
+      if (name === 'data-article-category') return articleCategory;
+      return null;
+    }
+  };
+  const categoryAnchorMap = {
+    account: '#intl-hub-account',
+    earn: '#intl-hub-earn',
+    levels: '#intl-hub-levels',
+    troubleshooting: '#intl-hub-trouble'
+  };
+  const categoryLink = {
+    getAttribute(name) {
+      return name === 'href' ? `/${localeMatch ? localeMatch[1] : 'en'}/articles/${categoryAnchorMap[articleCategory] || ''}` : null;
+    }
+  };
+  const stubElement = () => ({
+    id: '',
+    className: '',
+    style: {},
+    dataset: {},
+    innerHTML: '',
+    textContent: '',
+    children: [],
+    setAttribute() {},
+    appendChild() {},
+    prepend() {},
+    insertBefore() {},
+    addEventListener() {},
+    remove() {}
+  });
+  const context = {
+    console: { log() {}, warn() {}, error() {} },
+    URL,
+    URLSearchParams,
+    Date,
+    Math,
+    Number,
+    String,
+    Array,
+    Object,
+    Set,
+    JSON,
+    location: {
+      href: `https://playpoint-sim.com${pathname}${search}`,
+      origin: 'https://playpoint-sim.com',
+      pathname,
+      search,
+      assign(nextHref) { assigned.push(nextHref); }
+    },
+    history: { state: null, replaceState() {} },
+    sessionStorage: {
+      getItem(key) { return storage.has(key) ? storage.get(key) : null; },
+      removeItem(key) { storage.delete(key); },
+      setItem(key, value) { storage.set(key, String(value)); }
+    },
+    PlayPointConsent: {
+      getStatus: () => consentStatus,
+      whenAdsAllowed() {},
+      whenGranted() {}
+    },
+    dispatchEvent() {},
+    addEventListener(type, listener) {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(listener);
+    },
+    CustomEvent: class CustomEvent { constructor(type) { this.type = type; } },
+    document: {
+      referrer: '',
+      documentElement: { clientHeight: 800, scrollHeight: 1600, setAttribute() {} },
+      body: { prepend() {}, scrollTop: 0 },
+      head: { appendChild() {} },
+      getElementById() { return null; },
+      querySelector(selector) {
+        if (!localeMatch && pathname.startsWith('/articles/') && selector === '.ja-article-sidebar') return jaSidebar;
+        if (localeMatch && selector === '.intl-article-sidebar .sidebar-widget--next') return roleWidget;
+        if (localeMatch && selector === '.intl-breadcrumb-category') return categoryLink;
+        return null;
+      },
+      querySelectorAll() { return []; },
+      createElement() { return stubElement(); },
+      addEventListener(type, listener) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type).push(listener);
+      },
+      dispatchEvent(event) {
+        for (const listener of docListeners.get(event.type) || []) listener(event);
+      }
+    }
+  };
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(source, context, { filename: 'js/analytics-core.js' });
+  if (loadIntentTracking) {
+    const intentSource = fs.readFileSync(path.join(root, 'js/intent-tracking.js'), 'utf8');
+    vm.runInContext(intentSource, context, { filename: 'js/intent-tracking.js' });
+  }
+  if (loadArticleJs) {
+    const articleSource = fs.readFileSync(path.join(root, 'blog/article.js'), 'utf8');
+    vm.runInContext(articleSource, context, { filename: 'blog/article.js' });
+    context.document.dispatchEvent({ type: 'DOMContentLoaded' });
+  }
+  context.PlayPointAnalytics.markAnalyticsReady();
+
+  const createClickEvent = (link) => ({
+    defaultPrevented: false,
+    button: 0,
+    metaKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
+    preventDefault() { this.defaultPrevented = true; },
+    target: {
+      closest(selector) {
+        return selector === 'a[href]' ? link : null;
+      }
+    }
+  });
+
+  const createLink = (href, { ancestors = [], classes = [] } = {}) => {
+    const classSet = new Set(classes);
+    return {
+      href: new URL(href, context.location.origin).href,
+      target: '',
+      classList: { contains: name => classSet.has(name) },
+      hasAttribute() { return false; },
+      closest(selector) {
+        const parts = selector.split(',').map(part => part.trim());
+        return parts.some(part => ancestors.includes(part)) ? {} : null;
+      }
+    };
+  };
+
+  return {
+    context,
+    storage,
+    assigned,
+    click(link) {
+      const event = createClickEvent(link);
+      context.document.dispatchEvent({ type: 'click', ...event });
+      return event;
+    },
+    createLink
+  };
+}
+
+test('blog/article.js無しの海外記事でも.cta-boxクリックでarticle_to_calculator_clickedを1回送信しプリセット遷移する', () => {
+  const ko = createArticleIntegrationRuntime({
+    pathname: '/ko/articles/google-play-points-cash-conversion.html',
+    loadArticleJs: false,
+    loadIntentTracking: false
+  });
+  assert.equal(ko.context.PlayPointAnalytics.handlesArticleCalculatorClicks, true);
+
+  const ctaLink = ko.createLink('/ko/', { ancestors: ['article .cta-box', '.cta-box'] });
+  ko.click(ctaLink);
+
+  const events = eventCalls(ko.context, 'article_to_calculator_clicked');
+  assert.deepEqual(events, [{
+    source_path: '/ko/articles/google-play-points-cash-conversion.html',
+    link_context: 'article_cta',
+    destination_path: '/ko/'
+  }]);
+  const savedEntry = JSON.parse(ko.storage.get('playpointCalculatorEntryContext'));
+  assert.equal(savedEntry.entry_source_path, '/ko/articles/google-play-points-cash-conversion.html');
+  assert.equal(savedEntry.entry_link_context, 'article_cta');
+  assert.equal(savedEntry.calculator_preset, 'blank');
+
+  const en = createArticleIntegrationRuntime({
+    pathname: '/en/articles/google-play-credit-subscriptions.html',
+    loadArticleJs: false,
+    loadIntentTracking: true
+  });
+  const presetLink = en.createLink('/en/?mode=main&points=300&utm_source=guide', {
+    ancestors: ['article .cta-box', '.cta-box']
+  });
+  en.click(presetLink);
+
+  assert.deepEqual(eventCalls(en.context, 'article_to_calculator_clicked'), [{
+    source_path: '/en/articles/google-play-credit-subscriptions.html',
+    link_context: 'article_cta',
+    destination_path: '/en/'
+  }]);
+  assert.equal(eventCalls(en.context, 'lp_to_calculator_clicked').length, 0);
+  assert.deepEqual(en.assigned, ['https://playpoint-sim.com/en/?utm_source=guide']);
+  assert.equal(JSON.parse(en.storage.get('playpointCalculatorEntryContext')).calculator_preset, 'preset');
+});
+
+test('analytics-core・intent-tracking・blog/article.js併用記事でも重複発火せずentry_link_contextを上書きしない', () => {
+  for (const pathname of [
+    '/articles/2025-12-25-best-use.html',
+    '/ko/articles/google-play-points-cash-conversion.html'
+  ]) {
+    const runtime = createArticleIntegrationRuntime({
+      pathname,
+      loadArticleJs: true,
+      loadIntentTracking: true
+    });
+    const destination = pathname.startsWith('/ko/') ? '/ko/' : '/';
+    const ctaLink = runtime.createLink(destination, { ancestors: ['article .cta-box', '.cta-box'] });
+    runtime.click(ctaLink);
+
+    const calcEvents = eventCalls(runtime.context, 'article_to_calculator_clicked');
+    assert.equal(calcEvents.length, 1, `${pathname}: article_to_calculator_clicked が重複しています`);
+    assert.deepEqual(calcEvents[0], {
+      source_path: pathname,
+      link_context: 'article_cta',
+      destination_path: destination
+    });
+    assert.equal(eventCalls(runtime.context, 'lp_to_calculator_clicked').length, 0);
+    const savedEntry = JSON.parse(runtime.storage.get('playpointCalculatorEntryContext'));
+    assert.equal(savedEntry.entry_link_context, 'article_cta');
+  }
+});
+
+test('記事内の地域切替リンクではarticle_to_calculator_clickedを発火しない', () => {
+  const runtime = createArticleIntegrationRuntime({
+    pathname: '/ko/articles/google-play-points-cash-conversion.html',
+    loadArticleJs: true,
+    loadIntentTracking: true
+  });
+  const regionLink = runtime.createLink('/en/', { ancestors: ['.site-region-menu'] });
+  runtime.click(regionLink);
+
+  assert.equal(eventCalls(runtime.context, 'article_to_calculator_clicked').length, 0);
+  assert.equal(eventCalls(runtime.context, 'lp_to_calculator_clicked').length, 0);
+  assert.equal(eventCalls(runtime.context, 'article_navigation_click').length, 1);
+  assert.equal(eventCalls(runtime.context, 'article_navigation_click')[0].component, 'region_switch');
+  assert.equal(runtime.storage.size, 0);
+});
+
+test('LPページではhandlesArticleCalculatorClicksがfalseとなりintent-trackingの計測を維持する', () => {
+  const lp = createArticleIntegrationRuntime({
+    pathname: '/status/gold/',
+    loadArticleJs: false,
+    loadIntentTracking: true
+  });
+  assert.equal(lp.context.PlayPointAnalytics.handlesArticleCalculatorClicks, false);
+
+  const heroLink = lp.createLink('/?mode=main&target=gold', { ancestors: ['.lp-action-row'] });
+  lp.click(heroLink);
+
+  assert.equal(eventCalls(lp.context, 'article_to_calculator_clicked').length, 0);
+  assert.deepEqual(eventCalls(lp.context, 'lp_to_calculator_clicked'), [{
+    source_path: '/status/gold/',
+    source_surface: 'status_gold',
+    link_context: 'hero_cta'
+  }]);
+  assert.deepEqual(lp.assigned, ['https://playpoint-sim.com/']);
 });
