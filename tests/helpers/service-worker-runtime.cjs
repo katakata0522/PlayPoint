@@ -27,6 +27,7 @@ function basicResponse(label) {
 function createRuntime({
   cacheNames = [],
   cacheEntries = new Map(),
+  cacheStorage = null,
   installFailure = false,
   networkHandler = async () => basicResponse('network'),
   openFailure = false,
@@ -45,25 +46,35 @@ function createRuntime({
   let skipWaitingCalls = 0;
   let claimCalls = 0;
 
-  const cache = {
-    async keys() { return [...cacheEntries.keys()].map(url => ({ url })); },
-    async delete(request) { return cacheEntries.delete(request.url || String(request)); },
+  const createCache = entries => ({
+    async keys() { return [...entries.keys()].map(url => ({ url })); },
+    async delete(request) { return entries.delete(request.url || String(request)); },
     async addAll(requests) {
       addAllCalls.push(requests);
       if (installFailure) throw new Error('precache failed');
+      if (cacheStorage) {
+        const downloaded = await Promise.all(requests.map(async item => {
+          const url = new URL(item.url, `${ORIGIN}/`).href;
+          const response = await networkHandler(new FakeRequest(url, { cache: item.cache }));
+          if (!response.ok) throw new Error(`precache failed: ${url}`);
+          return [url, response];
+        }));
+        for (const [url, response] of downloaded) entries.set(url, response);
+      }
     },
     async put(key, response) {
       putCalls.push({ key, response });
       await putHandler(key, response);
-      cacheEntries.set(String(key), response);
+      entries.set(String(key), response);
     },
     async match(key) {
       if (matchFailure) throw new Error('cache read unavailable');
       const normalized = String(key);
       matchCalls.push(normalized);
-      return cacheEntries.get(normalized) || null;
+      return entries.get(normalized) || null;
     }
-  };
+  });
+  const cache = createCache(cacheEntries);
 
   const context = {
     console: { log() {}, warn() {}, error() {} },
@@ -74,9 +85,15 @@ function createRuntime({
     clearTimeout: timers.clearTimeout,
     Request: FakeRequest,
     caches: {
-      async open(name) { openedCaches.push(String(name)); if (openFailure) throw new Error('cache open unavailable'); return cache; },
-      async keys() { return [...cacheNames]; },
-      async delete(name) { deletedCaches.push(name); return true; }
+      async open(name) {
+        openedCaches.push(String(name));
+        if (openFailure) throw new Error('cache open unavailable');
+        if (!cacheStorage) return cache;
+        if (!cacheStorage.has(name)) cacheStorage.set(name, new Map());
+        return createCache(cacheStorage.get(name));
+      },
+      async keys() { return cacheStorage ? [...cacheStorage.keys()] : [...cacheNames]; },
+      async delete(name) { deletedCaches.push(name); return cacheStorage ? cacheStorage.delete(name) : true; }
     },
     async fetch(request) {
       fetchCalls.push(request);

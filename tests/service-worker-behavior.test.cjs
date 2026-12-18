@@ -1,5 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 const { createRuntime, basicResponse, request, ORIGIN } = require('./helpers/service-worker-runtime.cjs');
 
@@ -36,6 +38,100 @@ test('activateはPlayPointの古い世代だけを削除し現行cacheと他ア�
 
   assert.deepEqual(runtime.deletedCaches, ['playpoint-calc-vold']);
   assert.equal(runtime.claimCalls, 1);
+});
+
+test('オンラインで温めなくても日本語ホームと日記の初回圏外描画に必要な配信資産が揃う', async () => {
+  const root = path.join(__dirname, '..');
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const asset = (file, pattern) => {
+    const value = read(file).match(pattern)?.[1];
+    assert.ok(value, `${file}: ${pattern}`);
+    return new URL(value, ORIGIN).href;
+  };
+  const dependencies = [
+    [asset('index.html', /src="(js\/third-party\.js\?v=[a-z0-9]+)"/), 'script'],
+    [asset('js/ui.js', /import\('(\/js\/home-experience\.js\?v=[a-z0-9]+)'/), 'script'],
+    [asset('index.html', /src="(images\/calculation-flow-compact\.svg)"/), 'image'],
+    ...Array.from(read('region-selector.css').matchAll(/url\("(images\/flags\/[^"]+)"\)/g), match => [
+      new URL(match[1], ORIGIN).href, 'image'
+    ]),
+    ...['diary', 'weekly-experience-copy'].map(name => [`${ORIGIN}/js/${name}.js`, 'script'])
+  ];
+  assert.equal(dependencies.length, 11);
+  let online = true;
+  const worker = createRuntime({ cacheStorage: new Map(), networkHandler: async request => {
+    if (!online) throw new Error(`Offline before first visits: ${request.url}`);
+    return basicResponse(new URL(request.url).pathname);
+  } });
+  await worker.fireInstall();
+  await worker.fireActivate();
+  online = false;
+  for (const [url, destination] of dependencies) {
+    const result = await worker.fireFetch(request(url, { destination }));
+    assert.equal(result.response?.label, new URL(url).pathname, url);
+  }
+  await worker.settleBackground();
+});
+
+test('旧版を使った後は日記と海外ページ用の既存資産を新世代でオフライン取得できる', async () => {
+  const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js'];
+  const regionalAssets = [
+    ['/en/', /\.\.\/js\/intl-copy-overrides\.js\?v=[^"]+/g, 'script'],
+    ['/ko/', /\.\.\/visitor-thanks\.css\?v=[^"]+/g, 'style'],
+    ['/tw/', /\.\.\/visitor-thanks\.css\?v=[^"]+/g, 'style'],
+    ['/hk/', /\.\.\/visitor-thanks\.css\?v=[^"]+/g, 'style'],
+    ['/ko/', /\.\.\/js\/intl-copy-overrides\.js\?v=[^"]+/g, 'script'],
+    ['/tw/', /\.\.\/js\/intl-copy-overrides\.js\?v=[^"]+/g, 'script']
+  ].map(([route, pattern, destination]) => {
+    const html = fs.readFileSync(path.join(__dirname, '..', route, 'index.html'), 'utf8');
+    const [asset] = html.match(pattern) || [];
+    assert.ok(asset, route + ': 既存の画面資産が見つからない');
+    return { url: new URL(asset, ORIGIN + route).href, destination };
+  });
+  const workerSource = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
+  const oldCache = 'playpoint-calc-vold-diary';
+  const oldSource = workerSource
+    .replace(/const CACHE_NAME = '[^']+';/, "const CACHE_NAME = '" + oldCache + "';")
+    .replace(/^.*['"]\.\/js\/(?:diary|weekly-experience-copy)\.js['"],\s*\n/gm, '');
+  const cacheStorage = new Map();
+  let generation = 'old';
+  let online = true;
+  const networkHandler = async request => {
+    if (!online) throw new Error('offline');
+    return basicResponse(generation + ':' + new URL(request.url).pathname);
+  };
+  const previous = createRuntime({ workerSource: oldSource, cacheStorage, networkHandler });
+  await previous.fireInstall();
+  await previous.fireActivate();
+  for (const moduleUrl of diaryModules) {
+    const url = ORIGIN + moduleUrl;
+    assert.equal(cacheStorage.get(oldCache).has(url), false);
+    await previous.fireFetch(request(url, { destination: 'script' }));
+    await previous.settleBackground();
+    assert.equal(cacheStorage.get(oldCache).get(url)?.label, 'old:' + moduleUrl + ':clone');
+  }
+
+  generation = 'new';
+  const updated = createRuntime({ cacheStorage, networkHandler });
+  await updated.fireInstall();
+  const newCache = updated.openedCaches[0];
+  assert.notEqual(newCache, oldCache, '旧版と新版でキャッシュを分ける');
+  assert.ok(cacheStorage.has(oldCache), '有効化までは旧版を維持する');
+  await updated.fireActivate();
+  assert.deepEqual(updated.deletedCaches, [oldCache]);
+  assert.equal(cacheStorage.has(oldCache), false);
+  assert.equal(updated.claimCalls, 1);
+  online = false;
+  const page = await updated.fireFetch(request(ORIGIN + '/?mode=diary&week=current'));
+  assert.equal(page.response.label, 'new:/');
+  for (const [url, destination] of [
+    ...diaryModules.map(moduleUrl => [ORIGIN + moduleUrl, 'script']),
+    ...regionalAssets.map(asset => [asset.url, asset.destination])
+  ]) {
+    const result = await updated.fireFetch(request(url, { destination }));
+    assert.equal(result.response?.label, 'new:' + new URL(url).pathname, url);
+  }
+  await updated.settleBackground();
 });
 
 test('GETかつ同一originの許可destinationだけをfetch処理する', async () => {
