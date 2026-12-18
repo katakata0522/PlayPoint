@@ -59,6 +59,8 @@ let diaryTabRequest = 0;
 function switchCalculatorMode(mode, { openCurrentWeek = false } = {}) {
     // 遅延ロード中に別のタブへ移った場合、古い要求で戻さない。
     const request = ++diaryTabRequest;
+    // 選択中のタブを押しても、計算結果・共有条件は消さない。
+    if (mode === UI.activeMode && !openCurrentWeek) return;
     if (mode !== CONSTANTS.MODE_DIARY) {
         UI.switchMode(mode);
         return;

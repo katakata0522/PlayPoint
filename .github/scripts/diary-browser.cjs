@@ -207,7 +207,85 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     results.push({locale:'JP',date:'2026-10-30',width:320,miniAnnualFiveWeekStack:true,reducedMotion:true});
   } finally {await chartContext.close();}
+  if (new URL(baseUrl).hostname === '127.0.0.1') {
+    results.push(...await verifyDiaryTwoTabs(browser, baseUrl, blockExternalRequests));
+  }
   return { passed: true, scenarios: results };
+}
+
+
+// 共有ストレージを持つ2タブでだけ起きる上書き・削除。公開先には実行しない。
+async function verifyDiaryTwoTabs(browser, baseUrl, blockExternalRequests) {
+  const scenarios = [
+    { width:390, initial:'42', latest:'60', draft:'75', viaEnter:false },
+    { width:320, initial:'42', latest:'60', draft:'', viaEnter:true },
+    { width:1440, initial:null, latest:'42', draft:'75', viaEnter:false }
+  ];
+  const results = [];
+  for (const { width, initial, latest, draft, viaEnter } of scenarios) {
+    const context = await browser.newContext({ locale:'ja-JP', timezoneId:'Asia/Tokyo',
+      viewport:{ width, height:900 }, serviceWorkers:'block' });
+    try {
+      await blockExternalRequests(context, new URL(baseUrl).origin);
+      const open = async () => {
+        const page = await context.newPage();
+        page.setDefaultTimeout(10_000);
+        await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
+        await page.goto(new URL('/', baseUrl).href, { waitUntil:'domcontentloaded' });
+        await page.waitForFunction(() => document.querySelector('#currentStatus')?.options.length >= 2
+          && Boolean(document.querySelector('style[data-weekly-reward-ui]')));
+        await page.locator('#tab-diary').click();
+        const row = page.locator('#weekInputs .is-weekly-current');
+        await row.locator('.weekly-current-label').waitFor();
+        const save = row.locator('.diary-save-btn');
+        assert.equal(await save.getAttribute('data-week'), '1');
+        return { page, row, field:row.locator('input[type="number"]'), save };
+      };
+      const load = ({ page }) => page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+      const type = async (tab, points) => {
+        if (await tab.field.isDisabled()) await tab.row.locator('.weekly-record-edit').click();
+        await tab.field.fill(points);
+      };
+      const save = async tab => {
+        await tab.page.locator('#toast.show').waitFor({ state:'hidden' });
+        await tab.save.click();
+        await tab.page.locator('#toast.show:not(.error)').waitFor();
+      };
+
+      const stale = await open();
+      if (initial !== null) {
+        await type(stale, initial);
+        await save(stale);
+      }
+      const current = await open();
+      await type(stale, draft);
+      await type(current, latest);
+      await save(current);
+      const latestRaw = await load(current);
+      assert.equal(JSON.parse(latestRaw)?.[2026]?.[10]?.[1]?.points, latest);
+      assert.equal(await load(stale), latestRaw, '2タブで同じ保存域を使用する');
+      await stale.page.locator('#toast.show').waitFor({ state:'hidden' });
+      await stale.page.evaluate(() => {
+        window.__diaryTestSaved = false;
+        document.addEventListener('playpoint:diary-saved', () => { window.__diaryTestSaved = true; });
+      });
+      if (viaEnter) await stale.field.press('Enter');
+      else await stale.save.click();
+      await stale.page.locator('#toast.show').waitFor();
+      assert.equal(await load(current), latestRaw, '古いタブから同じ週を上書き・削除しない');
+      assert.equal(await stale.page.locator('#toast.show.error').isVisible(), true);
+      assert.equal(await stale.field.inputValue(), draft, '入力途中の内容を保持する');
+      assert.equal(await stale.field.isEnabled(), true);
+      assert.equal(await stale.page.evaluate(() => window.__diaryTestSaved), false);
+      results.push({ locale:'JP', width, staleSameWeekProtected:true, viaEnter, initiallyEmpty:initial===null });
+    } catch (error) {
+      error.message = 'JP two tabs / ' + width + 'px: ' + error.message;
+      throw error;
+    } finally {
+      await context.close();
+    }
+  }
+  return results;
 }
 
 module.exports = { verifyDiaryBoundaries };
