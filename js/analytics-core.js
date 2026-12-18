@@ -137,6 +137,7 @@
     let activeCalculatorEntry = null;
     let calculationEntryConsumed = false;
     let gtagBridge = null;
+    let articleCalculatorTrackingInstalled = false;
 
     function getConsentStatus() {
         if (!window.PlayPointConsent || typeof window.PlayPointConsent.getStatus !== 'function') return null;
@@ -596,10 +597,31 @@
         return 'internal';
     }
 
+    function getArticleCalculatorLinkContext(link) {
+        if (!link || typeof link.closest !== 'function') return 'article_link';
+        if (link.closest('.article-calculator-prompt')) return 'article_calculator_prompt';
+        if (link.closest('.cta-box, .cta-banner')) return 'article_cta';
+        return 'article_link';
+    }
+
+    function trackArticleToCalculatorClick(event, link, url, pathname) {
+        const entryContext = {
+            source_path: pathname,
+            link_context: getArticleCalculatorLinkContext(link)
+        };
+        rememberCalculatorEntry(url, entryContext);
+        track('article_to_calculator_clicked', {
+            ...entryContext,
+            destination_path: url.pathname
+        });
+        handoffCalculatorPresetNavigation(event, link);
+    }
+
     function installArticleJourneyTracking() {
         if (!window.document || typeof window.document.addEventListener !== 'function') return;
         const pathname = window.location && window.location.pathname ? String(window.location.pathname) : '';
         if (!INTL_ARTICLE_PATH_PATTERN.test(pathname)) return;
+        articleCalculatorTrackingInstalled = true;
 
         window.document.addEventListener('click', event => {
             const link = event && event.target && typeof event.target.closest === 'function'
@@ -616,25 +638,29 @@
 
             const journey = classifyArticleNavigationLink(link, url);
             const context = getArticleJourneyContext();
-            if (!journey || !context) return;
+            if (journey && context) {
+                const params = {
+                    source_path: pathname,
+                    component: journey.component,
+                    locale: context.locale,
+                    article_role: context.article_role,
+                    article_category: context.article_category,
+                    destination_type: classifyArticleDestination(url, journey.component)
+                };
+                if (journey.link_position !== null) params.link_position = journey.link_position;
+                if (url.origin === window.location.origin) params.target_path = url.pathname;
+                track('article_navigation_click', params);
+                const outcomeEvent = ROLE_ACTION_EVENTS[context.article_role];
+                if (outcomeEvent && ['contextual_action', 'next_step'].includes(journey.component) &&
+                    !['section', 'operator_profile', 'external_profile', 'region_home'].includes(params.destination_type)) {
+                    const outcome = { source_path: pathname };
+                    if (url.origin === window.location.origin) outcome.target_path = url.pathname;
+                    track(outcomeEvent, outcome);
+                }
+            }
 
-            const params = {
-                source_path: pathname,
-                component: journey.component,
-                locale: context.locale,
-                article_role: context.article_role,
-                article_category: context.article_category,
-                destination_type: classifyArticleDestination(url, journey.component)
-            };
-            if (journey.link_position !== null) params.link_position = journey.link_position;
-            if (url.origin === window.location.origin) params.target_path = url.pathname;
-            track('article_navigation_click', params);
-            const outcomeEvent = ROLE_ACTION_EVENTS[context.article_role];
-            if (outcomeEvent && ['contextual_action', 'next_step'].includes(journey.component) &&
-                !['section', 'operator_profile', 'external_profile', 'region_home'].includes(params.destination_type)) {
-                const outcome = { source_path: pathname };
-                if (url.origin === window.location.origin) outcome.target_path = url.pathname;
-                track(outcomeEvent, outcome);
+            if (isCalculatorDestination(url) && !(journey && journey.component === 'region_switch')) {
+                trackArticleToCalculatorClick(event, link, url, pathname);
             }
         });
     }
@@ -664,6 +690,7 @@
         clearCalculatorEntry,
         flushPending,
         getEntryContext,
+        get handlesArticleCalculatorClicks() { return articleCalculatorTrackingInstalled; },
         handoffCalculatorPresetNavigation,
         hasConsent,
         installGtagBridge,

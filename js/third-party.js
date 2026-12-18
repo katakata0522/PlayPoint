@@ -4,7 +4,8 @@
     const GA_MEASUREMENT_ID = 'G-HED6D0FR4L';
     const ADSENSE_CLIENT = 'ca-pub-3845885843809455';
     const MANAGED_ADSENSE_SLOT = '8250492620';
-    const ANALYTICS_DELAY_MS = 1200;
+    const ANALYTICS_DELAY_MS = 300;
+    const ANALYTICS_RETRY_DELAY_MS = 1200;
     const ADSENSE_DELAY_MS = 3000;
     const ANALYTICS_SCRIPT_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
@@ -68,7 +69,7 @@
             console.error('Analytics load failed:', error);
             if (!analyticsRetryAttempted) {
                 analyticsRetryAttempted = true;
-                window.setTimeout(() => void loadAnalytics(), ANALYTICS_DELAY_MS);
+                window.setTimeout(() => void loadAnalytics(), ANALYTICS_RETRY_DELAY_MS);
             }
         }
     }
@@ -150,7 +151,7 @@
         if (window.PlayPointAnalytics) return Promise.resolve(window.PlayPointAnalytics);
         if (!analyticsCorePromise) {
             const prefix = getCurrentAssetPrefix();
-            analyticsCorePromise = loadScript(`${prefix}js/analytics-core.js?v=8c30c353a7`)
+            analyticsCorePromise = loadScript(`${prefix}js/analytics-core.js?v=df7758e9f5`)
                 .then(() => {
                     if (!window.PlayPointAnalytics) {
                         throw new Error('Analytics core loaded without PlayPointAnalytics.');
@@ -200,17 +201,17 @@
             .catch((error) => {
                 console.error('Consent manager load failed:', error);
                 if (allowRetry) {
-                    window.setTimeout(() => void runAfterConsent(callback, purpose, false), ANALYTICS_DELAY_MS);
+                    window.setTimeout(() => void runAfterConsent(callback, purpose, false), ANALYTICS_RETRY_DELAY_MS);
                 }
             });
     }
 
-    function runWhenIdle(callback, timeout = 2000) {
+    function runWhenIdle(callback, timeout = 800) {
         if ('requestIdleCallback' in window) {
             window.requestIdleCallback(callback, { timeout });
             return;
         }
-        window.setTimeout(callback, Math.min(timeout, 1200));
+        window.setTimeout(callback, Math.min(timeout, 500));
     }
 
     function scheduleDelayedIdleTask(callback, delay) {

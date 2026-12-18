@@ -1,6 +1,6 @@
 'use strict';
 
-import './analytics-core.js?v=8c30c353a7';
+import './analytics-core.js?v=df7758e9f5';
 
 const REGIONS = {
   JP: {

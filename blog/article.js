@@ -295,6 +295,7 @@
 
     // 記事が計算機の利用につながったかだけを計測し、入力値は送信しない
     function setupCalculatorLinkTracking() {
+        if (window.PlayPointAnalytics?.handlesArticleCalculatorClicks === true) return;
         document.addEventListener('click', (event) => {
             const link = event.target && typeof event.target.closest === 'function'
                 ? event.target.closest('a[href]')

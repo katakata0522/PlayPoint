@@ -40,14 +40,14 @@
         if (analyticsCorePromise) return analyticsCorePromise;
 
         analyticsCorePromise = new Promise((resolve, reject) => {
-            const existing = document.querySelector('script[src*="/js/analytics-core.js?v=8c30c353a7"]');
+            const existing = document.querySelector('script[src*="/js/analytics-core.js?v=df7758e9f5"]');
             if (existing) {
                 existing.addEventListener('load', () => resolve(window.PlayPointAnalytics), { once: true });
                 existing.addEventListener('error', reject, { once: true });
                 return;
             }
             const script = document.createElement('script');
-            script.src = rootPath + 'js/analytics-core.js?v=8c30c353a7';
+            script.src = rootPath + 'js/analytics-core.js?v=df7758e9f5';
             script.async = true;
             script.addEventListener('load', () => resolve(window.PlayPointAnalytics), { once: true });
             script.addEventListener('error', reject, { once: true });
@@ -119,10 +119,10 @@
 
     function scheduleCommonAnalytics() {
         if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(() => void runAfterConsent(loadCommonAnalytics), { timeout: 2500 });
+            window.requestIdleCallback(() => void runAfterConsent(loadCommonAnalytics), { timeout: 800 });
             return;
         }
-        window.setTimeout(() => void runAfterConsent(loadCommonAnalytics), 1500);
+        window.setTimeout(() => void runAfterConsent(loadCommonAnalytics), 300);
     }
 
     function syncAdPausedAttribute() {
