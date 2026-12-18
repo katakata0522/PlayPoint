@@ -1044,6 +1044,39 @@
     ]
   },
   {
+    "id": "2026-12-18-google-play-winterland",
+    "title": "Google Play ウィンターランド2026｜最大5倍はいつ？交換商品は本当にお得？",
+    "listTitle": "ウィンターランド最大5倍｜あと500ptでプラチナなら？",
+    "date": "2026-12-18",
+    "modified": "2026-12-18",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "ウィンターランド",
+      "Google Play Points",
+      "ハッピーアワー",
+      "ポイント交換"
+    ],
+    "description": "Google Play ウィンターランドのハッピーアワーは12月24日〜26日の毎日15時から。ゴールドからプラチナまであと500ポイントの必要額と、グッズ・モンスト・パズドラ・LINEスタンプに使う場合の価値を比較します。",
+    "listDescription": "最大5倍の時間帯と、あと500ptの必要額を計算。スピーカーの交換に13,800pt、皆さんなら使いますか？",
+    "file": "../articles/2026-12-18-google-play-winterland.html",
+    "thumbnail": "../images/game-icons/winterland.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-18-google-play-winterland.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2025-12-25-best-use.html",
+        "Playポイントの使い道を比較する"
+      ],
+      [
+        "/articles/2026-11-25-play-credit-rate-change-2027.html",
+        "2027年1月のPlayクレジット交換レート変更を確認する"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-13-google-play-digital-gift-20percent-2026",
     "title": "Google Playデジタルギフト最大20%分キャンペーン｜第1ターム終了後の応募と20%の買い方",
     "listTitle": "Playストア デジタルギフト最大20%分｜第2ターム応募と20%ライン早見表",
@@ -6042,3 +6075,4 @@
     "gameTitle": "リバース：1999"
   }
 ]
+
