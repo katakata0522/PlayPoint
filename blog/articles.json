@@ -1060,7 +1060,7 @@
     "description": "Google Play ウィンターランドのハッピーアワーは12月24日〜26日の毎日15時から。ゴールドからプラチナまであと500ポイントの必要額と、グッズ・モンスト・パズドラ・LINEスタンプに使う場合の価値を比較します。",
     "listDescription": "最大5倍の時間帯と、あと500ptの必要額を計算。スピーカーの交換に13,800pt、皆さんなら使いますか？",
     "file": "../articles/2026-12-18-google-play-winterland.html",
-    "thumbnail": "../articles/images/winterland/icon.webp",
+    "thumbnail": "../images/game-icons/winterland.webp",
     "thumbnailKind": "app-icon",
     "ogp": "../articles/ogp/2026-12-18-google-play-winterland.jpg",
     "source": "editorial",
