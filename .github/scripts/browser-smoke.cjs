@@ -381,6 +381,11 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       );
     }
 
+    const mainShare = await page.locator('#result').getAttribute('data-share-url');
+    await page.locator('#tab-main').click();
+    assert(await page.locator('#result .result-hero').isVisible(), '選択中のタブを押しても必要額の結果を保持する');
+    assert(await page.locator('#result').getAttribute('data-share-url') === mainShare, '選択中のタブで必要額の共有条件を保持する');
+
     mainResult.presentation = await verifyResultPresentation(page, locale.key);
 
     if (locale.key === 'US') {
@@ -410,6 +415,10 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       };
     });
     assert(Number.isFinite(reverseResult.earnedPoints) && reverseResult.earnedPoints > 0, `${locale.key} reverse points are invalid`);
+    const reverseShare = await page.locator('#reverseResult').getAttribute('data-share-url');
+    await page.locator('#tab-reverse').press('Enter');
+    assert(await page.locator('#reverseResult .result-hero').isVisible(), '選択中のタブをEnterで操作しても獲得ポイントの結果を保持する');
+    assert(await page.locator('#reverseResult').getAttribute('data-share-url') === reverseShare, '選択中のタブで獲得ポイントの共有条件を保持する');
     assert(reverseResult.amount === 1000, `${locale.key} reverse amount changed`);
     assert(!(await page.locator('#reverse-basis-settings').evaluate(el => el.open)), '税抜対象額は任意の折りたたみ');
     assert(!(await page.locator('#reverseResult .result-basis-details').evaluate(el => el.open)), '詳しい計算説明は折りたたみ');

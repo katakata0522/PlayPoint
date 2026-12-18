@@ -572,7 +572,7 @@ const SOURCE_COPY = {
 };
 const EXTRA_SOURCES = {
   'google-play-points-basics': [['9080348', 'levels']],
-  'google-play-credit-subscriptions': [['7018481', 'renewal'], ['4646404', 'payments']],
+  'google-play-credit-subscriptions': [['7018481', 'renewal'], ['2651410', 'payments']],
   'google-play-points-stamp-cards': [['9077247', 'devices'], ['android-developer/16517110', 'cards']],
   'pokemon-sleep-premium-pass-plans': [['pokemon-benefits', 'benefits']],
   'google-play-games-pc-play-points': [['9080348', 'levels'], ['9077247', 'devices']],
