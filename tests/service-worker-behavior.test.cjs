@@ -40,6 +40,39 @@ test('activateはPlayPointの古い世代だけを削除し現行cacheと他ア�
   assert.equal(runtime.claimCalls, 1);
 });
 
+test('オンラインで温めなくても日本語ホームと日記の初回圏外描画に必要な配信資産が揃う', async () => {
+  const root = path.join(__dirname, '..');
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const asset = (file, pattern) => {
+    const value = read(file).match(pattern)?.[1];
+    assert.ok(value, `${file}: ${pattern}`);
+    return new URL(value, ORIGIN).href;
+  };
+  const dependencies = [
+    [asset('index.html', /src="(js\/third-party\.js\?v=[a-z0-9]+)"/), 'script'],
+    [asset('js/ui.js', /import\('(\/js\/home-experience\.js\?v=[a-z0-9]+)'/), 'script'],
+    [asset('index.html', /src="(images\/calculation-flow-compact\.svg)"/), 'image'],
+    ...Array.from(read('region-selector.css').matchAll(/url\("(images\/flags\/[^"]+)"\)/g), match => [
+      new URL(match[1], ORIGIN).href, 'image'
+    ]),
+    ...['diary', 'weekly-experience-copy'].map(name => [`${ORIGIN}/js/${name}.js`, 'script'])
+  ];
+  assert.equal(dependencies.length, 11);
+  let online = true;
+  const worker = createRuntime({ cacheStorage: new Map(), networkHandler: async request => {
+    if (!online) throw new Error(`Offline before first visits: ${request.url}`);
+    return basicResponse(new URL(request.url).pathname);
+  } });
+  await worker.fireInstall();
+  await worker.fireActivate();
+  online = false;
+  for (const [url, destination] of dependencies) {
+    const result = await worker.fireFetch(request(url, { destination }));
+    assert.equal(result.response?.label, new URL(url).pathname, url);
+  }
+  await worker.settleBackground();
+});
+
 test('旧版を使った後は日記と海外ページ用の既存資産を新世代でオフライン取得できる', async () => {
   const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js'];
   const regionalAssets = [
