@@ -273,20 +273,23 @@ function setupJpMain(neededValue) {
   return ctx;
 }
 
-test('必要ポイントの空欄は課金不要にせず入力エラーにする', () => {
+test('必要ポイントの空欄は0円結果にせず入力エラーにする', () => {
   const { calculate, renderedResults } = setupJpMain('');
   calculate();
   assert.strictEqual(renderedResults[0].isError, true);
   assert.match(renderedResults[0].content, /0以上の整数/);
-  assert.ok(!renderedResults[0].content.includes('課金不要'));
+  assert.ok(!renderedResults[0].content.includes('result-hero__amount'));
 });
 
-test('必要ポイント0は達成済みとして課金不要を出す', () => {
+test('必要ポイント0は通常と同じ0円表示にし、余計な達成バナーや購入導線を出さない', () => {
   const { PP_STATE, calculate, renderedResults, renderedResultDetails } = setupJpMain('0');
   PP_STATE.dom.neededPoints.min = '1';
   calculate();
   assert.strictEqual(renderedResults[0].isError, false);
-  assert.ok(renderedResults[0].content.includes('課金不要'));
+  assert.ok(renderedResults[0].content.includes('data-value="0"'));
+  assert.ok(!renderedResults[0].content.includes('result-free-clear'));
+  assert.ok(!renderedResults[0].content.includes('課金不要'));
+  assert.ok(!renderedResults[0].content.includes('🎉'));
   assert.strictEqual(PP_STATE.dom.neededPoints.min, '0');
   assert.strictEqual(PP_STATE.dom.result.dataset.requiredYen, 0);
   assert.deepStrictEqual(renderedResultDetails, ['']);

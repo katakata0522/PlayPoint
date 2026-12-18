@@ -138,16 +138,12 @@ function getMainCalculationSnapshot() {
     };
 }
 
-function renderLastMainCalculation(snapshot, previous = null) {
-    if (!STATE.dom.calculatorLastValue || !STATE.dom.calculatorLastValueText || !snapshot) return;
-    STATE.dom.calculatorLastValueText.textContent = formatLastCalculationText(STATE.currentRegion, snapshot, previous);
-    STATE.dom.calculatorLastValue.hidden = false;
+function renderLastMainCalculation() {
+    if (STATE.dom.calculatorLastValue) STATE.dom.calculatorLastValue.hidden = true;
 }
 
 function renderSavedLastMainCalculation() {
-    const saved = getLastMainCalculationForRegion(STATE.currentRegion);
-    if (saved) renderLastMainCalculation(saved);
-    else if (STATE.dom.calculatorLastValue) STATE.dom.calculatorLastValue.hidden = true;
+    if (STATE.dom.calculatorLastValue) STATE.dom.calculatorLastValue.hidden = true;
 }
 
 function restoreLastMainCalculation({ focus = true, silent = false } = {}) {
@@ -178,10 +174,8 @@ function restoreLastMainCalculation({ focus = true, silent = false } = {}) {
 function rememberLastMainCalculation() {
     const current = getMainCalculationSnapshot();
     if (!current) return;
-    const previous = getLastMainCalculationForRegion(STATE.currentRegion);
-    if (!saveLastMainCalculationForRegion(STATE.currentRegion, current)) return;
-    if (previous && sameCalculationContext(previous, current)) renderLastMainCalculation(current, previous);
-    else if (STATE.dom.calculatorLastValue) STATE.dom.calculatorLastValue.hidden = true;
+    saveLastMainCalculationForRegion(STATE.currentRegion, current);
+    if (STATE.dom.calculatorLastValue) STATE.dom.calculatorLastValue.hidden = true;
 }
 
 function runTrackedCalculation(mode) {

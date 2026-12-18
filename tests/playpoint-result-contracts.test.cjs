@@ -309,14 +309,11 @@ test('目標ランク別の導線は選択したランクの専用ページを�
   }
 });
 
-test('残りポイントの一言はゴール直前だけ前向きに出す', () => {
+test('残りポイントに応じた応援コピーを表示しない', () => {
   const { PP_STATE, getProgressCheer } = loadCalculatorContext();
   PP_STATE.currentRegion = 'JP';
 
-  assert.equal(getProgressCheer(500), '');
-  assert.equal(getProgressCheer(499), 'もう一歩！');
-  assert.equal(getProgressCheer(101), 'もう一歩！');
-  assert.equal(getProgressCheer(100), 'ラストスパート🔥');
-  assert.equal(getProgressCheer(1), 'ラストスパート🔥');
-  assert.equal(getProgressCheer(0), '');
+  for (const points of [500, 499, 101, 100, 1, 0]) {
+    assert.equal(getProgressCheer(points), '');
+  }
 });

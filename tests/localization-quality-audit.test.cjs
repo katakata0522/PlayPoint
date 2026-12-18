@@ -12,11 +12,11 @@ const { getCalculatorHeaderProfile } = require('../scripts/site-shell.cjs');
 
 const TOP_PAGE_EXPECTATIONS = Object.freeze({
   'index.html': { aria: 'Play の国または地域' },
-  'en/index.html': { aria: 'Play country or region', latest: '🆕 Latest Hub (Japanese)' },
-  'ko/index.html': { aria: 'Play 국가 또는 지역', latest: '🆕 최신 정보 허브 (일본어)' },
-  'tw/index.html': { aria: 'Play 國家或地區', latest: '🆕 最新資訊中心 (日文)' },
-  'hk/index.html': { aria: 'Play 國家或地區', latest: '🆕 最新資訊中心 (日文)' },
-  'in/index.html': { aria: 'Play country or region', latest: '🆕 Latest Hub (Japanese)' }
+  'en/index.html': { aria: 'Play country or region', latest: 'Latest Hub (Japanese)' },
+  'ko/index.html': { aria: 'Play 국가 또는 지역', latest: '최신 정보 허브 (일본어)' },
+  'tw/index.html': { aria: 'Play 國家或地區', latest: '最新資訊中心 (日文)' },
+  'hk/index.html': { aria: 'Play 國家或地區', latest: '最新資訊中心 (日文)' },
+  'in/index.html': { aria: 'Play country or region', latest: 'Latest Hub (Japanese)' }
 });
 
 test('calculator top pages keep localized region aria and Japanese-only destination markers', () => {
@@ -38,14 +38,14 @@ test('localized top-page source copy is natural before post-generation normaliza
   assert.ok(!read('en/index.html').includes('Weekly Awards Diary'));
 
   assert.equal(locales.ko.title, 'Google Play Points 계산기 | 다음 등급까지 얼마가 필요할까?');
-  assert.equal(locales.ko.staticText.linkLatest, '🆕 최신 정보 허브 (일본어)');
-  assert.equal(locales.ko.staticText.linkKatakata, '🧪 KatakataLab (일본어)');
+  assert.equal(locales.ko.staticText.linkLatest, '최신 정보 허브 (일본어)');
+  assert.equal(locales.ko.staticText.linkKatakata, 'KatakataLab (일본어)');
   assert.ok(!read('ko/index.html').includes('등급 업까지 얼마 남았지?'));
 
   assert.equal(locales.tw.staticText.tabReverse, '依消費算點數');
   assert.equal(locales.tw.staticText.sectionTitleReverse, '依消費算點數');
-  assert.equal(locales.tw.staticText.linkLatest, '🆕 最新資訊中心 (日文)');
-  assert.equal(locales.tw.staticText.linkKatakata, '🧪 KatakataLab (日文)');
+  assert.equal(locales.tw.staticText.linkLatest, '最新資訊中心 (日文)');
+  assert.equal(locales.tw.staticText.linkKatakata, 'KatakataLab (日文)');
   assert.ok(read('tw/index.html').includes('依消費算點數'));
   assert.equal(locales.en.staticText.lastCalculationReuse, 'Use last values');
   assert.equal(locales.ko.staticText.lastCalculationReuse, '지난번 조건 사용');

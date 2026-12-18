@@ -32,9 +32,9 @@ function createLocales() {
             siteDescription: "Enter your levels and points needed to estimate how much to spend.",
             linkAttention: 'Country rules',
             linkGames: 'Game calculators',
-            linkLatest: '🆕 Latest Hub (Japanese)',
+            linkLatest: 'Latest Hub (Japanese)',
             linkArticles: 'Articles',
-            linkKatakata: '🧪 KatakataLab (Japanese)',
+            linkKatakata: 'KatakataLab (Japanese)',
             tabMain: 'Spending for a goal',
             tabReverse: 'Points from spending',
             tabDiary: 'Weekly Prizes Log',
@@ -88,7 +88,7 @@ function createLocales() {
             linkFeedback: 'Feedback',
             linkAbout: 'What are Play Points?',
             linkWidget: 'Free widget (Japanese)',
-            linkDiscount: '💡 Gift Card & Discount Guide',
+            linkDiscount: 'Gift Card & Discount Guide',
             linkAuthor: 'Operator & Policy'
         },
         faqJsonLd: `    <!-- FAQ_JSON_LD_START -->
@@ -135,7 +135,7 @@ function createLocales() {
     <!-- FAQ_JSON_LD_END -->`,
         faqSection: `    <!-- FAQ_SECTION_START -->
     <section class="section home-secondary-section home-faq-section">
-        <h2>❓ Frequently Asked Questions (FAQ)</h2>
+        <h2>Frequently Asked Questions (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. How is the spending goal calculated?</summary>
             <p>A. Enter the points you still need and choose your target level. The calculator compares your base earn rate with any special earn rate shown in Google Play and uses the higher rate—it never multiplies the two rates together.</p>
@@ -218,9 +218,9 @@ function createLocales() {
             siteDescription: "현재 등급과 목표까지 남은 포인트로 필요한 결제 금액을 계산하세요.",
             linkAttention: '국가별 규칙',
             linkGames: '🎮 게임별 계산',
-            linkLatest: '🆕 최신 정보 허브 (일본어)',
+            linkLatest: '최신 정보 허브 (일본어)',
             linkArticles: '가이드',
-            linkKatakata: '🧪 KatakataLab (일본어)',
+            linkKatakata: 'KatakataLab (일본어)',
             tabMain: '목표 등급까지 금액',
             tabReverse: '결제액으로 포인트',
             tabDiary: '주간 혜택 기록',
@@ -269,7 +269,7 @@ function createLocales() {
             linkFeedback: '의견 제안',
             linkAbout: 'Play 포인트란?',
             linkWidget: '무료 위젯 (일본어)',
-            linkDiscount: '💡 할인 구매 가이드',
+            linkDiscount: '할인 구매 가이드',
             linkAuthor: '운영자 및 정책'
         },
         faqJsonLd: `    <!-- FAQ_JSON_LD_START -->
@@ -316,7 +316,7 @@ function createLocales() {
     <!-- FAQ_JSON_LD_END -->`,
         faqSection: `    <!-- FAQ_SECTION_START -->
     <section class="section home-secondary-section home-faq-section">
-        <h2>❓ 자주 묻는 질문 (FAQ)</h2>
+        <h2>자주 묻는 질문 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 등급 달성 계산은 어떻게 진행되나요?</summary>
             <p>A. 현재 등급과 목표 등급까지 부족한 포인트를 입력하면, 기본 적립률과 Google Play에 표시된 특별 적립률을 비교해 높은 값을 사용하여 필요한 결제 금액을 계산합니다. 두 적립률을 서로 곱하지 않습니다.</p>
@@ -399,9 +399,9 @@ function createLocales() {
             siteDescription: "輸入目前等級與尚需點數，試算升級所需消費金額。",
             linkAttention: '各國規則比較',
             linkGames: '🎮 遊戲專屬計算',
-            linkLatest: '🆕 最新資訊中心 (日文)',
+            linkLatest: '最新資訊中心 (日文)',
             linkArticles: '指南',
-            linkKatakata: '🧪 KatakataLab (日文)',
+            linkKatakata: 'KatakataLab (日文)',
             tabMain: '目標等級所需金額',
             tabReverse: '依消費算點數',
             tabDiary: '每週獎勵紀錄',
@@ -450,7 +450,7 @@ function createLocales() {
             linkFeedback: '意見回饋',
             linkAbout: '什麼是 Play Points？',
             linkWidget: '免費小工具 (日文)',
-            linkDiscount: '💡 優惠儲值指南',
+            linkDiscount: '優惠儲值指南',
             linkAuthor: '營運者與政策'
         },
         faqJsonLd: `    <!-- FAQ_JSON_LD_START -->
@@ -497,7 +497,7 @@ function createLocales() {
     <!-- FAQ_JSON_LD_END -->`,
         faqSection: `    <!-- FAQ_SECTION_START -->
     <section class="section home-secondary-section home-faq-section">
-        <h2>❓ 常見問題 (FAQ)</h2>
+        <h2>常見問題 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 升級目標的消費金額是如何計算的？</summary>
             <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
