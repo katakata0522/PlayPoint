@@ -126,6 +126,8 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
               }
             }
             if (target.pathname === '/en/games/genshin/') {
+              await page.setViewportSize({ width: 1180, height: 820 });
+              row.calculationViewport = page.viewportSize();
               await page.locator('#sim-multiplier').selectOption('1');
               await page.locator('#sim-status').selectOption('1.4');
               for (const [amount, points] of [['22.49', '31 pt'], ['22.50', '32 pt'], ['22.51', '32 pt']]) {
@@ -166,6 +168,8 @@ async function verifyGameCalculators(browser, baseUrl, blockExternalRequests, ar
             }
             // 共通エンジンの境界を4言語の実フォーム・共有URLでも検証する。
             if (target.pathname === '/games/monst/') {
+              await page.setViewportSize({ width: 1024, height: 768 });
+              row.calculationViewport = page.viewportSize();
               await page.goto(new URL(target.pathname, baseUrl).href, { waitUntil: 'load' });
               await readyCalculator(page);
               assert.equal(await page.locator('#sim-pack-select').inputValue(), 'custom', '初期の予算例から商品を推測しない');

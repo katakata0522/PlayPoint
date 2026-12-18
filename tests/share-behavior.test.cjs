@@ -104,7 +104,9 @@ test('手入力した通常獲得率と達成済みの0ptを共有先でも復�
   const url = new URL(SHARE.buildMainShareUrl());
   dom.baseRate.value = '1';
   dom.neededPoints.value = '';
-  loadShare({ search: url.search, dom }).SHARE.applyFromUrl();
+  const restored = loadShare({ search: url.search, dom });
+  restored.SHARE.applyFromUrl();
+  assert.equal(restored.calls.at(-1), 'calculate', '0ptは未入力ではない');
   assert.equal(dom.baseRate.value, '2.5');
   assert.equal(dom.neededPoints.value, '0');
   dom.baseRate.value = '1';
@@ -261,6 +263,8 @@ test('クリーンURL遷移時はsessionStorageの一時プリセットから計
     const attrs = new Map();
     const wrapperClasses = new Set();
     const toggleAttrs = new Map();
+    const bodyAttrs = new Map([['aria-hidden', 'true']]);
+    const body = { inert: true, setAttribute(k, v) { bodyAttrs.set(k, String(v)); } };
     const toggle = { setAttribute(k, v) { toggleAttrs.set(k, String(v)); } };
     const wrapper = {
       classList: { add(name) { wrapperClasses.add(name); } },
@@ -270,8 +274,14 @@ test('クリーンURL遷移時はsessionStorageの一時プリセットから計
       attrs,
       wrapperClasses,
       toggleAttrs,
+      bodyAttrs,
+      body,
       documentElement: { setAttribute(k, v) { attrs.set(k, String(v)); } },
-      getElementById(id) { return id === 'calculator-advanced-settings' ? wrapper : null; }
+      getElementById(id) {
+        if (id === 'calculator-advanced-settings') return wrapper;
+        if (id === 'calculator-advanced-settings-body') return body;
+        return null;
+      }
     };
   };
 
@@ -297,9 +307,11 @@ test('クリーンURL遷移時はsessionStorageの一時プリセットから計
   assert.equal(domMain.neededPoints.value, '1728');
   assert.equal(domMain.multiplier.value, '3');
   assert.equal(store.has('playpointPendingCalculatorPreset'), false);
-  assert.equal(docMain.attrs.get('data-playpoint-advanced-settings'), 'open');
+  assert.equal(docMain.attrs.has('data-playpoint-advanced-settings'), false, '復元後に初期表示用CSSの展開状態を残さない');
   assert.equal(docMain.wrapperClasses.has('is-open'), true);
   assert.equal(docMain.toggleAttrs.get('aria-expanded'), 'true');
+  assert.equal(docMain.bodyAttrs.get('aria-hidden'), 'false');
+  assert.equal(docMain.body.inert, false);
   assert.deepEqual(mainCtx.calls.slice(-2), [['switchMode', 'main'], 'calculate']);
 
   store.set('playpointPendingCalculatorPreset', JSON.stringify({
@@ -346,4 +358,27 @@ test('クリーンURL遷移時はsessionStorageの一時プリセットから計
   assert.equal(domReverse.reverseMultiplier.value, '2');
   assert.equal(store.has('playpointPendingCalculatorPreset'), false);
   assert.deepEqual(reverseCtx.calls, ['updateReverseBaseRate', ['switchMode', 'reverse'], 'reverseCalculate']);
+});
+
+test('タブだけのリンクは直接遷移・一時プリセットのどちらでも自動計算しない', () => {
+  for (const [mode, field, calculation] of [['main', 'points', 'calculate'], ['reverse', 'amount', 'reverseCalculate']]) {
+    for (const suffix of ['', '&' + field + '=%20']) {
+      const query = '?mode=' + mode + suffix;
+      for (const pending of [false, true]) {
+        let stored = pending ? JSON.stringify({ pathname: '/', search: query, recorded_at: Date.now() }) : null;
+        const sessionStorage = {
+          getItem() { return stored; },
+          removeItem() { stored = null; }
+        };
+        const ctx = loadShare({ search: pending ? '' : query, sessionStorage });
+        ctx.SHARE.applyFromUrl();
+        assert.deepEqual(ctx.calls.at(-1), ['switchMode', mode]);
+        assert.equal(ctx.calls.includes(calculation), false);
+        assert.equal(stored, null);
+      }
+    }
+    const invalid = loadShare({ search: '?mode=' + mode + '&' + field + '=invalid' });
+    invalid.SHARE.applyFromUrl();
+    assert.equal(invalid.calls.at(-1), calculation, '明示的な不正値は既存の入力検証に渡す');
+  }
 });

@@ -10,9 +10,17 @@ const source = fs.readFileSync(path.resolve(__dirname, '../js/diary.js'), 'utf8'
   .replace(/^import[^\n]+\n/gm, '')
   .replace(/^export\s+/gm, '');
 
+const guardSource = fs.readFileSync(path.join(__dirname, '../js/language-suggestion.js'), 'utf8')
+  .replace(/\nexport \{[\s\S]*?\} from '\.\/first-view\.js';\s*$/, '\n')
+  .replace(/^export\s+/gm, '');
+
+function validateStoredDiaryInFixture() {
+  return vm.runInNewContext(guardSource + '\nvalidateDiaryStore');
+}
+
 const toPlain = (value) => JSON.parse(JSON.stringify(value));
 
-function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
+function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = null, week = '1', renderFirstWeek = false } = {}) {
   const analyticsEvents = [];
   const dispatchedEvents = [];
   const toastCalls = [];
@@ -20,11 +28,12 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
   let engagedCalls = 0;
   let summaryCalls = 0;
 
-  const pointsInput = { value: pointsValue };
+  const row = { dataset: {}, querySelector(selector) { return selector.endsWith('_points') ? pointsInput : null; } };
+  const pointsInput = { value: pointsValue, closest: () => sharedDiary ? row : null, addEventListener() {} };
   const prizeSelect = { value: 'Silver reward' };
   const button = {
     tagName: 'BUTTON',
-    dataset: { week: '1' },
+    dataset: { week },
     classList: { contains(name) { return name === 'diary-save-btn'; } },
     textContent: '保存',
     disabled: false
@@ -39,7 +48,9 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
         uiText: {
           toastDiarySaveSuccess: '保存しました',
           toastDiarySaveError: '保存に失敗しました',
-          saveButton: '保存'
+          saveButton: '保存',
+          prizeOptions: [''],
+          monthNames: Array.from({ length: 12 }, (_, i) => String(i + 1))
         }
       }
     },
@@ -48,9 +59,10 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
       diaryState: { currentYear: 2026, currentMonth: 8 },
       dom: {
         weekInputs: {
+          appendChild() {},
           querySelector(selector) {
-            if (selector === '#week1_points') return pointsInput;
-            if (selector === '#week1_prize') return prizeSelect;
+            if (selector === '#week' + week + '_points') return pointsInput;
+            if (selector === '#week' + week + '_prize') return prizeSelect;
             return null;
           }
         }
@@ -70,16 +82,18 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
       showToast(message, type) { toastCalls.push({ message, type }); }
     },
     SHARE: {},
+    validateDiaryStore: validateStoredDiaryInFixture(),
     localStorage: {
-      getItem() { return null; },
+      getItem() { return sharedDiary?.raw ?? null; },
       setItem(key, value) {
         if (saveFails) throw new Error('storage unavailable');
         savedValues.push({ key, value });
+        if (sharedDiary) sharedDiary.raw = value;
       }
     },
     document: {
       dispatchEvent(event) { dispatchedEvents.push(event); },
-      createElement() { return {}; }
+      createElement() { return renderFirstWeek ? row : {}; }
     },
     CustomEvent: class CustomEvent {
       constructor(type, init = {}) {
@@ -95,6 +109,19 @@ function createRuntime({ saveFails = false, pointsValue = '125' } = {}) {
   vm.createContext(context);
   vm.runInContext(`${source}\nglobalThis.__DIARY = DIARY; globalThis.__DIARY_PURE = DIARY_PURE;`, context, { filename: 'diary.js' });
   context.__DIARY.updateSummary = () => { summaryCalls += 1; };
+  if (sharedDiary) {
+    const weeklyData = JSON.parse(sharedDiary.raw)?.[2026]?.[8]?.[week];
+    context.__DIARY.refreshWeeklyAchievement = () => {};
+    context.__DIARY.isCurrentDiaryWeek = () => false;
+    context.__DIARY.getWeeklyExperienceCopy = () => ({ yearBest: 'Best' });
+    if (renderFirstWeek) {
+      context.STATE.dom.selectedMonth = {};
+      context.__DIARY.getFridays = () => [new Date(2026, 7, 7, 12)];
+      context.__DIARY.renderWeekInputs();
+    } else {
+      context.__DIARY.setSavedWeek(row, weeklyData);
+    }
+  }
 
   return {
     analyticsEvents,
@@ -144,6 +171,98 @@ test('actually blank points clear the record; zero saves a valid record', () => 
     });
     assert.equal(runtime.toastCalls.some(call => call.type === 'error'), false);
   }
+});
+
+
+function tabsWithDiary(first = { points: '42', prize: '' }) {
+  const source = first == null ? {} : { 2026: { 8: { 1: first } } };
+  const sharedDiary = { raw: JSON.stringify(source) };
+  return {
+    a: createRuntime({ sharedDiary }),
+    b: createRuntime({ sharedDiary }),
+    open: (week, renderFirstWeek = false) => createRuntime({ sharedDiary, week, renderFirstWeek }),
+    read: () => JSON.parse(sharedDiary.raw)
+  };
+}
+
+function writeWeek(runtime, points, prize = '') {
+  runtime.pointsInput.value = points;
+  runtime.prizeSelect.value = prize;
+  runtime.diary.handleDiarySave({ target: runtime.button });
+}
+
+for (const {label,start,aPoints,bPoints,bPrize,bExpected} of [
+  {label:'古いタブが別タブの更新を上書きしない',start:{points:'42',prize:''},aPoints:'75',bPoints:'60',bPrize:'',bExpected:{points:'60',prize:''}},
+  {label:'古いタブで欄を空にしても別タブで更新した記録を消さない',start:{points:'42',prize:''},aPoints:'',bPoints:'60',bPrize:'',bExpected:{points:'60',prize:''}},
+  {label:'両方で未記録だった週は先に保存した記録を保つ',start:null,aPoints:'75',bPoints:'42',bPrize:'',bExpected:{points:'42',prize:''}},
+  {label:'先に消した記録を別タブの下書きで復活させない',start:{points:'42',prize:''},aPoints:'75',bPoints:'',bPrize:'',bExpected:undefined},
+  {label:'別タブで景品だけ追加した記録を消さない',start:{points:'42',prize:''},aPoints:'75',bPoints:'42',bPrize:'イヤホン',bExpected:{points:'42',prize:'イヤホン'}}
+]) {
+  test(label, () => {
+    const { a, b, read } = tabsWithDiary(start);
+    writeWeek(b,bPoints,bPrize);
+    assert.deepEqual(read()[2026]?.[8]?.[1],bExpected);
+    writeWeek(a,aPoints);
+    assert.deepEqual(read()[2026]?.[8]?.[1],bExpected);
+    assert.deepEqual(a.savedValues,[]);
+    assert.deepEqual(a.dispatchedEvents,[]);
+    assert.deepEqual(a.analyticsEvents,[]);
+    assert.equal(a.summaryCalls,0);
+    assert.equal(a.pointsInput.value,aPoints);
+    assert.equal(a.prizeSelect.value,'');
+    assert.equal(a.toastCalls.at(-1).type,'error');
+  });
+}
+
+test('実際に描画した未記録の行も新規保存でき、空の初期値を既存記録と誤認しない', () => {
+  const sharedDiary = { raw: '{}' };
+  const rendered = createRuntime({ sharedDiary, renderFirstWeek: true });
+  writeWeek(rendered,'0');
+  assert.equal(JSON.parse(sharedDiary.raw)[2026][8][1].points,'0');
+  assert.equal(rendered.savedValues.length,1);
+});
+
+test('別の週は引き続き別タブでも保存でき、同じタブで続けて訂正できる', () => {
+  const { a, open, read } = tabsWithDiary();
+  const second = open('2');
+  writeWeek(second,'101','');
+  writeWeek(a,'65','');
+  writeWeek(a,'75','');
+  assert.deepEqual(read(),{2026:{8:{1:{points:'75',prize:''},2:{points:'101',prize:''}}}});
+  assert.equal(a.savedValues.length,2);
+});
+
+test('描画し直した画面の最初の保存は最新値を基準にし、再描画していない別タブは古いまま保護する', () => {
+  const { a,b,open,read } = tabsWithDiary();
+  writeWeek(b,'60');
+  const refreshed = open('1',true);
+  writeWeek(refreshed,'80');
+  writeWeek(a,'65');
+  assert.equal(refreshed.savedValues.length,1);
+  assert.deepEqual(a.savedValues,[]);
+  assert.equal(a.pointsInput.value,'65');
+  assert.deepEqual(read()[2026][8][1],{points:'80',prize:''});
+});
+
+test('同じ最新値を確定する場合は追加書き込みなしで成功し、以後に訂正できる', () => {
+  const { a,b,read } = tabsWithDiary();
+  writeWeek(b,'19','');
+  writeWeek(a,'19','');
+  assert.equal(a.toastCalls.at(-1).message,'保存しました');
+  assert.deepEqual(a.savedValues,[]);
+  writeWeek(a,'23','');
+  assert.deepEqual(read()[2026][8][1],{points:'23',prize:''});
+  assert.equal(a.savedValues.length,1);
+});
+
+test('先頭ゼロ付きの既存記録を同じ値で確定しても二回目の変更を妨げない', () => {
+  const { a,read } = tabsWithDiary({points:'0042',prize:''});
+  writeWeek(a,'42','');
+  assert.deepEqual(read()[2026][8][1],{points:'0042',prize:''});
+  assert.deepEqual(a.savedValues,[]);
+  writeWeek(a,'43','');
+  assert.deepEqual(read()[2026][8][1],{points:'43',prize:''});
+  assert.equal(a.savedValues.length,1);
 });
 
 test('保存失敗時は成功扱いの計測・通知・UI更新を一切行わない', () => {
@@ -300,3 +419,115 @@ test('年間集計は月合計に加えて第1〜第5週の積み上げ値を保
   assert.deepEqual(summary.monthlyTotals.slice(0, 2), [80, 0]);
   assert.deepEqual(summary.monthlyWeeks[0], [10, 20, 0, 0, 50]);
 });
+
+const key = 'hokuhokuDiaryData';
+const recovery = 'hokuhokuDiaryDataRecoveryV1';
+const existing = JSON.stringify({2026:{8:{2:{points:'0042', prize:'マウス'},3:{points:0, prize:'（景品なし）'},4:{prize:'イヤホン'}}}});
+const backupText = JSON.stringify({2026:{8:{1:{points:'11', prize:'マウス'}}}});
+
+function createGuardedStorageRuntime(raw, { failRead = false } = {}) {
+  const writes = [], toasts = [], events = [];
+  let renders = 0;
+  class Storage {
+    constructor() { this.data = new Map(raw === null ? [] : [[key, raw]]); }
+    getItem(k) {
+      if (k === key && failRead) { failRead = false; throw Error('temporary read failure'); }
+      return this.data.get(k) ?? null;
+    }
+    setItem(k, v) { writes.push(k); this.data.set(k, v); }
+  }
+  const storage = new Storage();
+  const points = {value:'10'};
+  const prize = {value:'（景品なし）'};
+  const button = {tagName:'BUTTON', classList:{contains:n=>n==='diary-save-btn'}, dataset:{week:'1'}};
+  const paste = {value:backupText};
+  const wrapper = {hidden:false, classList:{add(){}}, setAttribute(){}};
+  const context = {
+    console:{error(){}}, Storage, localStorage:storage,
+    STATE:{currentRegion:'JP',diaryState:{currentYear:2026,currentMonth:8},dom:{
+      weekInputs:{querySelector:q=>q.endsWith('_points')?points:prize},
+      diaryBackupData:paste, backupInputWrapper:wrapper
+    }},
+    CONFIGS:{JP:{uiText:{
+      prizeOptions:['（景品なし）','マウス','イヤホン'], toastDiaryLoadError:'read-error',
+      toastDiarySaveError:'save-error', toastDiarySaveSuccess:'saved', toastCopyError:'copy-error',
+      importSuccess:'imported', exportSuccess:'exported', importError:'import-error'
+    }}},
+    CONSTANTS:{DIARY_DATA_KEY:key,CLASS_HIDDEN:'hidden'},
+    UI:{showToast:(message,type)=>toasts.push([message,type])}, document:{dispatchEvent:e=>events.push(e)},
+    ANALYTICS:{track:name=>events.push(name),markEngaged(){}}, CustomEvent:class {}, navigator:{}, setTimeout(){},
+  };
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(guardSource+'\n'+source+'\nglobalThis.diary=DIARY;', context, { timeout: 500 });
+  const diary = context.diary;
+  diary.updateSummary = () => {};
+  diary.refreshWeeklyAchievement = () => {};
+  diary.renderDiary = () => { renders++; };
+  return {
+    diary, storage, writes, toasts, events, points, paste, wrapper, get renders() { return renders; },
+    save: () => diary.handleDiarySave({target:button}), restore: () => diary.executeImport(),
+    read: k => storage.data.get(k) ?? null,
+  };
+}
+
+
+for (const op of ['save','restore']) {
+  test(op + ' は最初の読み込みだけ失敗しても保存済みデータや入力を保ち、再試行できる', () => {
+    const r = createGuardedStorageRuntime(existing,{failRead:true});
+    r[op]();
+    assert.deepEqual(r.writes, []);
+    assert.deepEqual(r.toasts, [['read-error','error']]);
+    assert.deepEqual(r.events, []);
+    assert.equal(r.renders, 0);
+    assert.equal(r.read(key), existing);
+    assert.equal(r.read(recovery), null);
+    assert.equal(r.points.value,'10');
+    assert.equal(r.paste.value,backupText);
+    assert.equal(r.wrapper.hidden,false);
+    r[op]();
+    assert.deepEqual(r.writes, [key]);
+    const data = JSON.parse(r.read(key));
+    assert.deepEqual(data[2026][8][2],{points:'0042',prize:'マウス'});
+    assert.deepEqual(data[2026][8][3],{points:0,prize:'（景品なし）'});
+    assert.deepEqual(data[2026][8][4],{prize:'イヤホン'});
+    assert.equal(data[2026][8][1].points,op==='save'?'10':'11');
+  });
+
+  test(op + ' は壊れた原本と別に保管済みの復旧枠を書き換えない', () => {
+    for (const raw of ['','{broken','null','[{}]','"log"','{"2026":{"8":[]}}','{"2026":{"8":{"1":{"points":"不明"}}}}']) {
+      const r = createGuardedStorageRuntime(raw);
+      r[op]();
+      assert.deepEqual(r.writes, [], raw);
+      assert.equal(r.read(key),raw);
+      assert.equal(r.read(recovery),null);
+      r.storage.data.set(recovery,'既存の別の復旧枠');
+      r.toasts.length = 0;
+      r[op]();
+      assert.deepEqual(r.writes, [], raw);
+      assert.deepEqual(r.events, [], raw);
+      assert.deepEqual(r.toasts, [['read-error','error']], raw);
+      assert.equal(r.read(key),raw);
+      assert.equal(r.read(recovery),'既存の別の復旧枠');
+      assert.equal(r.renders,0);
+      assert.equal(r.points.value,'10');
+      assert.equal(r.paste.value,backupText);
+    }
+  });
+
+  test(op + ' は正常な空データと過去形式の記録を保存できる', () => {
+    for (const raw of [null,'{}',existing,'{"2020":{"1":{"5":{"points":"0004","prize":null}}}}','{"2026":{"2":{"5":{"points":"40"}}}}']) {
+      const r = createGuardedStorageRuntime(raw);
+      r[op]();
+      assert.deepEqual(r.writes,[key],raw);
+      assert.equal(r.toasts[0][0],op==='save'?'saved':'imported');
+      const result = JSON.parse(r.read(key));
+      assert.equal(result[2026][8][1].points,op==='save'?'10':'11');
+      for (const [year, months] of Object.entries(JSON.parse(raw ?? '{}'))) {
+        for (const [month, weeks] of Object.entries(months)) {
+          for (const [week, entry] of Object.entries(weeks)) assert.deepEqual(result[year][month][week],entry);
+        }
+      }
+    }
+  });
+}
