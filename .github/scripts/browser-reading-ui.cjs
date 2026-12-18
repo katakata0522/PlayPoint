@@ -865,6 +865,43 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       assert.equal(await visibleGuides.count(),1,locale+': shared URL restores text and game');
       report.interactions.internationalResources.at(-1).gameDiscovery=true;
     }
+    if (syntheticFixtures && new Set(['127.0.0.1', 'localhost']).has(new URL(baseUrl).hostname)) {
+      // 実索引を使い、タイトルだけでは1件の共有検索を通信失敗から回復させる。
+      const terms = { en: 'receipt', ko: '영수증', tw: '收據' };
+      const viewports = [{width:390,height:844},{width:1024,height:768},{width:1366,height:900}];
+      report.interactions.internationalSearchRecovery = [];
+      for (const locale of INTERNATIONAL_LOCALES) for (const viewport of viewports) {
+        const label = locale + ' ' + viewport.width + 'x' + viewport.height;
+        const searchContext = await browser.newContext({ viewport, hasTouch: viewport.width === 390, serviceWorkers: 'block' });
+        try {
+          await blockExternalRequests(searchContext, origin);
+          const page = await searchContext.newPage();
+          let attempts = 0, unblock;
+          const hold = new Promise(resolve => { unblock = resolve; });
+          await page.route('**/'+locale+'/articles/article-search-index.json*', async route => {
+            attempts++;
+            if (attempts === 1) return route.fulfill({status:503,body:'temporary unavailable'});
+            await hold;
+            return route.continue();
+          });
+          const cards = page.locator('[data-guide-grid] [data-guide-card]:not([hidden])');
+          try {
+            await goto(page, locale + '/articles/?q=' + encodeURIComponent(terms[locale]) + '&page=2');
+            await page.waitForFunction(() => document.querySelector('[data-guide-grid]')?.dataset.paginationReady === 'true');
+            assert.equal(await cards.count(), 1, label + ': one fallback result');
+            assert.equal(new URL(page.url()).searchParams.get('page'), '2', label + ': shared page persisted');
+          } finally { unblock(); }
+          await page.waitForFunction(() => document.querySelector('[data-guide-pagination] [aria-current="page"]')?.textContent.trim() === '2', null, {timeout:10000});
+          assert.equal(attempts, 2, label + ': exactly one retry');
+          assert.match(await page.locator('[data-guide-page-summary]').innerText(), /13[–-]\d+/, label + ': results begin at 13');
+          const count = await cards.count();
+          assert(count > 0 && count <= 12, label + ': second page contains 1–12 results');
+          assert.equal(await page.locator('[data-guide-search]').inputValue(), terms[locale], label + ': preserves search query');
+          report.interactions.internationalSearchRecovery.push({ locale, ...viewport, attempts, page:2, count });
+          console.log('ok - Intl search retry and shared page 2:', label);
+        } finally { await searchContext.close(); }
+      }
+    }
     // 同じ公開導線で、条件変更・同額・不正値・JS失敗時の本文保持を確認する。
     {
       const comparisonContext = await context(), page = await comparisonContext.newPage();
