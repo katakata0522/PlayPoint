@@ -258,7 +258,10 @@ test('first-viewは実ESM依存・cache改訂・Service Worker先読みに含ま
   await worker.fireInstall();
   const precache = new Set(worker.addAllCalls.flat().map(item => new URL(item.url, `${ORIGIN}/`).href));
   assert.ok(precache.has(firstViewUrl), 'first-view.js is missing from the actual Service Worker install precache');
-  assert.ok(![...precache].some(url => new URL(url).pathname === '/js/home-experience.js'), '操作時に読むhome-experienceを初期先読みに加えない');
+  const homeExperienceUrl = read('js/ui.js').match(/import\('(\/js\/home-experience\.js\?v=[a-z0-9]+)'/)?.[1];
+  assert.ok(homeExperienceUrl, 'home-experienceは引き続き操作時に動的importする');
+  assert.ok(!graph.some(item => new URL(item.url).pathname === '/js/home-experience.js'), 'home-experienceを初期の実行グラフに加えない');
+  assert.ok(precache.has(new URL(homeExperienceUrl, ORIGIN).href), '初回圏外でもタブ操作に使えるよう、workerだけが同じ版を保存する');
 });
 
 test('前回の通常計算は地域別に端末内へ1件だけ保持し、別地域を上書きしない', () => {

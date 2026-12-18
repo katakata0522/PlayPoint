@@ -366,6 +366,8 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       document.querySelector('#reverseStatus')?.options.length >= 2
     ));
 
+    assert(!firstPartyRequests.includes('/js/home-experience.js'), `${locale.key} page eagerly requested the interaction-only home module`);
+
     const header = await page.evaluate(selector => ({
       title: document.querySelector('#main-title')?.textContent || '',
       button: document.querySelector('#calculateButton')?.textContent || '',
@@ -535,6 +537,12 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     let lazyDiary = { checked: false };
     if (locale.key === 'JP') {
       const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js'];
+      const offlineAssets = [
+        ...diaryModules,
+        '/js/third-party.js', '/js/home-experience.js',
+        '/images/calculation-flow-compact.svg',
+        ...['jp', 'us', 'kr', 'tw', 'hk', 'in'].map(country => `/images/flags/${country}.svg`)
+      ];
       const ready = await page.evaluate(() => Promise.race([
         navigator.serviceWorker?.ready.then(() => true).catch(() => false),
         new Promise(resolve => setTimeout(() => resolve(false), 12_000))
@@ -548,16 +556,18 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       ));
       const controlled = await page.evaluate(() => Boolean(navigator.serviceWorker.controller));
       assert(controlled, 'Service Worker did not control the reloaded page');
-      const diaryPrecached = await page.evaluate(async modulePaths => {
+      const missingOfflineAssets = await page.evaluate(async required => {
         const cachesForApp = (await caches.keys()).filter(name => name.startsWith('playpoint-calc-v'));
+        let missing = required;
         for (const cacheName of cachesForApp) {
           const cache = await caches.open(cacheName);
           const paths = new Set((await cache.keys()).map(request => new URL(request.url).pathname));
-          if (modulePaths.every(path => paths.has(path))) return true;
+          const absent = required.filter(path => !paths.has(path));
+          if (absent.length < missing.length) missing = absent;
         }
-        return false;
-      }, diaryModules);
-      assert(diaryPrecached, 'Service Worker must precache both diary modules');
+        return missing;
+      }, offlineAssets);
+      assert(!missingOfflineAssets.length, `Service Worker lacks offline shell assets: ${missingOfflineAssets.join(', ')}`);
       assert(!firstPartyRequests.some(path => diaryModules.includes(path)), 'Page loaded a diary module before the diary tab was used');
 
       await context.setOffline(true);
