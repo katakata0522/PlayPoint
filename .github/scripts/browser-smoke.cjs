@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright-core');
 const { withNavigationRetry } = require('./browser-navigation-retry.cjs');
 const { retryableBlogImages, RetryableBlogImagesError, verifyBlogWithOneImageRetry } = require('./blog-image-retry.cjs');
@@ -73,7 +74,7 @@ function normalizeBaseUrl(value) {
   return url.href;
 }
 
-function startLocalServer() {
+function startLocalServer(serviceWorkerOverride) {
   const server = http.createServer((request, response) => {
     let pathname;
     try {
@@ -83,6 +84,16 @@ function startLocalServer() {
       return;
     }
 
+    const legacyWorker = pathname === '/sw.js' ? serviceWorkerOverride?.() : null;
+    if (legacyWorker !== null && legacyWorker !== undefined) {
+      response.writeHead(200, {
+        'cache-control': 'no-store',
+        'content-type': MIME_TYPES['.js'],
+        'service-worker-allowed': '/'
+      });
+      response.end(request.method === 'HEAD' ? undefined : legacyWorker);
+      return;
+    }
     if (pathname.endsWith('/')) pathname += 'index.html';
     const absolutePath = path.resolve(ROOT, `.${pathname}`);
     if (!absolutePath.startsWith(`${ROOT}${path.sep}`) || absolutePath.includes(`${path.sep}.git${path.sep}`)) {
@@ -141,6 +152,66 @@ async function blockExternalRequests(context, origin) {
     }
     await route.fulfill({ status: 204, body: '' });
   });
+}
+
+async function verifySavedDiaryAfterWorkerUpdate(browser) {
+  const previousWorker = execFileSync('git', ['show', 'HEAD^1:sw.js'], { cwd: ROOT, encoding: 'utf8' });
+  const candidateWorker = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const cacheName = source => /^const CACHE_NAME = '([^']+)';/m.exec(source)?.[1];
+  const previousCache = cacheName(previousWorker);
+  const candidateCache = cacheName(candidateWorker);
+  assert(previousCache && candidateCache, 'Could not identify both worker cache generations');
+  if (previousWorker === candidateWorker) return { checked: false, reason: 'No worker change in this PR' };
+  assert(previousCache !== candidateCache, 'Worker changed without a distinct cache version');
+
+  let usePreviousWorker = true;
+  const server = await startLocalServer(() => usePreviousWorker ? previousWorker : null);
+  let context;
+  try {
+    context = await browser.newContext({
+      locale: 'ja-JP', timezoneId: 'Asia/Tokyo',
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true
+    });
+    await blockExternalRequests(context, new URL(server.baseUrl).origin);
+    const page = await context.newPage();
+    page.setDefaultTimeout(15_000);
+    await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
+    await openPage(page, server.baseUrl);
+    await page.waitForFunction(async old => (
+      Boolean(navigator.serviceWorker.controller) &&
+      (await caches.keys()).includes(old)
+    ), previousCache);
+    await page.locator('#tab-diary').click();
+    const current = page.locator('#weekInputs .is-weekly-current');
+    await current.locator('input[type="number"]').fill('42');
+    await current.locator('.diary-save-btn').click();
+    await page.waitForFunction(() => (
+      JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[2026]?.[10]?.[1]?.points === '42'
+    ));
+    const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+
+    usePreviousWorker = false;
+    const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      await registration.update();
+    });
+    await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
+    await previousController.dispose();
+    await page.waitForFunction(async ({ previousCache, candidateCache }) => {
+      const keys = await caches.keys();
+      return keys.includes(candidateCache) && !keys.includes(previousCache);
+    }, { previousCache, candidateCache });
+    await context.setOffline(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#tab-diary').click();
+    await current.locator('input[type="number"]').waitFor({ state: 'visible' });
+    assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
+    assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
+    return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+  } finally {
+    try { if (context) await context.close(); } finally { await server.close(); }
+  }
 }
 
 function observeBrowser(page, origin) {
@@ -960,6 +1031,11 @@ async function main() {
           }),
         ];
     await runWithConcurrency(verificationTasks, BLOG_ONLY ? 1 : resolveBrowserConcurrency(Boolean(REQUESTED_BASE_URL)), task => task());
+    if (!REQUESTED_BASE_URL && !BLOG_ONLY && process.env.GITHUB_EVENT_NAME === 'pull_request') {
+      stage = 'saved-diary-worker-update';
+      report.diaryWorkerUpdate = await verifySavedDiaryAfterWorkerUpdate(browser);
+      if (report.diaryWorkerUpdate.checked) console.log('ok - Existing diary survives a real Service Worker update and reloads offline');
+    }
     stage = 'revision-after';
     await revisionSession.check(baseUrl, 'after-browser');
     report.passed = BLOG_ONLY
