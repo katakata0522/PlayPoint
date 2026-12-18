@@ -2003,7 +2003,7 @@ function generateGamePageHtml(game, localeKey) {
                       </div>
 `;
 
-  const packOptions = gamePacks.map(p => `<option value="${p.price}"${p.id ? ` data-product-id="${p.id}"` : ''}${localeKey === 'ja' && p.billing === 'subscription' ? ' data-billing="subscription"' : ''}>${p.name}</option>`).join('\n                  ');
+  const packOptions = gamePacks.map(p => `<option value="${p.price}"${p.id ? ` data-product-id="${p.id}"` : ''}${localeKey === 'ja' && p.billing === 'subscription' ? ' data-billing="subscription"' : ''}${p.maxPurchases === 1 ? ' data-max-purchases="1"' : ''}>${p.name}</option>`).join('\n                  ');
   const presetButtons = gamePresets.map((p, idx) => `<button type="button" class="preset-btn ${idx === 0 ? 'active' : ''}" data-amount="${p.amount}"${p.kind === 'budget' ? ' data-input-kind="budget"' : ` data-mult="${p.mult}"`} aria-pressed="${idx === 0 ? 'true' : 'false'}">${p.label}</button>`).join('\n              ');
   const faqHtml = gameFaq.map(f => `<h3>${f.q}</h3>\n<p>${f.a}</p>`).join('\n');
 
