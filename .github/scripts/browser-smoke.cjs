@@ -366,6 +366,8 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       document.querySelector('#reverseStatus')?.options.length >= 2
     ));
 
+    assert(!firstPartyRequests.includes('/js/home-experience.js'), `${locale.key} page eagerly requested the interaction-only home module`);
+
     const header = await page.evaluate(selector => ({
       title: document.querySelector('#main-title')?.textContent || '',
       button: document.querySelector('#calculateButton')?.textContent || '',
