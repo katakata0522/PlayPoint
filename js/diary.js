@@ -876,25 +876,30 @@ export const DIARY = {
     },
 
     // 日記データをJSONテキストとしてエクスポート
-    exportDiary() {
+    async exportDiary() {
         const config = CONFIGS[STATE.currentRegion];
         const texts = config.uiText;
-        let data = null;
+        let raw;
         try {
-            data = localStorage.getItem(CONSTANTS.DIARY_DATA_KEY);
+            raw = localStorage.getItem(CONSTANTS.DIARY_DATA_KEY);
         } catch (e) {
             console.error("日記データの読み込みに失敗しました:", e);
+            UI.showToast(texts.toastDiaryLoadError || "日記データの読み込みに失敗しました。", 'error');
+            return;
         }
-        const exportString = data ? data : "{}";
 
-        navigator.clipboard.writeText(exportString)
-            .then(() => {
-                UI.showToast(texts.exportSuccess);
-            })
-            .catch(err => {
-                console.error("データの書き出しに失敗しました:", err);
-                UI.showToast(texts.toastCopyError || "コピーに失敗しました。", 'error');
-            });
+        if (raw !== null && raw.trim() === '') {
+            UI.showToast(texts.toastDiaryLoadError || "日記データの読み込みに失敗しました。", 'error');
+            return;
+        }
+        try {
+            // 読める原本は整形せず、そのまま手元へ控えられるようにする。
+            await navigator.clipboard.writeText(raw ?? "{}");
+            UI.showToast(texts.exportSuccess);
+        } catch (e) {
+            console.error("データの書き出しに失敗しました:", e);
+            UI.showToast(texts.toastCopyError || "コピーに失敗しました。", 'error');
+        }
     },
 
     // 復元用テキストエリアの表示/非表示切り替え
