@@ -109,6 +109,8 @@ const ROLE_RULES = Object.freeze([
 
 // 日付・決済の異なる個別の季節記事は読者の主目的を明示する。
 const SEASONAL_ROLES = Object.freeze({
+  'articles/2026-12-20-pokemon-go-web-store-order-history.html': 'game_decision',
+  'articles/2026-12-20-google-play-subscription-still-active.html': 'troubleshooting',
   'articles/2026-12-18-google-play-winterland.html': 'decision_support',
   'ko/articles/seven-deadly-sins-origin-hana.html': 'decision_support',
   'tw/articles/taiwan-carrier-december.html': 'decision_support',

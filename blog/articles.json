@@ -6073,5 +6073,115 @@
       ]
     ],
     "gameTitle": "リバース：1999"
+  },
+  {
+    "id": "2026-12-20-monst-orbs-100-cost",
+    "title": "モンストのオーブ100個はいくら？通常時と大増量祭の比較",
+    "listTitle": "モンストのオーブ100個｜手持ち別の購入額",
+    "date": "2026-12-20",
+    "modified": "2026-12-20",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "モンスト",
+      "オーブ",
+      "Webショップ"
+    ],
+    "description": "モンストWebショップで100個を目指す組み合わせを、手持ち別に比較。通常と12月の増量期間で変わる金額、5個100円の有無、有料分の内訳を紹介します。",
+    "listDescription": "モンストWebショップで100個を目指す組み合わせを、手持ち別に比較。通常と12月の増量期間で変わる金額、5個100円の有無、有料分の内訳を紹介します。",
+    "file": "../articles/2026-12-20-monst-orbs-100-cost.html",
+    "thumbnail": "../images/game-icons/monst.webp",
+    "thumbnail2x": "../images/game-icons/monst-2x.webp",
+    "thumbnailKind": "app-icon",
+    "gameTitle": "モンスト",
+    "ogp": "../articles/ogp/2026-12-20-monst-orbs-100-cost.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/monst/google-play-vs-webshop/",
+        "モンストの購入先を比較"
+      ],
+      [
+        "/articles/2026-09-19-monst-in-app-packs-guide.html",
+        "モンストの課金パック"
+      ],
+      [
+        "/articles/2026-09-19-monst-web-shop-vs-google-play.html",
+        "モンストの1万円比較"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-20-pokemon-go-web-store-order-history",
+    "title": "ポケモンGOでポケコインが増えない？Web Storeの注文履歴と問い合わせ先",
+    "listTitle": "ポケコインが増えないときの注文履歴と問い合わせ先",
+    "date": "2026-12-20",
+    "modified": "2026-12-20",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "tags": [
+      "ポケモンGO",
+      "ポケコイン",
+      "Web Store",
+      "注文履歴"
+    ],
+    "description": "Web Storeで買ったポケコインが届かないときの注文履歴の見方と、別のトレーナーで購入したときの問い合わせ先を案内。",
+    "listDescription": "Web Storeで買ったポケコインが届かないときの注文履歴の見方と、別のトレーナーで購入したときの問い合わせ先を案内。",
+    "file": "../articles/2026-12-20-pokemon-go-web-store-order-history.html",
+    "thumbnail": "../images/game-icons/pokemon-go.webp",
+    "thumbnail2x": "../images/game-icons/pokemon-go-2x.webp",
+    "thumbnailKind": "app-icon",
+    "gameTitle": "ポケモンGO",
+    "ogp": "../articles/ogp/2026-12-20-pokemon-go-web-store-order-history.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/pokemon-go/google-play-vs-webstore/",
+        "ポケモンGOの購入先を比較"
+      ],
+      [
+        "/articles/2026-10-15-google-play-purchase-history-budget.html",
+        "Google Playの課金履歴"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-20-google-play-subscription-still-active",
+    "title": "Google Playの定期購入を解約したのにまだ使える？次回の請求と終了日の見方",
+    "listTitle": "定期購入の解約後も使える？終了日と請求の見方",
+    "date": "2026-12-20",
+    "modified": "2026-12-20",
+    "category": "使い方",
+    "browseCategory": "トラブル・アカウント",
+    "tags": [
+      "Google Play",
+      "定期購入",
+      "解約",
+      "サブスク"
+    ],
+    "description": "解約後も有料機能が使える理由と終了日の見方を紹介。定期購入一覧にサービスがないときはメールと請求元から確認できます。",
+    "listDescription": "解約後も有料機能が使える理由と終了日の見方を紹介。定期購入一覧にサービスがないときはメールと請求元から確認できます。",
+    "file": "../articles/2026-12-20-google-play-subscription-still-active.html",
+    "thumbnail": "../articles/thumbnails/subscription-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-20-google-play-subscription-still-active.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2025-12-25-subscription.html",
+        "定期購入のポイント"
+      ],
+      [
+        "/articles/2026-11-27-google-play-pass-after-cancellation.html",
+        "Play Pass解約後の扱い"
+      ],
+      [
+        "/articles/2026-10-15-google-play-purchase-history-budget.html",
+        "Google Playの課金履歴"
+      ]
+    ]
   }
 ]
