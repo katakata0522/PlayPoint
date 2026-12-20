@@ -1,28 +1,28 @@
 {
-  "snapshot": "2026-12-05",
-  "start": "2026-10-31",
-  "end": "2026-11-29",
+  "snapshot": "2026-12-19",
+  "start": "2026-11-14",
+  "end": "2026-12-13",
   "guides": {
     "en": [
-      [
-        "/en/articles/2026-10-12-google-play-fest-2026.html",
-        "Google Play Fest 2026 recap: US sweepstakes and past offers"
-      ],
       [
         "/en/articles/google-play-points-country-differences.html",
         "Google Play Points Available Countries: Full List and 6-Region Comparison"
       ],
       [
-        "/en/articles/google-play-points-weekly-reward.html",
-        "Google Play Points weekly prizes: what to claim on Thursday and Friday"
+        "/en/articles/2026-10-12-google-play-fest-2026.html",
+        "Google Play Fest 2026 recap: US sweepstakes and past offers"
+      ],
+      [
+        "/en/articles/google-play-points-levels.html",
+        "US Google Play Points levels: requirements, rates and benefits"
       ],
       [
         "/en/articles/google-play-points-earn-free.html",
         "How to earn Google Play Points without a new purchase"
       ],
       [
-        "/en/articles/google-play-points-cash-conversion.html",
-        "Can You Redeem Google Play Points for Cash?"
+        "/en/articles/play-credit-rate-change-2027.html",
+        "US Play Points exchange rates change on January 5, 2027"
       ]
     ],
     "ko": [
@@ -31,16 +31,16 @@
         "구글 플레이 포인트 현금화 가능할까?"
       ],
       [
-        "/ko/articles/google-play-points-super-weekly-reward.html",
-        "구글 플레이 슈퍼티켓 얻는 법·사용법: Super Weekly Prize"
-      ],
-      [
         "/ko/articles/google-play-points-use-coupons.html",
         "Google Play Points 사용법: 쿠폰·Play 크레딧 교환 방법"
       ],
       [
-        "/ko/articles/google-play-points-play-credit-not-working.html",
-        "Google Play 크레딧 교환·사용이 안 될 때 확인할 것"
+        "/ko/articles/google-play-points-super-weekly-reward.html",
+        "구글 플레이 슈퍼티켓 얻는 법·사용법: Super Weekly Prize"
+      ],
+      [
+        "/ko/articles/play-credit-rate-change-2027.html",
+        "2027년 1월 5일, 한국 Play 크레딧 교환율이 바뀝니다"
       ],
       [
         "/ko/articles/google-play-points-100-value.html",
@@ -53,16 +53,16 @@
         "Google Play 抵用金無法使用：兌換前後的排解順序"
       ],
       [
+        "/tw/articles/google-play-credit-uses.html",
+        "Google Play 抵用金怎麼用？餘額可以買什麼"
+      ],
+      [
         "/tw/articles/google-play-points-platinum-diamond-cost.html",
         "台灣 Google Play Points 白金與鑽石：升級金額、積點率和福利比較"
       ],
       [
-        "/tw/articles/google-play-points-weekly-reward.html",
-        "Google Play Points 每週獎勵不見？台灣星期五重設與 Play Pass 星期四差異"
-      ],
-      [
-        "/tw/articles/google-play-credit-uses.html",
-        "Google Play 抵用金怎麼用？餘額可以買什麼"
+        "/tw/articles/google-play-quests.html",
+        "Google Play 任務：沒有顯示或無法完成時怎麼查"
       ],
       [
         "/tw/articles/google-play-points-use-coupons.html",

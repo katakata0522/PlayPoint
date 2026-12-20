@@ -56,7 +56,7 @@ const EDITORIAL = {
     chapters: [chapter(t('Keep the purchase-day Shards separate from daily Jade', '즉시 받는 재화와 일일 성옥을 나누어 보기', '立即拿到的夢華與每日星瓊分開算'), t(
       ['Fifteen claimed days add up to 1,350 daily Stellar Jades, while all thirty reach 2,700—and missed days are not refunded. Keep the 300 Oneiric Shards on their own line rather than counting the whole pass as instant Jade delivered on day one.', 'A pass can be great long-term value without closing a gap you need to fill today. Only compare a direct top-up against the currency you will still be short on before your target banner wraps up.'],
       ['15일 로그인하면 일일 성옥이 1,350개, 30일을 모두 채우면 2,700개가 모이며, 접속하지 못한 날의 성옥은 나중에 보충되지 않습니다. 구매 즉시 들어오는 오래된 꿈 300개는 별도 항목으로 떼어 두고, 전체 수량이 첫날 한꺼번에 지급되는 것처럼 계산하지 않는 편이 좋습니다.', '장기적인 저축에는 효율이 뛰어난 상품이라도 당장 오늘 필요한 수량까지 다 메워 주지는 못할 수 있습니다. 목표 워프가 끝나기 전에 부족한 재화만 따로 추려 즉시 충전과 견주어 보면 판단이 훨씬 쉬워집니다.'],
-      ['登入 15 天能領到 1,350 每日星瓊，領滿 30 天則是 2,700，漏領同樣不會補發。把購買當下入帳的 300 古老夢華單獨列出來，才不會誤以為全部星瓊都會在第一天一起到帳。', '補給憑證雖然很適合長期存石，卻不一定能補滿今天眼前的抽數需求。立即儲值只要用來對照目標卡池結束前「還差多少」就好，這樣兩邊比較才清楚。']))]
+      ['每天凌晨 4 點重置。假設憑證仍有效，星期五重置後一直沒登入，到了星期六凌晨 2 點才上線，還能領星期五的 90 星瓊。過了凌晨 4 點才登入，就只能領星期六的份。登入 15 天可領 1,350 星瓊，領滿 30 天共 2,700 星瓊。把購買當下入帳的 300 古老夢華單獨列出來，才不會誤以為全部星瓊都會在第一天一起到帳。', '補給憑證雖然很適合長期存石，卻不一定能補滿今天眼前的抽數需求。立即儲值只要用來對照目標卡池結束前「還差多少」就好，這樣兩邊比較才清楚。']))]
   },
   zzz: {
     descriptions: t("Compare ZZZ’s Inter-Knot Membership daily Polychromes against immediate top-ups, and track eligible Google Play Points on Android.", "젠레스 존 제로 로프넷 회원과 일반 충전을 변조 일정에 맞춰 비교하고, 한국 Google Play Points 적립 기준도 함께 살펴봅니다.", "《絕區零》繩網會員與立即儲值怎麼挑？按實際登入天數比較當下菲林底片與每日獎勵，並對照台灣 Google Play Points 的回饋條件。"),
