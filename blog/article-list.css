@@ -1649,19 +1649,31 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     margin:8px auto 28px;
   }
   html[lang="ja"] body.blog-index-compact .hub-purpose-strip {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:6px;
-    margin:0 0 8px;
-    overflow:visible;
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:8px;
+    margin:0 0 10px;
+    padding:0 2px 2px 0;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+  html[lang="ja"] body.blog-index-compact .hub-purpose-strip::-webkit-scrollbar {
+    display:none;
   }
   html[lang="ja"] body.blog-index-compact .hub-purpose-link {
-    width:100%;
-    min-width:0;
+    flex:0 0 auto;
+    width:auto;
+    min-width:auto;
     min-height:44px;
-    padding:6px 10px;
-    font-size:12.5px;
-    border-radius:8px;
+    padding:8px 12px;
+    font-size:13px;
+    border-radius:10px;
+    white-space:nowrap;
+    scroll-snap-align:start;
     box-sizing:border-box;
   }
   html[lang="ja"] body.blog-index-compact .hub-purpose-chevron {

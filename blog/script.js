@@ -147,13 +147,13 @@
                 url.searchParams.delete('page');
             }
             // Sort
-            if (state.sort && (sortIsExplicit || state.sort !== (state.search ? 'relevance' : 'newest'))) {
+            if (state.sort && (sortIsExplicit || state.sort !== (state.search ? 'relevance' : 'updated'))) {
                 url.searchParams.set('sort', state.sort);
             } else {
                 url.searchParams.delete('sort');
             }
             url.pathname = '/blog/';
-            if (!state.search && !state.game && !state.topic && (!state.category || state.category === 'all') && (!state.sort || state.sort === 'newest')) {
+            if (!state.search && !state.game && !state.topic && (!state.category || state.category === 'all') && (!state.sort || state.sort === 'updated')) {
                 if (Number(state.page) > 1) url.pathname = '/blog/page/' + state.page + '/';
                 url.searchParams.delete('page');
             }
@@ -170,7 +170,7 @@
     let currentSearch = '';
     let currentGameTitle = '';
     let currentPage = 1;
-    let sortMode = 'newest';
+    let sortMode = 'updated';
     let sortIsExplicit = false;
     let searchDebounceTimer = null;
     let editingSearchHistory = false;
@@ -380,8 +380,8 @@
         currentPage = urlState.page;
         const storedSort = Storage.getSortOrder();
         sortIsExplicit = Boolean(urlState.sort);
-        sortMode = urlState.sort || (currentSearch ? 'relevance' : storedSort || 'newest');
-        if (!currentSearch && sortMode === 'relevance') sortMode = 'newest';
+        sortMode = urlState.sort || (currentSearch ? 'relevance' : storedSort || 'updated');
+        if (!currentSearch && sortMode === 'relevance') sortMode = 'updated';
         if (dom.searchInput && currentSearch) dom.searchInput.value = currentSearch;
         updateSortControl();
         syncFilterPanelState();
@@ -399,7 +399,7 @@
             && !currentBrowseCategory
             && !currentGameTitle
             && Number(currentPage) === 1
-            && sortMode === 'newest'
+            && sortMode === 'updated'
             && Boolean(dom.grid?.querySelector('[data-blog-initial-card]'));
 
         if (!isCleanHub) {
@@ -691,8 +691,8 @@
                 if (dom.searchInput && dom.searchInput.value !== value) dom.searchInput.value = value;
                 document.querySelectorAll('.sidebar-search-input').forEach(el => { if (el !== document.activeElement && el.value !== value) el.value = value; });
                 // 新しい質問は関連度順。検索後に読者が選んだ順序は次の入力まで保つ。
-                if (changed) { sortIsExplicit = false; sortMode = value ? 'relevance' : Storage.getSortOrder() || 'newest'; }
-                if (!value && sortMode === 'relevance') sortMode = Storage.getSortOrder() || 'newest';
+                if (changed) { sortIsExplicit = false; sortMode = value ? 'relevance' : Storage.getSortOrder() || 'updated'; }
+                if (!value && sortMode === 'relevance') sortMode = Storage.getSortOrder() || 'updated';
                 currentPage = 1;
                 updateURLState(editingSearchHistory ? 'replace' : 'push', true);
                 editingSearchHistory = true;
@@ -760,7 +760,7 @@
                 currentGameTitle = BlogUtils.resolveGameTitle(state.game, allArticles);
                 currentPage = state.page;
                 sortIsExplicit = Boolean(state.sort);
-                sortMode = state.sort || (currentSearch ? 'relevance' : Storage.getSortOrder() || 'newest');
+                sortMode = state.sort || (currentSearch ? 'relevance' : Storage.getSortOrder() || 'updated');
 
                 if (dom.searchInput) {
                     dom.searchInput.value = currentSearch;
@@ -887,7 +887,7 @@
         if (!dom.sortToggle) return;
         const relevance = dom.sortToggle.querySelector('[value="relevance"]');
         if (relevance) { relevance.disabled = !currentSearch; relevance.hidden = !currentSearch; }
-        if (!currentSearch && sortMode === 'relevance') sortMode = 'newest';
+        if (!currentSearch && sortMode === 'relevance') sortMode = 'updated';
         dom.sortToggle.value = sortMode;
     }
 
@@ -901,7 +901,7 @@
             currentBrowseCategory ||
             currentCategory !== 'all' ||
             sortMode === 'oldest' ||
-            sortMode === 'updated'
+            sortMode === 'newest'
         );
         dom.filterPanel.classList.toggle('has-active-filter', hasOptionalFilter);
         // 開閉は読者の操作を保持し、検索の再描画では変更しない。
@@ -1029,7 +1029,7 @@
 
         // 追加通信が完了しても、同じ初期カードの本文と画像は作り直さない。
         const initialCards = [...dom.grid.querySelectorAll('[data-blog-initial-card]')];
-        if (initialCards.length && !filtering && currentPage === Number(document.body.dataset.blogPage || 1) && sortMode === 'newest'
+        if (initialCards.length && !filtering && currentPage === Number(document.body.dataset.blogPage || 1) && sortMode === 'updated'
             && initialCards.length === pageItems.length && initialCards.every((card, i) => card.dataset.blogInitialSignature === BlogUtils.articleCardIdentity(pageItems[i]))) {
             initialCards.forEach((card, i) => {
                 const article = pageItems[i];
@@ -1148,7 +1148,7 @@
 
         const pageHref = page => {
             const url = new URL(location.href);
-            const plain = !currentSearch && !currentGameTitle && !currentBrowseCategory && currentCategory === 'all' && sortMode === 'newest';
+            const plain = !currentSearch && !currentGameTitle && !currentBrowseCategory && currentCategory === 'all' && sortMode === 'updated';
             url.pathname = plain && page > 1 ? '/blog/page/' + page + '/' : '/blog/';
             if (!plain && page > 1) url.searchParams.set('page', page); else url.searchParams.delete('page');
             return url.pathname + url.search;

@@ -777,7 +777,7 @@
       "Xキャンペーン"
     ],
     "description": "Google Play 大感謝祭 2026（DIAMOND VALLEY）の4つの公式応募枠と新着ゲリラキャラ企画、Samsungハウスを総点検。12月14日9時のVIP部屋一般開放や謎解きXのスクショ再投稿救済ルールもまとめました。",
-    "listDescription": "ダイヤ抽選・謎解きX・12/14 9時開放VIP部屋・ゲリラキャラ・Samsungハウスまで、各枠の締切と参加条件を一挙に総点検。",
+    "listDescription": "ダイヤ抽選・謎解きX・特別な部屋（一般開放済み）・ゲリラキャラ（終了）・Samsungハウスまで、各枠の締切と参加条件を一覧で点検。",
     "file": "../articles/2026-12-13-diamond-valley-2026-four-campaigns-checklist.html",
     "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-four-campaigns-checklist-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -787,7 +787,7 @@
     "related": [
       [
         "/campaign/diamond-valley-2026/",
-        "Google Play 大感謝祭2026 攻略特集（全25記事一覧）"
+        "Google Play 大感謝祭2026 攻略特集（全26記事一覧）"
       ],
       [
         "/articles/2026-12-13-diamond-valley-2026-guerrilla-characters.html",
@@ -842,14 +842,14 @@
       ],
       [
         "/campaign/diamond-valley-2026/",
-        "Google Play 大感謝祭2026 攻略特集（全25記事一覧）"
+        "Google Play 大感謝祭2026 攻略特集（全26記事一覧）"
       ]
     ]
   },
   {
     "id": "2026-12-13-diamond-valley-2026-week2",
-    "title": "Google Play 大感謝祭2026の2週目攻略｜報酬切替の実測・鍵は採掘で3本＆12月14日9時の特別部屋",
-    "listTitle": "大感謝祭2026の2週目攻略｜第2週は採掘で鍵3本＆12/14 9時特別部屋",
+    "title": "Google Play 大感謝祭2026の2週目攻略（12/14〜20の記録）｜鍵は採掘で入手＆追加報酬",
+    "listTitle": "2週目攻略（12/14〜20の記録）｜第2週の鍵は採掘で入手＆追加報酬",
     "date": "2026-12-13",
     "modified": "2026-12-14",
     "category": "キャンペーン",
@@ -862,8 +862,8 @@
       "特別な部屋",
       "週間報酬"
     ],
-    "description": "12月14日0時の第2週週間報酬切替（実測）と、釣り約30回・討伐約10回は0本で採掘で緑の宝箱を開ける黄色い鍵3本がそろった検証、緑・紫宝箱500ダイヤや100ダイヤ追加報酬、12月14日9時からの特別な部屋一般開放・ゲリラキャラ企画をまとめました。",
-    "listDescription": "12/14 0時の第2週報酬切替実測と、採掘で緑の宝箱を開ける黄色い鍵3本がそろった検証、100ダイヤ報酬を整理。",
+    "description": "第2週（12月14日〜20日）のプレイ記録。週間報酬の切り替え時刻と、採掘（謎の鉱山）で黄色い鍵3本がそろった結果、緑・紫の宝箱の500ダイヤ、ミニゲームの100ダイヤ追加報酬をまとめています。",
+    "listDescription": "第2週（12/14〜20）の記録。採掘で黄色い鍵3本がそろった結果や、緑・紫宝箱の500ダイヤ、100ダイヤ追加報酬を整理。",
     "file": "../articles/2026-12-13-diamond-valley-2026-week2.html",
     "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-week2-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -905,8 +905,8 @@
       "レベル100",
       "週間報酬"
     ],
-    "description": "レベル100到達後のダイヤ回収を「一度限り」「毎週」「ポイント交換」の順に整理。12月14日第2週開始時点のダイヤ会員実測125,750ダイヤ、ランク別クイズ報酬（ダイヤ1,000／プラチナ500）や週間宝箱・100ダイヤ追加報酬もまとめました。",
-    "listDescription": "Lv100後のダイヤ回収を一度限り・毎週・交換の順に整理。第2週開始時点のダイヤ会員実測125,750ダイヤやランク別のクイズ報酬も反映。",
+    "description": "レベル100到達後のダイヤ回収を「一度限り」「毎週」「ポイント交換」の順に整理。第2週開始時点のダイヤ会員の記録（125,750ダイヤ）、ランク別クイズ報酬（ダイヤ1,000／プラチナ500）や週間宝箱・100ダイヤ追加報酬もまとめました。",
+    "listDescription": "Lv100後のダイヤ回収を一度限り・毎週・交換の順に整理。第2週開始時点のダイヤ会員の記録やランク別のクイズ報酬も反映。",
     "file": "../articles/2026-12-13-diamond-valley-2026-diamond-farming.html",
     "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-diamond-farming-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4706,7 +4706,7 @@
   {
     "id": "2026-12-08-diamond-valley-2026-free-guide",
     "title": "一般会員が無課金で応募できる景品は？ブロンズ〜ゴールド攻略【大感謝祭2026】",
-    "listTitle": "ブロンズ〜ゴールドでもGalaxy狙える！一般会員の無課金攻略＆12/14特別部屋",
+    "listTitle": "ブロンズ〜ゴールドでもGalaxy狙える！一般会員の無課金攻略＆特別な部屋",
     "date": "2026-12-08",
     "modified": "2026-12-14",
     "category": "キャンペーン",
@@ -4761,8 +4761,8 @@
       "納品上限",
       "バッグ容量"
     ],
-    "description": "素材を持てないときはバッグ、商人に渡せないときは1日の納品上限を確認。レベル100画面の「65 / 750」の読み方、VIPボート乗船券、第1週（釣り）と第2週（採掘）で変わる週間報酬の鍵の入手先もまとめました。",
-    "listDescription": "バッグ満杯や納品上限の対処、Lv.50乗船券、第1週は釣り・第2週は採掘でそろった鍵の入手先までQ&Aで整理。",
+    "description": "素材を持てないときはバッグ、商人に渡せないときは1日の納品上限を確認。レベル100画面の「65 / 750」の読み方、VIPボート乗船券、第1週（釣り）・第2週（採掘）・第3週（討伐）で変わる週間報酬の鍵の入手場所もまとめました。",
+    "listDescription": "バッグ満杯や納品上限の対処、Lv.50乗船券、第1週は釣り・第2週は採掘・第3週は討伐で手に入る鍵の場所までQ&Aで整理。",
     "file": "../articles/2026-12-08-diamond-valley-2026-gameplay-faq.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-gameplay-faq-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4968,8 +4968,8 @@
       "釣り方",
       "VIPボート乗船券"
     ],
-    "description": "釣り場は街マップ右下の「巨大な湖」。桟橋での釣り方とダイヤモンドシップの乗船条件、交換師画面で起こりやすい必要素材のズレへの注意点、第2週の鍵・100ダイヤ検証結果をまとめました。",
-    "listDescription": "巨大な湖の釣り方、VIP船の条件、交換師で消費される素材の確認ポイントや第2週の鍵・100ダイヤ検証を整理。",
+    "description": "釣り場は街マップ右下の「巨大な湖」。桟橋での釣り方とダイヤモンドシップの乗船条件、交換師画面で起こりやすい必要素材のズレへの注意点、100ダイヤ追加報酬の確認結果をまとめました。",
+    "listDescription": "巨大な湖の釣り方、VIP船の条件、交換師で消費される素材の確認ポイントや100ダイヤ追加報酬の記録を整理。",
     "file": "../articles/2026-12-08-diamond-valley-2026-fishing-guide.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-fishing-guide-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -4993,8 +4993,8 @@
   },
   {
     "id": "2026-12-08-diamond-valley-2026-mining-guide",
-    "title": "謎の鉱山の採掘方法｜第2週は鍵3本と100ダイヤも確認・鉱石の運び方【大感謝祭2026】",
-    "listTitle": "謎の鉱山の採掘方法｜第2週は鍵3本＆100ダイヤ確認",
+    "title": "謎の鉱山の採掘方法｜第2週の鍵はここで入手・100ダイヤと鉱石の運び方【大感謝祭2026】",
+    "listTitle": "謎の鉱山の採掘方法｜第2週の鍵の入手先＆100ダイヤ追加報酬",
     "date": "2026-12-08",
     "modified": "2026-12-14",
     "category": "キャンペーン",
@@ -5010,8 +5010,8 @@
       "トロッコ",
       "落石"
     ],
-    "description": "謎の鉱山で落石（赤い円）をよけながら鉱石をトロッコへ運ぶ手順を実機画面で紹介。12月14日の第2週からは緑の宝箱を開ける黄色い鍵3本が採掘でそろったほか、100ダイヤの追加報酬も確認できました。",
-    "listDescription": "落石のよけ方と鉱石回収の基本に加え、12/14第2週の採掘で出た黄色い鍵3本と100ダイヤ追加報酬の実測をまとめました。",
+    "description": "謎の鉱山で落石（赤い円）をよけながら鉱石をトロッコへ運ぶ手順を画面つきで紹介。第2週の黄色い鍵3本が採掘でそろった記録や、100ダイヤの追加報酬も確認できました。",
+    "listDescription": "落石のよけ方と鉱石回収の基本に加え、第2週に黄色い鍵3本が採掘でそろった記録と100ダイヤ追加報酬をまとめました。",
     "file": "../articles/2026-12-08-diamond-valley-2026-mining-guide.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-mining-guide-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -5022,48 +5022,6 @@
       [
         "/articles/2026-12-08-diamond-valley-2026-battle-guide.html",
         "深淵の森のスライム討伐｜ダメージの上げ方と素材の使い道"
-      ],
-      [
-        "/articles/2026-12-08-diamond-valley-2026-level100.html",
-        "無課金でレベル100まで約4時間｜ゴーレム攻略"
-      ],
-      [
-        "/campaign/diamond-valley-2026/",
-        "Google Play 大感謝祭2026 攻略特集"
-      ]
-    ]
-  },
-  {
-    "id": "2026-12-08-diamond-valley-2026-battle-guide",
-    "title": "深淵の森のスライム討伐｜ダメージの上げ方と素材の使い道・終盤の敵出現【大感謝祭2026】",
-    "listTitle": "深淵の森のスライム討伐｜ダメージ上げ・残り9秒の敵出現",
-    "date": "2026-12-08",
-    "modified": "2026-12-21",
-    "category": "キャンペーン",
-    "browseCategory": "最新情報・イベント",
-    "tags": [
-      "Play Points",
-      "大感謝祭2026",
-      "DIAMOND VALLEY",
-      "討伐",
-      "深淵の森",
-      "ダメージ",
-      "スライム",
-      "ベビーゴーレム",
-      "攻撃力"
-    ],
-    "description": "街マップ左上の「深淵の森」では、スライムを討伐するとダメージを育てられます。黄色スライム優先の立ち回り、残り9秒前後で敵が出なくなった実測、素材の納品・交換、第2週の鍵確認結果もまとめました。",
-    "listDescription": "黄色スライム優先の立ち回りや終盤の敵出現実測に加え、第3週（12/21〜28）の鍵ドロップ確認も反映。",
-    "file": "../articles/2026-12-08-diamond-valley-2026-battle-guide.html",
-    "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-battle-guide-scene-square-v1.webp",
-    "thumbnailKind": "generic",
-    "ogp": "../articles/ogp/2026-12-08-diamond-valley-2026-battle-guide-scene.jpg",
-    "source": "editorial",
-    "listed": true,
-    "related": [
-      [
-        "/articles/2026-12-08-diamond-valley-2026-mining-guide.html",
-        "謎の鉱山の採掘方法｜鉱石の見つけ方とトロッコへの運び方"
       ],
       [
         "/articles/2026-12-08-diamond-valley-2026-level100.html",
@@ -5118,6 +5076,91 @@
     ]
   },
   {
+    "id": "2026-12-08-diamond-valley-2026-weekly-chests",
+    "title": "週間報酬の宝箱と鍵の入手場所｜第3週は討伐で獲得・全4週まとめ【大感謝祭2026】",
+    "listTitle": "週間報酬の宝箱と鍵の入手場所｜第3週は深淵の森の討伐で獲得",
+    "date": "2026-12-08",
+    "modified": "2026-12-21",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "Play Points",
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "週間報酬",
+      "マスターキー",
+      "Valley Pass",
+      "紫の宝箱",
+      "青い宝箱",
+      "青い鍵",
+      "レベル75"
+    ],
+    "description": "Google Play 大感謝祭2026の週間報酬（第1週〜第4週）攻略。第1週は釣り、第2週は採掘、第3週は深淵の森の討伐で鍵を入手。赤・紫の宝箱で500ダイヤが出た記録や12/28（月）までの変則日程をわかりやすくまとめました。",
+    "listDescription": "第1週は釣り、第2週は採掘、第3週は深淵の森の討伐で鍵を入手。赤・紫の宝箱で500ダイヤが出た記録や12/28までの日程を整理。",
+    "file": "../articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
+    "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-weekly-chests-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-08-diamond-valley-2026-weekly-chests-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-08-diamond-valley-2026-level100.html",
+        "無課金でレベル100まで約4時間｜ゴーレム攻略"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-samsung-house.html",
+        "Samsungハウスの入口とダイヤのもらい方"
+      ],
+      [
+        "/articles/2026-12-07-diamond-valley-2026-guide.html",
+        "Google Play 大感謝祭2026 本編の進め方"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-08-diamond-valley-2026-battle-guide",
+    "title": "深淵の森のスライム討伐｜ダメージの上げ方と素材の使い道・終盤の敵出現【大感謝祭2026】",
+    "listTitle": "深淵の森のスライム討伐｜第3週の鍵の入手場所とダメージの上げ方",
+    "date": "2026-12-08",
+    "modified": "2026-12-21",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "Play Points",
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "討伐",
+      "深淵の森",
+      "ダメージ",
+      "スライム",
+      "ベビーゴーレム",
+      "攻撃力"
+    ],
+    "description": "街マップ左上の「深淵の森」では、スライムを討伐するとダメージを育てられます。黄色スライム優先の立ち回り、終盤（残り9秒前後）に敵が出なくなる現象、素材の納品・交換、第3週の鍵の入手場所をまとめました。",
+    "listDescription": "黄色スライム優先の立ち回りや終盤に敵が出なくなる現象に加え、第3週（12/21〜28）の鍵が手に入る場所も反映。",
+    "file": "../articles/2026-12-08-diamond-valley-2026-battle-guide.html",
+    "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-battle-guide-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-08-diamond-valley-2026-battle-guide-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-08-diamond-valley-2026-mining-guide.html",
+        "謎の鉱山の採掘方法｜鉱石の見つけ方とトロッコへの運び方"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-level100.html",
+        "無課金でレベル100まで約4時間｜ゴーレム攻略"
+      ],
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-08-diamond-valley-2026-quiz",
     "title": "Google Play 大感謝祭2026 クイズ全60問＋最後の謎の答え一覧｜解き方まで",
     "listTitle": "コラボクイズ全60問＆最後の謎の答え一覧｜原神・ウマ娘・学マス・FGO・モンスト",
@@ -5163,7 +5206,7 @@
   {
     "id": "2026-12-10-diamond-valley-2026-vip-quiz",
     "title": "VIP限定部屋の謎解き全5問の答え｜メタルパズルと解き方【Google Play 大感謝祭2026】",
-    "listTitle": "VIP限定部屋の謎解き全5問の答え｜12/14 9時一般開放＆メタルパズル",
+    "listTitle": "VIP限定部屋の謎解き全5問の答え｜一般会員の参加方法とメタルパズル",
     "date": "2026-12-10",
     "modified": "2026-12-14",
     "category": "キャンペーン",
@@ -5202,49 +5245,6 @@
       [
         "/campaign/diamond-valley-2026/",
         "Google Play 大感謝祭2026 攻略特集"
-      ]
-    ]
-  },
-  {
-    "id": "2026-12-08-diamond-valley-2026-weekly-chests",
-    "title": "週間報酬の紫の宝箱と鍵の開け方｜第2週は採掘で鍵3本＆Lv75報酬の実測【大感謝祭2026】",
-    "listTitle": "週間報酬の宝箱と鍵の開け方｜第2週は採掘で鍵3本＆Lv75実測",
-    "date": "2026-12-08",
-    "modified": "2026-12-21",
-    "category": "キャンペーン",
-    "browseCategory": "最新情報・イベント",
-    "tags": [
-      "Play Points",
-      "大感謝祭2026",
-      "DIAMOND VALLEY",
-      "週間報酬",
-      "マスターキー",
-      "Valley Pass",
-      "紫の宝箱",
-      "青い宝箱",
-      "青い鍵",
-      "レベル75"
-    ],
-    "description": "Google Play 大感謝祭2026の週間報酬（第1週〜第4週）攻略。第1週は釣りで青い鍵3本、12月14日切替後の第2週は採掘で緑の宝箱を開ける黄色い鍵3本がそろった実測、Valley Passレベル75の紫の宝箱500ダイヤ結果をまとめました。",
-    "listDescription": "第1週（釣り）〜第3週（討伐）の鍵と赤・紫箱500ダイヤ実測、Lv.75マスターキー、12/28（月）までの変則日程を整理。",
-    "file": "../articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
-    "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-weekly-chests-scene-square-v1.webp",
-    "thumbnailKind": "generic",
-    "ogp": "../articles/ogp/2026-12-08-diamond-valley-2026-weekly-chests-scene.jpg",
-    "source": "editorial",
-    "listed": true,
-    "related": [
-      [
-        "/articles/2026-12-08-diamond-valley-2026-level100.html",
-        "無課金でレベル100まで約4時間｜ゴーレム攻略"
-      ],
-      [
-        "/articles/2026-12-08-diamond-valley-2026-samsung-house.html",
-        "Samsungハウスの入口とダイヤのもらい方"
-      ],
-      [
-        "/articles/2026-12-07-diamond-valley-2026-guide.html",
-        "Google Play 大感謝祭2026 本編の進め方"
       ]
     ]
   },
@@ -5463,7 +5463,7 @@
   {
     "id": "2026-12-07-diamond-valley-2026-guide",
     "title": "Google Play 大感謝祭2026完全ガイド｜無課金での進め方・限定部屋・景品応募",
-    "listTitle": "大感謝祭2026完全ガイド｜無課金での進め方・12/14限定部屋・景品応募",
+    "listTitle": "大感謝祭2026完全ガイド｜無課金での進め方・限定部屋・景品応募",
     "date": "2026-12-07",
     "modified": "2026-12-21",
     "category": "キャンペーン",
@@ -6189,8 +6189,8 @@
   },
   {
     "id": "2026-12-21-diamond-valley-2026-week3",
-    "title": "Google Play 大感謝祭2026の3週目攻略｜鍵は深淵の森の討伐＆12月28日までの変則日程",
-    "listTitle": "3週目攻略｜鍵は深淵の森の討伐＆12/28までの変則日程",
+    "title": "Google Play 大感謝祭2026の3週目攻略｜鍵の入手場所は深淵の森の討伐＆12月28日まで",
+    "listTitle": "3週目攻略｜鍵の入手場所は深淵の森の討伐＆12/28までの変則日程",
     "date": "2026-12-21",
     "modified": "2026-12-21",
     "category": "キャンペーン",
@@ -6202,8 +6202,8 @@
       "週間報酬",
       "深淵の森"
     ],
-    "description": "12月21日から始まったGoogle Play 大感謝祭2026（DIAMOND VALLEY）第3週の実機検証まとめ。第3週の鍵は深淵の森（スライム討伐）でドロップし、赤の宝箱・紫の宝箱ともダイヤモンド500個を確認。案内文「赤色の鍵」とドロップ時の黄色アイコンの違い、Lv.75マスターキーの挙動、12月28日23:59までの変則日程を整理しています。",
-    "listDescription": "第3週の鍵は深淵の森（討伐）でドロップし、赤・紫箱とも500ダイヤ確認。黄色い鍵仕様や12/28（月）までの変則日程を整理。",
+    "description": "12月21日から始まったGoogle Play 大感謝祭2026（DIAMOND VALLEY）第3週の攻略まとめ。第3週の鍵は深淵の森（スライム討伐）で手に入り、赤の宝箱・紫の宝箱ともダイヤモンド500個を確認。案内文「赤色の鍵」と落ちる黄色い鍵の違いや12月28日23:59までの変則日程を整理しています。",
+    "listDescription": "第3週の鍵は深淵の森（討伐）で手に入り、赤・紫箱とも500ダイヤ確認。案内文と黄色い鍵アイコンの違いや12/28（月）までの日程を整理。",
     "file": "../articles/2026-12-21-diamond-valley-2026-week3.html",
     "thumbnail": "../articles/thumbnails/2026-12-21-diamond-valley-2026-week3-scene-square-v1.webp",
     "thumbnailKind": "generic",

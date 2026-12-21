@@ -206,15 +206,17 @@ test('search sorting uses the selected meaning, stays stable, and leaves source 
   assert.deepEqual(blogUtils.sortListedArticles([{id:'a',date:'2026-01-01'},{id:'b',date:'2026-01-01'}],{mode:'newest'}).map(a=>a.id), ['a','b']);
 });
 
-test('新着一覧だけで固定3記事を1〜3枚目に固定し、検索と別の並び順は通常カードに戻す', () => {
+test('新着・更新一覧だけで固定3記事を1〜3枚目に固定し、更新日の新しい記事をその直後に並べる', () => {
   const quiz = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-08-diamond-valley-2026-quiz', title: '5作品のクイズ', date: '2026-12-08' }));
   const vipQuiz = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-10-diamond-valley-2026-vip-quiz', title: 'VIP限定部屋の謎解き', date: '2026-12-10' }));
   const valleyPass = Object.freeze(blogUtils.normalizeArticle({ id: '2026-12-08-diamond-valley-2026-valley-pass', title: 'Valley Passの全報酬', date: '2026-12-08' }));
-  const newer = Array.from({ length: 14 }, (_, index) => ({ id: 'new-' + index, date: '2026-12-13' }));
-  const registry = Object.freeze([valleyPass, ...newer, vipQuiz, quiz]);
+  const updatedTip = Object.freeze(blogUtils.normalizeArticle({ id: 'updated-tip', title: '小ワザ更新', date: '2026-12-08', modified: '2026-12-21' }));
+  const brandNew = Object.freeze(blogUtils.normalizeArticle({ id: 'brand-new', title: '新規記事', date: '2026-12-21', modified: '2026-12-21' }));
+  const newer = Array.from({ length: 12 }, (_, index) => ({ id: 'new-' + index, date: '2026-12-13' }));
+  const registry = Object.freeze([valleyPass, updatedTip, ...newer, vipQuiz, brandNew, quiz]);
   const pinned = blogUtils.sortListedArticles(registry, { pinRecommended: true });
   const pinnedIds = [quiz.id, vipQuiz.id, valleyPass.id];
-  assert.deepEqual(pinned.map(article => article.id), [...pinnedIds, ...newer.map(article => article.id)]);
+  assert.deepEqual(pinned.map(article => article.id), [...pinnedIds, brandNew.id, updatedTip.id, ...newer.map(article => article.id)]);
   assert.equal(pinned.slice(12).some(article => pinnedIds.includes(article.id)), false);
   assert.equal(blogUtils.articleCardLabel(pinned[0]), 'おすすめ、5作品のクイズ');
   assert.equal(blogUtils.articleCardLabel(pinned[1]), 'おすすめ、VIP限定部屋の謎解き');
@@ -225,7 +227,7 @@ test('新着一覧だけで固定3記事を1〜3枚目に固定し、検索と�
     assert.notEqual(blogUtils.articleCardIdentity(pinned[index]), blogUtils.articleCardIdentity(original));
     assert.equal(original.recommended, undefined);
   }
-  for (const state of [{}, { mode: 'oldest' }, { mode: 'updated' }, { search: 'クイズ' }]) {
+  for (const state of [{}, { mode: 'oldest' }, { mode: 'newest' }, { search: 'クイズ' }]) {
     const options = Object.keys(state).length ? { pinRecommended: true, ...state } : {};
     const ordinary = blogUtils.sortListedArticles(registry, options);
     assert.deepEqual(ordinary, blogUtils.sortListedArticles(registry, state));

@@ -142,15 +142,15 @@
         return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value ? value : '';
     }
 
-    function sortListedArticles(articles, { mode = 'newest', search = '', pinRecommended = false } = {}) {
+    function sortListedArticles(articles, { mode = 'updated', search = '', pinRecommended = false } = {}) {
         const scorer = root.PlayPointSearch || (typeof require === 'function' ? require('../js/article-search.js') : null);
-        const showRecommendation = pinRecommended && mode === 'newest' && !search;
+        const showRecommendation = pinRecommended && mode === 'updated' && !search;
         // 比較関数内で同じ記事の本文評価や日付解析を繰り返さない。順位・同点順は維持する。
         return articles.map((article, index) => {
             const published = validArticleDate(article.date);
             const modified = mode === 'updated' ? validArticleDate(article.modified) : '';
             const pinRank = showRecommendation ? PINNED_ARTICLE_IDS.indexOf(article.id) : -1;
-            return { article, index, pinRank, pinned: pinRank !== -1, date: modified > published ? modified : published,
+            return { article, index, pinRank, pinned: pinRank !== -1, published, date: modified > published ? modified : published,
                 score: mode === 'relevance' && search && scorer ? scorer.score(article, search, 'ja') : 0 };
         }).sort((a, b) => {
             const pinDiff = Number(b.pinned) - Number(a.pinned);
@@ -160,7 +160,13 @@
             if (difference) return difference;
             const left = a.date, right = b.date;
             if (!left || !right) return left ? -1 : right ? 1 : a.index - b.index;
-            return (mode === 'oldest' ? left.localeCompare(right) : right.localeCompare(left)) || a.index - b.index;
+            const dateDiff = mode === 'oldest' ? left.localeCompare(right) : right.localeCompare(left);
+            if (dateDiff) return dateDiff;
+            if (mode === 'updated' && a.published !== b.published) {
+                if (!a.published || !b.published) return a.published ? -1 : 1;
+                return b.published.localeCompare(a.published);
+            }
+            return a.index - b.index;
         }).map(item => item.pinned ? { ...item.article, recommended: true } : item.article);
     }
 
