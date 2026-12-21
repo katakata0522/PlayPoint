@@ -553,3 +553,17 @@ for (const [name, raw, readError, writeError, expected] of [
     assert.equal(runtime.toastCalls[0].type, failed ? 'error' : undefined);
   });
 }
+
+for (const scenario of ['add','remove','same-remote','silent','stale']) {
+ test('unchanged diary refresh latest summary: '+scenario,()=>{
+  const {a,b,open,read}=tabsWithDiary({points:'42',prize:''});const second=open('2');
+  writeWeek(second,'30','');if(scenario==='remove')writeWeek(second,'','');
+  if(scenario==='same-remote'||scenario==='stale')writeWeek(b,'60','');
+  let captures=[];a.diary.updateSummary=(data,summary)=>captures.push({data:toPlain(data),summary:toPlain(summary)});
+  const before=read();const value=scenario==='same-remote'?'60':'42';
+  a.pointsInput.value=value;a.prizeSelect.value='';a.diary.handleDiarySave({target:a.button},scenario==='silent');
+  assert.deepEqual(read(),before);assert.deepEqual(a.savedValues,[]);assert.deepEqual(a.analyticsEvents,[]);assert.deepEqual(a.dispatchedEvents,[]);
+  if(scenario==='silent'||scenario==='stale')assert.equal(captures.length,0);
+  else{assert.equal(captures.length,1);assert.deepEqual(captures[0].data,before);assert.equal(captures[0].summary.total,scenario==='remove'?42:scenario==='same-remote'?90:72);}
+ });
+}
