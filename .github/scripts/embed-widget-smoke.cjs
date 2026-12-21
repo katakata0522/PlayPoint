@@ -69,6 +69,28 @@ async function verifyWidgets(page, { baseUrl = '', source = fs.readFileSync(path
     }
     results.push({ lang: fixture.lang, main, reverse, invalidInputsChecked: 6, zeroChecked: true, passed: true });
   }
+  // A calendar month must agree with the main calculator, including leap years.
+  for (const [year, month, day, months] of [[2027, 6, 1, 6], [2028, 0, 1, 12], [2027, 11, 31, 0]]) {
+    await page.evaluate(([year, month, day]) => {
+      const NativeDate = window.__widgetSmokeNativeDate || window.Date;
+      window.__widgetSmokeNativeDate = NativeDate;
+      window.Date = class extends NativeDate {
+        constructor(...args) { super(...(args.length ? args : [year, month, day, 12])); }
+        static now() { return new NativeDate(year, month, day, 12).getTime(); }
+      };
+    }, [year, month, day]);
+    for (const fixture of CASES) {
+      const widget = page.locator(`div[data-lang="${fixture.lang}"] playpoint-widget`);
+      await widget.locator('#tab-main-btn').click();
+      await widget.locator('#current-status').selectOption('1.0');
+      await widget.locator('#needed-points').fill('120');
+      await widget.locator('#multiplier').selectOption('1');
+      await widget.locator('#calculate').click();
+      const expected = months ? [fixture.total, Math.ceil(fixture.total / months), months] : [fixture.total];
+      assert.deepEqual(numbers(await widget.locator('#result').innerText()), expected, `${fixture.lang}: ${year}-${month + 1}-${day}`);
+    }
+  }
+  await page.evaluate(() => { window.Date = window.__widgetSmokeNativeDate; delete window.__widgetSmokeNativeDate; });
   assert.deepEqual(blocked, [], 'ウィジェットが未承認の外部依存を要求した');
   assert.deepEqual(errors, [], 'ウィジェットの実行エラー');
   return { passed: true, mode: baseUrl ? 'production' : 'local', results, blocked, errors };
