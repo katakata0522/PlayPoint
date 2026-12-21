@@ -16,20 +16,44 @@ export function bindCalendarReminderEvents() {
     }
 }
 
+function escapeCalendarText(value) {
+    return value.replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+}
+
+function foldCalendarLine(line) {
+    const encoder = new TextEncoder();
+    let output = '', part = '', bytes = 0;
+    for (const char of line) {
+        const size = encoder.encode(char).length;
+        if (bytes + size > 75) {
+            output += part + '\r\n';
+            part = ' ';
+            bytes = 1;
+        }
+        part += char;
+        bytes += size;
+    }
+    return output + part;
+}
+
 // ICSファイルのダウンロードロジック
 export function downloadICS() {
     const config = CONFIGS[STATE.currentRegion];
     const texts = config.uiText;
-    const summary = texts.calSubject;
-    const description = texts.calDetails.replace(/\n/g, '\\n');
+    const summary = escapeCalendarText(texts.calSubject);
+    const description = escapeCalendarText(texts.calDetails);
 
-    const calendarWindow = getNextFridayCalendarWindow(STATE.currentRegion === 'US');
+    const now = new Date();
+    const calendarWindow = getNextFridayCalendarWindow(STATE.currentRegion === 'US', now);
+    const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
     const icsLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//PlayPoint//NONSGML Calendar//EN',
         'BEGIN:VEVENT',
+        `UID:weekly-reward-${STATE.currentRegion}-${calendarWindow.start}@playpoint-sim.com`,
+        `DTSTAMP:${stamp}`,
         `SUMMARY:${summary}`,
         `DESCRIPTION:${description}`,
         `DTSTART:${calendarWindow.start}`,
@@ -41,7 +65,7 @@ export function downloadICS() {
         'END:VEVENT',
         'END:VCALENDAR'
     ];
-    const icsString = icsLines.join('\r\n');
+    const icsString = icsLines.map(foldCalendarLine).join('\r\n') + '\r\n';
     const blob = new Blob([icsString], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
