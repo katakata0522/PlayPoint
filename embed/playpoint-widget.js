@@ -268,11 +268,10 @@
 
         // 年内の残り月数を算出
         getRemainingMonths(baseDate = new Date()) {
-            const date = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
-            if (date.getMonth() === 11 && date.getDate() === 31) return 0;
-            const nextYearStart = new Date(date.getFullYear() + 1, 0, 1);
-            const remainingDays = Math.max(0, Math.ceil((nextYearStart - date) / (1000 * 60 * 60 * 24)));
-            return Math.ceil(remainingDays / (365 / 12));
+            const month = baseDate.getMonth();
+            const day = baseDate.getDate();
+            if (month === 11 && day === 31) return 0;
+            return 12 - month;
         }
 
         // 現在のステータスに応じた目標ステータスの自動更新
