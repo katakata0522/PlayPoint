@@ -42,7 +42,27 @@ export const DIARY_PURE = {
             && Number(normalizedPoints) >= 10000;
     },
 
-    summarizeYear(yearData = {}) {
+    getFridays(year, month) {
+        const fridays = [];
+        const date = new Date(year, month - 1, 1);
+        while (date.getMonth() === month - 1) {
+            if (date.getDay() === 5) { fridays.push(new Date(date)); }
+            date.setDate(date.getDate() + 1);
+        }
+        return fridays;
+    },
+
+    monthPointEntries(monthData = {}, year = null, month = null) {
+        const hasCalendar = Number.isInteger(year) && Number.isInteger(month) && month >= 1 && month <= 12;
+        const weekCount = hasCalendar ? this.getFridays(year, month).length : 5;
+        return Object.entries(monthData).flatMap(([weekKey, week]) => {
+            if (hasCalendar && (!/^[1-5]$/.test(weekKey) || Number(weekKey) > weekCount)) return [];
+            const normalized = this.normalizePointsValue(week?.points);
+            return normalized === '' || normalized === null ? [] : [[Number(weekKey) - 1, Number(normalized)]];
+        });
+    },
+
+    summarizeYear(yearData = {}, year = null) {
         const monthlyTotals = Array.from({ length: 12 }, () => 0);
         const monthlyWeeks = Array.from({ length: 12 }, () => Array.from({ length: 5 }, () => 0));
         let total = 0;
@@ -50,11 +70,7 @@ export const DIARY_PURE = {
 
         for (let month = 1; month <= 12; month++) {
             const monthData = yearData[month] || {};
-            for (const [weekKey, week] of Object.entries(monthData)) {
-                const normalizedPoints = this.normalizePointsValue(week?.points);
-                if (normalizedPoints === '' || normalizedPoints === null) continue;
-                const points = Number(normalizedPoints);
-                const weekIndex = Number(weekKey) - 1;
+            for (const [weekIndex, points] of this.monthPointEntries(monthData, year, month)) {
                 monthlyTotals[month - 1] += points;
                 if (Number.isInteger(weekIndex) && weekIndex >= 0 && weekIndex < 5) {
                     monthlyWeeks[month - 1][weekIndex] = points;
@@ -73,15 +89,14 @@ export const DIARY_PURE = {
         };
     },
 
-    isNewYearBest(yearData = {}, nextPoints) {
+    isNewYearBest(yearData = {}, nextPoints, year = null) {
         const normalizedNext = this.normalizePointsValue(nextPoints);
         if (normalizedNext === '' || normalizedNext === null) return false;
         const existing = [];
-        for (const monthData of Object.values(yearData || {})) {
-            for (const week of Object.values(monthData || {})) {
-                const normalized = this.normalizePointsValue(week?.points);
-                if (normalized === '' || normalized === null) continue;
-                existing.push(Number(normalized));
+        for (const [monthKey, monthData] of Object.entries(yearData || {})) {
+            if (year !== null && !/^(?:[1-9]|1[0-2])$/.test(monthKey)) continue;
+            for (const [, points] of this.monthPointEntries(monthData || {}, year, Number(monthKey))) {
+                existing.push(points);
             }
         }
         return existing.length > 0 && Number(normalizedNext) > Math.max(...existing);
@@ -144,13 +159,7 @@ export const DIARY = {
 
     // 特定の月における金曜日の日付リストを取得するメソッド
     getFridays(year, month) {
-        const fridays = [];
-        const date = new Date(year, month - 1, 1);
-        while (date.getMonth() === month - 1) {
-            if (date.getDay() === 5) { fridays.push(new Date(date)); }
-            date.setDate(date.getDate() + 1);
-        }
-        return fridays;
+        return DIARY_PURE.getFridays(year, month);
     },
 
     getWeeklyExperienceCopy() {
@@ -543,7 +552,7 @@ export const DIARY = {
         row.classList.add('is-weekly-current', 'is-weekly-expanded');
         this.ensureWeeklyConfirmHint(row);
         this.configureCurrentWeekRecordState(row);
-        this.renderWeeklyAchievement(row, pointsValue, yearlySummary || DIARY_PURE.summarizeYear(yearData), false);
+        this.renderWeeklyAchievement(row, pointsValue, yearlySummary || DIARY_PURE.summarizeYear(yearData, STATE.diaryState.currentYear), false);
     },
 
     refreshWeeklyAchievement(weekNum, pointsValue, yearData, animate = false, milestoneText = '', yearlySummary = null) {
@@ -553,7 +562,7 @@ export const DIARY = {
         this.ensureWeeklyExperienceStyle();
         row.classList.add('is-weekly-current', 'is-weekly-expanded');
         this.ensureWeeklyConfirmHint(row);
-        this.renderWeeklyAchievement(row, pointsValue, yearlySummary || DIARY_PURE.summarizeYear(yearData), animate, milestoneText);
+        this.renderWeeklyAchievement(row, pointsValue, yearlySummary || DIARY_PURE.summarizeYear(yearData, STATE.diaryState.currentYear), animate, milestoneText);
     },
 
     // 日記（アワード）画面のレンダリング
@@ -574,7 +583,7 @@ export const DIARY = {
         this.renderMonthSelector();
         const data = this.loadDiaryData();
         const yearData = data[STATE.diaryState.currentYear] || {};
-        const yearlySummary = DIARY_PURE.summarizeYear(yearData);
+        const yearlySummary = DIARY_PURE.summarizeYear(yearData, STATE.diaryState.currentYear);
         this.renderWeekInputs(data, yearlySummary);
         this.updateSummary(data, yearlySummary);
     },
@@ -675,15 +684,13 @@ export const DIARY = {
         const yearData = data[STATE.diaryState.currentYear] || {};
         const monthData = yearData[STATE.diaryState.currentMonth] || {};
         let monthlyTotal = 0, monthlyWeeksWithPoints = 0;
-        Object.values(monthData).forEach(week => {
-            const normalizedPoints = DIARY_PURE.normalizePointsValue(week?.points);
-            if (normalizedPoints === '' || normalizedPoints === null) return;
-            monthlyTotal += Number(normalizedPoints);
+        for (const [, points] of DIARY_PURE.monthPointEntries(monthData, STATE.diaryState.currentYear, STATE.diaryState.currentMonth)) {
+            monthlyTotal += points;
             monthlyWeeksWithPoints++;
-        });
+        }
         STATE.dom.monthlyTotal.textContent = monthlyTotal.toLocaleString(config.lang);
         STATE.dom.monthlyAverage.textContent = (monthlyWeeksWithPoints > 0 ? (monthlyTotal / monthlyWeeksWithPoints).toFixed(1) : '0.0');
-        const resolvedYearlySummary = yearlySummary || DIARY_PURE.summarizeYear(yearData);
+        const resolvedYearlySummary = yearlySummary || DIARY_PURE.summarizeYear(yearData, STATE.diaryState.currentYear);
         STATE.dom.yearlyTotal.textContent = resolvedYearlySummary.total.toLocaleString(config.lang);
         STATE.dom.yearlyAverage.textContent = resolvedYearlySummary.average.toFixed(1);
         this.renderYearChart(resolvedYearlySummary);
@@ -806,7 +813,7 @@ export const DIARY = {
         }
         const yearDataBeforeSave = data?.[yearKey] || {};
         const isYearBest = normalizedPoints !== ''
-            && DIARY_PURE.isNewYearBest(yearDataBeforeSave, normalizedPoints);
+            && DIARY_PURE.isNewYearBest(yearDataBeforeSave, normalizedPoints, yearKey);
 
         if (!hasMeaningfulEntry) {
             if (!previousEntry) {
@@ -818,7 +825,7 @@ export const DIARY = {
             this.cleanEmptyDiaryContainers(data, yearKey, monthKey);
             if (!this.saveDiaryData(data)) return;
             const nextYearData = data[yearKey] || {};
-            const nextYearlySummary = DIARY_PURE.summarizeYear(nextYearData);
+            const nextYearlySummary = DIARY_PURE.summarizeYear(nextYearData, yearKey);
             this.reflectSavedWeek(weekNum, null);
             this.updateSummary(data, nextYearlySummary);
             this.refreshWeeklyAchievement(weekNum, '', nextYearData, false, '', nextYearlySummary);
@@ -836,7 +843,7 @@ export const DIARY = {
             if (!isSilent) {
                 this.reflectSavedWeek(weekNum, previousEntry);
                 const currentYearData = data[yearKey] || {};
-                const currentYearlySummary = DIARY_PURE.summarizeYear(currentYearData);
+                const currentYearlySummary = DIARY_PURE.summarizeYear(currentYearData, yearKey);
                 this.updateSummary(data, currentYearlySummary);
                 this.refreshWeeklyAchievement(weekNum, normalizedPoints, currentYearData, true, '', currentYearlySummary);
                 UI.showToast(texts.toastDiarySaveSuccess);
@@ -858,7 +865,7 @@ export const DIARY = {
         ANALYTICS.markEngaged();
 
         const nextYearData = data[yearKey] || {};
-        const nextYearlySummary = DIARY_PURE.summarizeYear(nextYearData);
+        const nextYearlySummary = DIARY_PURE.summarizeYear(nextYearData, yearKey);
         this.reflectSavedWeek(weekNum, nextEntry);
         this.updateSummary(data, nextYearlySummary);
         if (!isSilent) {
