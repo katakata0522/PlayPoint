@@ -372,7 +372,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     await page.waitForFunction(()=>document.querySelector('#sort-toggle')?.value==='relevance');
     assert(await page.locator('#game-title-filter').isHidden(), 'キーワード検索だけならゲーム選択は隠れたまま');
     assert.equal(await page.locator('.reader-hub-entry').isVisible(),false,'検索中は入門案内を畳む');
-    assert.equal(await page.locator('.reader-question-links').isVisible(),false,'検索結果前のおすすめを畳む');
+    assert.equal(await page.locator('.reader-question-links').count(),0,'ノイズになる質問リンク枠を表示しない');
     await page.reload({waitUntil:'domcontentloaded'}); await cards(page);
     assert.equal(await page.locator('.reader-hub-entry').isVisible(),false,'再読込でも絞り込み表示を復元');
     await page.locator('.filter-reset-inline').click();
@@ -446,10 +446,11 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     await page.goForward();
     await page.waitForFunction(()=>document.querySelector('#search-input').value==='ポイント 有効期限');
     await page.locator('.filter-reset-inline').click();
-    assert(await page.locator('.reader-question-links').isHidden(),'おすすめリンクは上部へ戻さない');
+    assert.equal(await page.locator('.reader-question-links').count(),0,'おすすめリンク枠は置かない');
     await openMenu(page);
-    assert(await page.locator('.reader-question-links').isVisible(),'メニュー内でおすすめリンクを使える');
-    await page.getByRole('link',{name:'次の増量はいつ？',exact:true}).click();
+    assert.equal(await page.locator('.reader-question-links').count(),0,'メニュー内にもノイズ枠を出さない');
+    await closeMenu(page);
+    await goto(page,'latest/#next-campaign-title');
     await page.evaluate(()=>document.fonts.ready);
     await page.waitForFunction(()=>{const r=document.querySelector('#next-campaign-title')?.getBoundingClientRect();return r && r.top>=document.querySelector('.guide-header').getBoundingClientRect().bottom && r.top<innerHeight/2;});
 
