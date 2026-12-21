@@ -842,7 +842,10 @@ export const DIARY = {
         if (isUnchanged) {
             if (!isSilent) {
                 this.reflectSavedWeek(weekNum, previousEntry);
-                this.refreshWeeklyAchievement(weekNum, normalizedPoints, data[yearKey] || {}, true);
+                const currentYearData = data[yearKey] || {};
+                const currentYearlySummary = DIARY_PURE.summarizeYear(currentYearData, yearKey);
+                this.updateSummary(data, currentYearlySummary);
+                this.refreshWeeklyAchievement(weekNum, normalizedPoints, currentYearData, true, '', currentYearlySummary);
                 UI.showToast(texts.toastDiarySaveSuccess);
                 if (!this.isCurrentDiaryWeek(weekNum)) this.showSaveConfirmation(e.target, texts);
             }

@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'playpoint-calc-v';
-const CACHE_NAME = 'playpoint-calc-v20261221_1155-f8d945ce';
+const CACHE_NAME = 'playpoint-calc-v20261221_1155-0a3cc9e8';
 // 計算機・日記と記事一覧の起動画面を先読みし、個別の記事は閲覧時に保存する。
 const ASSETS = [
   './js/ad-url-privacy.js?v=23412c06ee',

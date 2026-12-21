@@ -554,6 +554,19 @@ for (const [name, raw, readError, writeError, expected] of [
   });
 }
 
+for (const scenario of ['add','remove','same-remote','silent','stale']) {
+ test('unchanged diary refresh latest summary: '+scenario,()=>{
+  const {a,b,open,read}=tabsWithDiary({points:'42',prize:''});const second=open('2');
+  writeWeek(second,'30','');if(scenario==='remove')writeWeek(second,'','');
+  if(scenario==='same-remote'||scenario==='stale')writeWeek(b,'60','');
+  let captures=[];a.diary.updateSummary=(data,summary)=>captures.push({data:toPlain(data),summary:toPlain(summary)});
+  const before=read();const value=scenario==='same-remote'?'60':'42';
+  a.pointsInput.value=value;a.prizeSelect.value='';a.diary.handleDiarySave({target:a.button},scenario==='silent');
+  assert.deepEqual(read(),before);assert.deepEqual(a.savedValues,[]);assert.deepEqual(a.analyticsEvents,[]);assert.deepEqual(a.dispatchedEvents,[]);
+  if(scenario==='silent'||scenario==='stale')assert.equal(captures.length,0);
+  else{assert.equal(captures.length,1);assert.deepEqual(captures[0].data,before);assert.equal(captures[0].summary.total,scenario==='remove'?42:scenario==='same-remote'?90:72);}
+ });
+}
 
 test('calendar summaries match actual Friday rows, excluding invisible legacy entries without mutation', () => {
   const {pure} = createRuntime();
@@ -589,4 +602,17 @@ test('calendar summaries match actual Friday rows, excluding invisible legacy en
     assert.equal(JSON.stringify(data), before);
   }
   assert.equal(months, 972);
+});
+
+
+test('unchanged save refresh uses calendar-aware summary after independent retention fix',()=>{
+ const initial={2026:{8:{1:{points:'42',prize:''},5:{points:'5000',prize:'legacy'}}}};
+ const sharedDiary={raw:JSON.stringify(initial)};
+ const r=createRuntime({sharedDiary});
+ const summary=[];r.diary.updateSummary=(data,yearly)=>summary.push(toPlain(yearly));
+ r.pointsInput.value='42';r.prizeSelect.value='';
+ r.diary.handleDiarySave({target:r.button});
+ assert.equal(summary.length,1);assert.equal(summary[0].total,42);
+ assert.equal(summary[0].recordedWeeks,1);assert.equal(sharedDiary.raw,JSON.stringify(initial));
+ assert.deepEqual(r.savedValues,[]);assert.deepEqual(r.analyticsEvents,[]);assert.deepEqual(r.dispatchedEvents,[]);
 });
