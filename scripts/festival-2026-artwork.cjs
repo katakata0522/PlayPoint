@@ -74,7 +74,7 @@ const cards = {
     wide: [photo('status-skill-bonuses.webp', [308, 374, 1073, 282], [13, 8, 1174, 412])]
   },
   '2026-12-08-diamond-valley-2026-useful-tips': {
-    title: '街とミニゲームの便利ワザ6選', theme: '#354a36', paper: '#e3ead0',
+    title: '街とミニゲームの便利ワザ9選', theme: '#354a36', paper: '#e3ead0',
     alt: '中央広場の青い日よけの店。野菜売り場の前にいる交換師の頭上に丸い交換マークが浮かぶ',
     square: [photo('plaza-material-trader.webp', [827, 160, 304, 304])],
     wide: [photo('plaza-material-trader.webp', [373, 190, 855, 305])]
@@ -184,6 +184,15 @@ const cards = {
     wide: [
       { file: '2026-12/diamond-valley-x-quiz/umamusume-x-quiz.webp', crop: [0, 0, 1080, 810], box: [28, 12, 540, 404] },
       { file: '2026-12/diamond-valley-x-quiz/genshin-x-quiz.webp', crop: [0, 0, 1080, 810], box: [632, 12, 540, 404] }
+    ]
+  },
+  '2026-12-21-diamond-valley-2026-week3': {
+    title: '3週目攻略｜第3週の鍵は討伐＆変則日程', theme: '#4a2330', paper: '#fdf1f2',
+    alt: '3週目報酬のカウントダウン画面と、深淵の森クリア時に鍵がドロップした画面',
+    square: [photo('week3-chests-screen.webp', [78, 165, 378, 378])],
+    wide: [
+      photo('week3-chests-screen.webp', [60, 110, 1410, 560], [20, 14, 650, 400]),
+      photo('week3-battle-key-drop.webp', [100, 30, 1336, 860], [690, 14, 490, 400])
     ]
   }
 };

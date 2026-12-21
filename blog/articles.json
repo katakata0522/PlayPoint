@@ -721,7 +721,7 @@
   {
     "id": "2026-12-13-diamond-valley-2026-guerrilla-characters",
     "title": "ゲリラキャラを探せ！毎日30分限定で1万pt抽選｜一般会員の応募条件【大感謝祭2026】",
-    "listTitle": "ゲリラキャラを探せ！1万pt抽選｜12/14〜18毎日30分の応募条件",
+    "listTitle": "【受付終了】ゲリラキャラを探せ！1万pt抽選｜当選DM時期と応募条件",
     "date": "2026-12-13",
     "modified": "2026-12-13",
     "category": "キャンペーン",
@@ -734,7 +734,7 @@
       "Xキャンペーン"
     ],
     "description": "12月14日〜18日の5日間、毎日30分間限定で街にキャラが出現する「ゲリラキャラを探せ！キャンペーン」（正式名称：アプリゲームキャラクターかくれんぼキャンペーン）を解説。応募期間12/20 23:59までのスクショ＆引用RP手順、10,000pt×100名の条件と一般会員の参加可否を整理しました。",
-    "listDescription": "毎日30分限定で街に出現するキャラをスクショ＆引用RPで1万pt×100名。12/20 23:59締切、一般会員も参加OKの条件を解説。",
+    "listDescription": "12/20 23:59で応募受付終了。応募済みの方に向けた当選DM時期（2027/1/11以降）と企画条件の記録。",
     "file": "../articles/2026-12-13-diamond-valley-2026-guerrilla-characters.html",
     "thumbnail": "../articles/thumbnails/2026-12-13-diamond-valley-2026-guerrilla-characters-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -5038,7 +5038,7 @@
     "title": "深淵の森のスライム討伐｜ダメージの上げ方と素材の使い道・終盤の敵出現【大感謝祭2026】",
     "listTitle": "深淵の森のスライム討伐｜ダメージ上げ・残り9秒の敵出現",
     "date": "2026-12-08",
-    "modified": "2026-12-14",
+    "modified": "2026-12-21",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -5053,7 +5053,7 @@
       "攻撃力"
     ],
     "description": "街マップ左上の「深淵の森」では、スライムを討伐するとダメージを育てられます。黄色スライム優先の立ち回り、残り9秒前後で敵が出なくなった実測、素材の納品・交換、第2週の鍵確認結果もまとめました。",
-    "listDescription": "黄色スライム優先の戦い方に加え、残り9秒前後で新規の敵が出なくなった実測や第2週の鍵確認結果をまとめました。",
+    "listDescription": "黄色スライム優先の立ち回りや終盤の敵出現実測に加え、第3週（12/21〜28）の鍵ドロップ確認も反映。",
     "file": "../articles/2026-12-08-diamond-valley-2026-battle-guide.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-battle-guide-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -5077,10 +5077,10 @@
   },
   {
     "id": "2026-12-08-diamond-valley-2026-useful-tips",
-    "title": "街の移動・素材の色交換・釣りで役立つ小ワザ6選｜ダイヤモンドバレー【大感謝祭2026】",
-    "listTitle": "街マップ・素材の色交換・釣りで使える小ワザ6選",
+    "title": "街の移動・素材の色交換・謎解き＆釣りで役立つ小ワザ9選｜ダイヤモンドバレー【大感謝祭2026】",
+    "listTitle": "街マップ・素材の色交換・謎解き＆釣りで使える小ワザ9選",
     "date": "2026-12-08",
-    "modified": "2026-12-11",
+    "modified": "2026-12-21",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -5094,8 +5094,8 @@
       "素材交換",
       "地図移動"
     ],
-    "description": "素材の色交換は中央広場の右側へ。交換マークの住人に話しかけると、余った素材2個を同じ種類の別の色1個に替えられます。街マップでの移動、鉱山からの帰り方、バッグの空きを見るコツも実際の画面で紹介します。",
-    "listDescription": "素材の色交換は中央広場の右側へ。交換マークの住人に話しかけると、余った素材2個を同じ種類の別の色1個に替えられます。街マップでの移動、鉱山からの帰り方、バッグの空きを見るコツも実際の画面で紹介します。",
+    "description": "素材の色交換や街マップの時短移動に加え、コラボ謎解き部屋のパズルピース色変化による進捗確認、森の奥の「伝説の剣」武器スキン、巨大な湖の船で床を突き破って釣るお遊び小ネタまで9選でまとめました。",
+    "listDescription": "右上の矢印での即帰還や2:1色変換に加え、パズルピース進捗、伝説の剣スキン、船の床釣り小ネタまで9選で紹介。",
     "file": "../articles/2026-12-08-diamond-valley-2026-useful-tips.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-useful-tips-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -5210,7 +5210,7 @@
     "title": "週間報酬の紫の宝箱と鍵の開け方｜第2週は採掘で鍵3本＆Lv75報酬の実測【大感謝祭2026】",
     "listTitle": "週間報酬の宝箱と鍵の開け方｜第2週は採掘で鍵3本＆Lv75実測",
     "date": "2026-12-08",
-    "modified": "2026-12-14",
+    "modified": "2026-12-21",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -5226,7 +5226,7 @@
       "レベル75"
     ],
     "description": "Google Play 大感謝祭2026の週間報酬（第1週〜第4週）攻略。第1週は釣りで青い鍵3本、12月14日切替後の第2週は採掘で緑の宝箱を開ける黄色い鍵3本がそろった実測、Valley Passレベル75の紫の宝箱500ダイヤ結果をまとめました。",
-    "listDescription": "12/14 0時の第2週切替実測を反映。第1週は釣り、第2週は採掘で鍵3本がそろい、緑・紫の宝箱とも500ダイヤを確認。",
+    "listDescription": "第1週（釣り）〜第3週（討伐）の鍵と赤・紫箱500ダイヤ実測、Lv.75マスターキー、12/28（月）までの変則日程を整理。",
     "file": "../articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
     "thumbnail": "../articles/thumbnails/2026-12-08-diamond-valley-2026-weekly-chests-scene-square-v1.webp",
     "thumbnailKind": "generic",
@@ -5465,7 +5465,7 @@
     "title": "Google Play 大感謝祭2026完全ガイド｜無課金での進め方・限定部屋・景品応募",
     "listTitle": "大感謝祭2026完全ガイド｜無課金での進め方・12/14限定部屋・景品応募",
     "date": "2026-12-07",
-    "modified": "2026-12-14",
+    "modified": "2026-12-21",
     "category": "キャンペーン",
     "browseCategory": "最新情報・イベント",
     "tags": [
@@ -6184,6 +6184,56 @@
       [
         "/articles/2026-10-15-google-play-purchase-history-budget.html",
         "Google Playの課金履歴"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-21-diamond-valley-2026-week3",
+    "title": "Google Play 大感謝祭2026の3週目攻略｜鍵は深淵の森の討伐＆12月28日までの変則日程",
+    "listTitle": "3週目攻略｜鍵は深淵の森の討伐＆12/28までの変則日程",
+    "date": "2026-12-21",
+    "modified": "2026-12-21",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "ダイヤモンドバレー",
+      "週間報酬",
+      "深淵の森"
+    ],
+    "description": "12月21日から始まったGoogle Play 大感謝祭2026（DIAMOND VALLEY）第3週の実機検証まとめ。第3週の鍵は深淵の森（スライム討伐）でドロップし、赤の宝箱・紫の宝箱ともダイヤモンド500個を確認。案内文「赤色の鍵」とドロップ時の黄色アイコンの違い、Lv.75マスターキーの挙動、12月28日23:59までの変則日程を整理しています。",
+    "listDescription": "第3週の鍵は深淵の森（討伐）でドロップし、赤・紫箱とも500ダイヤ確認。黄色い鍵仕様や12/28（月）までの変則日程を整理。",
+    "file": "../articles/2026-12-21-diamond-valley-2026-week3.html",
+    "thumbnail": "../articles/thumbnails/2026-12-21-diamond-valley-2026-week3-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-21-diamond-valley-2026-week3-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集（全26記事一覧）"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
+        "週間報酬の紫の宝箱と鍵の開け方｜全4週の予定と第1〜3週実測"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-battle-guide.html",
+        "深淵の森のスライム討伐｜ダメージの上げ方と終盤の敵出現"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-week2.html",
+        "大感謝祭2026の2週目攻略｜報酬切替の実測と採掘の鍵検証"
+      ],
+      [
+        "/articles/2026-12-13-diamond-valley-2026-four-campaigns-checklist.html",
+        "大感謝祭2026の同時開催キャンペーン総まとめ｜VIP部屋・X企画の締切確認"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-useful-tips.html",
+        "街の移動・素材の色交換・パズル＆伝説の剣など小ワザ9選"
       ]
     ]
   }
