@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { INTERNATIONAL_LOCALES } = require('./locale-ids.cjs');
 const PICKS = Object.freeze({
-  ja: ['DIAMOND VALLEY', '/campaign/diamond-valley-2026/', 'Google Play 大感謝祭2026 攻略特集', 'クイズ全60問＋第2週の鍵実測・特別な部屋5問・ゲリラキャラ攻略まで全25記事を読めます。', null],
+  ja: ['DIAMOND VALLEY', '/campaign/diamond-valley-2026/', 'Google Play 大感謝祭2026 攻略特集', 'クイズ全65問の答えから景品応募まで。VIP向けの第3週攻略も！', null],
   en: ['Before you buy', '/en/articles/google-play-points-promotion-not-applied.html', 'Check whether your Play Points offer applies', 'Eligibility, activation and deadlines', null],
   ko: ['구매 전 확인', '/ko/articles/google-play-points-promotion-not-applied.html', '내 구매에 포인트 프로모션이 적용되는지 확인하기', '대상·활성화·기한 확인', null],
   tw: ['購買前確認', '/tw/articles/google-play-points-promotion-not-applied.html', '確認你的購買是否符合點數優惠條件', '適用資格、啟用方式與期限', null]
@@ -16,9 +16,9 @@ function renderSpotlight(locale) {
     const flame = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>';
     const guides = [
       ['/articles/2026-12-08-diamond-valley-2026-quiz.html', 'クイズ全60問の答え'],
-      ['/articles/2026-12-10-diamond-valley-2026-vip-quiz.html', 'VIP限定部屋5問'],
-      ['/articles/2026-12-08-diamond-valley-2026-prizes-list.html', '景品の必要ダイヤ'],
-      ['/articles/2026-12-08-diamond-valley-2026-valley-pass.html', 'Valley Passの報酬']
+      ['/articles/2026-12-10-diamond-valley-2026-vip-quiz.html', '特別な部屋5問'],
+      ['/articles/2026-12-21-diamond-valley-2026-week3.html', '第3週の鍵・宝箱'],
+      ['/articles/2026-12-08-diamond-valley-2026-prizes-list.html', '景品の必要ダイヤ']
     ];
     const links = guides.map(([url, name]) => `<a href="${url}">${name}</a>`).join('');
     return `<!-- reader-spotlight:start --><aside class="reader-spotlight" data-reader-spotlight${timing}>${thumb}<div class="hub-spotlight-body"><div class="hub-spotlight-kicker">${flame}<span class="reader-spotlight-label">${label}</span></div><h2 class="hub-spotlight-title"><a href="${href}">${title}</a></h2><span class="reader-spotlight-until">${until}</span><nav class="hub-spotlight-links" aria-label="大感謝祭の攻略記事">${links}</nav></div></aside><!-- reader-spotlight:end -->`;

@@ -342,7 +342,16 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
     const before = fs.readFileSync(featureFile, 'utf8');
     const feature = { href: DIAMOND_VALLEY_FEATURE, category: 'キャンペーン', browseCategory: '最新情報・イベント' };
     const related = catalog.filter(isDiamondValleyArticle);
-    const sidebar = renderSidebar(feature, 'reference', related, catalog, root, imageCache);
+    // 特集だけは今週の報酬と景品を優先。受付終了の企画や他記事の導線は変えない。
+    const featurePicks = [
+      ['/articles/2026-12-21-diamond-valley-2026-week3.html', 'VIP向け｜第3週の鍵・宝箱'],
+      ['/articles/2026-12-08-diamond-valley-2026-prizes-list.html', '景品一覧と必要ダイヤ']
+    ].flatMap(([href, label]) => {
+      const article = related.find(item => item.href === href);
+      return article ? [{ ...article, label }] : [];
+    });
+    const featureRelated = [...featurePicks, ...related.filter(item => !featurePicks.some(pick => pick.href === item.href))];
+    const sidebar = renderSidebar(feature, 'reference', featureRelated, catalog, root, imageCache);
     let after = before;
     if (after.includes('<!-- guide-header:start -->')) {
       after = after.replace(/<!-- guide-header:start -->[\s\S]*?<!-- guide-header:end -->/, `<!-- guide-header:start -->${renderHeader(false, DIAMOND_VALLEY_FEATURE)}<!-- guide-header:end -->`);

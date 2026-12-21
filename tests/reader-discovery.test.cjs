@@ -48,8 +48,8 @@ test('注目枠は各地域の案内を表示し、日本語では新着攻略�
       assert.deepEqual(links.slice(1), [
         '/articles/2026-12-08-diamond-valley-2026-quiz.html',
         '/articles/2026-12-10-diamond-valley-2026-vip-quiz.html',
-        '/articles/2026-12-08-diamond-valley-2026-prizes-list.html',
-        '/articles/2026-12-08-diamond-valley-2026-valley-pass.html'
+        '/articles/2026-12-21-diamond-valley-2026-week3.html',
+        '/articles/2026-12-08-diamond-valley-2026-prizes-list.html'
       ]);
       for (const link of links.slice(1)) {
         const [url, id] = link.split('#');
@@ -87,3 +87,48 @@ test('注目記事は並び順に依存せず、期限を過ぎると開いた�
   timers[0]();
   assert.equal(pick.hidden,true);
 });
+
+// Festival feature contract on the verified weekly update.
+{
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const feature = read('campaign/diamond-valley-2026/index.html');
+const week3 = '/articles/2026-12-21-diamond-valley-2026-week3.html';
+const prizes = '/articles/2026-12-08-diamond-valley-2026-prizes-list.html';
+test('Japanese spotlight retains quiz-first priority and links to current weekly reward', () => {
+  const markup = renderSpotlight('ja');
+  const stored = read('blog/index.html').match(/<!-- reader-spotlight:start -->[\s\S]*?<!-- reader-spotlight:end -->/)[0];
+  assert.equal(markup, stored);
+  const nav = markup.match(/<nav class="hub-spotlight-links"[\s\S]*?<\/nav>/)[0];
+  const links = [...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1],m[2]]);
+  assert.deepEqual(links, [
+    ['/articles/2026-12-08-diamond-valley-2026-quiz.html','クイズ全60問の答え'],
+    ['/articles/2026-12-10-diamond-valley-2026-vip-quiz.html','特別な部屋5問'],
+    [week3,'第3週の鍵・宝箱'],
+    [prizes,'景品の必要ダイヤ']
+  ]);
+  assert.match(markup,/クイズ全65問の答えから景品応募まで。VIP向けの第3週攻略も！/);
+  for (const [href] of links) assert.ok(fs.existsSync(path.join(root,href.slice(1))));
+});
+test('festival mobile shortcut reaches weekly section without removing level-up path', () => {
+  assert.ok(feature.includes('<a href="#rewards">第3週の報酬・レベル上げ</a>'));
+  const section = feature.match(/<section class="dv-section" id="rewards"[\s\S]*?<\/section>/)[0];
+  assert.equal(section.match(/<a class="dv-card[^"]*" href="([^"]+)"/)[1],week3);
+  assert.ok(section.includes('/articles/2026-12-08-diamond-valley-2026-level100.html'));
+});
+test('festival sidebar prioritizes active weekly and prize links without relabeling article titles', () => {
+  const sidebar = feature.match(/<section class="sidebar-widget sidebar-widget--next[\s\S]*?<\/section>/)[0];
+  assert.ok(sidebar.includes('href="'+week3+'">VIP向け｜第3週の鍵・宝箱</a>'));
+  assert.ok(sidebar.includes('href="'+prizes+'">景品一覧と必要ダイヤ</a>'));
+  assert.ok(!sidebar.includes('guerrilla-characters'));
+  assert.ok(feature.includes('href="/articles/2026-12-13-diamond-valley-2026-guerrilla-characters.html"'));
+});
+test('all 26 collection entries remain in the linked content and schema', () => {
+  const itemList = [...feature.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x=>JSON.parse(x[1])).flatMap(x=>x['@graph']||[x]).find(x=>x['@type']==='ItemList');
+  const visible = [...feature.matchAll(/<a class="dv-(?:card|start)[^"]*" href="([^"]+)"/g)].map(x=>x[1]);
+  const listed = itemList.itemListElement.map(x=>new URL(x.url).pathname);
+  assert.equal(new Set(visible).size,26);
+  assert.equal(itemList.numberOfItems,26);
+  assert.deepEqual([...new Set(visible)].sort(),[...new Set(listed)].sort());
+});
+
+}
