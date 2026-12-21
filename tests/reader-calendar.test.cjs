@@ -27,3 +27,34 @@ test('選択した確認日だけを有限回の終日予定として書き出�
   assert.ok(data.split('\r\n').every(line => Buffer.byteLength(line, 'utf8') <= 75));
   assert.equal(data.replaceAll('\r\n', '').includes('\n'), false);
 });
+
+
+test('weekly diary exports compliant calendar events while keeping existing schedules and text', () => {
+  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+  const { PP_REGION_CONFIGS: CONFIGS, getNextFridayCalendarWindow } = require('./helpers/playpoint-calculator-test-context.cjs').loadCalculatorContext();
+  const source = fs.readFileSync(path.join(__dirname, '../js/calendar-reminder.js'), 'utf8')
+    .replace(/^import .*;\s*$/gm, '').replace(/^export\s+/gm, '');
+  const dates = ['2026-12-24T23:59:00Z','2026-12-25T00:59:59Z','2026-12-25T01:00:00Z','2026-12-25T13:59:59Z','2026-12-25T14:00:00Z','2026-12-31T23:59:00Z','2027-01-01T00:00:00Z','2028-02-29T23:59:00Z'];
+  const decode = value => value.replace(/\\([nN,;\\])/g, (_, c) => c === 'n' || c === 'N' ? '\n' : c);
+  for (const region of ['JP','US','KR','TW']) for (const date of dates) {
+    let raw, filename, clickCount = 0, event, type;
+    const texts = CONFIGS[region].uiText, now = new Date(date);
+    const FixedDate = class extends Date { constructor(...args) { super(...(args.length ? args : [now.getTime()])); } };
+    const c = { CONFIGS, STATE: { currentRegion: region }, ANALYTICS: { track(name, fields) { event = [name, fields.region, fields.calendar_type]; } },
+      getNextFridayCalendarWindow, Date: FixedDate, TextEncoder,
+      Blob: class { constructor(parts, options) { raw = parts.join(''); type = options.type; } },
+      URL: { createObjectURL() { return 'blob:synthetic'; }, revokeObjectURL() {} },
+      document: { createElement() { return { click() { filename = this.download; clickCount++; } }; }, body: { appendChild(){}, removeChild(){} } } };
+    vm.runInNewContext(source + '\ndownloadICS();', c);
+    const window = getNextFridayCalendarWindow(region === 'US', now);
+    const fields = Object.fromEntries(raw.replace(/\r\n[ \t]/g, '').split('\r\n').filter(line => line.includes(':')).map(line => [line.slice(0,line.indexOf(':')),line.slice(line.indexOf(':')+1)]));
+    assert.equal(fields.UID, 'weekly-reward-' + region + '-' + window.start + '@playpoint-sim.com');
+    assert.equal(fields.DTSTAMP, now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z'));
+    assert.equal(fields.DTSTART, window.start);assert.equal(fields.DTEND, window.end);
+    assert.equal(fields.RRULE,'FREQ=WEEKLY;BYDAY=FR');assert.equal(fields.STATUS,'CONFIRMED');
+    assert.equal(decode(fields.SUMMARY), texts.calSubject);assert.equal(decode(fields.DESCRIPTION), texts.calDetails);
+    assert.ok(raw.endsWith('\r\n'));assert.ok(raw.split('\r\n').every(line => Buffer.byteLength(line,'utf8') <= 75));
+    assert.equal(filename, texts.icsFilename); assert.equal(type,'text/calendar;charset=utf-8');assert.equal(clickCount,1);
+    assert.deepEqual(event,['calendar_reminder_added',region,'ical']);
+  }
+});
