@@ -527,7 +527,8 @@ export const CALC = {
         const targetStatusLabel = STATE.dom.result.dataset.targetStatusLabel;
         if (!STATE.dom.result.classList.contains(CONSTANTS.CLASS_HAS_RESULT) || !requiredYen || !targetStatusLabel) return;
 
-        const config = CONFIGS[STATE.currentRegion];
+        const region = STATE.currentRegion;
+        const config = CONFIGS[region];
         const texts = config.uiText;
         const formattedYen = parseFloat(requiredYen).toLocaleString(config.lang);
         const shareUrl = STATE.dom.result.dataset.shareUrl || 'https://playpoint-sim.com/';
@@ -538,11 +539,19 @@ export const CALC = {
             .replace('{symbol}', config.currencySymbol)
             .replace('{url}', shareUrl);
 
-        navigator.clipboard.writeText(textToCopy)
+        let write;
+        try {
+            if (typeof navigator.clipboard?.writeText !== 'function') throw new Error('Clipboard unavailable');
+            write = navigator.clipboard.writeText(textToCopy);
+        } catch {
+            UI.showToast(texts.toastCopyError, 'error');
+            return;
+        }
+        Promise.resolve(write)
             .then(() => {
                 ANALYTICS.track('share_url_copied', {
                     calculation_mode: 'rank_up',
-                    region: STATE.currentRegion,
+                    region,
                     target_status: targetStatusLabel
                 });
                 UI.showToast(texts.toastCopySuccess);

@@ -382,3 +382,19 @@ test('タブだけのリンクは直接遷移・一時プリセットのどち�
     assert.equal(invalid.calls.at(-1), calculation, '明示的な不正値は既存の入力検証に渡す');
   }
 });
+
+test('main calculation clipboard preserves failure notification and invocation region',async()=>{
+ const src=fs.readFileSync(path.join(root,'js','calculator.js'),'utf8'),a=src.indexOf('    copyResult() {'),b=src.indexOf('    handleTweet() {',a);
+ for(const region of ['JP','US','KR','TW','HK','IN'])for(const mode of ['success','reject','missing','method-missing','throw','delayed']){
+  const events=[],toasts=[],copies=[];let resolve;
+  const cfg={lang:'en-US',currencySymbol:'$',uiText:{copyResultTemplate:'{status} {yen}{symbol} {url}',toastCopyError:'error',toastCopySuccess:'success'}};
+  const STATE={currentRegion:region,dom:{copyButton:{},result:{dataset:{requiredYen:'1000',targetStatusLabel:'Gold',shareUrl:'https://playpoint-sim.com/'},classList:{contains:()=>true}}}};
+  const nav=mode==='missing'?{}:mode==='method-missing'?{clipboard:{}}:{clipboard:{writeText(text){copies.push(text);if(mode==='throw')throw Error('blocked');if(mode==='reject')return Promise.reject(Error('blocked'));if(mode==='delayed')return new Promise(r=>resolve=r);return Promise.resolve()}}};
+  const ctx={STATE,CONFIGS:{[region]:cfg},CONSTANTS:{CLASS_HAS_RESULT:'has-result'},navigator:nav,UI:{showToast:(...args)=>toasts.push(args)},ANALYTICS:{track:(...args)=>events.push(args)}};
+  vm.runInNewContext('globalThis.calc={'+src.slice(a,b)+'};',ctx);assert.doesNotThrow(()=>ctx.calc.copyResult());
+  if(mode==='delayed'){STATE.currentRegion='other';resolve();}
+  await new Promise(r=>setImmediate(r));
+  if(['success','delayed'].includes(mode)){assert.deepEqual(toasts,[['success']]);assert.equal(events.length,1);assert.equal(events[0][1].region,region);assert.equal(copies[0],'Gold 1,000$ https://playpoint-sim.com/');}
+  else {assert.deepEqual(toasts,[['error','error']]);assert.equal(events.length,0);}
+ }
+});
