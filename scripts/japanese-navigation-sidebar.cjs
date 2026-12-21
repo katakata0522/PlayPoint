@@ -341,7 +341,14 @@ function syncGuideHubs(root, catalog, imageCache = new Map()) {
   if (fs.existsSync(featureFile)) {
     const before = fs.readFileSync(featureFile, 'utf8');
     const feature = { href: DIAMOND_VALLEY_FEATURE, category: 'キャンペーン', browseCategory: '最新情報・イベント' };
-    const related = catalog.filter(isDiamondValleyArticle);
+    const activeRelated = catalog.filter(isDiamondValleyArticle)
+      .filter(item => !/【(?:受付|開催|会場|応募(?:・抽選)?)?終了】/.test(String(item.listTitle || item.label || '')));
+    const priority = ['/articles/2026-12-21-diamond-valley-2026-week3.html', '/articles/2026-12-07-diamond-valley-2026-guide.html'];
+    const related = activeRelated.slice().sort((a, b) => {
+      const ia = priority.indexOf(a.href), ib = priority.indexOf(b.href);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      return 0;
+    });
     const sidebar = renderSidebar(feature, 'reference', related, catalog, root, imageCache);
     let after = before;
     if (after.includes('<!-- guide-header:start -->')) {

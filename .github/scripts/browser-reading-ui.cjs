@@ -359,7 +359,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       assert.equal(new URL(page.url()).searchParams.get('page'),null,'Legacy page query is normalized');
     }
     // 表記・条件・履歴が変わっても、次に読みたい記事へ直接進める。
-    await goto(page,'blog/?sort=newest'); await cards(page);
+    await goto(page,'blog/?sort=updated'); await cards(page);
     await page.locator('.pagination-next').click();
     await page.waitForFunction(()=>new URL(location.href).pathname==='/blog/page/2/');
     await page.goBack();
@@ -393,7 +393,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     assert.equal(new URL(page.url()).searchParams.get('game'),'NIKKE');
     assert.equal(new URL(page.url()).searchParams.get('pp_q'),'ニケ 月パス');
     assert.equal(await facet.locator('.sidebar-browse-count').textContent(),'1');
-    await goto(page,'blog/?sort=newest'); await cards(page);
+    await goto(page,'blog/?sort=updated'); await cards(page);
     await page.evaluate(()=>{scrollTo(0,0);document.activeElement.blur();});
     await page.keyboard.press('Tab');
     assert(await page.locator('.hub-skip-link').evaluate(el=>el===document.activeElement),'First keyboard stop bypasses repeated navigation');

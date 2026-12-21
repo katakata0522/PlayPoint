@@ -9,7 +9,7 @@ const PAGE_SIZE = 12;
 const ORIGIN = 'https://playpoint-sim.com';
 function listed(root) {
   return BlogUtils.sortListedArticles(JSON.parse(fs.readFileSync(path.join(root, 'blog/articles.json'), 'utf8')).map(BlogUtils.normalizeArticle)
-    .filter(article => article.file !== '#' && article.listed !== false && !/side[ -]?fire|サイドfire/i.test(article.title + ' ' + article.description + ' ' + article.tags.join(' '))), { mode: 'newest', pinRecommended: true });
+    .filter(article => article.file !== '#' && article.listed !== false && !/side[ -]?fire|サイドfire/i.test(article.title + ' ' + article.description + ' ' + article.tags.join(' '))), { mode: 'updated', pinRecommended: true });
 }
 function pagePath(page) { return page === 1 ? '/blog/' : `/blog/page/${page}/`; }
 function staticPageFiles(root) { return Array.from({ length: Math.max(0, Math.ceil(listed(root).length / PAGE_SIZE) - 1) }, (_, index) => `blog/page/${index + 2}/index.html`); }
