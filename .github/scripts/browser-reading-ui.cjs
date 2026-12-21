@@ -293,7 +293,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       }));
       assert(!state.overflow&&state.controls,`Responsive overflow at ${width}: ${JSON.stringify(state)}`);
       if(width<=760) {
-        const visualCards=await page.locator('.article-card--visual').evaluateAll(cards=>cards.map(card=>({
+        const visualCards=await page.evaluate(()=>[...document.querySelectorAll('.article-card--visual')].map(card=>({
           titleWidth:card.querySelector('h3').getBoundingClientRect().width,
           titleLeft:card.querySelector('h3').getBoundingClientRect().left,
           titleRight:card.querySelector('h3').getBoundingClientRect().right,
@@ -306,7 +306,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         })));
         assert(visualCards.length>0&&visualCards.every(card=>card.titleWidth>=150&&card.titleLeft>=card.imageRight+8&&card.titleRight<=card.cardRight+1&&card.imageFrames===1&&Math.abs(card.titleTop-card.imageTop)<=1),`スマホの記事は画像と見出しを同じ開始行に揃え、見出しの可読幅を確保する: ${width}: ${JSON.stringify(visualCards)}`);
       } else if(width<1024) {
-        const visualCards=await page.locator('.article-card--visual').evaluateAll(cards=>cards.map(card=>({
+        const visualCards=await page.evaluate(()=>[...document.querySelectorAll('.article-card--visual')].map(card=>({
           cardLeft:card.getBoundingClientRect().left,
           cardRight:card.getBoundingClientRect().right,
           titleWidth:card.querySelector('h3').getBoundingClientRect().width,
