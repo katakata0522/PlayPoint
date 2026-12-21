@@ -14,6 +14,8 @@ const ROOT_SERVICE_WORKER_ASSETS = [
   { versionKey: 'visitorThanksCssVersion', assetPath: './visitor-thanks.css' },
   { versionKey: 'intlCopyOverridesVersion', assetPath: './js/intl-copy-overrides.js' },
   { versionKey: 'thirdPartyVersion', assetPath: './js/third-party.js' },
+  { versionKey: 'consentVersion', assetPath: './js/consent.js' },
+  { versionKey: 'weeklyRewardUiVersion', assetPath: './js/weekly-reward-ui.js' },
   { versionKey: 'homeExperienceVersion', assetPath: './js/home-experience.js' },
   { versionKey: 'analyticsCoreVersion', assetPath: './js/analytics-core.js' },
   { versionKey: 'mainCalculatorUiVersion', assetPath: './js/main-calculator-ui.js' },

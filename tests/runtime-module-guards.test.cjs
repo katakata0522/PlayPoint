@@ -211,3 +211,17 @@ test('主要計測イベントは実coreが受理し、未許可パラメータ�
     assert.deepEqual(Array.from(eventCalls(context,eventName)),[{}],eventName);
   }
 });
+
+
+test('offline install includes exact delayed runtime URLs before first controlled navigation', async () => {
+  const worker = createRuntime();
+  await worker.fireInstall();
+  const urls = new Set(worker.addAllCalls.flat().map(item => new URL(item.url, ORIGIN + '/').href));
+  const versions = collectAssetVersions(root);
+  for (const [file, version] of [['js/consent.js', versions.consentVersion], ['js/weekly-reward-ui.js', versions.weeklyRewardUiVersion]]) {
+    assert.ok(urls.has(ORIGIN + '/' + file + '?v=' + version), file);
+    assert.ok(ROOT_SERVICE_WORKER_ASSETS.some(asset => asset.assetPath === './' + file), file);
+  }
+  assert.ok(urls.has(ORIGIN + '/js/home-back-to-top.js'));
+  assert.ok(APP_MODULE_FILES.includes('js/home-back-to-top.js'));
+});
