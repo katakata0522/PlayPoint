@@ -540,6 +540,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       const offlineAssets = [
         ...diaryModules,
         '/js/third-party.js', '/js/home-experience.js',
+        '/js/consent.js', '/js/weekly-reward-ui.js', '/js/home-back-to-top.js',
         '/images/calculation-flow-compact.svg',
         ...['jp', 'us', 'kr', 'tw', 'hk', 'in'].map(country => `/images/flags/${country}.svg`)
       ];
