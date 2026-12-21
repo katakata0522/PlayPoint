@@ -20,7 +20,7 @@ function validateStoredDiaryInFixture() {
 
 const toPlain = (value) => JSON.parse(JSON.stringify(value));
 
-function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = null, week = '1', renderFirstWeek = false } = {}) {
+function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = null, week = '1', renderFirstWeek = false, exportIO } = {}) {
   const analyticsEvents = [];
   const dispatchedEvents = [];
   const toastCalls = [];
@@ -84,7 +84,7 @@ function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = n
     SHARE: {},
     validateDiaryStore: validateStoredDiaryInFixture(),
     localStorage: {
-      getItem() { return sharedDiary?.raw ?? null; },
+      getItem() { return exportIO ? exportIO.read() : sharedDiary?.raw ?? null; },
       setItem(key, value) {
         if (saveFails) throw new Error('storage unavailable');
         savedValues.push({ key, value });
@@ -101,7 +101,7 @@ function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = n
         this.detail = init.detail;
       }
     },
-    navigator: { clipboard: { writeText: async () => {} } },
+    navigator: { clipboard: { writeText: async (value) => { if (exportIO) await exportIO.write(value); } } },
     setTimeout(callback) { callback(); return 1; }
   };
 
@@ -529,5 +529,27 @@ for (const op of ['save','restore']) {
         }
       }
     }
+  });
+}
+
+for (const [name, raw, readError, writeError, expected] of [
+  ['storage denied', null, true, false, undefined],
+  ['blank stored data', '  \n ', false, false, undefined],
+  ['exact recovery bytes', ' {"2026":{}}\n', false, false, ' {"2026":{}}\n'],
+  ['no diary stored', null, false, false, '{}'],
+  ['clipboard denied', '{}', false, true, '{}']
+]) {
+  test('export diary: ' + name, async () => {
+    const writes = [];
+    const runtime = createRuntime({ exportIO: {
+      read() { if (readError) throw new Error('read denied'); return raw; },
+      async write(value) { writes.push(value); if (writeError) throw new Error('write denied'); }
+    } });
+    await runtime.diary.exportDiary();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(writes, expected === undefined ? [] : [expected]);
+    const failed = readError || writeError || expected === undefined;
+    assert.equal(runtime.toastCalls.length, 1);
+    assert.equal(runtime.toastCalls[0].type, failed ? 'error' : undefined);
   });
 }
