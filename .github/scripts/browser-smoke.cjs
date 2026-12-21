@@ -799,8 +799,7 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     await page.locator('#current-notes .latest-note > summary').first().click();
     assert(await page.locator('#current-notes .latest-note[open] a').count() > 0, '条件メモから出典を読めない');
     await page.setViewportSize(latestViewport);
-    if (await page.locator('[aria-controls="guide-menu"]:visible').count()) await page.locator('[aria-controls="guide-menu"]').click();
-    await page.locator('.ja-global-nav a[href="/blog/"]').click();
+    await page.locator('.guide-header a[href="/blog/"]').first().click();
     await page.locator('.article-card').first().waitFor();
     // 通常サムネイルは実画像を読み込み、1px placeholderを合格にしない。
     const visualImage = page.locator('.card-thumb--generic img').first();
