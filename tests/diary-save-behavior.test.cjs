@@ -553,3 +553,40 @@ for (const [name, raw, readError, writeError, expected] of [
     assert.equal(runtime.toastCalls[0].type, failed ? 'error' : undefined);
   });
 }
+
+
+test('calendar summaries match actual Friday rows, excluding invisible legacy entries without mutation', () => {
+  const {pure} = createRuntime();
+  let months = 0;
+  for (let year = 2020; year <= 2100; year++) {
+    const data = {};
+    const totals = [];
+    const expectedWeeks = [];
+    for (let month = 1; month <= 12; month++) {
+      // Independent UTC calendar count, no reliance on the implementation's local loop.
+      const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+      const first = (5 - new Date(Date.UTC(year, month-1, 1)).getUTCDay() + 7) % 7 + 1;
+      const count = 1 + Math.floor((days-first)/7);
+      const entries = {1:{points:'0'}, 2:{points:'20'}, 3:{points:''}, 4:{points:'25'}, 5:{points:'40'}, '05':{points:'9999'}, 6:{points:'9998'}};
+      data[month] = entries;
+      const actual = toPlain(pure.monthPointEntries(entries, year, month));
+      const wanted = [[0,0],[1,20],[3,25],...(count === 5 ? [[4,40]] : [])];
+      assert.deepEqual(actual, wanted, `${year}-${month}`);
+      assert.equal(pure.getFridays(year, month).length, count);
+      totals.push(count === 5 ? 85 : 45);
+      expectedWeeks.push(count === 5 ? 4 : 3);
+      months++;
+    }
+    data['01'] = {1:{points:'99999'}};
+    const before = JSON.stringify(data);
+    const summary = toPlain(pure.summarizeYear(data, year));
+    assert.deepEqual(summary.monthlyTotals, totals);
+    assert.equal(summary.total, totals.reduce((a,b)=>a+b,0));
+    assert.equal(summary.recordedWeeks, expectedWeeks.reduce((a,b)=>a+b,0));
+    assert.equal(summary.average, summary.total / summary.recordedWeeks);
+    assert.equal(pure.isNewYearBest(data, '41', year), true);
+    assert.equal(pure.isNewYearBest(data, '40', year), false);
+    assert.equal(JSON.stringify(data), before);
+  }
+  assert.equal(months, 972);
+});
