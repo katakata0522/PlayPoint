@@ -219,7 +219,7 @@ test('ブログ初期表示は固定のおすすめと新着記事の計12件を
   const html = read('blog/index.html');
   const utils = require('../blog/utils.js');
   const listed = JSON.parse(read('blog/articles.json')).map(utils.normalizeArticle).filter(a => a.file !== '#' && a.listed);
-  const expected = utils.sortListedArticles(listed, {mode:'newest', pinRecommended:true}).slice(0,12);
+  const expected = utils.sortListedArticles(listed, {mode:'updated', pinRecommended:true}).slice(0,12);
   const cards = openingTags(html).filter(node => node.tag === 'a' && node.attrs['data-blog-initial-card'] === 'true');
   assert.equal(cards.length,12);
   assert.deepEqual(cards.map(card => card.attrs.href),expected.map(article => article.file));
