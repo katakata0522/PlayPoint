@@ -133,17 +133,27 @@ export const SHARE = {
             CALC.updateReverseBaseRate();
             restoreRateInput(dom.reverseBaseRate, params.get('baseRate'), 0.1, 100);
             if (amount !== null && dom.amountYen) dom.amountYen.value = String(amount);
+            const explicitEligible = Boolean(params.get('eligible')?.trim());
+            let invalidEligible = false;
             if (dom.reverseEligibleAmount) {
-                const eligible = this.getNumber(params, 'eligible', 0, amount ?? 0);
-                dom.reverseEligibleAmount.value = amount !== null && params.get('eligible')?.trim() && eligible !== null ? String(eligible) : '';
+                const eligible = this.getNumber(params, 'eligible', -Infinity, Infinity);
+                dom.reverseEligibleAmount.value = amount !== null && explicitEligible && eligible !== null ? String(eligible) : '';
+                invalidEligible = explicitEligible && amount !== null
+                    && (eligible === null || eligible > amount || CALC.getValidNumberInput(dom.reverseEligibleAmount, 0) === null);
                 const settings = dom.reverseEligibleAmount.closest?.('details');
-                if (settings) settings.open = dom.reverseEligibleAmount.value !== '';
+                if (settings) settings.open = explicitEligible;
             }
             restoreRateInput(dom.reverseMultiplier, multiplier, 1, maxPromotionRate);
             UI.switchMode(CONSTANTS.MODE_REVERSE);
 
             // 入力例を持つ共有URLだけを自動計算し、タブだけのリンクでは入力を待つ。
-            if (params.get('amount')?.trim()) CALC.reverseCalculate();
+            if (params.get('amount')?.trim()) {
+                if (invalidEligible && CALC.getValidNumberInput(dom.amountYen, 0.01) !== null) {
+                    UI.displayResult(dom.reverseResult, CONFIGS[STATE.currentRegion].uiText.errorEligibleAmount, true);
+                } else {
+                    CALC.reverseCalculate();
+                }
+            }
             return;
         }
 

@@ -37,7 +37,8 @@ function loadShare({ search = '', href = 'https://playpoint-sim.com/?utm_source=
     calculate() { calls.push('calculate'); }
   };
   const UI = {
-    switchMode(mode) { calls.push(['switchMode', mode]); }
+    switchMode(mode) { calls.push(['switchMode', mode]); },
+    displayResult(target, content, isError) { calls.push(['displayResult', content, isError]); }
   };
   const CONSTANTS = { MODE_MAIN: 'main', MODE_REVERSE: 'reverse' };
   const window = {
@@ -52,7 +53,7 @@ function loadShare({ search = '', href = 'https://playpoint-sim.com/?utm_source=
     .replace(/^export\s+/gm, '')
     .concat('\n;globalThis.__testShare = SHARE;');
   const context = {
-    CONFIGS: require('../js/region-rules.js').REGION_RULES,
+    CONFIGS: Object.fromEntries(Object.entries(require('../js/region-rules.js').REGION_RULES).map(([key, rule]) => [key, { ...rule, uiText: {errorEligibleAmount: 'eligible-error'} }])),
     STATE,
     CONSTANTS,
     CALC,
@@ -228,14 +229,16 @@ test('対象額を共有URLへ保存し、復元・省略・不正値の扱い�
   assert.equal(new URL(SHARE.buildReverseShareUrl()).searchParams.has('eligible'), false);
   dom.reverseEligibleAmount.value = '1001';
   assert.equal(SHARE.buildReverseShareUrl(), '');
-  for (const [param, expected] of [['909', '909'], ['0', '0'], ['1000', '1000'], ['', ''], ['-1', ''], ['1001', ''], ['NaN', '']]) {
+  for (const [param, expected, invalid] of [['909', '909', false], ['0', '0', false], ['1000', '1000', false], ['', '', false], ['-1', '-1', true], ['1001', '1001', true], ['NaN', '', true], ['Infinity', '', true]]) {
     dom.reverseEligibleAmount.value = '123';
     const settings = { open: false };
     dom.reverseEligibleAmount.closest = () => settings;
     const ctx = loadShare({ search: '?mode=reverse&amount=1000&status=1&multiplier=1&eligible=' + param, dom });
     ctx.SHARE.applyFromUrl();
     assert.equal(dom.reverseEligibleAmount.value, expected);
-    assert.equal(settings.open, expected !== '');
+    assert.equal(settings.open, param !== '');
+    assert.equal(ctx.calls.includes('reverseCalculate'), !invalid);
+    if (invalid) assert.deepEqual(ctx.calls.at(-1), ['displayResult', 'eligible-error', true]);
   }
   dom.reverseEligibleAmount.value = '909';
   loadShare({ search: '?mode=reverse&amount=1000&status=1&multiplier=1', dom }).SHARE.applyFromUrl();
