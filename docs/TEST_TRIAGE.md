@@ -1809,6 +1809,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `post-147-integrity.test.cjs` | 横断監査 | Speculation Rules normalizer groups multiple href matches under OR |
 | `public-deployment-tree.test.cjs` | 公開・CI | repository root has no unreviewed deployment entries |
 | `public-navigation-contract.test.cjs` | SEO・公開整合 | 公開ページのリンク先・言語横断・fragmentを全件検証し、案内自体を削らない |
+| `pwa-diary-install-copy.test.cjs` | 地域・翻訳 | 6地域の週次日記インストール案内と表示条件・計測の境界 |
 | `pwa-orientation-accessibility.test.cjs` | アクセシビリティ | PWA manifest does not lock users to a single screen orientation |
 | `reduced-motion.test.cjs` | アクセシビリティ | custom CSS with keyframe animation respects reduced-motion preference |
 | `refactor-output-equivalence.test.cjs` | 生成・再現性 | 公開ファイルの追加・削除・変更を区別し、同一出力は通す |
