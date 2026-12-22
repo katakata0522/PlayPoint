@@ -171,3 +171,98 @@ test('failed backup writes leave the original unreadable value unchanged', () =>
   assert.equal(raw,'{broken');
   assert.deepEqual(writes, [RECOVERY_KEY], '元データへの書込は退避成功後だけ');
 });
+
+
+test('open reading library recovers in place after another tab repairs stored data', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const path = require('node:path');
+  const source = fs.readFileSync(path.join(__dirname, '../js/reading-library.js'), 'utf8');
+  class Element {
+    constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.dataset = {}; this.handlers = {}; this.textContent = ''; this.isConnected = true; }
+    setAttribute(name, value) { this.attrs[name] = String(value); }
+    getAttribute(name) { return this.attrs[name] ?? null; }
+    append(...children) { this.children.push(...children); }
+    replaceChildren(...children) { this.children = children; }
+    addEventListener(type, callback) { (this.handlers[type] ||= []).push(callback); }
+    click() { for (const fn of this.handlers.click || []) fn({}); }
+    querySelector() { return null; }
+    closest() { return null; }
+  }
+  for (const locale of ['ja', 'en', 'ko', 'tw']) for (const localLibrary of [false, true]) for (const initial of ['malformed', 'future', 'valid-then-malformed']) {
+    const articlePath = (locale === 'ja' ? '' : '/' + locale) + '/articles/qa.html';
+    const article = {path: articlePath, title: 'QA'};
+    const valid = JSON.stringify({saved: [], recent: [], historyEnabled: false});
+    const raw = initial === 'malformed' ? '{broken' : initial === 'future' ? JSON.stringify({version: 2}) : valid;
+    const entries = new Map([[KEY, raw]]);
+    let writes = 0, renderEvents = 0;
+    class Storage {
+      getItem(key) { return entries.get(key) ?? null; }
+      setItem(key, value) { writes++; entries.set(key, String(value)); }
+      removeItem(key) { entries.delete(key); }
+    }
+    const h1 = new Element('h1'); h1.textContent = 'QA';
+    const tools = new Element('div');
+    const panel = new Element('details');
+    const document = {
+      readyState: 'complete',
+      createElement: tag => new Element(tag),
+      createElementNS: (_, tag) => new Element(tag),
+      createTextNode: value => value,
+      querySelectorAll: () => [],
+      getElementById: id => id === 'reading-library' && localLibrary ? panel : null,
+      querySelector(selector) {
+        if (selector === 'main h1, h1') return h1;
+        if (selector === '[data-reading-tools]') return tools;
+        if (selector === '.guide-header' && localLibrary) return new Element('header');
+        return null;
+      },
+    };
+    const handlers = new Map();
+    const root = {
+      document, Storage, localStorage: new Storage(),
+      location:{pathname: articlePath, href: 'https://playpoint-sim.com' + articlePath, origin: 'https://playpoint-sim.com', hash: ''},
+      URL, console, CustomEvent: class { constructor(type) {this.type = type;} },
+      addEventListener(type, fn) { if (!handlers.has(type)) handlers.set(type, []); handlers.get(type).push(fn); },
+      dispatchEvent(event) { if(event.type === 'playpoint:reading-library-change') renderEvents++; }
+    };
+    vm.runInNewContext(source, root);
+    const events = handlers.get('storage');
+    const notify = key => events.forEach(fn => fn({key}));
+    const button = tools.children[0], buttonStatus = tools.children[2];
+    const panelStatus = localLibrary ? panel.children.at(-1) : null;
+    const label = [locale, localLibrary, initial].join('/');
+    if (initial === 'valid-then-malformed') {
+      entries.set(KEY, '{broken after opening');
+      notify(KEY);
+    }
+    assert.ok(buttonStatus.textContent, label);
+    if (localLibrary) assert.ok(panelStatus.textContent, label);
+    assert.equal(button.getAttribute('aria-pressed'), 'false', label);
+    const recovered = JSON.stringify({saved:[article],recent:[],historyEnabled:false});
+    entries.set(KEY,recovered);
+    const oldWrites = writes, oldRenders = renderEvents;
+    notify('unrelated-key');
+    assert.ok(buttonStatus.textContent, label);
+    assert.equal(writes,oldWrites,label);
+    notify(KEY);
+    assert.equal(events.length,1,label);
+    assert.equal(button.getAttribute('aria-pressed'),'true',label);
+    assert.equal(buttonStatus.textContent,'',label);
+    if (localLibrary) {
+      assert.equal(panelStatus.textContent,'',label);
+      assert.equal(renderEvents,oldRenders+1,label);
+    }
+    assert.equal(entries.get(KEY),recovered,label);
+    assert.equal(writes,oldWrites,label);
+    button.click();
+    assert.equal(button.getAttribute('aria-pressed'),'false',label);
+    assert.deepEqual(JSON.parse(entries.get(KEY)).saved,[],label);
+    assert.equal(writes,oldWrites+1,label);
+    entries.set(KEY,'{broken again');notify(KEY);
+    entries.delete(KEY);notify(null);
+    assert.equal(buttonStatus.textContent,'',label);
+    if (localLibrary) assert.equal(panelStatus.textContent,'',label);
+    assert.equal(entries.has(KEY),false,label);
+  }
+});
