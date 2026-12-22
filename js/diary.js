@@ -1049,6 +1049,28 @@ export const DIARY = {
 
         try {
             const parsed = JSON.parse(rawData);
+            (function validateBackupKeys(raw) {
+              // Called only after JSON.parse has verified the grammar.
+              const tokens=/"(?:[^"\\]|\\[\s\S])*"|[{}\[\]:,]|-?[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|true|false|null/g;
+              const stack=[]; let nextLevel=0, match;
+              while ((match=tokens.exec(raw))) {
+                const token=match[0], frame=stack[stack.length-1];
+                if(token==='{') {stack.push({object:true,level:nextLevel,expectKey:true,seen:new Set()});nextLevel=-1;}
+                else if(token==='[') {stack.push({object:false,level:-1});nextLevel=-1;}
+                else if(token==='}'||token===']') {stack.pop();nextLevel=-1;}
+                else if(token===',') {if(frame?.object)frame.expectKey=true;nextLevel=-1;}
+                else if(token===':') {}
+                else if(frame?.object&&frame.expectKey&&token[0]==='"') {
+                  frame.expectKey=false;const k=JSON.parse(token), n=Number(k);let identity=null;
+                  if(frame.level===0&&Number.isInteger(n)&&n>=2020&&n<=2100)identity=n;
+                  else if(frame.level===1&&Number.isInteger(n)&&n>=1&&n<=12)identity=n;
+                  else if(frame.level===2&&Number.isInteger(n)&&n>=1&&n<=5)identity=n;
+                  else if(frame.level===3&&(k==='points'||k==='prize'))identity=k;
+                  if(identity!==null){if(frame.seen.has(identity))throw new Error('Duplicate diary backup key');frame.seen.add(identity);}
+                  nextLevel=identity!==null&&frame.level<3?frame.level+1:-1;
+                } else nextLevel=-1;
+              }
+            })(rawData);
             if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
                 throw new Error("Invalid root data structure");
             }

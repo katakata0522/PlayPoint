@@ -616,3 +616,17 @@ test('unchanged save refresh uses calendar-aware summary after independent reten
  assert.equal(summary[0].recordedWeeks,1);assert.equal(sharedDiary.raw,JSON.stringify(initial));
  assert.deepEqual(r.savedValues,[]);assert.deepEqual(r.analyticsEvents,[]);assert.deepEqual(r.dispatchedEvents,[]);
 });
+
+
+test('restore refuses duplicate accepted diary keys without losing saved or pasted data', () => {
+  const cases = [
+    '{"2026":{"8":{"1":{"points":"1"}}},"2026":{"8":{"2":{"points":"2"}}}}',
+    '{"2026":{"8":{"1":{"points":"1"}},"08":{"2":{"points":"2"}}}}',
+    '{"2026":{"8":{"1":{"points":"1"},"01":{"points":"2"}}}}',
+    '{"2026":{"8":{"1":{"points":"1","points":"2"}}}}',
+    '{"2026":{"8":{"1":{"points":"1","\\u0070oints":"2"}}}}',
+    '{"2026":{"8":{"1":{"prize":"x","prize":"y"}}}}'
+  ];
+  for(const raw of cases){const r=createGuardedStorageRuntime(existing);r.paste.value=raw;r.restore();assert.equal(r.read(key),existing,raw);assert.deepEqual(r.writes,[],raw);assert.equal(r.paste.value,raw);assert.deepEqual(r.toasts,[['import-error','error']],raw);}
+  const r=createGuardedStorageRuntime(existing);r.paste.value='{"metadata":{"a":1,"a":2},"2026":{"08":{"01":{"points":"11"}}}}';r.restore();assert.equal(JSON.parse(r.read(key))[2026][8][1].points,'11');assert.equal(r.paste.value,'');
+});
