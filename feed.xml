@@ -5,8 +5,29 @@
     <link>https://playpoint-sim.com/blog/</link>
     <description>Google Play PointsとPlay Passの違い、ランクの特典、ポイントの使い道を、知りたいことから探せる記事ガイドです。必要額の計算や週次リワードの記録にも進めます。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 21 Dec 2026 03:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 03:00:00 GMT</lastBuildDate>
     <atom:link href="https://playpoint-sim.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Playクレジットの交換レートは1月5日から改定｜いくら変わる？差額早見表と1月4日までに換える目安</title>
+      <link>https://playpoint-sim.com/articles/2026-11-25-play-credit-rate-change-2027.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-11-25-play-credit-rate-change-2027.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>2027年1月5日から日本の一部のPlayクレジットが100pt=100円から150pt=100円へ改定されます。保有ポイント別にいくら変わるか分かる差額早見表と、1月4日までに交換すべき人・急がなくていい人の目安をまとめました。</description>
+    </item>
+    <item>
+      <title>Play Pointsのランク維持は12月31日まで｜あと何ポイント・いくら必要かを徹底確認</title>
+      <link>https://playpoint-sim.com/articles/2026-11-25-december-rank-maintenance-checklist-2026.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-11-25-december-rank-maintenance-checklist-2026.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>2026年12月31日の年間ランク判定に向けて、今の進捗・残りポイント・必要課金額を確認する3ステップを整理しました。プラチナ（4,000pt）やダイヤモンド（15,000pt）の維持まであと何ポイント・いくら必要かも計算機ですぐ試算できます。</description>
+    </item>
+    <item>
+      <title>FGO 2027年正月福袋は有償聖晶石いくつ必要？Google Playでお得に準備する手順</title>
+      <link>https://playpoint-sim.com/articles/2026-11-28-fgo-new-year-2027-lucky-bag-play-points.html</link>
+      <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-11-28-fgo-new-year-2027-lucky-bag-play-points.html</guid>
+      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
+      <description>FGOの2027年正月福袋に向けて、過去実績（2026年は有償聖晶石15個）をもとに手持ちの確認と買い足し方を整理しました。12月31日のGoogle Play Points年間ランク判定や1月5日の交換レート改定も踏まえ、損せず準備する手順をまとめています。</description>
+    </item>
     <item>
       <title>街の移動・素材の色交換・謎解き＆釣りで役立つ小ワザ9選｜ダイヤモンドバレー【大感謝祭2026】</title>
       <link>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-useful-tips.html</link>
@@ -76,20 +97,6 @@
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-15-lawson-google-play-gift-card-2026.html</guid>
       <pubDate>Tue, 15 Dec 2026 03:00:00 GMT</pubDate>
       <description>ローソンでGoogle Playギフトカードを合計5,000円買うごとに500円分の選べるデジタルギフト。7,500円ならいくら？ スタンプが付く日、購入後のエントリー、2027年1月6日・13日・18日の期限を解説します。</description>
-    </item>
-    <item>
-      <title>12月のPlay Pointsランク維持｜2026年末までに見る期限・不足ポイント・必要額</title>
-      <link>https://playpoint-sim.com/articles/2026-11-25-december-rank-maintenance-checklist-2026.html</link>
-      <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-11-25-december-rank-maintenance-checklist-2026.html</guid>
-      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
-      <description>プラチナ4,000ポイント、ダイヤモンド15,000ポイントの日本の基準と、今年到達した場合の維持期限を確認。残り300ポイントの購入額も試算します。</description>
-    </item>
-    <item>
-      <title>FGOの2027年正月福袋に備えるには？ 過去の有償聖晶石とPlay Pointsの確認手順</title>
-      <link>https://playpoint-sim.com/articles/2026-11-28-fgo-new-year-2027-lucky-bag-play-points.html</link>
-      <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-11-28-fgo-new-year-2027-lucky-bag-play-points.html</guid>
-      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
-      <description>2026年のお正月福袋は有償聖晶石15個。2027年分の発表前に、手持ちの有償石、買い足す個数、Google Play決済で使える残高を順に確認します。</description>
     </item>
     <item>
       <title>Google Play Pointsの交換先おすすめ｜使い道・クーポン・Playクレジットを比較</title>
@@ -510,13 +517,6 @@
       <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-12-07-reverse1999-roaring-month-play-points.html</guid>
       <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
       <description>『リバース：1999』の月パス「咆哮のひと月」でもらえる純雨の雫・雨の雫・苦目キャンディの仕組みを整理。直前の召喚（ガチャ）と将来向け貯蓄の分け方や、Google Play Pointsの倍率・残高を使った課金計画をまとめます。</description>
-    </item>
-    <item>
-      <title>Playクレジットの交換レートが一部変更へ｜1月5日の改定前にいくら換える？</title>
-      <link>https://playpoint-sim.com/articles/2026-11-25-play-credit-rate-change-2027.html</link>
-      <guid isPermaLink="true">https://playpoint-sim.com/articles/2026-11-25-play-credit-rate-change-2027.html</guid>
-      <pubDate>Sat, 28 Nov 2026 03:00:00 GMT</pubDate>
-      <description>2027年1月5日から日本の一部のPlayクレジットは150ポイントで100円分になります。300ポイントの比較と交換後の期限から、自分に必要な額を考えます。</description>
     </item>
     <item>
       <title>12月7日0時のランク判定に注意！Google Play 大感謝祭2026の先着トート＆景品応募</title>
