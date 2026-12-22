@@ -61,7 +61,8 @@ test('記事パンくずは表示用7分類・所属特集と構造化データ�
   const featureMain = featureHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(featureMain, '特集の本文に記事一覧がある');
   assert.match(featureHtml, /<\/main>\s*<!-- guide-sidebar:start --><aside class="sidebar-column ja-article-sidebar"/);
-  const featureArticles = new Set([...featureMain.matchAll(/href="(\/articles\/[^"]+\.html)"/g)].map(match => match[1]));
+  const featureBody = featureMain.replace(/<section\b[^>]*class="[^"]*\bdv-yearend\b[^"]*"[^>]*>[\s\S]*?<\/section>/g, '');
+  const featureArticles = new Set([...featureBody.matchAll(/href="(\/articles\/[^"]+\.html)"/g)].map(match => match[1]));
   const taggedArticles = manifest.filter(article => article.tags?.includes('大感謝祭2026') && article.tags.includes('DIAMOND VALLEY'));
   assert.ok(taggedArticles.length > 0);
   assert.deepEqual([...featureArticles].sort(), taggedArticles.map(article => article.file.slice(2)).sort());

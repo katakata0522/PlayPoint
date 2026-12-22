@@ -745,8 +745,10 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     const latestViewport = page.viewportSize();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.benefit-tabs:not([hidden])').waitFor();
+    const latestSummary = await page.locator('.latest-summary-box').boundingBox();
+    assert(latestSummary && latestSummary.y < 500, '最新情報の注目日程ボックスがスマホ初期画面に現れない');
     const firstBenefit = await page.locator('#benefit-panel [data-benefit-id]:not([hidden])').first().boundingBox();
-    assert(firstBenefit && firstBenefit.y < 500, '最新情報の特典がスマホ初期画面に現れない');
+    assert(firstBenefit && firstBenefit.height > 0, '最新情報の特典カードが表示されない');
     assert(await page.getByRole('tab', { name: '開催中', exact: true }).getAttribute('aria-selected') === 'true', '初期表示は開催中タブを開く');
     const allBenefits = await page.locator('#benefit-panel [data-benefit-id]').count();
     await page.getByRole('tab', { name: '開催中', exact: true }).click();
