@@ -1985,6 +1985,7 @@ Head監査はファイル名の例外を廃止し、全サイトマップURLへ�
 | テスト | 保護する挙動 |
 | --- | --- |
 | `reader-related-choices.test.cjs` | 選定した3記事の実在性、自己リンク・重複防止、言語切替の保持、再生成での増殖防止 |
+| `reader-generator-idempotence.test.cjs` | Generated TOC and related-guide return links: repeated generation, line endings, heading updates, ordering, and required section contract. |
 
 自然文検索・桁の区別・目的別ガイドは既存 article-search-language、固定IDと同意・自由入力非送信は analytics-core、ゲーム記事の人気対象と正規URL重複は update-japanese-popular-guides に追加する。
 
