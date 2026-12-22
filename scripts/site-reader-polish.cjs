@@ -216,7 +216,10 @@ const PRACTICAL_TOC_SLUGS = new Set([
 ]);
 function addPracticalToc(html, file, locale) {
   if (!PRACTICAL_TOC_SLUGS.has(path.basename(file, '.html'))) return html;
-  html = html.replace(/<details class="intl-article-toc reader-toc">[\s\S]*?<\/details>\n?/, '');
+  const original = html;
+  const generatedToc = /<details class="intl-article-toc reader-toc">[\s\S]*?<\/details>/;
+  const previousToc = html.match(generatedToc);
+  html = previousToc ? html.slice(0, previousToc.index) + html.slice(previousToc.index + previousToc[0].length).replace(/^\r?\n/, '') : html;
   if (/\b(?:reader-toc|intl-article-toc)\b/.test(html)) return html;
   const match = html.match(/<article\b[^>]*class="[^"]*\bcontent\b[^"]*"[^>]*>/);
   if (!match) return html;
@@ -228,9 +231,13 @@ function addPracticalToc(html, file, locale) {
   const toc = `<details class="intl-article-toc reader-toc"><summary>${label}</summary><nav aria-label="${label}"><ol>${headings.map(h => `<li><a href="#${h[1]}">${stripHtmlTags(h[2])}</a></li>`).join('')}</ol></nav></details>`;
   const ansMatch = body.match(/^\s*<article\b[^>]*>\s*(<section\b[^>]*class="[^"]*\banswer-box\b[^"]*"[^>]*>[\s\S]*?<\/section>)/);
   if (ansMatch && /<h2\b/.test(body.slice(ansMatch[0].length))) {
-    const afterAns = ansMatch[0].length;
-    return html.slice(0, match.index + afterAns) + '\n' + toc + html.slice(match.index + afterAns);
+    const afterAns = match.index + ansMatch[0].length;
+    if (previousToc && previousToc.index >= afterAns && /^\s*$/.test(original.slice(afterAns, previousToc.index))) {
+      return original.replace(previousToc[0], toc);
+    }
+    return html.slice(0, afterAns) + '\n' + toc + html.slice(afterAns);
   }
+  if (previousToc) return original.replace(previousToc[0], toc);
   const headingStart = body.indexOf(headings[0][0]), prefix = body.slice(0, headingStart);
   const section = prefix.lastIndexOf('<section');
   const first = section > prefix.lastIndexOf('</section>') ? section : headingStart;

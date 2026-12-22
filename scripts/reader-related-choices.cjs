@@ -104,12 +104,17 @@ function improveReaderLinks(html, article, byId) {
     const section = '<section class="' + className + '"><h2 id="' + headingId + '">こちらの記事もおすすめ</h2><ul>' + links + '</ul></section>';
     html = html.replace(previous, section + (languageSection ? '\n' + previous.replace('related-links-section', 'article-language-links') : ''));
   }
-  html = html.replace(/<!-- reader-topic-return:start -->[\s\S]*?<!-- reader-topic-return:end -->\s*/g, '');
+  const existingReturn = /<!-- reader-topic-return:start -->[\s\S]*?<!-- reader-topic-return:end -->/g;
   const guide = Object.keys(GUIDE_RETURNS).find(key => GUIDE_RETURNS[key].includes(article.id));
   if (guide) {
     const entry = '<!-- reader-topic-return:start --><p class="reader-topic-return"><a href="/guides/' + guide + '/">' + GUIDE_LABELS[guide] + ' →</a></p><!-- reader-topic-return:end -->\n';
+    const existing = [...html.matchAll(existingReturn)];
+    if (existing.length === 1 && sectionPattern.test(html)) return html.replace(existing[0][0], entry.trimEnd());
+    html = html.replace(/<!-- reader-topic-return:start -->[\s\S]*?<!-- reader-topic-return:end -->\s*/g, '');
     const related = html.match(sectionPattern)?.[0];
     if (related) html = html.replace(related, entry + related);
+  } else {
+    html = html.replace(/<!-- reader-topic-return:start -->[\s\S]*?<!-- reader-topic-return:end -->\s*/g, '');
   }
   return html;
 }
