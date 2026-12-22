@@ -170,6 +170,38 @@
 .dv-card p, .dv-card .dv-card-desc { display: block; margin: .35em 0 0; color: var(--dv-secondary); font-size: .91rem; line-height: 1.65; }
 .dv-card:hover, .dv-shortcuts a:hover { border-color: var(--dv-link); }
 .dv-card:hover h3, .dv-shortcuts a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.dv-yearend {
+  margin: 2rem 0 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--dv-line);
+  border-radius: .85rem;
+  background: var(--dv-surface);
+}
+.dv-yearend h2 {
+  margin: 0 0 .5rem;
+  color: var(--dv-ink);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.dv-yearend ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dv-yearend a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dv-link);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-underline-offset: .22em;
+}
+.dv-yearend a:hover { text-decoration: underline; }
 .dv-official { border-top: 1px solid var(--dv-line); padding-top: 1.3rem; margin-top: 2rem; }
 .dv-official h2 { font-size: 1rem; margin-bottom: .2rem; }
 .dv-official ul { display: flex; gap: .25rem 1.4rem; flex-wrap: wrap; }

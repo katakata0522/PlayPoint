@@ -13,7 +13,7 @@ const RELATED_CHOICES = {
   '2026-11-25-december-rank-maintenance-checklist-2026': ["playpoints-rank-maintenance", "january-rank-reset", "2026-11-30-tgs-special-code-year-boundary"],
   '2026-11-28-play-points-new-best-use-2027': ['2026-11-25-play-credit-rate-change-2027', 'best-use', 'play-points-coupon-not-applied'],
   '2026-11-28-play-store-pc-webstore-three-billing-routes': ["pc-play-games-points", "honkai3rd-google-play-vs-charge-center-2026", "2026-12-07-wutheringwaves-lunite-subscription-play-points"],
-  '2026-11-28-fgo-new-year-2027-lucky-bag-play-points': ['fgo-pity-cost-2026', '2026-11-25-play-credit-rate-change-2027', '2026-10-23-google-play-gift-card-comparison'],
+  '2026-11-28-fgo-new-year-2027-lucky-bag-play-points': ['2026-11-25-december-rank-maintenance-checklist-2026', '2026-11-25-play-credit-rate-change-2027', 'fgo-pity-cost-2026'],
   '2026-11-28-genshin-starrail-year-end-topup-routes': ['genshin-welkin-value-2026', 'starrail-supply-pass-value-2026', 'zzz-membership-value-2026'],
   'google-play-balance-combine-payment': ['best-use', 'play-credit-subscription-2026', 'play-credit-not-working'],
   'play-points-pc-redeem-2026': ['best-use', 'pc-play-games-points', 'play-credit-not-working'],
