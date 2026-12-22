@@ -27,7 +27,10 @@ function getInstallCopy() {
             button: '安裝應用程式'
         }
     };
-    return copy[STATE.currentRegion] || copy.JP;
+    const region = STATE.currentRegion === 'HK' ? 'TW'
+        : STATE.currentRegion === 'IN' ? 'US'
+            : STATE.currentRegion;
+    return copy[region] || copy.JP;
 }
 
 function showInstallPromptAfterDiarySave() {
