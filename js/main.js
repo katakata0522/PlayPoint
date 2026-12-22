@@ -104,7 +104,11 @@ function getValidationErrorType(mode) {
     const message = target?.querySelector('.error-text')?.textContent || '';
     if (!message) return null;
 
-    const texts = CONFIGS[STATE.currentRegion]?.uiText || {};
+    const config = CONFIGS[STATE.currentRegion];
+    const texts = config?.uiText || {};
+    const promotionError = texts.errorPromotionRate?.replace('{max}', config?.maxPromotionRate);
+    if (promotionError && message === promotionError) return 'promotion_rate';
+
     const candidates = mode === CONSTANTS.MODE_REVERSE
         ? [
             ['errorInputReverse', 'amount_or_rate_input'],

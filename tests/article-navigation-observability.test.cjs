@@ -379,4 +379,33 @@ test('逆算対象額・既存エラー・正常系を表示文から固定分�
   assert.equal(scope.classify('main'), 'target_consistency');
 });
 
+
+test('all region special earn rate errors classify exactly without changing other messages', () => {
+  const source=fs.readFileSync(path.join(root,'js/main.js'),'utf8');
+  const start=source.indexOf('function getValidationErrorType('), end=source.indexOf('\nfunction ',start+1);
+  const raw=fs.readFileSync(path.join(root,'js/config.js'),'utf8');
+  const localized=[...raw.matchAll(/errorPromotionRate:\s*("(?:[^"\\]|\\.)*")/g)].map(m=>JSON.parse(m[1]));
+  assert.equal(localized.length,4);
+  const rules=require('../js/region-rules.js').REGION_RULES;
+  const configs={};
+  for(const [region,index] of Object.entries({JP:0,US:1,KR:2,TW:3,HK:3,IN:1})){
+    configs[region]={maxPromotionRate:rules[region].maxPromotionRate,uiText:{errorPromotionRate:localized[index],errorInputReverse:'reverse input',errorEligibleAmount:'eligible',errorNeededPoints:'needed'}};
+  }
+  let message='';
+  const state={currentRegion:'JP',dom:{reverseResult:{querySelector:()=>({textContent:message})},result:{querySelector:()=>({textContent:message})}}};
+  const scope={STATE:state,CONFIGS:configs,CONSTANTS:{MODE_REVERSE:'reverse'}};
+  vm.createContext(scope);vm.runInContext(source.slice(start,end)+'\nthis.classify=getValidationErrorType;',scope);
+  for(const [region,config] of Object.entries(configs)){
+    state.currentRegion=region;
+    for(const mode of ['main','reverse']){
+      message=config.uiText.errorPromotionRate.replace('{max}',config.maxPromotionRate);
+      assert.equal(scope.classify(mode),'promotion_rate');
+      message+='!';assert.equal(scope.classify(mode),'unknown');
+      message=config.uiText.errorPromotionRate;assert.equal(scope.classify(mode),'unknown');
+      message='';assert.equal(scope.classify(mode),null);
+      message=mode==='main'?'needed':'eligible';assert.equal(scope.classify(mode),mode==='main'?'needed_points':'eligible_amount');
+    }
+  }
+});
+
 })();
