@@ -164,7 +164,12 @@
     const canSaveCurrent = !isHub && safePath(pathname) && Boolean(h1);
     const hasDrawerTrigger = Boolean(document.querySelector('[data-open-reading-library]'));
     if (!isHub && !canSaveCurrent && !hasDrawerTrigger) return;
-    let store, storeError; try { store = makeStore(root.localStorage); store.read(); } catch (error) { store = null; storeError = error; }
+    let store, storeError;
+    function refreshStore() {
+      try { store = makeStore(root.localStorage); store.read(); storeError = null; }
+      catch (error) { store = null; storeError = error; }
+    }
+    refreshStore();
     const element = (tag, text) => { const el = document.createElement(tag); if (text) el.textContent = text; return el; };
     const status = element('span'); status.setAttribute('role', 'status');
     const recoveryCopy = RECOVERY_COPY[locale];
@@ -217,8 +222,18 @@
         else (header && !header.classList.contains('site-header') ? header : h1).after(tools);
       }
       attempt(() => { store.visit(current); updateButton(); });
-      root.addEventListener('storage', event => { if (event.key === KEY || event.key === null) attempt(updateButton); });
-      if (!localLibrary) return;
+      if (!localLibrary) {
+        root.addEventListener('storage', event => {
+          if (event.key !== KEY && event.key !== null) return;
+          const wasUnavailable = !store;
+          refreshStore();
+          attempt(() => {
+            updateButton();
+            if (wasUnavailable && buttonStatus) buttonStatus.textContent = '';
+          });
+        });
+        return;
+      }
     }
     const panel = document.getElementById('reading-library') || element('details'); panel.id = 'reading-library'; panel.className = 'reading-library';
     panel.replaceChildren(element('summary', copy[2]), element('p', copy[8]));
@@ -296,7 +311,18 @@
       } catch { /* 権限拒否時は初期化ボタンを出さない。 */ }
     }
     openFromHash(); root.addEventListener('hashchange', openFromHash);
-    root.addEventListener('storage', event => { if (event.key === KEY || event.key === null) { try { store = makeStore(root.localStorage); store.read(); } catch (error) { store = null; storeError = error; } attempt(render); } });
+    root.addEventListener('storage', event => {
+      if (event.key !== KEY && event.key !== null) return;
+      const wasUnavailable = !store;
+      refreshStore();
+      attempt(() => {
+        render();
+        if (wasUnavailable) {
+          status.textContent = '';
+          if (buttonStatus) buttonStatus.textContent = '';
+        }
+      });
+    });
   }
   if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', init); else init();
 })(typeof globalThis === 'object' ? globalThis : this);
