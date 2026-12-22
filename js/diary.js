@@ -105,9 +105,89 @@ export const DIARY_PURE = {
 
 const WEEKLY_EXPLICIT_STYLE_ID = 'weekly-explicit-save-style';
 let diaryViewInitialized = false;
+let renderedCalendarWeek = null;
+let syncedCalendarWeek = null;
+let calendarSyncBound = false;
+let diaryCalendarTimer;
+
+function sameCalendarWeek(a, b) {
+    return a?.year === b?.year && a?.month === b?.month && a?.week === b?.week;
+}
+
 const savedWeekSnapshots = new WeakMap();
 
 export const DIARY = {
+    hasUncommittedWeek(row) {
+        const field = row.querySelector('input[type="number"]');
+        const prize = row.querySelector('select');
+        if (!field || !prize) return false;
+        const savedPoints = row.dataset.savedPoints ?? '';
+        const savedPrize = row.dataset.savedPrize || prize.options?.[0]?.value || '';
+        return field.validity?.badInput || DIARY_PURE.normalizePointsValue(field.value) !== savedPoints || prize.value !== savedPrize;
+    },
+
+    syncCalendarWeek({ beforeDisplay = false } = {}) {
+        if (!renderedCalendarWeek || (!beforeDisplay && STATE.dom.diaryMode?.hidden)) return false;
+        const now = DIARY_PURE.currentWeek();
+        if (sameCalendarWeek(renderedCalendarWeek, now)) return false;
+        const rows = [...STATE.dom.weekInputs.querySelectorAll('.week-row')];
+        if (rows.some(row => this.hasUncommittedWeek(row))) {
+            if (sameCalendarWeek(syncedCalendarWeek, now)) return false;
+            syncedCalendarWeek = now;
+            // 展開中の入力を同じ曜日行のまま保ち、古い「今週」の表示だけを外す。
+            for (const row of rows) {
+                if (!row.classList.contains('is-weekly-current')) continue;
+                row.classList.remove('is-weekly-current', 'is-current-week');
+                row.classList.add('is-weekly-compact', 'is-weekly-expanded');
+                row.querySelector('.weekly-current-label')?.remove();
+                for (const selector of ['.weekly-achievement-panel', '.weekly-confirm-hint']) {
+                    const child = row.querySelector(selector);
+                    if (child) child.hidden = true;
+                }
+            }
+            this.updateSummary();
+            return true;
+        }
+        const followsCurrentMonth = STATE.diaryState.currentYear === renderedCalendarWeek.year
+            && STATE.diaryState.currentMonth === renderedCalendarWeek.month;
+        if (followsCurrentMonth) {
+            STATE.diaryState.currentYear = now.year;
+            STATE.diaryState.currentMonth = now.month;
+        }
+        this.renderDiary();
+        return true;
+    },
+
+    bindCalendarSync() {
+        if (calendarSyncBound) return;
+        calendarSyncBound = true;
+        const refresh = () => {
+            clearTimeout(diaryCalendarTimer);
+            if (document.visibilityState !== 'hidden') this.syncCalendarWeek();
+            const now = new Date();
+            const nextBoundary = DIARY_PURE.nextFriday(now);
+            nextBoundary.setHours(0, 0, 0, 0);
+            diaryCalendarTimer = setTimeout(refresh, Math.max(1, nextBoundary - now));
+        };
+        window.addEventListener('focus', refresh);
+        window.addEventListener('pageshow', refresh);
+        document.addEventListener('visibilitychange', refresh);
+        document.addEventListener('playpoint:diary-saved', () => {
+            queueMicrotask(() => this.syncCalendarWeek());
+        });
+        // 初期表示については renderDiary 側で扱う。描画時に再入しない。
+        const now = new Date();
+        const nextBoundary = DIARY_PURE.nextFriday(now);
+        nextBoundary.setHours(0, 0, 0, 0);
+        diaryCalendarTimer = setTimeout(refresh, Math.max(1, nextBoundary - now));
+    },
+
+    showDiary() {
+        if (this.syncCalendarWeek({ beforeDisplay: true })) return;
+        if (!STATE.dom.weekInputs?.querySelectorAll ||
+            ![...STATE.dom.weekInputs.querySelectorAll('.week-row')].some(row => this.hasUncommittedWeek(row))) this.renderDiary();
+    },
+
     openCurrentWeek() {
         const current = DIARY_PURE.currentWeek();
         const needsRender = !diaryViewInitialized
@@ -586,6 +666,8 @@ export const DIARY = {
         const yearlySummary = DIARY_PURE.summarizeYear(yearData, STATE.diaryState.currentYear);
         this.renderWeekInputs(data, yearlySummary);
         this.updateSummary(data, yearlySummary);
+        renderedCalendarWeek = syncedCalendarWeek = DIARY_PURE.currentWeek();
+        this.bindCalendarSync();
     },
 
     // 月選択ボタンのレンダリング
