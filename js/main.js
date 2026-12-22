@@ -68,7 +68,7 @@ function switchCalculatorMode(mode, { openCurrentWeek = false } = {}) {
     // 記録DOMを確定させてから表示し、仮の年・集計値が見えるのを防ぐ。
     queueDiaryAction((DIARY) => {
         if (request !== diaryTabRequest) return;
-        DIARY.showDiary();
+        DIARY.renderDiary();
         UI.switchMode(CONSTANTS.MODE_DIARY);
         if (openCurrentWeek) DIARY.openCurrentWeek();
     });

@@ -106,6 +106,7 @@ export const DIARY_PURE = {
 const WEEKLY_EXPLICIT_STYLE_ID = 'weekly-explicit-save-style';
 let diaryViewInitialized = false;
 let renderedCalendarWeek = null;
+let renderedDiaryView = null;
 let syncedCalendarWeek = null;
 let calendarSyncBound = false;
 let diaryCalendarTimer;
@@ -154,7 +155,7 @@ export const DIARY = {
             STATE.diaryState.currentYear = now.year;
             STATE.diaryState.currentMonth = now.month;
         }
-        this.renderDiary();
+        this.renderDiary({ calendarSync: true });
         return true;
     },
 
@@ -180,12 +181,6 @@ export const DIARY = {
         const nextBoundary = DIARY_PURE.nextFriday(now);
         nextBoundary.setHours(0, 0, 0, 0);
         diaryCalendarTimer = setTimeout(refresh, Math.max(1, nextBoundary - now));
-    },
-
-    showDiary() {
-        if (this.syncCalendarWeek({ beforeDisplay: true })) return;
-        if (!STATE.dom.weekInputs?.querySelectorAll ||
-            ![...STATE.dom.weekInputs.querySelectorAll('.week-row')].some(row => this.hasUncommittedWeek(row))) this.renderDiary();
     },
 
     openCurrentWeek() {
@@ -646,8 +641,15 @@ export const DIARY = {
     },
 
     // 日記（アワード）画面のレンダリング
-    renderDiary() {
+    renderDiary({ calendarSync = false } = {}) {
         if (!STATE.dom.diaryMode) return;
+        const { currentYear: year, currentMonth: month } = STATE.diaryState;
+        const sameDiaryView = renderedDiaryView?.year === year
+            && renderedDiaryView?.month === month && renderedDiaryView?.region === STATE.currentRegion;
+        if (!calendarSync && STATE.dom.diaryMode.hidden && sameDiaryView) {
+            if (this.syncCalendarWeek({ beforeDisplay: true })) return;
+            if ([...STATE.dom.weekInputs.querySelectorAll('.week-row')].some(row => this.hasUncommittedWeek(row))) return;
+        }
         // 初回だけ直近の金曜日へそろえる。月・年の境界でも同じ週に記録する。
         if (!diaryViewInitialized) {
             const current = DIARY_PURE.currentWeek();
@@ -666,6 +668,7 @@ export const DIARY = {
         const yearlySummary = DIARY_PURE.summarizeYear(yearData, STATE.diaryState.currentYear);
         this.renderWeekInputs(data, yearlySummary);
         this.updateSummary(data, yearlySummary);
+        renderedDiaryView = { year: STATE.diaryState.currentYear, month: STATE.diaryState.currentMonth, region: STATE.currentRegion };
         renderedCalendarWeek = syncedCalendarWeek = DIARY_PURE.currentWeek();
         this.bindCalendarSync();
     },
