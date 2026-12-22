@@ -685,6 +685,9 @@ export const DIARY = {
             button.dataset.month = monthNum;
             if (monthNum === STATE.diaryState.currentMonth) button.classList.add(CONSTANTS.CLASS_ACTIVE);
             button.addEventListener('click', () => {
+                if (STATE.diaryState.currentMonth === monthNum
+                    && [...(STATE.dom.weekInputs?.querySelectorAll('.week-row') || [])]
+                        .some(row => this.hasUncommittedWeek(row))) return;
                 STATE.diaryState.currentMonth = monthNum;
                 this.renderDiary();
             });

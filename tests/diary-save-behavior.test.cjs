@@ -129,6 +129,7 @@ function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = n
     prizeSelect,
     button,
     diary: context.__DIARY,
+    context,
     pure: context.__DIARY_PURE,
     dispatchedEvents,
     get engagedCalls() { return engagedCalls; },
@@ -615,4 +616,41 @@ test('unchanged save refresh uses calendar-aware summary after independent reten
  assert.equal(summary.length,1);assert.equal(summary[0].total,42);
  assert.equal(summary[0].recordedWeeks,1);assert.equal(sharedDiary.raw,JSON.stringify(initial));
  assert.deepEqual(r.savedValues,[]);assert.deepEqual(r.analyticsEvents,[]);assert.deepEqual(r.dispatchedEvents,[]);
+});
+
+test('selected month preserves uncommitted rows without changing clean refresh or other month navigation', () => {
+  for (const entry of [
+    { saved:'', value:'', savedPrize:'', prize:'', dirty:false },
+    { saved:'125', value:'125', savedPrize:'Silver', prize:'Silver', dirty:false },
+    { saved:'', value:'137', savedPrize:'', prize:'', dirty:true },
+    { saved:'', value:'0', savedPrize:'', prize:'', dirty:true },
+    { saved:'', value:'', savedPrize:'', prize:'Silver', dirty:true },
+    { saved:'125', value:'', savedPrize:'Silver', prize:'Silver', dirty:true },
+    { saved:'', value:'', savedPrize:'', prize:'', badInput:true, dirty:true }
+  ]) {
+    for (let month=1; month<=12; month++) {
+      const r=createRuntime();
+      const {context,diary}=r;
+      const buttons=[];
+      const field={value:entry.value, validity:{badInput:!!entry.badInput}};
+      const prize={value:entry.prize, options:[{value:''}]};
+      const row={dataset:{savedPoints:entry.saved,savedPrize:entry.savedPrize},querySelector(selector){return selector==='input[type="number"]'?field:selector==='select'?prize:null;}};
+      context.STATE.diaryState.currentMonth=month;
+      context.STATE.dom.weekInputs.querySelectorAll=selector=>selector==='.week-row'?[row]:[];
+      context.STATE.dom.monthSelector={innerHTML:'',appendChild(b){buttons.push(b)}};
+      context.document.createElement=()=>({dataset:{},classList:{add(){}},addEventListener(name,cb){if(name==='click')this.click=cb;}});
+      let redraw=0;
+      diary.renderDiary=()=>{redraw++;};
+      diary.renderMonthSelector();
+      buttons[month-1].click();
+      buttons[month-1].click();
+      assert.equal(redraw,entry.dirty?0:2);
+      assert.equal(context.STATE.diaryState.currentMonth,month);
+      const other=month===12?1:month+1;
+      buttons[other-1].click();
+      assert.equal(redraw,entry.dirty?1:3);
+      assert.equal(context.STATE.diaryState.currentMonth,other);
+      assert.deepEqual(r.savedValues,[]);
+    }
+  }
 });
