@@ -252,3 +252,21 @@ test('英語検索ではPokemonのようなアクセント省略入力でもPok�
   const ko = require('../ko/articles/article-search-index.json').articles;
   assert.ok(ko.some(article => search.matches(article, '포켓몬', 'ko')), 'Korean Hangul matching stays intact');
 });
+
+test('article-specific alternative terms remain AND search only, without changing fallback suggestions', () => {
+  for (const [query, slug] of [
+    ['\u30e2\u30f3\u30b9\u30c8 \u30aa\u30fc\u30d6100\u500b \u5024\u6bb5', 'monst-orbs-100-cost'],
+    ['\u30dd\u30b1\u30e2\u30f3GO \u30a6\u30a7\u30d6\u30b9\u30c8\u30a2 \u8cfc\u5165\u5c65\u6b74', 'pokemon-go-web-store-order-history'],
+    ['\u30dd\u30b1\u30e2\u30f3GO \u30a6\u30a7\u30d6\u30b9\u30c8\u30a2 \u6ce8\u6587\u5c65\u6b74', 'pokemon-go-web-store-order-history']
+  ]) {
+    assert.ok(hits(query)[0]?.file.includes(slug), query);
+    assert.equal(hits(query + ' zzzzunknown9988').length, 0);
+  }
+  assert.equal(hits('\u30dd\u30b1\u30e2\u30f3GO \u30a6\u30a7\u30d6\u30b9\u30c8\u30a2 \u9818\u53ce\u66f8').length, 0);
+  const fixture = { title: 'Fixture', path: '/articles/2026-12-20-monst-orbs-100-cost.html' };
+  assert.equal(search.matches(fixture, '\u5024\u6bb5', 'ja'), true);
+  assert.deepEqual(search.suggest([fixture], '\u5024\u6bb5', 'ja'), []);
+  assert.equal(search.matches(fixture, '\u5024\u6bb5', 'en'), false);
+  fixture.path = '/articles/other.html';
+  assert.equal(search.matches(fixture, '\u5024\u6bb5', 'ja'), false);
+});
