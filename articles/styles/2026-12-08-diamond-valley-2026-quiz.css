@@ -159,3 +159,13 @@
 .dv-quiz .x-puzzle-answer {
   margin: .35rem 0 .75rem;
 }
+/* クイズ行の右端「＋」ボタンと固定「上に戻る」ボタンの重なりを防止 */
+.dv-quiz {
+  padding-bottom: 64px;
+}
+@media (max-width: 1180px) {
+  .guide-back-to-top {
+    right: auto;
+    left: max(14px, env(safe-area-inset-left));
+  }
+}

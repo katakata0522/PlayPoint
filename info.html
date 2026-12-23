@@ -699,19 +699,9 @@
                 // 参照元が空・不正な場合は保存済み設定またはブラウザ言語を使う。
             }
 
-            if (targetRegion === 'KR') {
-                btn.href = 'ko/';
-                btn.textContent = '← 계산기로 돌아가기';
-            } else if (targetRegion === 'TW') {
-                btn.href = 'tw/';
-                btn.textContent = '← 返回計算機';
-            } else if (targetRegion === 'US') {
-                btn.href = 'en/';
-                btn.textContent = '← Go Back to Calculator';
-            } else {
-                btn.href = './';
-                btn.textContent = '← 計算ツールに戻る';
-            }
+            // #56: 日本語固定ページの戻りボタンを日本語表記「← 計算機に戻る」へ統一
+            btn.href = './';
+            btn.textContent = '← 計算機に戻る';
         }
     });
 </script>

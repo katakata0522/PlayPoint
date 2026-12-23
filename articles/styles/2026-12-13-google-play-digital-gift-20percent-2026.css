@@ -1,0 +1,90 @@
+/* デジタルギフト最大20%還元 最適買い分け計算機 */
+.dg-split-tool {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--reading-border, #d5dde5);
+  border-radius: 14px;
+  background: var(--reading-soft, #f4f7f8);
+}
+.dg-split-tool label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--reading-text, #1f2937);
+}
+.dg-split-tool input {
+  width: 100%;
+  max-width: 320px;
+  min-height: 46px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--reading-border, #cbd5e1);
+  border-radius: 10px;
+  background: var(--reading-surface, #ffffff);
+  color: var(--reading-text, #1f2937);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.dg-split-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.dg-split-presets button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--reading-border, #cbd5e1);
+  border-radius: 999px;
+  background: var(--reading-surface, #ffffff);
+  color: var(--reading-link, #0e6458);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dg-split-presets button:hover,
+.dg-split-presets button:focus-visible {
+  border-color: var(--reading-link, #0e6458);
+}
+.dg-split-output {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--reading-border, #d5dde5);
+  background: var(--reading-surface, #ffffff);
+}
+.dg-split-summary,
+.dg-split-compare,
+.dg-split-empty {
+  margin: 0 0 6px;
+  color: var(--reading-text, #1f2937);
+}
+.dg-split-diff {
+  color: #0e7c5a;
+}
+html[data-reading-theme="dark"] .dg-split-diff {
+  color: #6ee7b7;
+}
+.dg-split-list {
+  margin: 10px 0 0;
+  padding-left: 1.25em;
+  color: var(--reading-text, #1f2937);
+}
+.dg-split-warn {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #78350f;
+  font-size: 0.86rem;
+}
+html[data-reading-theme="dark"] .dg-split-warn {
+  background: #451a03;
+  color: #fde68a;
+}
+.dg-split-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--reading-muted, #4b5563);
+}

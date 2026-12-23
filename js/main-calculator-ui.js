@@ -109,3 +109,28 @@ export function simplifyMainCalculatorLayout(region = 'JP') {
     mainMode.dataset.visibleBaseRateLayout = 'true';
     updateSimplifiedCalculatorCopy(region);
 }
+
+// #194: 数値入力のフォーカス時に全選択し、初期値0や既定値の上書きをしやすくする
+export function bindNumericAutoSelect(root = document) {
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    root.querySelectorAll('input[type="number"]').forEach((input) => {
+        if (input.dataset.autoSelectBound === 'true') return;
+        input.dataset.autoSelectBound = 'true';
+        let suppressNextMouseUp = false;
+        input.addEventListener('focus', () => {
+            if (typeof input.select !== 'function') return;
+            try {
+                input.select();
+                suppressNextMouseUp = true;
+            } catch {}
+        });
+        input.addEventListener('mouseup', (event) => {
+            if (!suppressNextMouseUp) return;
+            suppressNextMouseUp = false;
+            event.preventDefault();
+        });
+        input.addEventListener('blur', () => {
+            suppressNextMouseUp = false;
+        });
+    });
+}

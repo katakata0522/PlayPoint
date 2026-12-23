@@ -825,6 +825,19 @@
             for (let details = invalid?.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true;
             invalid?.focus();
         });
+        form.querySelectorAll('input[type="number"]').forEach(input => {
+            let suppressNextMouseUp = false;
+            input.addEventListener('focus', () => {
+                try { input.select(); suppressNextMouseUp = true; } catch {}
+            });
+            input.addEventListener('mouseup', event => {
+                if (!suppressNextMouseUp) return;
+                suppressNextMouseUp = false;
+                event.preventDefault();
+            });
+            input.addEventListener('blur', () => { suppressNextMouseUp = false; });
+        });
+
         update(false);
     }
 

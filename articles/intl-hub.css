@@ -631,6 +631,11 @@ html[lang="en"] .intl-guide-card__summary {
 }
 
 @media (max-width: 760px) {
+  .intl-article-hub input[type="search"],
+  .intl-article-hub select,
+  .sidebar-search-input {
+    font-size: 16px !important;
+  }
   html[lang] body .intl-article-hub .hero {
     margin-bottom: 6px;
   }

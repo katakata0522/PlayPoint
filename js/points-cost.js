@@ -216,6 +216,19 @@ function init() {
   if (Number.isFinite(points) && points >= 1 && points <= 1000000) pointsInput.value = String(points);
   if (Number.isInteger(status) && status >= 0 && status < config.statuses.length) statusSelect.value = String(status);
   if (Number.isFinite(multiplier) && multiplier >= 1 && multiplier <= Number(multiplierInput.max)) multiplierInput.value = String(multiplier);
+  document.querySelectorAll('input[type="number"]').forEach((input) => {
+    let suppressNextMouseUp = false;
+    input.addEventListener('focus', () => {
+      try { input.select(); suppressNextMouseUp = true; } catch {}
+    });
+    input.addEventListener('mouseup', (event) => {
+      if (!suppressNextMouseUp) return;
+      suppressNextMouseUp = false;
+      event.preventDefault();
+    });
+    input.addEventListener('blur', () => { suppressNextMouseUp = false; });
+  });
+
   if (params.has('points')) calculate({ track: false });
 }
 

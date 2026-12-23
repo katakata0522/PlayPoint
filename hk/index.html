@@ -50,7 +50,7 @@
 
     <link rel="stylesheet" href="../style.css?v=fd92e7bf68">
     <link rel="stylesheet" href="../visitor-thanks.css?v=d8a0258873">
-    <link rel="modulepreload" href="../js/main.js?v=f6267d5dca">
+    <link rel="modulepreload" href="../js/main.js?v=ae8f25bf9f">
     <link rel="modulepreload" href="../js/config.js">
     <link rel="modulepreload" href="../js/region-rules.js">
     <link rel="modulepreload" href="../js/region-navigation.js">
@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="../js/calculator.js">
     <link rel="modulepreload" href="../js/calculator-core.js">
     <link rel="modulepreload" href="../js/calculator-result-view.js">
-    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=dea20d91ee">
+    <link rel="modulepreload" href="../js/main-calculator-ui.js?v=b6f5d78d32">
     <link rel="modulepreload" href="../js/result-navigation-config.js">
     <link rel="modulepreload" href="../js/region-expansion-config.js">
     <link rel="modulepreload" href="../js/web-vitals.js">
@@ -178,7 +178,7 @@
           "name": "升級目標的消費金額是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。"
+            "text": "輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠積分後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。"
           }
         },
         {
@@ -186,7 +186,7 @@
           "name": "「依消費算積分」是如何計算的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。"
+            "text": "輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得積分。"
           }
         },
         {
@@ -366,7 +366,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
             </label>
             <select id="reverseStatus"><option value="1" selected>銅級</option><option value="1.25">銀級</option><option value="1.5">金級</option><option value="1.75">鉑金級</option><option value="2">鑽石級</option></select>
 
-            <button id="reverseCalculateButton" data-lang-key="reverseCalculateButton">計算點數</button>
+            <button id="reverseCalculateButton" data-lang-key="reverseCalculateButton">計算積分</button>
             <details id="reverse-rate-settings" class="calculator-basis-settings">
                 <summary><span data-simplified-calculator-copy="advancedSettingsLabel">調整獲點率與活動（選填）</span></summary>
             <label for="reverseBaseRate" class="label-with-tooltip">
@@ -427,8 +427,8 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         </div>
         <section class="diary-year-chart-section">
             <h4 data-lang-key="yearlyChartTitle">年度紀錄圖表</h4>
-            <p data-lang-key="yearlyChartDescription">只在此裝置上比較每月記錄的點數。</p>
-            <div id="diary-year-chart" class="diary-year-chart" role="img" aria-label="只在此裝置上比較每月記錄的點數。" data-lang-aria="yearlyChartDescription"></div>
+            <p data-lang-key="yearlyChartDescription">只在此裝置上比較每月記錄的積分。</p>
+            <div id="diary-year-chart" class="diary-year-chart" role="img" aria-label="只在此裝置上比較每月記錄的積分。" data-lang-aria="yearlyChartDescription"></div>
         </section>
         <div id="diary-guest-notice" class="guest-notice" data-lang-key="guestNotice">提醒：每週獎賞紀錄僅儲存在此瀏覽器的本機儲存空間。清除網站資料、結束無痕瀏覽或改用其他裝置與瀏覽器時不會自動轉移；如有需要請保留匯出資料。</div>
         <div class="diary-reminder-section">
@@ -456,10 +456,10 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <!-- DESCRIPTION_SECTION_START -->
     <section class="section home-secondary-section home-description-section">
         <h2>Google Play Points 計算器可以做甚麼？</h2>
-        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的點數</strong>，以及 <strong>套用 Google Play 顯示的活動特別積點率後的預估結果</strong>。</p>
+        <p class="home-description-lead">此頁面可直接確認 <strong>升級所需的消費金額</strong>、<strong>消費金額可獲得的積分</strong>，以及 <strong>套用 Google Play 顯示的活動特別積點率後的預估結果</strong>。</p>
         <figure class="calculation-flow-figure">
             <img src="../images/calculation-flow-hk.svg" width="960" height="360" loading="lazy" decoding="async" alt="計算例子：每 HK$7 賺取 2 分，1,728 分需要消費 HK$6,048。">
-            <figcaption>所需點數 → 積點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
+            <figcaption>所需積分 → 積點條件 → 預估消費金額。圖中的 1,728pt 是輸入範例。</figcaption>
         </figure>
     </section>
     <!-- DESCRIPTION_SECTION_END -->
@@ -486,11 +486,11 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <h2>常見問題 (FAQ)</h2>
         <details class="faq-item">
             <summary>Q. 升級目標的消費金額是如何計算的？</summary>
-            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠點數後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
+            <p>A. 輸入目前等級、目標等級，以及 Google Play 顯示的距離目標尚欠積分後，系統會比較基本積點率與 Google Play 顯示的活動特別積點率，採用較高者計算所需消費金額，不會把兩個積點率相乘。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 「依消費算積分」是如何計算的？</summary>
-            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得點數。</p>
+            <p>A. 輸入預計消費金額後，系統會使用目前等級的基本積點率與 Google Play 顯示的活動特別積點率中較高者，估算可獲得積分。</p>
         </details>
         <details class="faq-item">
             <summary>Q. 這是官方內容嗎？</summary>
@@ -508,13 +508,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
         <p class="footer-nav-links">
           <a href="google-play-points-guide.html" data-lang-key="linkAbout">甚麼是 Play Points？</a>
           <span class="footer-separator">|</span>
-          <a href="../latest/" data-lang-key="linkLatest">最新資訊中心 (日文)</a>
-          <span class="footer-separator">|</span>
-          <a href="../info.html" data-lang-key="linkQA">後記與更新資訊 (日文)</a>
-          <span class="footer-separator">|</span>
           <a href="/tw/author/katakata.html" rel="author" data-lang-key="linkAuthor">營運者與政策（台灣版）</a>
-          <span class="footer-separator">|</span>
-          <a href="../embed.html" data-lang-key="linkWidget">免費小工具 (日文)</a>
           <span class="footer-separator">|</span>
           <a href="/tw/privacy.html" data-lang-key="linkPrivacy">私隱政策（台灣版）</a>
           <span class="footer-separator">|</span>
@@ -547,7 +541,7 @@ html[data-playpoint-advanced-settings="open"] .calculator-advanced-settings:not(
     <div id="toast" class="toast"></div>
 </main>
 
-<script type="module" src="../js/main.js?v=f6267d5dca"></script>
+<script type="module" src="../js/main.js?v=ae8f25bf9f"></script>
 <script src="../js/third-party.js?v=e4d8b53a98" defer></script>
 
 </body>

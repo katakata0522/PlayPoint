@@ -37,7 +37,7 @@ const trackedLocaleCases = {
   hk: {
     expectedWidget: '免費小工具',
     expectedFeedName: 'Google Play Points 計算器（香港）',
-    expectedChartAria: '只在此裝置上比較每月記錄的點數。',
+    expectedChartAria: '只在此裝置上比較每月記錄的積分。',
     forbiddenScripts: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
   },
   in: {
@@ -111,31 +111,29 @@ test('静的生成辞書は多言語フッターの全リンク文言を持つ',
   }
 });
 
-test('多言語トップはJavaScript実行前からウィジェット名が翻訳されている', () => {
+test('多言語トップは日本語専用メニューおよび日本語専用フッター導線（embed等）を含まない', () => {
   const source = read('index.html');
   const locales = createLocales('2026-08-06');
 
-  for (const [langDir, localeCase] of Object.entries(generatedLocaleCases)) {
+  for (const [langDir] of Object.entries(generatedLocaleCases)) {
     const generated = buildLocalizedHtml(source, langDir, locales[langDir]);
     const tracked = read(`${langDir}/index.html`);
     for (const [kind, html] of [['generated', generated], ['tracked', tracked]]) {
       assert.doesNotMatch(html, /guide-navigation\.(?:js|css)|guide-calculator-header/, `${langDir}: ${kind} excludes the Japanese-only menu`);
-      const links = [...html.matchAll(/<a\b[^>]*data-lang-key="linkWidget"[^>]*>([^<]+)<\/a>/g)];
-      assert.equal(links.length, 1, `${langDir}: ${kind} keeps one widget entry`);
-      assert.ok(links[0][1].startsWith(localeCase.expectedWidget), `${langDir}: ${kind} widget name is localized`);
-      assert.ok(hasExplicitTargetMarker(links[0][1], 'ja'), `${langDir}: ${kind} identifies the Japanese guide`);
+      const footer = html.match(/<footer class="page-footer">[\s\S]*?<\/footer>/i)?.[0] || '';
+      assert.ok(footer, `${langDir}: ${kind} footer exists`);
+      assert.doesNotMatch(footer, /data-lang-key="(?:linkLatest|linkQA|linkWidget)"/, `${langDir}: ${kind} excludes Japanese-only footer links`);
     }
     assert.doesNotMatch(tracked, /data-lang-key="linkWidget">無料ウィジェット<\/a>/);
   }
 
   for (const langDir of ['hk', 'in']) {
-    const localeCase = trackedLocaleCases[langDir];
     const tracked = read(`${langDir}/index.html`);
-    const links = [...tracked.matchAll(/<a\b[^>]*data-lang-key="linkWidget"[^>]*>([^<]+)<\/a>/g)];
-    assert.equal(links.length, 1, `${langDir}: tracked keeps one widget entry`);
-    assert.ok(links[0][1].startsWith(localeCase.expectedWidget), `${langDir}: tracked widget name is localized`);
-    assert.ok(hasExplicitTargetMarker(links[0][1], 'ja'), `${langDir}: tracked identifies the Japanese guide`);
+    const footer = tracked.match(/<footer class="page-footer">[\s\S]*?<\/footer>/i)?.[0] || '';
+    assert.ok(footer, `${langDir}: tracked footer exists`);
+    assert.doesNotMatch(footer, /data-lang-key="(?:linkLatest|linkQA|linkWidget)"/, `${langDir}: tracked excludes Japanese-only footer links`);
   }
+  assert.doesNotMatch(read('hk/index.html'), /點數/, 'hk/index.html must use 積分 instead of 台灣語彙 點數');
 });
 
 test('フィード名と年次グラフの読み上げ文言を各言語で静的生成する', () => {

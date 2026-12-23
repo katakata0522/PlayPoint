@@ -187,6 +187,11 @@ function buildHongKongPage(source) {
   html = html.replace(/Google Play Points 計算機可以做什麼？/g, 'Google Play Points 計算器可以做甚麼？');
   html = html.replace(/Google Play Points 計算機/g, 'Google Play Points 計算器（香港）');
   html = html.replace(/Google Play 點數計算機/g, 'Google Play 積分計算器');
+  // #79: 香港版に残存する台湾語彙「點數」を香港語彙「積分」へ統一
+  html = html.replace(/計算點數/g, '計算積分');
+  html = html.replace(/每月記錄的點數/g, '每月記錄的積分');
+  html = html.replace(/距離目標還需要的點數/g, '距離目標尚欠積分');
+  html = html.replace(/點數/g, '積分');
   html = html.replace(/社群營運之計算機與攻略指南/g, '社群營運之計算器與攻略指南');
   html = html.replace(/隱私權政策（台灣版）/g, '私隱政策（台灣版）');
   html = mapOutsideForeignTerminology(html, chunk => chunk

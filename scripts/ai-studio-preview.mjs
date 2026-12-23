@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = await realpath(fileURLToPath(new URL("../", import.meta.url)));
 const entry = "index.html";
 const files = new Set([
+  "404.html",
   "about-playpoints.html",
   "ads.txt",
   "atom.xml",
@@ -100,7 +101,15 @@ createServer(async (req, res) => {
   const parts = name.split("/");
   if (parts.some(part => part.startsWith(".") || part === "node_modules" || /[\\:\x00-\x1f]/.test(part)) ||
       (!files.has(name) && !directories.has(parts[0]))) {
-    res.writeHead(404).end();
+    try {
+      const notFoundPath = path.join(root, "404.html");
+      const nf = await stat(notFoundPath);
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Content-Length": nf.size, "Cache-Control": "no-cache" });
+      if (req.method === "HEAD") res.end();
+      else createReadStream(notFoundPath).on("error", () => res.destroy()).pipe(res);
+    } catch {
+      res.writeHead(404).end();
+    }
     return;
   }
   try {

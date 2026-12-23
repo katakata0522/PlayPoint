@@ -1753,6 +1753,15 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
   }
   html[lang="ja"] body.blog-index-compact #sort-toggle {
     width:112px;
+    font-size:16px;
+  }
+  html[lang="ja"] body.blog-index-compact #browse-category-filter,
+  html[lang="ja"] body.blog-index-compact #game-title-filter,
+  html[lang="ja"] body.blog-index-compact #article-search,
+  html[lang="ja"] body.blog-index-compact .sidebar-search-input,
+  html[lang="ja"] body.blog-index-compact input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  html[lang="ja"] body.blog-index-compact select {
+    font-size:16px !important;
   }
   html[lang="ja"] body.blog-index-compact .article-page-summary {
     margin:5px 0 0;

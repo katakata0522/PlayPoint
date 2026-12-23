@@ -113,8 +113,8 @@ export function createExpansionConfigs(configs) {
             icsFilename: 'play-point-reward-reminder-hk.ics',
             tweetHashtags: '#GooglePlay積分計算器\n#PlayPoints',
             copyResultTemplate: 'Play Points 計算結果\n目標等級：{status}\n預估消費金額：約 {symbol}{yen}\n\n計算來源：Google Play Points 計算器（香港）( {url} )',
-            tweetTextMain: '【Google Play 積分計算器】\n距離我的目標「{status}」還需要 {symbol}{yen}！',
-            tweetTextReverse: '【Google Play 積分計算器】\n消費 {symbol}{yen} 大約可以獲得 {points} 分！'
+            tweetTextMain: '🇭🇰 【Google Play 積分計算器】\n距離我的目標「{status}」還需要 {symbol}{yen}！',
+            tweetTextReverse: '🇭🇰 【Google Play 積分計算器】\n消費 {symbol}{yen} 大約可以獲得 {points} 分！'
         }
     });
 
@@ -170,8 +170,8 @@ export function createExpansionConfigs(configs) {
             calDetails: 'Claim your Google Play Points Weekly Prize and log it!\nhttps://playpoint-sim.com/in/',
             icsFilename: 'google-play-reward-reminder-in.ics',
             copyResultTemplate: 'Google Play Points Calculator Estimate\nTarget Level: {status}\nEstimated Spending: Approx. {symbol}{yen}\n\nCalculated at {url}',
-            tweetTextMain: '[Google Play Points Calculator]\nI need approx. {symbol}{yen} to reach my goal “{status}”!',
-            tweetTextReverse: '[Google Play Points Calculator]\nIf I spend {symbol}{yen}, I can earn approx. {points} points!'
+            tweetTextMain: '🇮🇳 [Google Play Points Calculator]\nI need approx. {symbol}{yen} to reach my goal “{status}”!',
+            tweetTextReverse: '🇮🇳 [Google Play Points Calculator]\nIf I spend {symbol}{yen}, I can earn approx. {points} points!'
         }
     });
 

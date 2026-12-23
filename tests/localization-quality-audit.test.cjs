@@ -12,20 +12,23 @@ const { getCalculatorHeaderProfile } = require('../scripts/site-shell.cjs');
 
 const TOP_PAGE_EXPECTATIONS = Object.freeze({
   'index.html': { aria: 'Play の国または地域' },
-  'en/index.html': { aria: 'Play country or region', latest: 'Latest Hub (Japanese)' },
-  'ko/index.html': { aria: 'Play 국가 또는 지역', latest: '최신 정보 허브 (일본어)' },
-  'tw/index.html': { aria: 'Play 國家或地區', latest: '最新資訊中心 (日文)' },
-  'hk/index.html': { aria: 'Play 國家或地區', latest: '最新資訊中心 (日文)' },
-  'in/index.html': { aria: 'Play country or region', latest: 'Latest Hub (Japanese)' }
+  'en/index.html': { aria: 'Play country or region' },
+  'ko/index.html': { aria: 'Play 국가 또는 지역' },
+  'tw/index.html': { aria: 'Play 國家或地區' },
+  'hk/index.html': { aria: 'Play 國家或地區' },
+  'in/index.html': { aria: 'Play country or region' }
 });
 
-test('calculator top pages keep localized region aria and Japanese-only destination markers', () => {
+test('calculator top pages keep localized region aria and exclude Japanese-only footer links', () => {
   for (const [file, expected] of Object.entries(TOP_PAGE_EXPECTATIONS)) {
     const profile = getCalculatorHeaderProfile(file);
     const html = read(file);
     assert.equal(profile.regionAriaLabel, expected.aria, `${file}: canonical region aria label`);
     assert.ok(html.includes(`class="region-switch" aria-label="${expected.aria}"`), `${file}: static region aria label`);
-    if (expected.latest) assert.ok(html.includes(`>${expected.latest}</a>`), `${file}: latest Japanese-only marker`);
+    if (file !== 'index.html') {
+      const footer = html.match(/<footer class="page-footer">[\s\S]*?<\/footer>/i)?.[0] || '';
+      assert.doesNotMatch(footer, /data-lang-key="(?:linkLatest|linkQA|linkWidget)"/, `${file}: excludes Japanese-only footer links`);
+    }
     assert.doesNotMatch(html, /data-lang-key="linkKatakata"/, `${file}: removed calculator header link`);
   }
 });
