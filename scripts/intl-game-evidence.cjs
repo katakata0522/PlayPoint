@@ -194,7 +194,7 @@ const GAME_EVIDENCE = {
       ko: [source('https://pokemongo.com/news/go-pass-october-2026?hl=ko', 'KR', 'publisher-notice')],
       tw: [source('https://pokemongo.com/news/go-pass-october-2026?hl=zh_Hant', 'TW', 'publisher-notice')]
     },
-    offers: common(offer(text('GO Pass Deluxe — October 2026', 'GO패스 디럭스 — 2026년 10월', 'GO Pass豪華版：2026年10月'), text('October’s paid upgrade is available October 6–November 3, local time. Deluxe and Deluxe + 10 Ranks differ; collect unlocked rewards before November 5. It is not a renewing monthly subscription.', '10월 유료 업그레이드 기간은 현지 시간 10월 6일~11월 3일입니다. 디럭스와 디럭스 + 10랭크는 다른 상품이며 보상은 11월 5일까지 수령해야 합니다. 자동 갱신 월정액이 아닙니다.', '10月付費升級於當地時間10月6日至11月3日提供。GO Pass豪華版與GO Pass豪華版＋10級不同，已解鎖獎勵須於11月5日前領取，不是自動續訂月費。'), S.go))
+    offers: common(offer(text('GO Pass Deluxe (seasonal pass)', 'GO패스 디럭스 (시즌 패스)', 'GO Pass豪華版（當期通行證）'), text('Check the current GO Pass season dates and Deluxe vs Deluxe + 10 Ranks terms in the app. Collect unlocked rewards before the season deadline; it is not a renewing monthly subscription.', '앱에서 현재 GO패스 시즌 기간과 디럭스·디럭스 + 10랭크 조건을 확인하세요. 해금한 보상은 시즌 마감 전에 수령해야 하며 자동 갱신 월정액이 아닙니다.', '請在App內確認當期GO Pass活動期間與豪華版／豪華版＋10級條件。已解鎖獎勵須於活動結束前領取，並非自動續訂月費。'), S.go))
   },
   efootball: {
     editions: text('https://www.konami.com/efootball/en-us/', 'https://www.konami.com/efootball/ko/', 'https://www.konami.com/efootball/zh-tw/'), offers: empty(),

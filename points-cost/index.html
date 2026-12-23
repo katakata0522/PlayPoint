@@ -14,7 +14,7 @@
     <link rel="alternate" hreflang="zh-TW" href="https://playpoint-sim.com/tw/points-cost/">
     <link rel="alternate" hreflang="x-default" href="https://playpoint-sim.com/en/points-cost/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/points-cost.css?v=94b452e60c">
+    <link rel="stylesheet" href="/points-cost.css?v=1c2ab41a44">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Google Play Points 必要額計算｜100・500・1,000ポイントはいくら？">
     <meta property="og:description" content="欲しいGoogle Play Pointsのポイント数、現在ランク、特別獲得率から必要な購入額を計算。100・500・1,000ポイントの早見表にも対応。">
@@ -138,8 +138,11 @@
           <input id="points-target" name="points" type="number" min="1" max="1000000" step="1" value="100" inputmode="numeric" required>
           <div class="points-cost-presets" aria-label="よく使う値">
             <button type="button" data-points-preset="100">100 pt</button>
+            <button type="button" data-points-preset="150">150 pt</button>
+            <button type="button" data-points-preset="300">300 pt</button>
             <button type="button" data-points-preset="500">500 pt</button>
             <button type="button" data-points-preset="1000">1,000 pt</button>
+            <button type="button" data-points-preset="1500">1,500 pt</button>
           </div>
           <label for="points-status">現在のステータス</label>
           <select id="points-status" name="status"></select>
@@ -179,6 +182,32 @@
             <li>ブロンズからダイヤモンドまで、ステータス別の基本レート差</li>
             <li>2pt/100円・3pt/100円など、対象キャンペーンが明確な場合の比較</li>
         </ul>
+      </section>
+      <section>
+        <h2>ポイント別 必要購入額の早見マトリクス（通常時・150pt単位／ランク到達帯）</h2>
+        <p class="points-cost-matrix-note">2027年1月5日のPlayクレジット一部交換レート改定（150pt＝100円分）でよく調べる150pt・300pt・1,500pt帯や、プラチナ到達（4,000pt）までを一覧にまとめました。横スクロールで確認できます。</p>
+        <div class="points-cost-table-scroll" role="region" aria-label="ポイント別 必要購入額早見マトリクス">
+          <table class="points-cost-table points-cost-table--matrix">
+            <thead>
+              <tr>
+                <th>ステータス</th>
+                <th>150 pt</th>
+                <th>300 pt</th>
+                <th>600 pt</th>
+                <th>1,500 pt</th>
+                <th>4,000 pt</th>
+                <th>10,000 pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>🥉 ブロンズ (1.0%)</td><td>15,000円</td><td>30,000円</td><td>60,000円</td><td>150,000円</td><td>400,000円</td><td>1,000,000円</td></tr>
+              <tr><td>🥈 シルバー (1.25%)</td><td>12,000円</td><td>24,000円</td><td>48,000円</td><td>120,000円</td><td>320,000円</td><td>800,000円</td></tr>
+              <tr><td>🥇 ゴールド (1.5%)</td><td>10,000円</td><td>20,000円</td><td>40,000円</td><td>100,000円</td><td>約266,667円</td><td>約666,667円</td></tr>
+              <tr><td>💎 プラチナ (1.75%)</td><td>約8,572円</td><td>約17,143円</td><td>約34,286円</td><td>約85,715円</td><td>約228,572円</td><td>約571,429円</td></tr>
+              <tr><td>👑 ダイヤモンド (2.0%)</td><td>7,500円</td><td>15,000円</td><td>30,000円</td><td>75,000円</td><td>200,000円</td><td>500,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
       <section class="points-cost-note">
         <h2>計算前に確認してください</h2>
@@ -251,7 +280,7 @@
         <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>
         <p class="copyright">© 2026 PlayPoint Simulation Tool All Rights Reserved.</p>
     </footer>
-<script type="module" src="/js/points-cost.js?v=4bdd31b7e8"></script>
+<script type="module" src="/js/points-cost.js?v=6198eb3452"></script>
 <script src="/js/third-party.js?v=e4d8b53a98" defer></script>
 </body>
 </html>

@@ -533,10 +533,11 @@ export const CALC = {
         const formattedYen = parseFloat(requiredYen).toLocaleString(config.lang);
         const shareUrl = STATE.dom.result.dataset.shareUrl || 'https://playpoint-sim.com/';
 
+        const shareSymbol = region === 'US' ? '$' : config.currencySymbol;
         const textToCopy = texts.copyResultTemplate
             .replace('{status}', targetStatusLabel)
             .replace('{yen}', formattedYen)
-            .replace('{symbol}', config.currencySymbol)
+            .replace('{symbol}', shareSymbol)
             .replace('{url}', shareUrl);
 
         let write;
@@ -568,10 +569,11 @@ export const CALC = {
         const config = CONFIGS[STATE.currentRegion];
         const texts = config.uiText;
         const formattedYen = parseFloat(requiredYen).toLocaleString(config.lang);
+        const shareSymbol = STATE.currentRegion === 'US' ? '$' : config.currencySymbol;
         const text = texts.tweetTextMain
             .replace('{status}', targetStatusLabel)
             .replace('{yen}', formattedYen)
-            .replace('{symbol}', config.currencySymbol);
+            .replace('{symbol}', shareSymbol);
         this.shareOnTwitter(text, STATE.dom.result.dataset.shareUrl);
         ANALYTICS.track('share_x_clicked', {
             calculation_mode: 'rank_up',
@@ -590,9 +592,10 @@ export const CALC = {
         const texts = config.uiText;
         const formattedPoints = parseFloat(earnedPoints).toLocaleString(config.lang);
         const formattedYen = parseFloat(amountYen).toLocaleString(config.lang);
+        const shareSymbol = STATE.currentRegion === 'US' ? '$' : config.currencySymbol;
         const text = texts.tweetTextReverse
             .replace('{yen}', formattedYen)
-            .replace('{symbol}', config.currencySymbol)
+            .replace('{symbol}', shareSymbol)
             .replace('{points}', formattedPoints);
         this.shareOnTwitter(text, STATE.dom.reverseResult.dataset.shareUrl);
         ANALYTICS.track('share_x_clicked', {

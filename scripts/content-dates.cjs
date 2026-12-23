@@ -17,7 +17,7 @@ const { GAME_EVIDENCE, REVIEWED_AT: INTL_GAME_REVIEWED_AT, locales: INTL_GAME_LO
 // editorial update. Build timestamps and asset cache versions are kept separate.
 const TOP_PAGE_CONTENT_DATES = Object.freeze({
   ja: '2026-12-14',
-  en: '2026-10-08',
+  en: '2026-12-23',
   ko: '2026-10-08',
   tw: '2026-10-13'
 });
@@ -162,7 +162,7 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   'campaign/wait/index.html': '2026-08-21',
   'amount/10000/index.html': '2026-12-06',
   'compare/redemption-value/index.html': '2026-11-28',
-  'compare/earning-rates/index.html': '2026-09-23',
+  'compare/earning-rates/index.html': '2026-12-23',
   ...gameContentDateOverrides,
   'en/articles/2026-06-20-discount-gift-cards.html': '2026-08-05',
   'ko/articles/2026-06-20-discount-gift-cards.html': '2026-08-05',

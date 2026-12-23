@@ -826,7 +826,7 @@
       "source": "en/games/pokemon-go/index.html",
       "image": "images/ogp/games/en-pokemon-go.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "51a9716c636c3748c5de3ce6d40335af1964e2df7d396ff5c87ff89a88c60390"
+      "copyHash": "b26c1e5e997d8f14d9d9e86b57f557f5b366dce2d7d3f7b42180487bbccb6f14"
     },
     {
       "source": "en/games/pokepoke/index.html",
@@ -1732,7 +1732,7 @@
       "source": "ko/games/pokemon-go/index.html",
       "image": "images/ogp/games/ko-pokemon-go.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "fe8a6729fef9c5c3252bc874ee8661b681ecd81374336290808a6ef50fe82067"
+      "copyHash": "073e24f41972c910b2709053ca79cdfbb4f7ee6056337f18155bd29fa0119b8e"
     },
     {
       "source": "ko/games/pokepoke/index.html",
@@ -2488,7 +2488,7 @@
       "source": "tw/games/pokemon-go/index.html",
       "image": "images/ogp/games/tw-pokemon-go.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "f57872a8a5d6dbea54c5cb075b1a38900783ec3551ad8d02ea9c709a281fd74a"
+      "copyHash": "f6f67dfcb89929c53dba36c4bbe44c990418e364cf6de5f5702de4a9a6cdd356"
     },
     {
       "source": "tw/games/pokepoke/index.html",

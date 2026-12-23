@@ -1,0 +1,156 @@
+/* 2027年1月5日交換レート改定 Before/After 比較カード & 駆け込み診断ツール */
+.rc2027-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 8px;
+}
+.rc2027-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--reading-border, #d5dde5);
+  background: var(--reading-surface, #ffffff);
+}
+.rc2027-card--before {
+  border-top: 4px solid #0e7c5a;
+}
+.rc2027-card--after {
+  border-top: 4px solid #c2410c;
+}
+.rc2027-card__label {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--reading-muted, #4b5563);
+}
+.rc2027-card__rate {
+  margin: 0 0 4px;
+  font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--reading-text, #1f2937);
+}
+.rc2027-card__sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--reading-muted, #4b5563);
+}
+.rc2027-compare-note {
+  margin: 6px 0 14px;
+  font-size: 0.85rem;
+  color: var(--reading-muted, #4b5563);
+}
+
+.rc-tool {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--reading-border, #d5dde5);
+  border-radius: 14px;
+  background: var(--reading-soft, #f4f7f8);
+}
+.rc-tool__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.rc-tool__field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--reading-text, #1f2937);
+}
+.rc-tool__field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--reading-border, #cbd5e1);
+  border-radius: 10px;
+  background: var(--reading-surface, #ffffff);
+  color: var(--reading-text, #1f2937);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.rc-tool__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rc-tool__presets button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--reading-border, #cbd5e1);
+  border-radius: 999px;
+  background: var(--reading-surface, #ffffff);
+  color: var(--reading-link, #0e6458);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rc-tool__presets button:hover,
+.rc-tool__presets button:focus-visible {
+  background: var(--reading-surface, #ffffff);
+  border-color: var(--reading-link, #0e6458);
+}
+.rc-tool__output {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--reading-border, #d5dde5);
+  background: var(--reading-surface, #ffffff);
+}
+.rc-tool__lead,
+.rc-tool__empty {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--reading-text, #1f2937);
+}
+.rc-tool__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+.rc-tool__grid > div {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--reading-soft, #f4f7f8);
+}
+.rc-tool__grid dt {
+  font-size: 0.8rem;
+  color: var(--reading-muted, #4b5563);
+}
+.rc-tool__grid dd {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--reading-text, #1f2937);
+}
+.rc-tool__grid dd small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--reading-muted, #4b5563);
+}
+.rc-tool__diff {
+  color: #c2410c;
+}
+html[data-reading-theme="dark"] .rc-tool__diff {
+  color: #fdba74;
+}
+.rc-tool__note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--reading-muted, #4b5563);
+}
+
+@media (max-width: 680px) {
+  .rc2027-compare,
+  .rc-tool__fields,
+  .rc-tool__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -9,7 +9,8 @@ const { COPY } = require('../scripts/intl-game-evidence-sync.cjs');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const HTML_ENTITIES = { '&amp;': '&', '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>' };
+const decode = value => value.replace(/&(?:amp|quot|#39|lt|gt);/g, entity => HTML_ENTITIES[entity]);
 
 test('all 24 games have regional evidence; overseas calculators never turn an unverified price into a pack', () => {
   assert.equal(Object.keys(GAME_EVIDENCE).length, 24);
@@ -77,5 +78,5 @@ test('region-specific products and retired products are not replaced with Japane
   assert.match(read('en/games/proseka/index.html'), /Colorful\+[\s\S]*14-day[\s\S]*MYSEKAI/);
   assert.match(read('en/games/efootball/index.html'), /old Match Pass was replaced by Campaign Hub/);
   assert.match(read('en/games/fgo/index.html'), /ended July 14, 2026/);
-  assert.match(read('en/games/pokemon-go/index.html'), /October 6–November 3[\s\S]*not a renewing monthly subscription/);
+  assert.match(read('en/games/pokemon-go/index.html'), /current GO Pass season dates[\s\S]*not a renewing monthly subscription/);
 });

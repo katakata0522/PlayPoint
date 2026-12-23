@@ -175,40 +175,68 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     await blockExternalRequests(context, new URL(server.baseUrl).origin);
     const page = await context.newPage();
     page.setDefaultTimeout(15_000);
-    await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
-    await openPage(page, server.baseUrl);
-    await page.waitForFunction(async old => (
-      Boolean(navigator.serviceWorker.controller) &&
-      (await caches.keys()).includes(old)
-    ), previousCache);
-    await page.locator('#tab-diary').click();
-    const current = page.locator('#weekInputs .is-weekly-current');
-    await current.locator('input[type="number"]').fill('42');
-    await current.locator('.diary-save-btn').click();
-    await page.waitForFunction(() => (
-      JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[2026]?.[10]?.[1]?.points === '42'
-    ));
-    const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
-
-    usePreviousWorker = false;
-    const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.getRegistration();
-      await registration.update();
+    const origin = new URL(server.baseUrl).origin;
+    const errors = [];
+    page.on('pageerror', err => errors.push(`pageerror: ${err.message}`));
+    page.on('requestfailed', req => {
+      try {
+        const parsed = new URL(req.url());
+        if (parsed.origin === origin) {
+          errors.push(`requestfailed: ${req.failure()?.errorText || 'unknown'} ${parsed.pathname}${parsed.search}`);
+        }
+      } catch {}
     });
-    await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
-    await previousController.dispose();
-    await page.waitForFunction(async ({ previousCache, candidateCache }) => {
-      const keys = await caches.keys();
-      return keys.includes(candidateCache) && !keys.includes(previousCache);
-    }, { previousCache, candidateCache });
-    await context.setOffline(true);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#tab-diary').click();
-    await current.locator('input[type="number"]').waitFor({ state: 'visible' });
-    assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
-    assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
-    return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+    try {
+      await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
+      await openPage(page, server.baseUrl);
+      await page.waitForFunction(async old => (
+        Boolean(navigator.serviceWorker.controller) &&
+        (await caches.keys()).includes(old)
+      ), previousCache);
+      await page.locator('#tab-diary').click();
+      const current = page.locator('#weekInputs .is-weekly-current');
+      await current.locator('input[type="number"]').fill('42');
+      await current.locator('.diary-save-btn').click();
+      await page.waitForFunction(() => (
+        JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[2026]?.[10]?.[1]?.points === '42'
+      ));
+      const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+
+      usePreviousWorker = false;
+      const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
+      await page.evaluate(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        await registration.update();
+      });
+      await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
+      await previousController.dispose();
+      await page.waitForFunction(async ({ previousCache, candidateCache }) => {
+        const keys = await caches.keys();
+        const reg = await navigator.serviceWorker.getRegistration();
+        return keys.includes(candidateCache)
+          && !keys.includes(previousCache)
+          && Boolean(reg && !reg.installing && !reg.waiting && reg.active?.state === 'activated');
+      }, { previousCache, candidateCache });
+      await context.setOffline(true);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => (
+        document.documentElement.dataset.playpointReady === 'true' &&
+        document.querySelector('#currentStatus')?.options.length >= 2
+      ));
+      await page.locator('#tab-diary').click();
+      await current.locator('input[type="number"]').waitFor({ state: 'visible' });
+      assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
+      assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
+      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+    } catch (error) {
+      const snapshot = await page.evaluate(async () => ({
+        ready: document.documentElement.dataset.playpointReady || null,
+        swState: navigator.serviceWorker?.controller?.state || null,
+        cacheKeys: await caches.keys().catch(() => [])
+      })).catch(() => null);
+      error.message = `${error.message} | diagnostics=${JSON.stringify({ errors, snapshot })}`;
+      throw error;
+    }
   } finally {
     try { if (context) await context.close(); } finally { await server.close(); }
   }
@@ -326,8 +354,11 @@ async function verifyStaticPage(browser, baseUrl, locale) {
     if (locale.staticReverseLabel) assert(sameCopy(values.reverseBaseLabel, locale.staticReverseLabel), `${locale.key} static reverse-rate label: ${values.reverseBaseLabel}`);
     if (locale.gamePath) assert(values.gamePath === locale.gamePath, `${locale.key} static game path: ${values.gamePath}`);
     assert(values.authorPath === expectedAuthorPath(locale), `${locale.key} static author path: ${values.authorPath}`);
-    assert(values.widgetPath === '/embed.html', `${locale.key} static widget path`);
-    if (locale.key !== 'JP') assert(hasExplicitTargetMarker(values.widgetLabel, 'ja'), `${locale.key} static widget language notice`);
+    if (locale.key === 'JP') {
+      assert(values.widgetPath === '/embed.html', `${locale.key} static widget path`);
+    } else {
+      assert(values.widgetPath === '', `${locale.key} static widget link should be excluded`);
+    }
     const presentation = await verifyStaticPresentation(page, locale.key);
     browserState.verify(`${locale.key} static browser errors`);
     return { ...values, presentation, errors: browserState.values };
@@ -396,8 +427,11 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     if (locale.gamePath) assert(header.gamePath === locale.gamePath, `${locale.key} hydrated game path: ${header.gamePath}`);
     if (locale.calendarPath) assert(decodeURIComponent(header.calendarHref).includes(locale.calendarPath), `${locale.key} calendar link does not point back to ${locale.calendarPath}`);
 
-    assert(header.widgetPath === '/embed.html', `${locale.key} runtime widget path`);
-    if (locale.key !== 'JP') assert(hasExplicitTargetMarker(header.widgetLabel, 'ja'), `${locale.key} runtime widget language notice`);
+    if (locale.key === 'JP') {
+      assert(header.widgetPath === '/embed.html', `${locale.key} runtime widget path`);
+    } else {
+      assert(header.widgetPath === '', `${locale.key} runtime widget link should be excluded`);
+    }
     assert(header.authorPath === expectedAuthorPath(locale), `${locale.key} runtime author path: ${header.authorPath}`);
     if (locale.key === 'HK') assert(hasExplicitTargetMarker(header.authorLabel, 'tw'), 'HK author fallback language must be visible');
     if (locale.key === 'IN') assert(header.authorLabel.includes('English'), 'IN author fallback language must be visible');
@@ -600,13 +634,14 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     assert(authorLang === expectedLang, `${locale.key} author destination language: ${authorLang}`);
     await saveScreenshot(page, `${locale.key.toLowerCase()}-author.png`);
     await openPage(page, new URL(locale.path, baseUrl).href);
-    await page.locator('[data-lang-key="linkWidget"]').click();
-    await page.waitForURL(url => url.pathname === '/embed.html', { waitUntil: 'domcontentloaded', timeout: 30_000 });
-    await page.locator('h1').first().waitFor({ state: 'visible' });
-    const widgetLang = await page.locator('html').getAttribute('lang');
-    assert(widgetLang === 'ja', `${locale.key} widget destination language`);
+    let widgetLang = null;
     let widgetExamples = null;
     if (locale.key === 'JP') {
+      await page.locator('[data-lang-key="linkWidget"]').click();
+      await page.waitForURL(url => url.pathname === '/embed.html', { waitUntil: 'domcontentloaded', timeout: 30_000 });
+      await page.locator('h1').first().waitFor({ state: 'visible' });
+      widgetLang = await page.locator('html').getAttribute('lang');
+      assert(widgetLang === 'ja', `${locale.key} widget destination language`);
       // 設置例で選んだ国・計算方向が、発行コードとプレビューの両方に届くことを確認する。
       await page.locator('#select-theme').selectOption('dark');
       const examples = [];
@@ -642,7 +677,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     }
     browserState.verify(`${locale.key} hydrated browser errors`);
     return { ...header, selectedRate, mainResult, reverseResult, serviceWorker, lazyDiary,
-      authorVisit: { path: authorPath, lang: authorLang }, widgetVisit: { path: '/embed.html', lang: widgetLang, examples: widgetExamples },
+      authorVisit: { path: authorPath, lang: authorLang }, widgetVisit: locale.key === 'JP' ? { path: '/embed.html', lang: widgetLang, examples: widgetExamples } : null,
       diamondReference, errors: browserState.values };
   } catch (error) {
     await saveScreenshot(page, `${locale.key.toLowerCase()}-hydrated.png`);

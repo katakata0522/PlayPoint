@@ -6,7 +6,7 @@ import { CONFIGS, STATE, CONSTANTS, ANALYTICS } from './config.js';
 import { UI } from './ui.js';
 import { SHARE, restoreRateInput } from './share.js';
 import { CALC } from './calculator.js';
-import { simplifyMainCalculatorLayout, updateSimplifiedCalculatorCopy } from './main-calculator-ui.js?v=dea20d91ee';
+import { bindNumericAutoSelect, simplifyMainCalculatorLayout, updateSimplifiedCalculatorCopy } from './main-calculator-ui.js?v=b6f5d78d32';
 import { initWebVitalsMonitoring } from './web-vitals.js';
 import {
     applyRegionFromPath,
@@ -398,6 +398,7 @@ export function init() {
     });
 
     UI.switchMode(CONSTANTS.MODE_MAIN);
+    bindNumericAutoSelect(document);
     updateUIForRegion({ clearResults: false });
     updateArticleCount();
     const entryParams = new URLSearchParams(window.location.search);

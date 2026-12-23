@@ -213,6 +213,7 @@
             listTitle: typeof article.listTitle === 'string' && article.listTitle.trim() ? article.listTitle.trim() : title,
             date: BlogUtils.validArticleDate(article.date),
             modified: BlogUtils.validArticleDate(article.modified),
+            endsAt: BlogUtils.validArticleDate(article.endsAt),
             category,
             gameTitle: typeof article.gameTitle === 'string' ? article.gameTitle : '',
             browseCategory: typeof article.browseCategory === 'string' ? article.browseCategory : '',
@@ -251,7 +252,9 @@
         return { width: 1200, height: 630 };
     }
     function articleCardMarkup(article, { search = '', snippet = null, isNew = false, compact = false, first = false, staticCard = false } = {}) {
-        const safeTitle = BlogUtils.escapeHtml(article.listTitle);
+        const isEnded = Boolean(article.endsAt && article.endsAt < new Date().toISOString().slice(0, 10));
+        const hasEndedPrefix = /^【(?:受付)?終了】/.test(article.listTitle);
+        const safeTitle = BlogUtils.escapeHtml((isEnded && !hasEndedPrefix ? '【終了】' : '') + article.listTitle);
         const safeDesc = BlogUtils.escapeHtml(search ? (snippet?.text || article.description) : article.listDescription);
         const safeCategory = BlogUtils.escapeHtml(article.browseCategory || article.category);
         const updated = article.modified && article.modified > article.date ? article.modified : '';

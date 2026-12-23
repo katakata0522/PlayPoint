@@ -238,20 +238,22 @@ test('絶対パス・外部URL・既存の相対リンクを文言更新で混�
   }
 });
 
-test('日本語の埋め込み案内へのリンクは6地域で静的・実行後のURLと表示が一致する', () => {
+test('埋め込み案内リンクは日本語トップに残し、海外5トップには出さない', () => {
   const { loadConfigs } = require('./helpers/playpoint-calculator-test-context.cjs');
-  const { hasExplicitTargetMarker } = require('../scripts/navigation-source-map.cjs');
   const configs = loadConfigs(true);
   for (const [region, pathname] of [['JP', '/'], ['US', '/en/'], ['KR', '/ko/'], ['TW', '/tw/'], ['HK', '/hk/'], ['IN', '/in/']]) {
-    const link = { tagName: 'A', dataset: { langKey: 'linkWidget' }, textContent: '', href: '' };
-    loadUi({ configs, region, pathname, elements: [link] }).UI.updateUIText();
     const html = fs.readFileSync(path.join(root, pathname.slice(1), 'index.html'), 'utf8');
     const staticLink = html.match(/<a\b[^>]*href="([^"]+)"[^>]*data-lang-key="linkWidget"[^>]*>([^<]+)<\/a>/);
-    assert.ok(staticLink, `${region}: widget link must remain present`);
-    assert.equal(new URL(link.href, 'https://playpoint-sim.com' + pathname).pathname, '/embed.html');
-    assert.equal(new URL(staticLink[1], 'https://playpoint-sim.com' + pathname).pathname, '/embed.html');
-    assert.equal(staticLink[2], link.textContent, `${region}: no runtime loss of language notice`);
-    if (region !== 'JP') assert.ok(hasExplicitTargetMarker(link.textContent, 'ja'), region);
+    if (region === 'JP') {
+      const link = { tagName: 'A', dataset: { langKey: 'linkWidget' }, textContent: '', href: '' };
+      loadUi({ configs, region, pathname, elements: [link] }).UI.updateUIText();
+      assert.ok(staticLink, 'JP: widget link must remain present');
+      assert.equal(new URL(link.href, 'https://playpoint-sim.com/').pathname, '/embed.html');
+      assert.equal(new URL(staticLink[1], 'https://playpoint-sim.com/').pathname, '/embed.html');
+      assert.equal(staticLink[2], link.textContent, 'JP: widget label matches');
+    } else {
+      assert.equal(staticLink, null, `${region}: Japanese-only widget link must be excluded`);
+    }
   }
 });
 

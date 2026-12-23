@@ -113,6 +113,39 @@
 }
 .dv-period { margin: .65rem .1rem 0; color: var(--dv-secondary); font-size: .85rem; }
 .dv-period time, .dv-period span { white-space: nowrap; }
+.dv-phases {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.dv-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--dv-line);
+  border-radius: .65rem;
+  background: var(--dv-surface);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.dv-phase strong { font-size: .85rem; color: var(--dv-ink); }
+.dv-phase span { color: var(--dv-secondary); font-variant-numeric: tabular-nums; }
+.dv-phase a { color: var(--dv-link); font-weight: 700; text-decoration: none; margin-top: 2px; }
+.dv-phase a:hover, .dv-phase a:focus-visible { text-decoration: underline; }
+.dv-phase.is-done { opacity: .82; }
+.dv-phase.is-current {
+  border-color: var(--dv-outline);
+  box-shadow: 0 0 0 1px var(--dv-outline);
+}
+@media (max-width: 720px) {
+  .dv-phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .dv-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.35rem 0; }
 .dv-shortcuts a {
   display: inline-flex;

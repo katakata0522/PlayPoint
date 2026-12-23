@@ -127,7 +127,7 @@ function syncReaderImprovements(root) {
 <label><input type="checkbox" name="check-day" value="monthly">毎月1日：自分に届く増量案内を確認</label>
 </fieldset><button type="submit">選んだ確認日を保存する</button><p class="reader-source">カレンダー用ファイル（.ics）をダウンロードします。開いて追加すると予定が保存されます。通知はカレンダー側で設定してください。</p><p role="status" aria-live="polite"></p></form>
 <noscript><p>カレンダーへ手動で追加する場合は、対象に応じて火曜・木曜・金曜・毎月1日を確認日にしてください。</p></noscript>
-<p><a href="/?mode=diary&amp;week=current" data-diary-entry>受け取ったポイントを、ほくほくリワード日記に記録する →</a></p>
+<p><a href="/?mode=diary&amp;week=current" data-diary-entry>受け取ったポイントを、ウィークリーリワード記録に記録する →</a></p>
 </section><!-- reader-calendar:end -->\n`;
   calendarAfter = calendarAfter.replace(/(<section class="section">\s*<h2 id="article-section-11">購入・受け取り前に確認すること<\/h2>)/, calendar + '$1');
   if (!calendarAfter.includes('/js/reader-calendar.js')) calendarAfter = calendarAfter.replace('</head>', '<script defer src="/js/reader-calendar.js"></script>\n</head>');

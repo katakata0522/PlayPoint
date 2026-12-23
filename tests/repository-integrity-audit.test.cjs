@@ -236,7 +236,14 @@ test('全公開HTMLのcanonicalは自己一致し重複しない', () => {
   const problems = [];
   for (const [relativePath, content] of textFiles) {
     if (!isDeployable(relativePath) || path.extname(relativePath).toLowerCase() !== '.html') continue;
-    const canonicals = openingTags(content).filter(node => node.tag === 'link' && (node.attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical'));
+    const tags = openingTags(content);
+    const canonicals = tags.filter(node => node.tag === 'link' && (node.attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical'));
+    if (relativePath === '404.html') {
+      const hasNoindex = tags.some(node => node.tag === 'meta' && (node.attrs.name || '').toLowerCase() === 'robots' && /\bnoindex\b/i.test(node.attrs.content || ''));
+      if (!hasNoindex) problems.push('404.html: noindex robots metaが必要');
+      if (canonicals.length !== 0) problems.push('404.html: canonicalを持たせない');
+      continue;
+    }
     if (canonicals.length !== 1 || !canonicals[0].attrs.href) {
       problems.push(`${relativePath}: canonicalは1個必要`);
       continue;

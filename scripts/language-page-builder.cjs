@@ -166,6 +166,14 @@ function buildLocalizedHtml(indexHtml, langDir, config) {
     output = output.replaceAll('href="../about-playpoints.html"', `href="/${langDir}/articles/google-play-points-basics.html"`);
     output = output.replaceAll('href="../privacy.html"', `href="/${langDir}/privacy.html"`);
     output = output.replaceAll('href="../terms.html"', `href="/${langDir}/terms.html"`);
+    // #72: 海外トップのフッター内からのみ日本語専用ページ（latest / info / embed）へのリンクと直後の区切り線を除去
+    output = output.replace(
+      /(<footer class="page-footer">[\s\S]*?<\/footer>)/i,
+      (footer) => footer.replace(
+        /\s*<a href="\.\.\/(?:latest\/|info\.html|embed\.html)"[^>]*>[^<]*<\/a>\s*<span class="footer-separator">\|<\/span>/g,
+        ''
+      )
+    );
   }
 
   // 6. JSON-LD の置換

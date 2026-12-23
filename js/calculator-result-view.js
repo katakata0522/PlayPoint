@@ -79,6 +79,14 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
                     <dd><b>${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / remainingDays), config)}${texts.perDay}</b></dd>
                 `
                 : '';
+            const nextYearPaceContent = (remainingDays <= 31 && totalAmountNeeded > 0 && texts.resultLabelNextYearMonthly && texts.resultLabelNextYearDaily)
+                ? `
+                    <dt>${texts.resultLabelNextYearMonthly}</dt>
+                    <dd><b>${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / 12), config)}${texts.perMonth}</b></dd>
+                    <dt>${texts.resultLabelNextYearDaily}</dt>
+                    <dd><b>${texts.approxLabel} ${renderCurrencyAmount(Math.ceil(totalAmountNeeded / 365), config)}${texts.perDay}</b></dd>
+                `
+                : '';
             const comparisonContent = comparison
                 ? `
                     <aside class="result-rate-comparison" aria-label="${texts.resultComparisonTitle}">
@@ -129,6 +137,7 @@ export function renderMainResult({ config, neededPoints, totalAmountNeeded, rema
                         <dl class="result-detail-grid">
                             ${monthlyResultContent}
                             ${dailyResultContent}
+                            ${nextYearPaceContent}
                         </dl>
                         ${comparisonContent}
                         <div class="calculation-note">${calculationNoteText}</div>

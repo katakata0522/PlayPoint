@@ -171,21 +171,12 @@ test('記事・LPの計算機判定は共通analytics境界へ集約し6地域�
   assert.doesNotMatch(intent, /function isCalculatorDestination/);
 });
 
-test('英語トップの日本語ページ導線は日本語だと分かるランタイム表記と一致する', () => {
-  const { createLocales } = require('../scripts/locale-config.cjs');
-  const runtime = read('js/config.js');
+test('英語トップのフッターに日本語専用ページ（latest/info/embed）を残さない', () => {
   const homepage = read('en/index.html');
-  const generated = createLocales().en.staticText;
-  const markedKeys = ['linkQA', 'linkLatest'];
-
-  for (const key of markedKeys) {
-    const expected = usRuntimeLinkText(runtime, key);
-    assert.match(expected, /\(Japanese\)/, `${key} runtime label must mark the Japanese-only page`);
-    assert.equal(generated[key], expected, `locale-config.cjs en.${key} lags js/config.js`);
-    assert.ok(
-      homepage.includes(`data-lang-key="${key}">${expected}<`),
-      `en/index.html baked ${key} lags js/config.js`
-    );
+  const footer = homepage.match(/<footer class="page-footer">[\s\S]*?<\/footer>/i)?.[0] || '';
+  assert.ok(footer, 'en/index.html footer missing');
+  for (const key of ['linkQA', 'linkLatest', 'linkWidget']) {
+    assert.doesNotMatch(footer, new RegExp(`data-lang-key="${key}"`), `en/index.html footer must not include Japanese-only ${key}`);
   }
 });
 
