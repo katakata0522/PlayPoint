@@ -195,13 +195,22 @@
     return /^\d+$/.test(token) ? new RegExp('(^|[^0-9])' + token + '(?![0-9])').test(text) : text.includes(token);
   }
   function sections(article) { return Array.isArray(article.sections) ? article.sections : []; }
+  const jpArticleAliases = Object.freeze({
+    '2026-12-20-monst-orbs-100-cost.html': '値段',
+    '2026-12-20-pokemon-go-web-store-order-history.html': 'ウェブストア 購入履歴'
+  });
+  function searchAliases(article, locale) {
+    const file = (article.path || article.file || '').split('/').pop();
+    return locale === 'ja' && Object.hasOwn(jpArticleAliases, file) ? jpArticleAliases[file] : '';
+  }
+
   function searchable(article) { return [article.title, article.description, article.category, ...(article.tags || []), ...sections(article).map(s => s.heading + ' ' + s.text)].join(' '); }
   const articleCache = new WeakMap();
   function indexed(article, locale) {
     const previous = articleCache.get(article);
-    if (previous && previous.locale === locale && previous.sections === article.sections && previous.title === article.title && previous.description === article.description && previous.tags === article.tags && previous.category === article.category) return previous;
-    const index = { locale, sections: article.sections, title: article.title, description: article.description, tags: article.tags, category: article.category,
-      text: canonical(searchable(article), locale), titleText: canonical(article.title, locale),
+    if (previous && previous.locale === locale && previous.path === (article.path || article.file) && previous.sections === article.sections && previous.title === article.title && previous.description === article.description && previous.tags === article.tags && previous.category === article.category) return previous;
+    const index = { locale, path: article.path || article.file, sections: article.sections, title: article.title, description: article.description, tags: article.tags, category: article.category,
+      text: canonical(searchable(article), locale), aliasText: canonical(searchAliases(article, locale), locale), titleText: canonical(article.title, locale),
       headings: canonical(sections(article).map(s => s.heading).join(' '), locale) };
     articleCache.set(article, index); return index;
   }
@@ -209,7 +218,7 @@
     if (isIntentOwner(article, query, locale)) return true;
     const terms = tokens(query, locale);
     if (normalize(query) && !terms.length) return false;
-    return terms.every(token => contains(indexed(article, locale).text, token));
+    const index = indexed(article, locale); return terms.every(token => contains(index.text, token) || contains(index.aliasText, token));
   }
   function score(article, query, locale = 'ja') {
     const terms = tokens(query, locale);
