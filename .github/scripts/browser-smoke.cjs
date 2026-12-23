@@ -177,9 +177,19 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     page.setDefaultTimeout(15_000);
     const origin = new URL(server.baseUrl).origin;
     const errors = [];
+    const offlineResponses = [];
     let phase = 'online-initial';
     page.on('pageerror', err => errors.push(`pageerror[${phase}]: ${err.message}`));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(`console[${phase}]: ${msg.text()}`); });
+    page.on('response', res => {
+      if (phase !== 'offline-reload') return;
+      try {
+        const parsed = new URL(res.url());
+        if (parsed.origin === origin) {
+          offlineResponses.push(`${res.status()}:${res.fromServiceWorker() ? 'sw' : 'net'} ${parsed.pathname}${parsed.search}`);
+        }
+      } catch {}
+    });
     page.on('requestfailed', req => {
       try {
         const parsed = new URL(req.url());
@@ -230,6 +240,11 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
       return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
     } catch (error) {
+      const workers = await Promise.all(context.serviceWorkers().map(async worker => ({
+        url: worker.url(),
+        cacheName: await worker.evaluate(() => typeof CACHE_NAME !== 'undefined' ? CACHE_NAME : null).catch(e => String(e)),
+        mainAssets: await worker.evaluate(() => typeof ASSETS !== 'undefined' ? ASSETS.filter(a => a.includes('main')) : null).catch(e => String(e))
+      }))).catch(e => [String(e)]);
       const snapshot = await page.evaluate(async (cacheName) => ({
         ready: document.documentElement.dataset.playpointReady || null,
         diaryHidden: document.getElementById('diaryMode')?.hidden ?? null,
@@ -244,9 +259,14 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
         matchMain: await caches.open(cacheName).then(async c => {
           const src = document.querySelector('script[src*="js/main.js"]')?.getAttribute('src');
           return src ? Boolean(await c.match(new URL(src, location.href).href)) : null;
-        }).catch(() => null)
+        }).catch(() => null),
+        fetchMain: await fetch('/js/main.js?v=ae8f25bf9f').then(async r => ({ ok: r.ok, status: r.status, type: r.type, len: (await r.text()).length }), e => String(e)),
+        cachedMainInfo: await caches.open(cacheName).then(async c => {
+          const r = await c.match(new URL('/js/main.js?v=ae8f25bf9f', location.href).href);
+          return r ? { ok: r.ok, status: r.status, type: r.type, ct: r.headers.get('content-type'), len: (await r.clone().text()).length } : null;
+        }).catch(e => String(e))
       }), candidateCache).catch(() => null);
-      error.message = `${error.message} | diagnostics=${JSON.stringify({ phase, errors, snapshot })}`;
+      error.message = `${error.message} | diagnostics=${JSON.stringify({ phase, errors, offlineResponses, workers, snapshot })}`;
       throw error;
     }
   } finally {
