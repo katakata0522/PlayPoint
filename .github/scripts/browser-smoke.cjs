@@ -177,11 +177,15 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     page.setDefaultTimeout(15_000);
     const origin = new URL(server.baseUrl).origin;
     const errors = [];
-    page.on('pageerror', err => errors.push(`pageerror: ${err.message}`));
-    page.on('console', msg => { if (msg.type() === 'error') errors.push(`console: ${msg.text()}`); });
+    let phase = 'online-initial';
+    page.on('pageerror', err => errors.push(`pageerror[${phase}]: ${err.message}`));
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(`console[${phase}]: ${msg.text()}`); });
     page.on('requestfailed', req => {
       try {
-        if (new URL(req.url()).origin === origin) errors.push(`requestfailed: ${req.failure()?.errorText || 'unknown'} ${new URL(req.url()).pathname}`);
+        const parsed = new URL(req.url());
+        if (parsed.origin === origin) {
+          errors.push(`requestfailed[${phase}]: ${req.failure()?.errorText || 'unknown'} ${req.resourceType()} ${parsed.pathname}${parsed.search}`);
+        }
       } catch {}
     });
     try {
@@ -200,6 +204,7 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       ));
       const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
 
+      phase = 'updating-worker';
       usePreviousWorker = false;
       const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
       await page.evaluate(async () => {
@@ -212,6 +217,7 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
         const keys = await caches.keys();
         return keys.includes(candidateCache) && !keys.includes(previousCache);
       }, { previousCache, candidateCache });
+      phase = 'offline-reload';
       await context.setOffline(true);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => (
@@ -224,15 +230,23 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
       return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
     } catch (error) {
-      const snapshot = await page.evaluate(async () => ({
+      const snapshot = await page.evaluate(async (cacheName) => ({
         ready: document.documentElement.dataset.playpointReady || null,
         diaryHidden: document.getElementById('diaryMode')?.hidden ?? null,
         weekRows: document.querySelectorAll('#weekInputs .week-row').length,
         currentCount: document.querySelectorAll('#weekInputs .is-weekly-current').length,
-        swCtrl: Boolean(navigator.serviceWorker?.controller),
-        cacheKeys: await caches.keys().catch(() => [])
-      })).catch(() => null);
-      error.message = `${error.message} | diagnostics=${JSON.stringify({ errors, snapshot })}`;
+        scriptSrc: document.querySelector('script[src*="js/main.js"]')?.getAttribute('src') || null,
+        preloadMain: [...document.querySelectorAll('link[rel="modulepreload"][href*="main"]')].map(el => el.getAttribute('href')),
+        swCtrl: navigator.serviceWorker?.controller ? { url: navigator.serviceWorker.controller.scriptURL, state: navigator.serviceWorker.controller.state } : null,
+        cacheKeys: await caches.keys().catch(() => []),
+        cachedMain: await caches.open(cacheName).then(c => c.keys()).then(ks => ks.map(r => r.url).filter(u => u.includes('main'))).catch(() => []),
+        cachedTotal: await caches.open(cacheName).then(c => c.keys()).then(ks => ks.length).catch(() => -1),
+        matchMain: await caches.open(cacheName).then(async c => {
+          const src = document.querySelector('script[src*="js/main.js"]')?.getAttribute('src');
+          return src ? Boolean(await c.match(new URL(src, location.href).href)) : null;
+        }).catch(() => null)
+      }), candidateCache).catch(() => null);
+      error.message = `${error.message} | diagnostics=${JSON.stringify({ phase, errors, snapshot })}`;
       throw error;
     }
   } finally {
