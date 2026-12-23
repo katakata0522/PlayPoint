@@ -84,17 +84,11 @@ createServer(async (req, res) => {
     return;
   }
   let name;
-  let query;
   try {
     const url = new URL(req.url, "http://localhost");
     name = decodeURIComponent(url.pathname).slice(1);
-    query = url.search;
   } catch {
     res.writeHead(400).end();
-    return;
-  }
-  if (!name && entry.includes("/")) {
-    res.writeHead(302, { Location: "/" + entry + query }).end();
     return;
   }
   name ||= entry;
@@ -116,7 +110,7 @@ createServer(async (req, res) => {
     let filename = path.join(root, name);
     if ((await stat(filename)).isDirectory()) {
       if (!name.endsWith("/")) {
-        res.writeHead(302, { Location: "/" + name.split("/").map(encodeURIComponent).join("/") + "/" + query }).end();
+        res.writeHead(302, { Location: "/" + name.split("/").map(encodeURIComponent).join("/") + "/" }).end();
         return;
       }
       filename = path.join(filename, "index.html");

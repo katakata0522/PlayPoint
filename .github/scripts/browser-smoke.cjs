@@ -175,40 +175,66 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     await blockExternalRequests(context, new URL(server.baseUrl).origin);
     const page = await context.newPage();
     page.setDefaultTimeout(15_000);
-    await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
-    await openPage(page, server.baseUrl);
-    await page.waitForFunction(async old => (
-      Boolean(navigator.serviceWorker.controller) &&
-      (await caches.keys()).includes(old)
-    ), previousCache);
-    await page.locator('#tab-diary').click();
-    const current = page.locator('#weekInputs .is-weekly-current');
-    await current.locator('input[type="number"]').fill('42');
-    await current.locator('.diary-save-btn').click();
-    await page.waitForFunction(() => (
-      JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[2026]?.[10]?.[1]?.points === '42'
-    ));
-    const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
-
-    usePreviousWorker = false;
-    const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.getRegistration();
-      await registration.update();
+    const origin = new URL(server.baseUrl).origin;
+    const errors = [];
+    page.on('pageerror', err => errors.push(`pageerror: ${err.message}`));
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(`console: ${msg.text()}`); });
+    page.on('requestfailed', req => {
+      try {
+        if (new URL(req.url()).origin === origin) errors.push(`requestfailed: ${req.failure()?.errorText || 'unknown'} ${new URL(req.url()).pathname}`);
+      } catch {}
     });
-    await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
-    await previousController.dispose();
-    await page.waitForFunction(async ({ previousCache, candidateCache }) => {
-      const keys = await caches.keys();
-      return keys.includes(candidateCache) && !keys.includes(previousCache);
-    }, { previousCache, candidateCache });
-    await context.setOffline(true);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#tab-diary').click();
-    await current.locator('input[type="number"]').waitFor({ state: 'visible' });
-    assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
-    assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
-    return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+    try {
+      await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
+      await openPage(page, server.baseUrl);
+      await page.waitForFunction(async old => (
+        Boolean(navigator.serviceWorker.controller) &&
+        (await caches.keys()).includes(old)
+      ), previousCache);
+      await page.locator('#tab-diary').click();
+      const current = page.locator('#weekInputs .is-weekly-current');
+      await current.locator('input[type="number"]').fill('42');
+      await current.locator('.diary-save-btn').click();
+      await page.waitForFunction(() => (
+        JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[2026]?.[10]?.[1]?.points === '42'
+      ));
+      const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+
+      usePreviousWorker = false;
+      const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
+      await page.evaluate(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        await registration.update();
+      });
+      await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
+      await previousController.dispose();
+      await page.waitForFunction(async ({ previousCache, candidateCache }) => {
+        const keys = await caches.keys();
+        return keys.includes(candidateCache) && !keys.includes(previousCache);
+      }, { previousCache, candidateCache });
+      await context.setOffline(true);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => (
+        document.documentElement.dataset.playpointReady === 'true' &&
+        document.querySelector('#currentStatus')?.options.length >= 2
+      ));
+      await page.locator('#tab-diary').click();
+      await current.locator('input[type="number"]').waitFor({ state: 'visible' });
+      assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
+      assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
+      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+    } catch (error) {
+      const snapshot = await page.evaluate(async () => ({
+        ready: document.documentElement.dataset.playpointReady || null,
+        diaryHidden: document.getElementById('diaryMode')?.hidden ?? null,
+        weekRows: document.querySelectorAll('#weekInputs .week-row').length,
+        currentCount: document.querySelectorAll('#weekInputs .is-weekly-current').length,
+        swCtrl: Boolean(navigator.serviceWorker?.controller),
+        cacheKeys: await caches.keys().catch(() => [])
+      })).catch(() => null);
+      error.message = `${error.message} | diagnostics=${JSON.stringify({ errors, snapshot })}`;
+      throw error;
+    }
   } finally {
     try { if (context) await context.close(); } finally { await server.close(); }
   }
