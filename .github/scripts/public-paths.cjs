@@ -7,6 +7,7 @@ const path = require('node:path');
 // must be classified before it can enter the production deployment tree.
 const PUBLIC_ROOT_FILES = new Set([
   '.htaccess',
+  '404.html',
   'about-playpoints.html',
   'ads.txt',
   'atom.xml',

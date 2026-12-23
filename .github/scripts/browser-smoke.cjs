@@ -326,8 +326,11 @@ async function verifyStaticPage(browser, baseUrl, locale) {
     if (locale.staticReverseLabel) assert(sameCopy(values.reverseBaseLabel, locale.staticReverseLabel), `${locale.key} static reverse-rate label: ${values.reverseBaseLabel}`);
     if (locale.gamePath) assert(values.gamePath === locale.gamePath, `${locale.key} static game path: ${values.gamePath}`);
     assert(values.authorPath === expectedAuthorPath(locale), `${locale.key} static author path: ${values.authorPath}`);
-    assert(values.widgetPath === '/embed.html', `${locale.key} static widget path`);
-    if (locale.key !== 'JP') assert(hasExplicitTargetMarker(values.widgetLabel, 'ja'), `${locale.key} static widget language notice`);
+    if (locale.key === 'JP') {
+      assert(values.widgetPath === '/embed.html', `${locale.key} static widget path`);
+    } else {
+      assert(values.widgetPath === '', `${locale.key} static widget link should be excluded`);
+    }
     const presentation = await verifyStaticPresentation(page, locale.key);
     browserState.verify(`${locale.key} static browser errors`);
     return { ...values, presentation, errors: browserState.values };
@@ -396,8 +399,11 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     if (locale.gamePath) assert(header.gamePath === locale.gamePath, `${locale.key} hydrated game path: ${header.gamePath}`);
     if (locale.calendarPath) assert(decodeURIComponent(header.calendarHref).includes(locale.calendarPath), `${locale.key} calendar link does not point back to ${locale.calendarPath}`);
 
-    assert(header.widgetPath === '/embed.html', `${locale.key} runtime widget path`);
-    if (locale.key !== 'JP') assert(hasExplicitTargetMarker(header.widgetLabel, 'ja'), `${locale.key} runtime widget language notice`);
+    if (locale.key === 'JP') {
+      assert(header.widgetPath === '/embed.html', `${locale.key} runtime widget path`);
+    } else {
+      assert(header.widgetPath === '', `${locale.key} runtime widget link should be excluded`);
+    }
     assert(header.authorPath === expectedAuthorPath(locale), `${locale.key} runtime author path: ${header.authorPath}`);
     if (locale.key === 'HK') assert(hasExplicitTargetMarker(header.authorLabel, 'tw'), 'HK author fallback language must be visible');
     if (locale.key === 'IN') assert(header.authorLabel.includes('English'), 'IN author fallback language must be visible');
@@ -600,13 +606,14 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     assert(authorLang === expectedLang, `${locale.key} author destination language: ${authorLang}`);
     await saveScreenshot(page, `${locale.key.toLowerCase()}-author.png`);
     await openPage(page, new URL(locale.path, baseUrl).href);
-    await page.locator('[data-lang-key="linkWidget"]').click();
-    await page.waitForURL(url => url.pathname === '/embed.html', { waitUntil: 'domcontentloaded', timeout: 30_000 });
-    await page.locator('h1').first().waitFor({ state: 'visible' });
-    const widgetLang = await page.locator('html').getAttribute('lang');
-    assert(widgetLang === 'ja', `${locale.key} widget destination language`);
+    let widgetLang = null;
     let widgetExamples = null;
     if (locale.key === 'JP') {
+      await page.locator('[data-lang-key="linkWidget"]').click();
+      await page.waitForURL(url => url.pathname === '/embed.html', { waitUntil: 'domcontentloaded', timeout: 30_000 });
+      await page.locator('h1').first().waitFor({ state: 'visible' });
+      widgetLang = await page.locator('html').getAttribute('lang');
+      assert(widgetLang === 'ja', `${locale.key} widget destination language`);
       // 設置例で選んだ国・計算方向が、発行コードとプレビューの両方に届くことを確認する。
       await page.locator('#select-theme').selectOption('dark');
       const examples = [];
@@ -642,7 +649,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     }
     browserState.verify(`${locale.key} hydrated browser errors`);
     return { ...header, selectedRate, mainResult, reverseResult, serviceWorker, lazyDiary,
-      authorVisit: { path: authorPath, lang: authorLang }, widgetVisit: { path: '/embed.html', lang: widgetLang, examples: widgetExamples },
+      authorVisit: { path: authorPath, lang: authorLang }, widgetVisit: locale.key === 'JP' ? { path: '/embed.html', lang: widgetLang, examples: widgetExamples } : null,
       diamondReference, errors: browserState.values };
   } catch (error) {
     await saveScreenshot(page, `${locale.key.toLowerCase()}-hydrated.png`);

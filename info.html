@@ -699,8 +699,16 @@
                 // 参照元が空・不正な場合は保存済み設定またはブラウザ言語を使う。
             }
 
-            // #56: 日本語固定ページの戻りボタンを日本語表記「← 計算機に戻る」へ統一
-            btn.href = './';
+            // #56: 同一オリジンからの戻り先URLは維持しつつ、日本語ページの表示ラベルは日本語に統一する
+            if (targetRegion === 'KR') {
+                btn.href = 'ko/';
+            } else if (targetRegion === 'TW') {
+                btn.href = 'tw/';
+            } else if (targetRegion === 'US') {
+                btn.href = 'en/';
+            } else {
+                btn.href = './';
+            }
             btn.textContent = '← 計算機に戻る';
         }
     });

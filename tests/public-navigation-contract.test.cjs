@@ -12,8 +12,7 @@ test('公開ページのリンク先・言語横断・fragmentを全件検証し
   assert.deepEqual(report.suspiciousEdges, [], 'Unexplained locale crossings or missing public targets');
   for (const locale of ['en', 'ko', 'tw', 'hk', 'in']) {
     const links = report.edges.filter(edge => edge.source === `/${locale}/` && edge.target === '/embed.html');
-    assert.equal(links.length, 1, `${locale}: keep one widget entry point`);
-    assert.equal(links[0].explicitLocaleFallback, true);
+    assert.equal(links.length, 0, `${locale}: Japanese-only embed.html link is excluded from localized top`);
   }
   const diamond = report.edges.filter(edge => edge.source === '/en/status/diamond/' && edge.target === '/articles/2025-12-25-diamond-worth-it.html');
   assert.equal(diamond.length, 1, 'Do not remove the value-comparison reference to pass the audit');

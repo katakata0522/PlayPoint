@@ -77,5 +77,5 @@ test('region-specific products and retired products are not replaced with Japane
   assert.match(read('en/games/proseka/index.html'), /Colorful\+[\s\S]*14-day[\s\S]*MYSEKAI/);
   assert.match(read('en/games/efootball/index.html'), /old Match Pass was replaced by Campaign Hub/);
   assert.match(read('en/games/fgo/index.html'), /ended July 14, 2026/);
-  assert.match(read('en/games/pokemon-go/index.html'), /October 6–November 3[\s\S]*not a renewing monthly subscription/);
+  assert.match(read('en/games/pokemon-go/index.html'), /current GO Pass season dates[\s\S]*not a renewing monthly subscription/);
 });
