@@ -177,24 +177,12 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     page.setDefaultTimeout(15_000);
     const origin = new URL(server.baseUrl).origin;
     const errors = [];
-    const offlineResponses = [];
-    let phase = 'online-initial';
-    page.on('pageerror', err => errors.push(`pageerror[${phase}]: ${err.message}`));
-    page.on('console', msg => { if (msg.type() === 'error') errors.push(`console[${phase}]: ${msg.text()}`); });
-    page.on('response', res => {
-      if (phase !== 'offline-reload') return;
-      try {
-        const parsed = new URL(res.url());
-        if (parsed.origin === origin) {
-          offlineResponses.push(`${res.status()}:${res.fromServiceWorker() ? 'sw' : 'net'} ${parsed.pathname}${parsed.search}`);
-        }
-      } catch {}
-    });
+    page.on('pageerror', err => errors.push(`pageerror: ${err.message}`));
     page.on('requestfailed', req => {
       try {
         const parsed = new URL(req.url());
         if (parsed.origin === origin) {
-          errors.push(`requestfailed[${phase}]: ${req.failure()?.errorText || 'unknown'} ${req.resourceType()} ${parsed.pathname}${parsed.search}`);
+          errors.push(`requestfailed: ${req.failure()?.errorText || 'unknown'} ${parsed.pathname}${parsed.search}`);
         }
       } catch {}
     });
@@ -214,7 +202,6 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       ));
       const stored = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
 
-      phase = 'updating-worker';
       usePreviousWorker = false;
       const previousController = await page.evaluateHandle(() => navigator.serviceWorker.controller);
       await page.evaluate(async () => {
@@ -225,9 +212,11 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       await previousController.dispose();
       await page.waitForFunction(async ({ previousCache, candidateCache }) => {
         const keys = await caches.keys();
-        return keys.includes(candidateCache) && !keys.includes(previousCache);
+        const reg = await navigator.serviceWorker.getRegistration();
+        return keys.includes(candidateCache)
+          && !keys.includes(previousCache)
+          && Boolean(reg && !reg.installing && !reg.waiting && reg.active?.state === 'activated');
       }, { previousCache, candidateCache });
-      phase = 'offline-reload';
       await context.setOffline(true);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => (
@@ -240,33 +229,12 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
       return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
     } catch (error) {
-      const workers = await Promise.all(context.serviceWorkers().map(async worker => ({
-        url: worker.url(),
-        cacheName: await worker.evaluate(() => typeof CACHE_NAME !== 'undefined' ? CACHE_NAME : null).catch(e => String(e)),
-        mainAssets: await worker.evaluate(() => typeof ASSETS !== 'undefined' ? ASSETS.filter(a => a.includes('main')) : null).catch(e => String(e))
-      }))).catch(e => [String(e)]);
-      const snapshot = await page.evaluate(async (cacheName) => ({
+      const snapshot = await page.evaluate(async () => ({
         ready: document.documentElement.dataset.playpointReady || null,
-        diaryHidden: document.getElementById('diaryMode')?.hidden ?? null,
-        weekRows: document.querySelectorAll('#weekInputs .week-row').length,
-        currentCount: document.querySelectorAll('#weekInputs .is-weekly-current').length,
-        scriptSrc: document.querySelector('script[src*="js/main.js"]')?.getAttribute('src') || null,
-        preloadMain: [...document.querySelectorAll('link[rel="modulepreload"][href*="main"]')].map(el => el.getAttribute('href')),
-        swCtrl: navigator.serviceWorker?.controller ? { url: navigator.serviceWorker.controller.scriptURL, state: navigator.serviceWorker.controller.state } : null,
-        cacheKeys: await caches.keys().catch(() => []),
-        cachedMain: await caches.open(cacheName).then(c => c.keys()).then(ks => ks.map(r => r.url).filter(u => u.includes('main'))).catch(() => []),
-        cachedTotal: await caches.open(cacheName).then(c => c.keys()).then(ks => ks.length).catch(() => -1),
-        matchMain: await caches.open(cacheName).then(async c => {
-          const src = document.querySelector('script[src*="js/main.js"]')?.getAttribute('src');
-          return src ? Boolean(await c.match(new URL(src, location.href).href)) : null;
-        }).catch(() => null),
-        fetchMain: await fetch('/js/main.js?v=ae8f25bf9f').then(async r => ({ ok: r.ok, status: r.status, type: r.type, len: (await r.text()).length }), e => String(e)),
-        cachedMainInfo: await caches.open(cacheName).then(async c => {
-          const r = await c.match(new URL('/js/main.js?v=ae8f25bf9f', location.href).href);
-          return r ? { ok: r.ok, status: r.status, type: r.type, ct: r.headers.get('content-type'), len: (await r.clone().text()).length } : null;
-        }).catch(e => String(e))
-      }), candidateCache).catch(() => null);
-      error.message = `${error.message} | diagnostics=${JSON.stringify({ phase, errors, offlineResponses, workers, snapshot })}`;
+        swState: navigator.serviceWorker?.controller?.state || null,
+        cacheKeys: await caches.keys().catch(() => [])
+      })).catch(() => null);
+      error.message = `${error.message} | diagnostics=${JSON.stringify({ errors, snapshot })}`;
       throw error;
     }
   } finally {
