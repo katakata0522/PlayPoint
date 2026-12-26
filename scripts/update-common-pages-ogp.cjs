@@ -38,10 +38,9 @@ function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl, metaDesc = '') {
       return full;
     }
     let mutated = false;
-    const isIntl = Boolean(bcp47Lang && bcp47Lang !== 'ja');
-    const normalizedMetaDesc = normalizeText(metaDesc);
-    const visit = node => {
-      if (Array.isArray(node)) { node.forEach(visit); return; }
+    // ページの説明は正規URLを持つ主対象だけに同期する。著者・親サイト・関連記事の説明は保持する。
+    const visit = (node, primary = true) => {
+      if (Array.isArray(node)) { node.forEach(entry => visit(entry, primary)); return; }
       if (!node || typeof node !== 'object') return;
       const types = [].concat(node['@type'] || []);
       if (bcp47Lang && types.some(t => INLANGUAGE_SCHEMA_TYPES.has(t)) && node.inLanguage === undefined) {
@@ -52,17 +51,15 @@ function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl, metaDesc = '') {
         node.mainEntityOfPage = { '@type': 'WebPage', '@id': canonicalUrl };
         mutated = true;
       }
-      if (
-        isIntl &&
-        normalizedMetaDesc &&
-        types.some(t => ARTICLE_SCHEMA_TYPES.has(t)) &&
-        typeof node.description === 'string' &&
-        normalizeText(node.description) !== normalizedMetaDesc
-      ) {
-        node.description = normalizedMetaDesc;
+      const page = node.mainEntityOfPage;
+      const target = node.url || (typeof page === 'string' ? page : page?.['@id'] || page?.url);
+      if (primary && canonicalUrl && target === canonicalUrl && metaDesc &&
+          types.some(t => INLANGUAGE_SCHEMA_TYPES.has(t) && t !== 'WebSite') &&
+          node.description !== metaDesc) {
+        node.description = metaDesc;
         mutated = true;
       }
-      Object.values(node).forEach(visit);
+      for (const [key, child] of Object.entries(node)) visit(child, primary && key === '@graph');
     };
     visit(data);
     return mutated ? `${open}${JSON.stringify(data).replaceAll('<', '\\u003c')}${close}` : full;
@@ -110,7 +107,7 @@ function completeHeadOgp(html, rootDir, imageCache = new Map()) {
   if (!effectiveTitle) throw new Error('共有画像の代替説明を生成できません');
   const ogDesc = value('og:description');
   const metaDesc = value('description', 'name');
-  const effectiveDesc = isIntl ? (metaDesc || ogDesc) : (ogDesc || metaDesc);
+  const effectiveDesc = metaDesc || ogDesc;
   const existingOgAlt = value('og:image:alt');
   const staleIntlAlt = Boolean(
     isIntl &&
@@ -140,7 +137,7 @@ function completeHeadOgp(html, rootDir, imageCache = new Map()) {
     ['name', 'robots', nextRobots],
     ['property', 'og:site_name', effectiveSiteName],
     ...(isIntl && effectiveTitle ? [['property', 'og:title', effectiveTitle]] : []),
-    ...(isIntl && effectiveDesc ? [['property', 'og:description', effectiveDesc]] : []),
+    ...(effectiveDesc ? [['property', 'og:description', effectiveDesc]] : []),
     ['property', 'og:image:width', String(metadata.width)],
     ['property', 'og:image:height', String(metadata.height)],
     ['property', 'og:image:alt', ogAlt],

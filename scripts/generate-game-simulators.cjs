@@ -2034,7 +2034,7 @@ function generateGamePageHtml(game, localeKey) {
     "@type": "WebApplication",
     "name": `${gameTitle} Play Points Calculator`,
     "url": `https://playpoint-sim.com${langPrefix}/games/${game.id}/`,
-    "applicationCategory": "UtilityApplication",
+    "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "All",
     "inLanguage": loc.langCode,
     "offers": {
