@@ -62,7 +62,21 @@ function enrichJsonLdHead(headHtml, bcp47Lang, canonicalUrl, metaDesc = '') {
       for (const [key, child] of Object.entries(node)) visit(child, primary && key === '@graph');
     };
     visit(data);
-    return mutated ? `${open}${JSON.stringify(data).replaceAll('<', '\\u003c')}${close}` : full;
+    if (!mutated) return full;
+    // 地域版の生成処理は整形済みの項目を置換するので、元の改行と字下げを残す。
+    const content = raw.trim();
+    const start = raw.indexOf(content);
+    const prefix = raw.slice(0, start);
+    const suffix = raw.slice(start + content.length);
+    const indent = prefix.match(/[ \t]*$/)[0];
+    // 字下げなしで出力される自動生成ページは従来どおり圧縮する。
+    if (!indent) return open + JSON.stringify(data).replaceAll('<', '\\u003c') + close;
+    const line = raw.includes('\r\n') ? '\r\n' : '\n';
+    const next = content.match(/\n([ \t]+)\S/);
+    const step = next?.[1].slice(indent.length) || '  ';
+    const json = JSON.stringify(data, null, next ? step : undefined)
+      .replaceAll('<', '\\u003c').replaceAll('\n', line + indent);
+    return open + prefix + json + suffix + close;
   });
 }
 

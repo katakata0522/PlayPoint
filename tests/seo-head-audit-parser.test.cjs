@@ -68,6 +68,13 @@ test('JSON-LD抽出はscript接頭辞だけの文字列を終了タグと誤認�
 // 一部の日本語ファイルだけ通る「0エラー」を再発させない。
 const { completeHeadOgp } = require('../scripts/update-common-pages-ogp.cjs');
 const rootDir = require('node:path').resolve(__dirname, '..');
+test('整形済みの地域版JSON-LDは説明の同期後も地域別の置換処理で読み取れる', () => {
+  const jsonLd = '\n    {\n      "@type": "SoftwareApplication",\n      "url": "' + URL + '",\n      "offers": {\n        "priceCurrency": "INR"\n      }\n    }\n    ';
+  const output = completeHeadOgp(pageHtml({ jsonLd }), rootDir);
+  assert.ok(output.includes('\n        "priceCurrency": "INR"\n'));
+  assert.ok(output.includes('\n      "description": "Fixture description"\n'));
+  assert.equal(completeHeadOgp(output, rootDir), output);
+});
 test('正規ページの説明だけを共有タグとJSON-LDへ反映し、親サイトや別ページは維持する', () => {
   const jsonLd = JSON.stringify({ '@graph': [
     { '@type': 'WebApplication', url: URL, isPartOf: { '@type': 'WebSite', url: URL, description: '親サイト' } },
