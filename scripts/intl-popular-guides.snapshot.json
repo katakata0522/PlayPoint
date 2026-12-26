@@ -1,16 +1,12 @@
 {
-  "snapshot": "2026-12-19",
-  "start": "2026-11-14",
-  "end": "2026-12-13",
+  "snapshot": "2026-12-26",
+  "start": "2026-11-21",
+  "end": "2026-12-20",
   "guides": {
     "en": [
       [
         "/en/articles/google-play-points-country-differences.html",
         "Google Play Points Available Countries: Full List and 6-Region Comparison"
-      ],
-      [
-        "/en/articles/2026-10-12-google-play-fest-2026.html",
-        "Google Play Fest 2026 recap: US sweepstakes and past offers"
       ],
       [
         "/en/articles/google-play-points-levels.html",
@@ -19,6 +15,10 @@
       [
         "/en/articles/google-play-points-earn-free.html",
         "How to earn Google Play Points without a new purchase"
+      ],
+      [
+        "/en/articles/google-play-balance-combine-payment.html",
+        "Can you combine Google Play balance with another payment method?"
       ],
       [
         "/en/articles/play-credit-rate-change-2027.html",
@@ -61,12 +61,12 @@
         "台灣 Google Play Points 白金與鑽石：升級金額、積點率和福利比較"
       ],
       [
-        "/tw/articles/google-play-quests.html",
-        "Google Play 任務：沒有顯示或無法完成時怎麼查"
-      ],
-      [
         "/tw/articles/google-play-points-use-coupons.html",
         "Google Play Points 怎麼用？優惠券、Play 抵用金與兌換方式"
+      ],
+      [
+        "/tw/articles/google-play-balance-combine-payment.html",
+        "Google Play 餘額可以和其他付款方式一起使用嗎？"
       ]
     ]
   }
