@@ -162,7 +162,7 @@ function parentPage(slug, locale) {
   const gameCompareHtml = offers ? `    <details class="game-purchase-details"><summary id="game-offers-title">パス・特別商品を比べる</summary>${offers}</details>\n` : '';
   const guide = locale === 'ja' ? `<section class="section"><h2>${c.related}</h2><p><a href="./${GUIDE_PATHS[slug]}/">${g.guide} ➔</a></p></section>` : '';
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: c.faqQ, acceptedAnswer: { '@type': 'Answer', text: c.faqA } }] };
-  const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: `${g.name} Google Play Points Calculator`, url: canonical, applicationCategory: 'UtilityApplication', operatingSystem: 'All', inLanguage: c.htmlLang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, author: { '@type': 'Person', name: c.authorName, url: c.authorUrl } };
+  const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: `${g.name} Google Play Points Calculator`, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'All', inLanguage: c.htmlLang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, author: { '@type': 'Person', name: c.authorName, url: c.authorUrl } };
   const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: c.home, item: `https://playpoint-sim.com/${localePrefix(locale)}` },
     { '@type': 'ListItem', position: 2, name: c.games, item: `https://playpoint-sim.com/${localePrefix(locale)}games/` },

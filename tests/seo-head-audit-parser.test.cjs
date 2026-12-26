@@ -68,6 +68,27 @@ test('JSON-LD抽出はscript接頭辞だけの文字列を終了タグと誤認�
 // 一部の日本語ファイルだけ通る「0エラー」を再発させない。
 const { completeHeadOgp } = require('../scripts/update-common-pages-ogp.cjs');
 const rootDir = require('node:path').resolve(__dirname, '..');
+test('整形済みの地域版JSON-LDは説明の同期後も地域別の置換処理で読み取れる', () => {
+  const jsonLd = '\n    {\n      "@type": "SoftwareApplication",\n      "url": "' + URL + '",\n      "offers": {\n        "priceCurrency": "INR"\n      }\n    }\n    ';
+  const output = completeHeadOgp(pageHtml({ jsonLd }), rootDir);
+  assert.ok(output.includes('\n        "priceCurrency": "INR"\n'));
+  assert.ok(output.includes('\n      "description": "Fixture description"\n'));
+  assert.equal(completeHeadOgp(output, rootDir), output);
+});
+test('正規ページの説明だけを共有タグとJSON-LDへ反映し、親サイトや別ページは維持する', () => {
+  const jsonLd = JSON.stringify({ '@graph': [
+    { '@type': 'WebApplication', url: URL, isPartOf: { '@type': 'WebSite', url: URL, description: '親サイト' } },
+    { '@type': 'WebPage', url: URL + '/other', description: '別ページ' }
+  ] });
+  const html = pageHtml({ description: '計算 &amp; 比較 &lt;/script&gt;', jsonLd }).replace('lang="en"', 'lang="ja"');
+  const fixed = completeHeadOgp(html, rootDir);
+  const [app, other] = JSON.parse(fixed.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.equal(app.description, '計算 & 比較 </script>');
+  assert.equal(app.isPartOf.description, '親サイト');
+  assert.equal(other.description, '別ページ');
+  assert.ok(fixed.includes('property="og:description" content="計算 &amp; 比較 &lt;/script&gt;"'));
+  assert.equal(completeHeadOgp(fixed, rootDir), fixed);
+});
 for (const file of ['en/articles/fixture.html', 'ko/articles/fixture.html', 'tw/articles/fixture.html',
   'games/fixture/index.html', 'en/games/fixture/index.html', 'campaign/3x/index.html', 'maintenance/diamond/index.html']) {
   test(`${file}: 補助タグ欠落を検出し共通生成後は全契約を満たす`, () => {
