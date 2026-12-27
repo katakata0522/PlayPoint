@@ -25,7 +25,7 @@ function computeIntlArticleCopyHash(title, category = '') {
 
 function resolveIntlArticleCategoryLabel(article) {
   const gameId = gameMetadata('/' + article.file)?.id
-    || (article.slug === 'bluearchive-recruitment-stack-update-2026' ? 'bluearchive' : (article.slug.startsWith('gakuen-idolmaster-') ? 'gakumas' : ''));
+    || (article.slug === 'bluearchive-recruitment-stack-update-2026' ? 'bluearchive' : (article.slug.startsWith('gakuen-idolmaster-') ? 'gakumas' : (article.slug === 'cod-mobile-cp-web-store-vs-google-play' ? 'cod-mobile' : (article.slug === 'genshin-top-up-center-vs-google-play' ? 'genshin' : ''))));
   const catKey = gameId ? 'game' : getIntlGuideCategory('/' + article.file);
   return gameId
     ? ({ en: 'GAME PURCHASE GUIDE', ko: '게임 결제 가이드', tw: '遊戲消費指南' }[article.locale])

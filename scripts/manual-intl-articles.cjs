@@ -7,6 +7,8 @@ const SEASONAL_INTL_ARTICLE_FILES = Object.freeze([
   'en/articles/black-desert-calpheon-codes.html',
   'en/articles/black-desert-calpheon-step-up.html',
   'en/articles/clash-blizzard-axe.html',
+  'en/articles/cod-mobile-cp-web-store-vs-google-play.html',
+  'en/articles/genshin-top-up-center-vs-google-play.html',
   'en/articles/codmobile-holiday.html',
   'en/articles/colorful-stage-december-2026-premium-mission-pass.html',
   'en/articles/dispatch-android.html',

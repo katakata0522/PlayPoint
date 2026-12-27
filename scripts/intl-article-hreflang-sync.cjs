@@ -47,6 +47,8 @@ const ARTICLE_JA_PARTIAL_ALTERNATES = Object.freeze({
   'google-play-pass-guide.html': { jaPath: '/articles/2026-08-16-play-pass-worth-it.html', locales: ['en'] },
   'google-play-points-account-locked.html': { jaPath: '/articles/2026-08-19-play-points-locked.html', locales: ['en'] },
   'google-play-points-install-offer-not-received.html': { jaPath: '/articles/2026-08-19-install-offer-points-not-received.html', locales: ['en'] },
+  'pokemon-masters-ex-new-year-masters-fest-free-rewards.html': { jaPath: '/articles/2026-12-27-pokemon-masters-ex-new-year-fest-2026.html', locales: ['en'] },
+  'cod-mobile-cp-web-store-vs-google-play.html': { jaPath: '/articles/2026-12-27-cod-mobile-web-store-vs-google-play.html', locales: ['en'] },
   'gakuen-idolmaster-japan-google-play-vs-web-shop.html': { jaPath: '/articles/2026-09-26-gakumas-webshop-google-play.html', locales: ['tw'] }
 });
 

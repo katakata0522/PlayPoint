@@ -9,6 +9,8 @@ const HUB_CONTENT = {
     modifiedAt: '2026-10-12',
     description: 'Explore Google Play Points guides for the US, UK, Australia and India. Compare local levels, game purchases and rewards, or find help with a payment.',
     links: [
+      ["/en/articles/cod-mobile-cp-web-store-vs-google-play.html", "COD Mobile CP: Official Web Store vs Google Play"],
+      ["/en/articles/genshin-top-up-center-vs-google-play.html", "Genshin Top-Up Center vs Google Play: Does the 300 Primogem Bonus Apply to You?"],
       ["/en/articles/genshin-free-blazing-lionfang.html", "Genshin Impact 7.3: How to get the free Blazing Lionfang claymore"],
       ["/en/articles/pokemon-unite-library.html", "Pokémon UNITE is shutting down: download your Library before you switch phones"],
       ["/en/articles/colorful-stage-december-2026-premium-mission-pass.html", "COLORFUL STAGE December Premium Mission Pass: Stop at 9,800 for Crystals?"],

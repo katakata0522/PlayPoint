@@ -25,6 +25,8 @@ const seasonalPublisherByFile = new Map([
   ["tw/articles/taiwan-carrier-december.html", "aaaservice.hinet.net"],
   ["ko/articles/temppal-8x-boost.html", "temppal.nexon.com"],
   ["ko/articles/temppal-pc-75.html", "temppal.nexon.com"],
+  ["en/articles/cod-mobile-cp-web-store-vs-google-play.html", "store.callofdutymobile.com"],
+  ["en/articles/genshin-top-up-center-vs-google-play.html", "www.hoyolab.com"],
   ["en/articles/genshin-free-blazing-lionfang.html", "www.hoyolab.com"],
   ["tw/articles/mabinogi-paladin-packs-tw.html", "tw.nexon.com"],
   ["en/articles/pokemon-unite-library.html", "unite.pokemon.com"],

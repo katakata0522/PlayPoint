@@ -97,6 +97,12 @@
       "copyHash": "481a26f97007f9c4122ae02ead5ed120abc663a1d46801e4367b983c031dff24"
     },
     {
+      "source": "en/articles/cod-mobile-cp-web-store-vs-google-play.html",
+      "image": "articles/ogp/en-cod-mobile-cp-web-store-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "bd9a1fe4eb9d4eb9c942eac8b87668f221683b77cfa619acde8073f7f9e2ae52"
+    },
+    {
       "source": "en/articles/codmobile-holiday.html",
       "image": "articles/ogp/en-codmobile-holiday.png",
       "generator": "intl-article-ogp",
@@ -161,6 +167,12 @@
       "image": "articles/ogp/en-genshin-free-blazing-lionfang.png",
       "generator": "intl-article-ogp",
       "copyHash": "7aeb5ea44706e72e3822f5bb6f3a60938dca872bd12bfdb4aeddb515599f4659"
+    },
+    {
+      "source": "en/articles/genshin-top-up-center-vs-google-play.html",
+      "image": "articles/ogp/en-genshin-top-up-center-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "2091dc264e6c42a37555c1ec5caa8368d2f90fb671a0fb5149dabb15ecb3381d"
     },
     {
       "source": "en/articles/genshin-welkin-moon-play-points.html",

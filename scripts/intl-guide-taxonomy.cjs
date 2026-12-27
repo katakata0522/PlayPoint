@@ -72,6 +72,8 @@ const CATEGORY_OVERRIDES = Object.freeze({
   'taiwan-carrier-december': 'earn',
   'temppal-8x-boost': 'earn',
   'temppal-pc-75': 'earn',
+  'cod-mobile-cp-web-store-vs-google-play': 'games',
+  'genshin-top-up-center-vs-google-play': 'games',
   'genshin-free-blazing-lionfang': 'games',
   'mabinogi-paladin-packs-tw': 'games',
   'pokemon-unite-library': 'games',
