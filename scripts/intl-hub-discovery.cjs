@@ -111,6 +111,9 @@ const JP_TEXT_THUMBNAILS = new Set([
 ]);
 
 const SLUG_THUMBNAIL_OVERRIDES = Object.freeze({
+  'cod-mobile-cp-web-store-vs-google-play': '/images/game-icons/cod-mobile.webp',
+  'codmobile-holiday': '/images/game-icons/cod-mobile.webp',
+  'genshin-top-up-center-vs-google-play': '/images/game-icons/genshin.webp',
   'google-play-credit-uses': '/articles/thumbnails/best-use-square-v1.webp',
   'google-play-points-use-coupons': '/articles/thumbnails/pixel-discount-coupon-square-v1.webp',
   'google-play-gift-card-not-working': '/articles/thumbnails/gift-card-square-v1.webp',
@@ -225,7 +228,7 @@ function resolveCardThumbnail(rootDir, href, category, sourceHtml, blogThumbByFi
   const rawSlug = path.posix.basename(String(href || '').split(/[?#]/, 1)[0], '.html').toLowerCase();
   const slugOverride = SLUG_THUMBNAIL_OVERRIDES[rawSlug] || SLUG_THUMBNAIL_OVERRIDES[rawSlug.replace(/^\d{4}-\d{2}-\d{2}-/, '')];
   if (slugOverride && fs.existsSync(path.join(rootDir, slugOverride.replace(/^\//, '')))) {
-    return { src: slugOverride, kind: 'visual' };
+    return { src: slugOverride, kind: slugOverride.startsWith('/images/game-icons/') ? 'app-icon' : 'visual' };
   }
   const jaHref = String(sourceHtml || '').match(/<link[^>]*hreflang=["']ja["'][^>]*href=["']https:\/\/playpoint-sim\.com\/([^"']+)["']/i)?.[1];
   if (jaHref) {
@@ -234,7 +237,7 @@ function resolveCardThumbnail(rootDir, href, category, sourceHtml, blogThumbByFi
       const normalized = mapped.replace(/^\.\.\//, '');
       const base = path.posix.basename(normalized);
       if (!JP_TEXT_THUMBNAILS.has(base) && fs.existsSync(path.join(rootDir, normalized))) {
-        return { src: `/${normalized}`, kind: 'visual' };
+        return { src: `/${normalized}`, kind: normalized.startsWith('images/game-icons/') ? 'app-icon' : 'visual' };
       }
     }
   }

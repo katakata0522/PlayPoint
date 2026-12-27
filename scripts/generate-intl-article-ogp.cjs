@@ -179,7 +179,7 @@ async function run() {
       const html = fs.readFileSync(path.join(root, article.file), 'utf8');
       const title = cardTitle(html);
       if (!title) throw Error('記事タイトルがありません: ' + article.file);
-      const gameId = gameMetadata('/' + article.file)?.id || (article.slug === 'bluearchive-recruitment-stack-update-2026' ? 'bluearchive' : (article.slug.startsWith('gakuen-idolmaster-') ? 'gakumas' : ''));
+      const gameId = gameMetadata('/' + article.file)?.id || (article.slug === 'bluearchive-recruitment-stack-update-2026' ? 'bluearchive' : (article.slug.startsWith('gakuen-idolmaster-') ? 'gakumas' : (article.slug === 'cod-mobile-cp-web-store-vs-google-play' ? 'cod-mobile' : (article.slug === 'genshin-top-up-center-vs-google-play' ? 'genshin' : ''))));
       const icon = gameId && path.join(root, 'images/game-icons', gameId + '-2x.webp');
       const catKey = gameId ? 'game' : getIntlGuideCategory('/' + article.file);
       const artwork = guideArt(article);

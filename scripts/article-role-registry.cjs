@@ -109,6 +109,12 @@ const ROLE_RULES = Object.freeze([
 
 // 日付・決済の異なる個別の季節記事は読者の主目的を明示する。
 const SEASONAL_ROLES = Object.freeze({
+  'en/articles/genshin-top-up-center-vs-google-play.html': 'game_decision',
+  'en/articles/cod-mobile-cp-web-store-vs-google-play.html': 'game_decision',
+  'articles/2026-12-27-mufg-google-play-points-status-match.html': 'decision_support',
+  'articles/2026-12-27-pokemon-masters-ex-new-year-fest-2026.html': 'retention',
+  'articles/2026-12-27-chiipoke-gold-passport-worth-it.html': 'game_decision',
+  'articles/2026-12-27-cod-mobile-web-store-vs-google-play.html': 'game_decision',
   'articles/2026-12-20-pokemon-go-web-store-order-history.html': 'game_decision',
   'articles/2026-12-20-google-play-subscription-still-active.html': 'troubleshooting',
   'articles/2026-12-18-google-play-winterland.html': 'decision_support',

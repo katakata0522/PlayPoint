@@ -25,6 +25,8 @@ const seasonalPublisherByFile = new Map([
   ["tw/articles/taiwan-carrier-december.html", "aaaservice.hinet.net"],
   ["ko/articles/temppal-8x-boost.html", "temppal.nexon.com"],
   ["ko/articles/temppal-pc-75.html", "temppal.nexon.com"],
+  ["en/articles/cod-mobile-cp-web-store-vs-google-play.html", "store.callofdutymobile.com"],
+  ["en/articles/genshin-top-up-center-vs-google-play.html", "www.hoyolab.com"],
   ["en/articles/genshin-free-blazing-lionfang.html", "www.hoyolab.com"],
   ["tw/articles/mabinogi-paladin-packs-tw.html", "tw.nexon.com"],
   ["en/articles/pokemon-unite-library.html", "unite.pokemon.com"],
@@ -69,16 +71,7 @@ const { openingTags } = require('./helpers/markup-contract.cjs');
 const classes = node => (node.attrs.class || '').split(/\s+/);
 const links = html => openingTags(html).filter(node => node.tag === 'link' && (node.attrs.rel || '').split(/\s+/).includes('alternate') && node.attrs.hreflang);
 
-function visibleText(html) {
-  return html
-    .replace(/<!--[\s\S]*?(?:-->|$)/g, ' ')
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&(?:nbsp|amp|quot|#39);/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const { text: visibleText } = require('../scripts/article-discovery-sync.cjs');
 
 function articleBody(html, file) {
   const node = openingTags(html).find(node => node.tag === 'article' && classes(node).some(name => ['content', 'article-content'].includes(name)));

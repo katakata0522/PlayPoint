@@ -22,7 +22,7 @@
 2. **SEO・OGP・サムネイル**:
    - 各国ハブおよび手動更新記事の `description`・`og:description`・`twitter:description` を揃える。
    - 個別記事のOGPは `docs/OGP_SPECIFICATION_POLICY.md` に沿って `1200×630` の専用画像を割り当て、手動記事やハブ見出しを更新した場合は `scripts/generate-intl-article-ogp.cjs` や `scripts/generate-site-ogp-cards.cjs` でカードを再生成する。
-   - 海外ハブの一覧カードでは日本語文字入りサムネイルを使わず、ゲーム公式アイコンまたは言語中立の共通サムネイルのみを使う。
+   - 海外ハブの一覧カードでは日本語文字入りサムネイルを使わず、公式アプリアイコンがあるゲーム（FGO・プロセカ・原神・CODモバイル等）は必ず `scripts/intl-hub-discovery.cjs` で該当ゲームの公式アイコン（または現地版公式アイコン）と `app-icon` 枠（`intl-guide-card--app-icon`）を紐付け、`play-games-square-v1.webp` などの汎用サムネイルへフォールバックさせない（`dokkan.webp` のような日本語ロゴ例外のみ言語中立の共通サムネイルを使う）。
 3. **導線・フィード・リダイレクト**:
    - 各国計算機トップ（`/en/`, `/ko/`, `/tw/`, `/hk/`, `/in/`）に記事メディア一覧を混ぜず、記事発見導線は `/en/articles/`・`/ko/articles/`・`/tw/articles/` に集約する。
    - `node scripts/build-html.js` 実行時に `en`/`ko`/`tw` の `feed.xml` / `atom.xml` が自動再生成され、ハブの `<link rel="alternate">` と接続される。HTMLエンティティの二重エスケープ（`&amp;amp;` 等）を出さない。
