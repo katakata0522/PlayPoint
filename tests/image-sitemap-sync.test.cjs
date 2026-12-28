@@ -38,6 +38,19 @@ test('excludes empty/decorative, hidden, social, external, inert, query, and has
   assert.deepEqual(editorialImages(canonical + ignored.join(''), page), []);
 });
 
+test('scans original HTML tokens without creating tags from removed text or quoted attributes', () => {
+  const falseTags = [
+    '<im<!-- split -->g src="/articles/field-photos/test.webp" alt="x">',
+    "<div data-example='" + image + "'></div>",
+    '<template><template>' + image + '</template>' + image + '</template>',
+    '<textarea>' + image + '</textarea>',
+    '<script data-example=">">' + image + '</script>',
+    '<!-- unfinished ' + image
+  ];
+  assert.deepEqual(editorialImages(canonical + falseTags.join(''), page), []);
+  assert.deepEqual(editorialImages(canonical + falseTags.slice(0, -1).join('') + image, page), [photo]);
+});
+
 test('rejects noncanonical and nonindexable pages rather than publishing misleading image links', () => {
   assert.throws(() => editorialImages(image, page), /canonical/);
   assert.throws(() => editorialImages(canonical + canonical + image, page), /canonical/);

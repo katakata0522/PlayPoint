@@ -17,15 +17,29 @@ function attributes(tag) {
   return result;
 }
 
-function tags(html, name) {
-  return [...html.matchAll(new RegExp('<' + name + '\\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>', 'gi'))]
-    .map(m => attributes(m[0]));
+// Scan the original source rather than deleting substrings and accidentally
+// joining text into a tag. Consume quoted attributes and raw-text blocks as units.
+function collectTags(html) {
+  const result = { img: [], link: [], meta: [] };
+  let templateDepth = 0;
+  const tokens = /<!--[\s\S]*?(?:-->|$)|<(script|style|noscript|textarea|title|xmp|iframe|noembed|noframes)(?=[\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?(?:<\/\1\s*>|$)|<(\/?)([a-z][\w:-]*)(?=[\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+  for (const token of html.matchAll(tokens)) {
+    if (!token[3]) continue;
+    const tag = token[3].toLowerCase();
+    const closing = token[2] === '/';
+    if (tag === 'template') {
+      templateDepth = Math.max(0, templateDepth + (closing ? -1 : 1));
+      continue;
+    }
+    if (!templateDepth && !closing && Object.hasOwn(result, tag)) result[tag].push(attributes(token[0]));
+  }
+  return result;
 }
 
 function editorialImages(html, pageUrl) {
-  const inertFree = html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  const tags = collectTags(html);
   const images = new Set();
-  for (const attrs of tags(inertFree, 'img')) {
+  for (const attrs of tags.img) {
     if (!attrs.get('src') || !attrs.get('alt')?.trim() || attrs.has('hidden') || attrs.get('aria-hidden') === 'true') continue;
     let image;
     try { image = new URL(attrs.get('src'), pageUrl); } catch { continue; }
@@ -33,10 +47,10 @@ function editorialImages(html, pageUrl) {
     images.add(image.href);
   }
   if (images.size) {
-    const canonicals = tags(inertFree, 'link').filter(a => a.get('rel')?.toLowerCase() === 'canonical');
-    const noindex = tags(inertFree, 'meta').some(a =>
+    const canonicals = tags.link.filter(a => a.get('rel')?.toLowerCase() === 'canonical');
+    const noindex = tags.meta.some(a =>
       ['robots', 'googlebot'].includes(a.get('name')?.toLowerCase()) &&
-      /(?:^|[ ,])(?:noindex|none)(?:$|[ ,])/i.test(a.get('content') || ''));
+      /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(a.get('content') || ''));
     if (canonicals.length !== 1 || canonicals[0].get('href') !== pageUrl || noindex) {
       throw new Error('Image sitemap: page must be its own indexable canonical: ' + pageUrl);
     }
