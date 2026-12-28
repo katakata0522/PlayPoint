@@ -159,3 +159,14 @@ test('4言語の記事ディレクトリだけを処理し、checkモードで�
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'articles/sample.html'), 'utf8'), /FAQPage/);
   assert.equal(hasLargeImagePreview(fs.readFileSync(path.join(root, 'tw/articles/sample.html'), 'utf8')), true);
 });
+
+
+test('まとめのh3にあるFAQは同一section内の明示された質問だけ同期する', () => {
+  const { synchronizeFaqStructuredData, extractVisibleFaqPairs } = require('../scripts/article-seo-normalize.cjs');
+  const input = '<html><head></head><body><section><h2>まとめ</h2><h3>よくある質問</h3><p><strong>別の質問？</strong> 回答</p><h3 id="faq-1">ハッピーアワーは誰でも参加できる？</h3><p>12月26日に終了しています。</p><h3 id="faq-2">イベントはいつまで？</h3><p>イベント全体の終了日は未確認です。</p></section><section><h2>関連記事</h2><h3>対象外の見出し</h3><p>対象外。</p></section></body></html>';
+  assert.deepEqual(extractVisibleFaqPairs(input), [{question:'ハッピーアワーは誰でも参加できる?',answer:'12月26日に終了しています。'},{question:'イベントはいつまで?',answer:'イベント全体の終了日は未確認です。'}]);
+  const result = synchronizeFaqStructuredData(input);
+  assert.match(result.html,/FAQPage/);
+  assert.equal(synchronizeFaqStructuredData(result.html).changed,false);
+  assert.equal(extractVisibleFaqPairs(input.replace('よくある質問','別の項目')).length,0);
+});
