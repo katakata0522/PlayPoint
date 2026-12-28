@@ -29,6 +29,14 @@ const LOCALE_META = Object.freeze({
   in: { brand: 'PlayPoint Calculator India', domainLabel: 'India · INR', accent: '#d97706', accentSoft: '#fde68a', bg: '#161b2a' }
 });
 
+// Short, independent regional OGP copy. Page HTML and search descriptions stay unchanged.
+const REGIONAL_CARD_COPY = Object.freeze({
+  "in/google-play-payment-failed.html": Object.freeze({"title": "Google Play payment failed?", "subtitle": "India: check UPI, AutoPay, card limits and order status.", "category": "India payment guide"}),
+  "in/google-play-points-guide.html": Object.freeze({"title": "Google Play Points in India", "subtitle": "Tiers, earn rates per ₹5, perks and expiry.", "category": "India Play Points guide"}),
+  "hk/google-play-payment-failed.html": Object.freeze({"title": "香港 Google Play 付款失敗？", "subtitle": "核對八達通、AlipayHK、手機帳單與訂單狀態。", "category": "香港付款指南"}),
+  "hk/google-play-points-guide.html": Object.freeze({"title": "香港 Google Play Points 指南", "subtitle": "每 HK$7 的獲點率、會員等級與獎賞。", "category": "香港積分指南"}),
+});
+
 function localeForRel(rel) {
   if (rel.startsWith('en/')) return 'en';
   if (rel.startsWith('ko/')) return 'ko';
@@ -140,7 +148,7 @@ function extractPageInfo(rootDir, rel) {
   }
   const title = h1 || titleTag.split(/\s*[|—–]\s*/)[0].trim();
 
-  let category = { ja: '計算ツール・比較', en: 'Play Points Tool', ko: '계산·비교 도구', tw: '計算與比較工具', hk: '香港官方規則指南', in: 'Official India Guide' }[loc];
+  let category = { ja: '計算ツール・比較', en: 'Play Points Tool', ko: '계산·비교 도구', tw: '計算與比較工具', hk: '香港使用指南', in: 'India guide' }[loc];
   let gameIconDataUri = null;
   const gameMatch = rel.match(/^(?:(en|ko|tw)\/)?games\/([^/]+)\/index\.html$/);
   if (gameMatch) {
@@ -174,7 +182,8 @@ function extractPageInfo(rootDir, rel) {
   // Keep subtitle compact and informative
   const subtitle = desc.length > 155 ? desc.slice(0, 152).trimEnd() + '…' : desc;
   const isArticleHub = /^(?:en|ko|tw)\/articles\/index\.html$/.test(rel);
-  return { rel, loc, title, subtitle, category, gameIconDataUri, isArticleHub, outRel: ogpPathForRelativePage(rel) };
+  const compact = REGIONAL_CARD_COPY[rel];
+  return { rel, loc, title, subtitle, category, gameIconDataUri, isArticleHub, outRel: ogpPathForRelativePage(rel), ...(compact ? { ...compact, compactCopy: true } : {}) };
 }
 
 function escapeHtml(value) {
@@ -186,7 +195,7 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArticleHub }) {
+function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArticleHub, compactCopy }) {
   const theme = LOCALE_META[loc] || LOCALE_META.ja;
   const fontStack = loc === 'ko'
     ? '"Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif'
@@ -284,7 +293,7 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArti
     overflow: hidden;
     background: linear-gradient(135deg, ${theme.bg} 0%, #09121e 65%, #111c2d 100%);
     color: #f8fafc;
-    font-family: ${fontStack};
+    font-family: ${compactCopy && loc === 'hk' ? '"Noto Sans CJK HK",' + fontStack : fontStack};
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -331,7 +340,7 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArti
     min-width: 0;
   }
   h1 {
-    font-size: 48px;
+    font-size: ${compactCopy ? 56 : 48}px;
     line-height: 1.28;
     font-weight: 800;
     color: #ffffff;
@@ -339,7 +348,7 @@ function buildCardHtml({ loc, title, subtitle, category, gameIconDataUri, isArti
     overflow-wrap: break-word;
   }
   p.sub {
-    font-size: 23px;
+    font-size: ${compactCopy ? 30 : 23}px;
     line-height: 1.5;
     color: #cbd5e1;
     font-weight: 400;
