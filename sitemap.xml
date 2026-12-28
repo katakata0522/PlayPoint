@@ -1,20 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://playpoint-sim.com/</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/calculation-flow-compact.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/en/</loc>
     <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/calculation-flow-en.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/ko/</loc>
     <lastmod>2026-10-08</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/calculation-flow-ko.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/tw/</loc>
     <lastmod>2026-10-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/calculation-flow-tw.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/en/status/diamond/</loc>
@@ -179,6 +191,9 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2025-12-25-getting-started.html</loc>
     <lastmod>2026-10-28</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/guides/play-points-start.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2025-12-25-gift-card.html</loc>
@@ -896,10 +911,16 @@
   <url>
     <loc>https://playpoint-sim.com/hk/</loc>
     <lastmod>2026-10-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/calculation-flow-hk.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/in/</loc>
     <lastmod>2026-10-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/images/calculation-flow-in.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-08-25-pad-puzzle-and-dragons-play-points.html</loc>
@@ -1140,18 +1161,66 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-10-google-play-fest-2026.html</loc>
     <lastmod>2026-11-01</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-countdown.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-exchange-items.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-gift-books.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-10-play-pass-double-points-6x.html</loc>
     <lastmod>2026-11-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-pass-2026-40-points.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-pass-2026-six-times.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-10-super-weekly-reward-results.html</loc>
     <lastmod>2026-11-01</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/weekly-platinum-45.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/weekly-diamond-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/weekly-diamond-14.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-10-diamond-play-pass-value.html</loc>
     <lastmod>2026-11-01</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-pass-2026-40-points.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/fgo-50off.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/tiktok-80off.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/pad-magic-stones-card.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/pad-magic-stones-received.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/monst-orbs-eight.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/nobunaga-playpass.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-pass-2026-six-times.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/en/articles/2026-10-12-google-play-fest-2026.html</loc>
@@ -1196,6 +1265,18 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-13-play-fest-deals.html</loc>
     <lastmod>2026-10-23</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-duolingo-app.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-duolingo-web.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-piccoma-coupon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-google-ai.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-14-umamusume-umasuku-vs-umaplan.html</loc>
@@ -1512,6 +1593,9 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-07-diamond-valley-2026-guide.html</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-plaza-125750.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-07-au-kantan-kessai-google-play-campaign.html</loc>
@@ -1580,34 +1664,292 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-quiz.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-10.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-11.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/genshin-12.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-10.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-11.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/uma-12.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-10.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-11.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/gaku-12.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-10.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-11.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/fgo-12.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-10.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-11.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-quiz/monst-12.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-weekly-chests.html</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week-one.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-chests-green-key.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-chests-screen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/valley-pass-vip.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-purple-chest-500.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-purple-chest-500.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-battle-key-drop.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-red-chest-500.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-mining-key-clear.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-green-chest-500.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/weekly-three-keys.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/weekly-three-keys-detail.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-level100.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/guardian-area-attack.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/guardian-area-attack-detail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/guardian-clear-lv100.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-samsung-house.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/samsung-entrance.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/samsung-interior.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-items.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/exchange-store.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-prize-entries.html</loc>
     <lastmod>2026-12-09</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-fold8.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-s26.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prize-entry-five.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prize-entry-five-detail.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-town-map.html</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/town-map-center.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/town-map-temple.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/mine.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/campaign/diamond-valley-2026/</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-temple.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/blog/page/14/</loc>
@@ -1616,18 +1958,48 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-valley-pass.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/valley-pass-vip.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-free-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week-one.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-s26.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-gameplay-faq.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/town-map-center.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/bag-level-100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/status-skill-bonuses.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-chests-green-key.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-collab-goods.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-collab-goods.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-collab-plush.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/fgo-room-clear-share.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-winner-notice.html</loc>
@@ -1636,26 +2008,155 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-winning-points-rank.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-points.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-prizes-list.html</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-fold8.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-s26.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-points.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-pouch-points.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-collab-goods.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-fishing-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lake-fishing.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lake-timing-gauge.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lake-timing-gauge-detail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lake-sailor.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lake-diamond-ship.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-fish-exchange.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-material-trader.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-mining-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/mine-cart-warning.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/mine-green-ore.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/mine-yellow-ore.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/mine-camp-exit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-mining-key-clear.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-mining-100-diamond.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-battle-guide.html</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/status-skill-bonuses.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/forest-slimes-26s.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/forest-slimes-26s-detail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/bag-level-100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-forest-9sec.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-battle-key-drop.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-material-trader.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-08-diamond-valley-2026-useful-tips.html</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/mine-camp-exit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/town-map-center.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-material-trader.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-fish-exchange.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lake-sailor.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/bag-level-100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/status-skill-bonuses.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-puzzle-pillars-0of4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-puzzle-pillars-0of4-detail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-puzzle-genshin-1of4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-puzzle-genshin-1of4-detail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-puzzle-gakumas-2of4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-puzzle-gakumas-2of4-detail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-legendary-sword-pedestal.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-legendary-sword-equip.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-ship-floor-fishing.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/tips-ship-floor-fishing-detail.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/en/articles/diamond-valley-uk-2026-prize-results.html</loc>
@@ -1720,6 +2221,30 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-10-diamond-valley-2026-vip-quiz.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/fgo-explanation-opaque.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/uma-explanation-opaque.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-room.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-monst-orb50-exchange-reset-2026.html</loc>
@@ -1788,10 +2313,40 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-diamond-valley-2026-week2.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-vip-quiz/vip-room.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-chests-green-key.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-mining-key-clear.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-plaza-125750.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-diamond-valley-2026-diamond-farming.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/google-play-house.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/valley-pass-vip.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/lv100-prizes-13700.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-mining-100-diamond.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week2-plaza-125750.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-points.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-google-play-pc-game-dojo-2026.html</loc>
@@ -1800,10 +2355,22 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-diamond-valley-2026-guerrilla-characters.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-temple.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-diamond-valley-2026-four-campaigns-checklist.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/samsung-entrance.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/fgo-room-clear-share.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/prizes-collab-goods.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/blog/page/16/</loc>
@@ -1812,6 +2379,21 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-13-diamond-valley-2026-x-quiz.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-x-quiz/umamusume-x-quiz.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-x-quiz/fgo-x-quiz.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-x-quiz/genshin-x-quiz.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-x-quiz/monst-x-quiz.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/diamond-valley-x-quiz/gakumas-x-quiz.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-15-lawson-google-play-gift-card-2026.html</loc>
@@ -1820,6 +2402,27 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-18-google-play-winterland.html</loc>
     <lastmod>2026-12-28</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/overview.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/booster.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/happy-hour.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/store-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/store-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/games.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/images/winterland/benefits.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/en/articles/google-play-purchase-verification.html</loc>
@@ -1986,6 +2589,18 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-21-diamond-valley-2026-week3.html</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-chests-screen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-battle-key-drop.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-red-chest-500.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week3-purple-chest-500.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-27-mufg-google-play-points-status-match.html</loc>

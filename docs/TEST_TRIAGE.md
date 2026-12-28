@@ -1839,6 +1839,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `site-shell-footer.test.cjs` | 生成・再現性 | Stage 12A footer profiles are immutable and keep the current six-link structure |
 | `site-shell-header.test.cjs` | 生成・再現性 | Stage 12B owns the three fixed-page headers from one immutable Site Shell registry |
 | `site-shell-legal-nav.test.cjs` | 生成・再現性 | 法務ページは日本語文書として、誤解のないPlayPoint内ナビだけを共有する |
+| `image-sitemap-sync.test.cjs` | SEO | Canonical page, descriptive editorial image, exact assets, stable sitemap generation and stale-entry removal |
 | `sitemap-information-hierarchy.test.cjs` | SEO・公開整合 | human sitemap introduces the page purpose before secondary navigation groups |
 | `snapshot-history.test.cjs` | 復旧 | verified履歴は公開領域外へSHA単位で最大5世代だけ保持する |
 | `static-calculator-delivery.test.cjs` | UI・導線 | 旧HTMLを初回描画から安定する静的レイアウトへ安全に変換できる |
