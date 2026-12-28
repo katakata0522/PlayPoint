@@ -85,6 +85,20 @@ function extractVisibleFaqPairs(html) {
     if (pairs.length > 0) return pairs;
   }
 
+  // Some existing articles place their FAQ under an h3 in the closing
+  // section. Only accept question headings after that explicit FAQ marker,
+  // in the same section, and stop before the next h2.
+  const nestedFaqSection = /<section\b[^>]*>(?:(?!<\/section>)[\s\S])*?<h3\b[^>]*>\s*(?:よくある(?:質問|疑問)|FAQ)\s*<\/h3>([\s\S]*?)<\/section>/gi;
+  for (const sectionMatch of text.matchAll(nestedFaqSection)) {
+    const body = sectionMatch[1].split(/<h2\b/i)[0];
+    for (const item of body.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const question = removeFaqLabel(cleanVisibleText(item[1]), 'Q');
+      const answer = removeFaqLabel(cleanVisibleText(item[2]), 'A');
+      if (question && answer) pairs.push({ question, answer });
+    }
+    if (pairs.length > 0) return pairs;
+  }
+
   // 2. Global faq-item search
   for (const match of text.matchAll(FAQ_ITEM_PATTERN)) {
     const questionMatch = match[1].match(/<h[2-6]\b[^>]*>([\s\S]*?)<\/h[2-6]>/i) || match[1].match(/<div\b[^>]*class="[^"]*\bfaq-q\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
