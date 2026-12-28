@@ -1096,13 +1096,13 @@
       "source": "hk/google-play-payment-failed.html",
       "image": "images/ogp/pages/hk-google-play-payment-failed.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "6a1c04ad16d95e554647f3ff9c04b5288560db38432dbc19e3c6eb17950ef371"
+      "copyHash": "a6df85794829513ea28fdbdc5734efa136bca4f5a40cfbdb7f06ea873c9a9a10"
     },
     {
       "source": "hk/google-play-points-guide.html",
       "image": "images/ogp/pages/hk-google-play-points-guide.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "029d7addfb65a7a772b49a8a0c298b9540f362d1d69343bb94629affbce479e9"
+      "copyHash": "23a1cdd40ab6190394c7df5fdb8b518c626eb45bfa854ace7e7dede118af7e11"
     },
     {
       "source": "hk/index.html",
@@ -1114,13 +1114,13 @@
       "source": "in/google-play-payment-failed.html",
       "image": "images/ogp/pages/in-google-play-payment-failed.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "899ee3336ade1fc86eefedb192eea9c162264147e8016362301e9fb8f5aa5fb4"
+      "copyHash": "60768b91c239a5e02912fd571e03d9003e79a6f36ecf374aab8025430729bca2"
     },
     {
       "source": "in/google-play-points-guide.html",
       "image": "images/ogp/pages/in-google-play-points-guide.jpg",
       "generator": "site-ogp-cards",
-      "copyHash": "f628eb9da33209e2a257c2a22fe35c84beafb55cfc761989b5a39f11980d244f"
+      "copyHash": "0b15fd3e5ec7cd7418afb0bcca37ad5c5c5af1005eaa170f3e2924eb9a300b27"
     },
     {
       "source": "in/index.html",
