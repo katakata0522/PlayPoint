@@ -80,7 +80,7 @@ const generatedFiles = [
   ...articleHtmlFiles,
   ...Object.keys(EDITORIAL_TARGETS),
   ...syncedHtmlFiles,
-  'sitemap.xml'
+  ...require('./image-sitemap-sync.cjs').submittedSitemapFiles(rootDir)
 ];
 
 const uniqueGeneratedFiles = [...new Set([...generatedFiles, ...publicHtmlFiles])];

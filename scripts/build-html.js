@@ -211,6 +211,7 @@ syncRegionSitemap(rootDir);
 console.log('[build-html] finalized submitted-page OGP:', syncSubmittedPageOgp(rootDir));
 
 console.log('[build-html] finalized keyboard-scroll regions:', syncScrollableRegions(rootDir));
+console.log('[build-html] synchronized editorial image sitemap entries:', require('./image-sitemap-sync.cjs').syncSubmittedImageSitemaps(rootDir));
 
 const twTerminologySummary = assertTaiwanTerminology(rootDir);
 console.log(`[build-html] verified Taiwan terminology contract: ${twTerminologySummary.htmlFilesChecked} HTML files + ${twTerminologySummary.sourceFilesChecked} source assets checked`);
