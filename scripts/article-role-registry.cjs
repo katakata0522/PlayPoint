@@ -109,6 +109,8 @@ const ROLE_RULES = Object.freeze([
 
 // 日付・決済の異なる個別の季節記事は読者の主目的を明示する。
 const SEASONAL_ROLES = Object.freeze({
+  'articles/2026-12-29-gakumas-premium-mission-pass.html': 'game_decision',
+  'articles/2026-12-29-fgo-paid-vs-free-saint-quartz.html': 'game_decision',
   'en/articles/genshin-top-up-center-vs-google-play.html': 'game_decision',
   'en/articles/cod-mobile-cp-web-store-vs-google-play.html': 'game_decision',
   'articles/2026-12-27-mufg-google-play-points-status-match.html': 'decision_support',

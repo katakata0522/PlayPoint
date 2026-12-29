@@ -2626,12 +2626,12 @@
   },
   {
     "id": "gakumas-webshop-google-play-2026",
-    "title": "学マスのジュエルショップはお得？価格・WEB SHOP・DMMの違い",
+    "title": "学マスの課金はジュエルショップがお得？値段一覧・WEB SHOPとDMMの違い",
     "date": "2026-09-26",
     "modified": "2026-12-29",
     "category": "使い方",
     "gameTitle": "学マス",
-    "listTitle": "学マスWEB SHOPのジュエル増量｜DMMとの違いにも注意",
+    "listTitle": "学マスの課金はジュエルショップがお得？値段一覧とDMMの違い",
     "tags": [
       "学マス",
       "学園アイドルマスター",
@@ -2639,7 +2639,7 @@
       "ジュエル",
       "DMM"
     ],
-    "description": "学マスのジュエル購入先を比較。公式WEB SHOPの商品と価格、Google Playのポイント、DMM版への反映条件、購入したジュエルが表示されない時の確認方法を解説します。",
+    "description": "学マスの課金先とジュエルの値段一覧を比較。公式WEB SHOPの120円〜29,400円の価格表、TVCM・400万DL記念パック、Google Playのポイント還元、DMM版に反映されない注意点まで解説します。",
     "file": "../articles/2026-09-26-gakumas-webshop-google-play.html",
     "related": [
       [
@@ -2656,7 +2656,7 @@
     "listed": true,
     "thumbnail": "../images/game-icons/gakumas.webp",
     "thumbnailKind": "app-icon",
-    "listDescription": "学マスのジュエル購入先を比較。公式WEB SHOPの商品と価格、Google Playのポイント、DMM版への反映条件、購入したジュエルが表示されない時の確認方法を解説します。",
+    "listDescription": "公式WEB SHOPの120円〜29,400円全価格表とTVCM記念パックを整理。Google Playのポイント還元やDMM版への注意点も解説します。",
     "thumbnail2x": "../images/game-icons/gakumas-2x.webp"
   },
   {
@@ -3979,7 +3979,7 @@
     "description": "Google Oneやアプリ・ゲーム内の定期購入（サブスク）でPlay Pointsが貯まる条件を解説。Google AI Proで870pt獲得した実例と、請求経路・ポイント履歴・返金時の扱いを整理します。",
     "file": "../articles/2025-12-25-subscription.html",
     "thumbnail": "../articles/thumbnails/subscription-square-v1.webp",
-    "modified": "2026-12-02",
+    "modified": "2026-12-29",
     "browseCategory": "貯める・キャンペーン",
     "ogp": "../articles/ogp/subscription.png",
     "thumbnailKind": "generic",
@@ -4514,10 +4514,10 @@
   },
   {
     "id": "2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play",
-    "title": "モンハンアウトランダーズ課金、Midasbuy「最大28%」の正体！Google Playと逆転する条件",
-    "listTitle": "モンハンアウトランダーズ｜Midasbuy最大28%の条件と逆転ライン",
+    "title": "モンハンアウトランダーズのMidasbuy購入手順と「最大28%」の正体｜Google Play比較",
+    "listTitle": "モンハンアウトランダーズ｜Midasbuy購入手順と最大28%の正体",
     "date": "2026-11-28",
-    "modified": "2026-12-02",
+    "modified": "2026-12-29",
     "category": "使い方",
     "browseCategory": "ゲーム別課金",
     "tags": [
@@ -4527,8 +4527,8 @@
       "課金比較",
       "Play Points"
     ],
-    "description": "モンハンアウトランダーズの公式Webチャージ「Midasbuy」の円価格表と「最大28%」ボーナスの意味を解説。初回・2回目以降の単価と、Google Play決済を選ぶべき具体的条件を整理します。",
-    "listDescription": "Midasbuy「最大28%」の仕組みと7価格帯の初回合計を一覧化。Play Pointsでアプリ決済を選ぶ判断基準も解説。",
+    "description": "モンハンアウトランダーズの公式Webチャージ「Midasbuy」の購入手順（UID確認〜決済）、円価格表と「最大28%」ボーナスの正体、反映されない時の対処法、Google Play決済と逆転する条件を解説します。",
+    "listDescription": "MidasbuyのUID確認〜決済手順と7価格帯の初回合計を一覧化。反映されない時の対処法やPlay Pointsとの逆転条件も解説。",
     "file": "../articles/2026-11-28-monster-hunter-outlanders-midasbuy-vs-google-play.html",
     "thumbnail": "../images/game-icons/monster-hunter-outlanders.webp",
     "thumbnailKind": "app-icon",
@@ -6390,6 +6390,86 @@
       [
         "/games/",
         "ゲーム別の購入額・ポイント比較シミュレーターを見る"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-gakumas-premium-mission-pass",
+    "title": "学マスのプレミアムミッションパスはお得？通常ジュエル課金との比較と買い時",
+    "listTitle": "学マスのプレミアムミッションパスはお得？通常課金との比較と買い時",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "学マス",
+    "tags": [
+      "学マス",
+      "学園アイドルマスター",
+      "プレミアムミッションパス",
+      "月額パス",
+      "Play Points"
+    ],
+    "description": "学園アイドルマスター（学マス）のプレミアムミッションパス（1,980円）はお得かを公式WEB SHOPの情報をもとに解説。最大5,000ジュエルが無償扱いになる注意点、通常課金との違い、損しない買い時やGoogle Play決済の選び方をまとめます。",
+    "listDescription": "1,980円で最大5,000ジュエルが狙えるプレミアムミッションパス。無償ジュエル扱い・月ごと買い切りの仕様と損しない買い時を解説します。",
+    "file": "../articles/2026-12-29-gakumas-premium-mission-pass.html",
+    "thumbnail": "../images/game-icons/gakumas.webp",
+    "thumbnail2x": "../images/game-icons/gakumas-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-gakumas-premium-mission-pass.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-09-26-gakumas-webshop-google-play.html",
+        "学マスの課金はジュエルショップがお得？値段一覧・WEB SHOPとDMMの違い"
+      ],
+      [
+        "/games/gakumas/",
+        "学マスの購入額からPlayポイントを計算する"
+      ],
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-fgo-paid-vs-free-saint-quartz",
+    "title": "FGOの有償聖晶石と無償聖晶石の違いは？消費順・おまけの扱い・福袋での注意点",
+    "listTitle": "FGOの有償聖晶石と無償聖晶石の違いは？消費順とおまけの扱い",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "FGO",
+    "tags": [
+      "FGO",
+      "有償聖晶石",
+      "無償聖晶石",
+      "消費順",
+      "福袋"
+    ],
+    "description": "FGOの有償聖晶石と無償聖晶石の違いを公式FAQ基準で解説。通常召喚では無償から優先消費される仕様、購入時のおまけが無償扱いになる注意点、有償限定召喚やGoogle Play購入時の確認手順をまとめます。",
+    "listDescription": "通常召喚は無償から優先消費、購入時のおまけは無償扱い。福袋や有償限定召喚の前に押さえておきたい違いと確認手順をまとめます。",
+    "file": "../articles/2026-12-29-fgo-paid-vs-free-saint-quartz.html",
+    "thumbnail": "../images/game-icons/fgo.webp",
+    "thumbnail2x": "../images/game-icons/fgo-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-fgo-paid-vs-free-saint-quartz.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-11-28-fgo-new-year-2027-lucky-bag-play-points.html",
+        "FGO 2027年正月福袋は有償聖晶石いくつ必要？Google Playでお得に準備する手順"
+      ],
+      [
+        "/games/fgo/",
+        "FGOの購入額からPlayポイントを計算する"
+      ],
+      [
+        "/games/fgo/pity-cost/",
+        "FGO天井330回の予算｜2022年価格の試算と福袋の例"
       ]
     ]
   }
