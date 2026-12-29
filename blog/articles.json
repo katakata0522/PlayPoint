@@ -240,9 +240,9 @@
   },
   {
     "id": "proseka-google-play-vs-webstore-2026",
-    "modified": "2026-10-30",
+    "modified": "2026-12-29",
     "editorialNext": true,
-    "listDescription": "カラフルパス3種とミッションパス、公式WebStoreを比較。商品ごとの内容と購入経路の違いを確認できます。",
+    "listDescription": "公式WebStoreの最新価格・有償クリスタル数・ストアボーナスとカラフルパス3種を比較。Google Play Pointsとの違いも確認できます。",
     "title": "プロセカの課金はどこで買う？公式WebStore・カラフルパスの選び方",
     "category": "使い方",
     "gameTitle": "プロセカ",
@@ -401,9 +401,9 @@
   },
   {
     "id": "dokkan-google-play-vs-webstore-2026",
-    "modified": "2026-10-29",
+    "modified": "2026-12-29",
     "editorialNext": true,
-    "listDescription": "公式Web StoreとGoogle Playは別決済。価格とポイントの対象経路を、購入前に比べられます。",
+    "listDescription": "公式Web Storeの最新龍石価格（通常33〜99個・無料20個・限定セール）とGoogle Play Pointsを比較。反映場所と月末ポイントの注意点も整理します。",
     "title": "ドッカンバトルの龍石購入ガイド｜Web Storeの特典・受取場所と比較のコツ",
     "category": "使い方",
     "gameTitle": "ドッカン",
@@ -414,9 +414,13 @@
       "Web Store",
       "Play Points"
     ],
-    "description": "ドッカンバトルの龍石購入を、同額での個数とPlay Pointsで比較。仮の価格例、Web Store購入後の反映場所・履歴まで説明します。",
+    "description": "ドッカンバトル公式Web Storeの最新龍石価格表（通常33〜99個・無料龍石20個・限定セール）とGoogle Play Pointsを比較。月次ポイントのリセット時間、購入後の反映場所・履歴までわかりやすく解説します。",
     "file": "../games/dokkan/google-play-vs-webstore/index.html",
     "related": [
+      [
+        "/articles/2026-12-29-dokkan-webstore-points-free-stones.html",
+        "ドッカンバトルWeb Storeの無料龍石20個と月次ポイント解説（月末リセット注意）"
+      ],
       [
         "/articles/2026-08-19-web-store-external-billing-points.html",
         "公式WebストアとGoogle Play課金の違いを確認する"
@@ -424,10 +428,6 @@
       [
         "/articles/2026-08-25-dokkan-battle-dragon-ball-play-points.html",
         "ドッカン課金全体の選び方を見る"
-      ],
-      [
-        "/articles/2025-12-25-best-use.html",
-        "獲得ポイントをどこで使うか確認する"
       ]
     ],
     "date": "2026-09-13",
@@ -520,8 +520,8 @@
   },
   {
     "id": "phantomparade-google-play-vs-webshop-2026",
-    "modified": "2026-10-29",
-    "listDescription": "ファンパレ公式WEBショップで確認した廻珠増量・マイルpt・パスの内容を紹介。初回条件と使い道、Google Play Pointsを含めて購入先を比べる手順を解説します。",
+    "modified": "2026-12-29",
+    "listDescription": "公式WEBショップの最新廻珠価格・100%増量パック・マイルptを整理。スマホ版限定受取やプリペイド型クレカ不可の注意点も確認できます。",
     "title": "ファンパレWEBショップで廻珠増量！初回特典・マイルと購入先の選び方",
     "category": "使い方",
     "gameTitle": "ファンパレ",
@@ -533,7 +533,7 @@
       "マイル",
       "Play Points"
     ],
-    "description": "ファンパレ公式WEBショップで確認した廻珠増量・マイルpt・パスの内容を紹介。初回条件と使い道、Google Play Pointsを含めて購入先を比べる手順を解説します。",
+    "description": "ファンパレ公式WEBショップの最新廻珠価格表（160円〜50,000円）・マイルpt・パス・3rdアニバ＆年末年始限定パック（100%増量等）を解説。スマホ版限定受取やプリペイド型クレカ不可の注意点、Google Play Pointsとの違いも整理します。",
     "file": "../games/phantomparade/google-play-vs-webshop/index.html",
     "related": [
       [
@@ -560,8 +560,8 @@
   },
   {
     "id": "prospi-a-google-play-vs-konami-store-2026",
-    "modified": "2026-10-29",
-    "listDescription": "プロスピAのウェブストア「KONAMI Gamesストア」の還元を解説。パワスピ・ゴールドとdポイント、Google Play Pointsの違い、エナジーの価格と個数を比べる手順を紹介します。",
+    "modified": "2026-12-29",
+    "listDescription": "KONAMI Gamesストアの実売価格（800個9,600円等）とパワスピ・ゴールド、dポイント・Vポイント連携、購入パスワードの注意点を解説します。",
     "title": "プロスピAのエナジー購入ガイド｜KONAMIストアの還元とGoogle Play Points",
     "category": "使い方",
     "gameTitle": "プロスピA",
@@ -574,16 +574,16 @@
       "dポイント",
       "Play Points"
     ],
-    "description": "プロスピAのウェブストア「KONAMI Gamesストア」の還元を解説。パワスピ・ゴールドとdポイント、Google Play Pointsの違い、エナジーの価格と個数を比べる手順を紹介します。",
+    "description": "プロスピAのKONAMI Gamesストアを最新価格（800エナジー9,600円・ストア限定182エナジー等）と還元率で徹底比較。パワスピ・ゴールド（24G＝1エナジー）、dポイント・Vポイント連携、購入パスワードエラーの注意点まで解説します。",
     "file": "../games/prospi-a/google-play-vs-konami-store/index.html",
     "related": [
       [
-        "/articles/2026-08-19-web-store-external-billing-points.html",
-        "公式WebストアとGoogle Play課金の違いを見る"
+        "/articles/2026-12-29-prospi-a-konami-store-year-end-campaign.html",
+        "プロスピA KONAMI Gamesストア年末年始キャンペーン（無料10エナジー・限定182個・dポイント2倍）"
       ],
       [
-        "/articles/2025-12-25-campaign.html",
-        "購入前に増量オファーの条件を確認する"
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "公式WebストアとGoogle Play課金の違いを見る"
       ],
       [
         "/articles/2025-12-25-best-use.html",
@@ -601,8 +601,8 @@
   },
   {
     "id": "pokemon-go-google-play-vs-webstore-2026",
-    "modified": "2026-10-29",
-    "listDescription": "ポケコインを買う前に、公式Web StoreのボーナスとGoogle Playの還元を比較。Reward RoadやGalaxy Storeとの違いも確認できます。",
+    "modified": "2026-12-29",
+    "listDescription": "公式Web Storeの最新ポケコイン価格表（140円〜14,000円）、初回15%オフ、リワードロード2倍とGoogle Play Pointsの違いを比べます。",
     "title": "ポケモンGOの課金はどこがお得？Google PlayとWeb Storeを比較",
     "category": "使い方",
     "gameTitle": "Pokémon GO",
@@ -614,20 +614,20 @@
       "Reward Road",
       "Play Points"
     ],
-    "description": "Pokémon GOのGoogle Play課金と公式Web Storeを、ボーナスポケコイン、Reward Road、Galaxy Storeとの違い、Google Play Pointsの観点から比較します。",
+    "description": "ポケモンGOの公式Web Store最新ポケコイン価格表（140円110個〜14,000円15,500個）とGoogle Playを比較。初回15%オフ、Web Store限定リワードロードポイント2倍、Galaxy Storeとの違いまで整理します。",
     "file": "../games/pokemon-go/google-play-vs-webstore/index.html",
     "related": [
       [
+        "/articles/2026-12-29-pokemon-go-pass-january-2027-webstore.html",
+        "ポケモンGOのGOパスデラックス1月版はどこで買う？Web Store特典とキラチャーム期限"
+      ],
+      [
+        "/articles/2026-12-13-pokemon-go-reward-road-guide.html",
+        "ポケモンGOのリワードロードとは？貯め方・月末の期限・受け取り方"
+      ],
+      [
         "/articles/2026-08-19-web-store-external-billing-points.html",
         "公式WebストアとGoogle Play課金の違いを見る"
-      ],
-      [
-        "/articles/2025-12-25-campaign.html",
-        "期間限定ボーナスを比較する時の確認点を見る"
-      ],
-      [
-        "/articles/2025-12-25-best-use.html",
-        "獲得ポイントをどこで使うか確認する"
       ]
     ],
     "date": "2026-09-13",
