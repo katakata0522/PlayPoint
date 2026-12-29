@@ -1289,6 +1289,13 @@ html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #curre
 html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-title {
   font-size: 14px;
   margin-top: 2px;
+  color: var(--reading-text);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-body p {
+  color: var(--reading-text);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-body .meta-line {
+  color: var(--reading-muted);
 }
 /* 最下部のギフトコード条件セクションもダークモード意味色へ追従させる */
 html[lang][data-reading-theme] body.latest-hub .guide-latest-layout .section {
