@@ -3275,5 +3275,387 @@
     "showPlanningAdvice": false,
     "officialSourceTitle": "참고 자료",
     "scope": "대한민국"
+  },
+  {
+    "file": "en/articles/google-play-pass-after-cancellation.html",
+    "title": "Do You Lose Your Games? What Happens After Canceling Google Play Pass",
+    "description": "What stays and what changes after canceling Google Play Pass in the US: 7-item comparison table (apps, save data, ads, in-app items, Play Pass offers, family sharing) plus how Play Points Weekly Prizes stay separate.",
+    "intro": "When you cancel Google Play Pass, installed apps and their local data remain on your current device. Keeping an app on your phone and being able to keep opening a paid catalog game are two different things, so start by checking your subscription end date in the Google Play Store.",
+    "badge": "Play Pass",
+    "sections": [
+      [
+        "Where to cancel and when access actually stops",
+        "Open the Google Play Store with the Google Account that holds your subscription, tap your profile icon, go to Payments & subscriptions, tap Subscriptions, select Play Pass, and choose Cancel subscription. You keep full Play Pass access until the end of your current billing period. Uninstalling games does not stop recurring billing, and free trials must be canceled before the trial ends if you do not want to renew."
+      ],
+      [
+        "What changes for paid games and free catalog games after expiration",
+        "Once your billing period ends, paid games downloaded through Play Pass can prompt you to buy them individually or resubscribe before you can keep playing. In free games that were part of the Play Pass catalog, ads that were removed can return and previously unlocked in-app items may switch back to paid purchases. If you only keep returning to one or two titles, compare their one-time purchase price against the monthly Play Pass fee."
+      ],
+      [
+        "What stays vs. what changes: 7-item breakdown",
+        "Before your billing period runs out, review these seven areas so you know what to back up, claim, or buy separately.",
+        {
+          "headers": [
+            "Item",
+            "Status after your billing cycle ends",
+            "What to check beforehand"
+          ],
+          "rows": [
+            [
+              "Installed apps and local device data",
+              "Apps and local save data remain on your current device",
+              "Link a game account or cloud save before switching phones or uninstalling"
+            ],
+            [
+              "Paid apps and games from Play Pass",
+              "Require an individual purchase or Play Pass resubscription to continue",
+              "Compare the one-time store price if you only play 1–2 paid titles"
+            ],
+            [
+              "In-app items unlocked via Play Pass",
+              "May be locked again or require separate payment once access ends",
+              "Check whether ongoing items or passes revert when the cycle expires"
+            ],
+            [
+              "In-app purchases you bought separately",
+              "Stay tied to your account under each game’s normal policy",
+              "Confirm you signed into the same Google and game account"
+            ],
+            [
+              "Ads removed while subscribed",
+              "Can reappear in free catalog apps and games",
+              "Check if the game offers a standalone ad-removal pack"
+            ],
+            [
+              "Play Pass monthly / weekly offers",
+              "Subscriber-only Play Pass offers stop after your subscription ends",
+              "Redeem eligible offers before the end date shown in Google Play"
+            ],
+            [
+              "Family Library sharing",
+              "Family members also lose Play Pass access at the end of the cycle",
+              "Give family members a heads-up so everyone backs up saves first"
+            ]
+          ],
+          "after": "If you are on a free trial, check the Subscriptions screen at least a day before the end date to confirm the cancellation went through. If you share Play Pass with a Google family group, let everyone know the exact expiration date so nobody loses unsynced progress on an old device."
+        }
+      ],
+      [
+        "Play Pass offers vs. Google Play Points Weekly Prizes",
+        "Subscriber perks included with Play Pass belong to your Play Pass membership and stop once your billing cycle ends. Google Play Points tiers, Friday Weekly Prizes, and Gold-or-higher Super Weekly Prizes run under the Play Points program instead, so canceling Play Pass does not erase your Play Points balance, tier, or weekly prize eligibility."
+      ],
+      [
+        "Protecting save data before switching devices",
+        "Google’s help guidance covers apps and local data remaining on your current device. If you plan to replace your phone, factory-reset it, or uninstall a game to free up space, enable cloud saves or link the developer’s own account inside each game before your access ends. Cross-device transfer always depends on how each game handles saves."
+      ],
+      [
+        "Family sharing and resubscribing later",
+        "If the family manager subscribed and shared Play Pass, canceling from the family manager’s Google Account ends access for every family member when the billing period closes. If you decide to return months later, resubscribing with the same Google Account restores Play Pass catalog access, and you can pick up where you left off as long as your local or cloud save is intact."
+      ]
+    ],
+    "faq": [
+      [
+        "Do ads come back the exact moment I tap Cancel?",
+        "No. For a standard paid subscription, Play Pass benefits continue until the end of your current billing period. Ads and paywalls only return after that end date passes."
+      ],
+      [
+        "How do I keep my game progress if I switch phones after canceling?",
+        "Local data stays only on the device where the app is installed. Before canceling or changing phones, open each game you care about and turn on Google Play Games cloud save or the publisher’s account link."
+      ],
+      [
+        "Does canceling Play Pass affect my Google Play Points level or Weekly Prizes?",
+        "No. Your Google Play Points balance, status tier, and Friday Weekly Prizes (including Super Weekly Prizes for Gold and above) remain unaffected because they are part of Play Points rather than Play Pass."
+      ],
+      [
+        "Can I resubscribe to Play Pass later and recover my games?",
+        "Yes. Resubscribing with the same Google Account restores access to games currently in the Play Pass catalog, and your progress resumes if you kept local data on the same device or linked a cloud save."
+      ]
+    ],
+    "officialSourceHref": "https://support.google.com/googleplay/answer/9473027?hl=en",
+    "officialSourceLink": "Manage your Google Play Pass subscription",
+    "officialSourceLinks": [
+      {
+        "href": "https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%3DAndroid&hl=en",
+        "label": "Cancel, pause, or change a subscription on Google Play"
+      },
+      {
+        "href": "https://play.google/intl/en_us/pass-availability/",
+        "label": "Google Play Pass availability"
+      }
+    ],
+    "nextLinks": [
+      [
+        "/en/articles/google-play-pass-guide.html",
+        "Google Play Pass guide: pricing, catalog and Play Points"
+      ],
+      [
+        "/en/articles/google-play-credit-subscriptions.html",
+        "Paying for subscriptions with Google Play credit"
+      ]
+    ],
+    "publishedAt": "2026-12-29",
+    "modifiedAt": "2026-12-29"
+  },
+  {
+    "file": "ko/articles/nikke-monthly-card-midasbuy-vs-google-play.html",
+    "title": "니케 과금, Midasbuy vs 구글 플레이 어디가 진짜 이득일까? 30일 보급 비교",
+    "description": "승리의 여신: 니케 한국 공식 Midasbuy(월정액 7,500원·간편결제 지원)와 Google Play 인앱 결제(Play Points 적립·배율 이벤트)를 비교하고 30일 보급 수령 일수별 쥬얼 계산과 선택 기준을 정리했습니다.",
+    "intro": "승리의 여신: 니케에서 월정액(30일 보급)이나 쥬얼을 충전할 때 Midasbuy 공식 웹 충전소와 Google Play 인앱 결제 중 어디가 유리한지 헷갈리기 쉽습니다. Midasbuy 한국 공식 충전소 월정액은 7,500원이며 구매 즉시 유료 쥬얼 330개와 30일간 매일 무료 쥬얼 100개(최대 3,330개)를 지급합니다. 두 경로는 단순 정가보다 결제 수단 혜택과 Play Points 적립 여부가 갈림길입니다.",
+    "badge": "승리의 여신: 니케",
+    "sections": [
+      [
+        "Midasbuy vs Google Play: 한눈에 보는 결제 경로 비교",
+        "2026년 12월 29일 기준 Midasbuy 한국 공식 충전소에서 확인한 구성과 Google Play 인앱 결제의 차이를 표로 정리했습니다.",
+        {
+          "headers": [
+            "비교 항목",
+            "Midasbuy 한국 공식 충전소",
+            "Google Play 인앱 결제"
+          ],
+          "rows": [
+            [
+              "월정액(30일 보급) 정가·구성",
+              "7,500원 (유료 330 + 매일 무료 100 × 30일 = 최대 3,330개)",
+              "게임 내 상점 표시 원화 가격 확인 (구성 동일)"
+            ],
+            [
+              "주요 결제 수단",
+              "신용/체크카드, 카카오페이, 토스, 네이버페이, 페이코, 삼성페이, SSGPay, KCP",
+              "Google Play 잔액(기프트카드), 카드, 통신사 결제 등"
+            ],
+            [
+              "Google Play Points 적립",
+              "적립 불가 (외부 웹 결제)",
+              "등급별 기본 적립 + 니케 배율 프로모션 적용 가능"
+            ],
+            [
+              "추가 혜택 확인 포인트",
+              "첫 보너스 100%(쥬얼 티어)·간편결제 프로모션·Midasbuy VIP 안내",
+              "Play Points 배율 이벤트·Play 쿠폰·할인 기프트카드 잔액"
+            ]
+          ],
+          "after": "월정액 정가가 같을 때는 Google Play 쪽에서 Play Points 기본 적립이나 배율 오퍼를 챙기는 편이 계산상 유리한 경우가 많습니다. 반대로 카카오페이·네이버페이·토스 등 국내 간편결제 프로모션이나 Midasbuy 로그인 전용 쿠폰이 있을 때는 Midasbuy 쪽 실질 결제액이 더 낮아질 수 있으니 결제 직전 두 화면을 나란히 비교해 보세요."
+        }
+      ],
+      [
+        "픽업 마감 전까지 몇 일 받을 수 있나요? 수령 일수별 쥬얼 계산",
+        "30일 보급(월정액)은 7,500원으로 최대 3,330쥬얼을 얻을 수 있어 효율이 매우 높지만, 매일 로그인해야 100개씩 쌓이는 구조입니다. 목표 픽업 종료일까지 남은 일수에 따라 실제로 뽑기에 쓸 수 있는 수량이 달라집니다.",
+        {
+          "headers": [
+            "픽업 마감까지 수령 일수",
+            "즉시 유료 쥬얼",
+            "일일 누적 무료 쥬얼",
+            "합계 (7,500원 기준)"
+          ],
+          "rows": [
+            [
+              "구매 당일(즉시)",
+              "330개",
+              "0개 (첫날 수령 시 +100)",
+              "330~430개"
+            ],
+            [
+              "10일 수령",
+              "330개",
+              "1,000개",
+              "1,330개"
+            ],
+            [
+              "20일 수령",
+              "330개",
+              "2,000개",
+              "2,330개"
+            ],
+            [
+              "30일 전부 수령",
+              "330개",
+              "3,000개",
+              "3,330개"
+            ]
+          ],
+          "after": "접속하지 못한 날의 일일 쥬얼은 보충되지 않습니다. 오늘 당장 10회 모집에 필요한 쥬얼이 급하다면 30일 보급만으로 채우기 어렵기 때문에, 즉시 지급되는 유료 쥬얼 330개만 먼저 계산하고 부족분은 단품 쥬얼 티어(1,500원~119,000원, 첫 보너스 여부 확인)와 비교하는 편이 정확합니다."
+        }
+      ],
+      [
+        "언제 Google Play가 유리하고, 언제 Midasbuy가 유리할까?",
+        [
+          "Google Play가 유리한 경우: Google Play Points 등급 유지·승급 포인트가 필요할 때, 니케 대상 3배~5배 이상 포인트 부스트가 열렸을 때, 할인 구매해 둔 Google Play 기프트카드 잔액이나 Play 쿠폰을 쓰고 싶을 때입니다.",
+          "Midasbuy가 유리한 경우: 카카오페이·토스·네이버페이·페이코 등 국내 간편결제 자체 적립·할인 행사를 쓰고 싶을 때, PC 클라이언트 위주로 플레이해 모바일 스토어를 열기 번거로울 때, Midasbuy 로그인 후 적용되는 전용 혜택이 Google Play 포인트 가치보다 클 때입니다."
+        ]
+      ],
+      [
+        "Midasbuy 결제 전 계정·서버 확인 체크리스트",
+        "Midasbuy는 외부 웹 충전소이므로 결제 전 로그인한 Level Infinite Pass(또는 연동 계정)와 서버(한국·일본·글로벌 등) 및 지휘관 닉네임이 게임 내 계정과 정확히 일치하는지 반드시 확인하세요. 결제 완료 후 게임에 재접속하면 우편함 또는 보유 쥬얼로 반영되며, 외부 결제는 Google Play 주문 내역(GPA)에 남지 않으므로 영수증 메일을 따로 보관해 두는 것이 안전합니다."
+      ]
+    ],
+    "faq": [
+      [
+        "Midasbuy에서 니케 월정액을 사도 Google Play Points가 쌓이나요?",
+        "아니요. Midasbuy는 Google Play 결제 시스템을 거치지 않는 공식 외부 웹 충전소이므로 Google Play Points가 적립되지 않으며 Google Play 잔액도 사용할 수 없습니다."
+      ],
+      [
+        "30일 보급을 여러 번 미리 사두면 기간이 연장되나요?",
+        "네, 잔여 기간에 일수가 합산되는 방식이 일반적이나 최대 누적 가능 일수 제한이 있을 수 있으므로 결제 전 상점 안내 문구와 현재 남은 일수를 확인하세요."
+      ],
+      [
+        "하루 접속을 깜빡하면 그날의 100쥬얼은 다음 날 몰아서 받을 수 있나요?",
+        "아니요. 일일 보급 쥬얼은 로그인한 날에만 수령할 수 있으며 놓친 날의 분량은 소급 지급되지 않습니다."
+      ],
+      [
+        "니케 쥬얼 충전 시 첫 보너스 100%는 Midasbuy에서도 적용되나요?",
+        "2026년 12월 29일 Midasbuy 한국 페이지에서 1,500원~119,000원 쥬얼 티어에 첫 보너스 100% 표기가 확인됩니다. 다만 첫 구매 보너스 잔여 여부는 계정 단위로 연동되므로 로그인 후 본인 계정에 보너스 배지가 남아 있는지 확인하고 결제하세요."
+      ]
+    ],
+    "officialSourceHref": "https://www.midasbuy.com/midasbuy/kr/shop/nikkegl",
+    "officialSourceLink": "Midasbuy 승리의 여신: 니케 한국 공식 충전소",
+    "officialSourceLinks": [
+      {
+        "href": "https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DKR&hl=ko",
+        "label": "Google Play Points 적립 및 관리 공식 도움말 (한국)"
+      }
+    ],
+    "nextLinks": [
+      [
+        "/ko/games/nikke/",
+        "니케 Google Play Points 계산기"
+      ],
+      [
+        "/ko/articles/web-store-external-billing-play-points.html",
+        "외부 웹스토어 결제와 Google Play Points 차이"
+      ]
+    ],
+    "publishedAt": "2026-12-29",
+    "modifiedAt": "2026-12-29"
+  },
+  {
+    "file": "tw/articles/nikke-monthly-card-midasbuy-vs-google-play.html",
+    "title": "妮姬課金哪裡最划算？Midasbuy 與 Google Play 30日補給完整比較",
+    "description": "比較台灣《勝利女神：妮姬》Midasbuy（月票 NT$170、多款道具禮包約 95 折、MyCard/GASH/LINE Pay 支援）與 Google Play 內購（Play Points 回饋與加倍活動），整理領取天數試算與挑選重點。",
+    "intro": "在《勝利女神：妮姬》港澳台版買月票（30日補給）或成長禮包時，到底該用 Google Play 內購，還是走官方授權的 Midasbuy 台灣儲值中心？台灣 Midasbuy 月票定價為 NT$170，與手機商店同價；但道具分頁的多款禮包卻能看到約 4.84%～4.98% 的網頁折扣。買月票和買禮包的最佳解其實不一樣。",
+    "badge": "勝利女神：妮姬",
+    "sections": [
+      [
+        "Midasbuy 台灣儲值中心 vs Google Play 完整比較",
+        "2026 年 12 月 29 日查詢台灣 Midasbuy《勝利女神：妮姬》（港澳台版）商店頁面與 Google Play 內購機制的差異如下：",
+        {
+          "headers": [
+            "比較項目",
+            "Midasbuy 台灣官方儲值中心",
+            "Google Play 內購"
+          ],
+          "rows": [
+            [
+              "月票（30日補給）售價",
+              "NT$170（330 付費珠寶 + 每日 100 免費珠寶 × 30 天）",
+              "NT$170（同價，以遊戲內顯示為準）"
+            ],
+            [
+              "道具／支援禮包折扣",
+              "多款禮包標示約 4.84%～4.98% 折扣（例：330→314、670→637、1,790→1,701 元）",
+              "依原價計費（需看 Play Points 或優惠券折抵）"
+            ],
+            [
+              "支援付款方式",
+              "GASH 轉點／點數卡、MyCard 扣點／點數卡、遠傳／台灣大哥大電信帳單、LINE Pay、EZPay 等",
+              "信用卡、電信代付、Google Play 餘額等"
+            ],
+            [
+              "Google Play Points 積點",
+              "不適用（屬於外部網頁儲值）",
+              "依會員等級每 NT$30 累積點數，可疊加限時加倍活動"
+            ]
+          ],
+          "after": "重點非常清楚：如果只買原價 NT$170 的月票，兩邊定價相同，走 Google Play 內購才能累積 Play Points（碰上加倍活動更划算）；但如果要買有約 95 折網頁優惠的道具禮包，或手邊有 MyCard／GASH 點數與 LINE Pay 回饋，Midasbuy 往往直接省下將近 5% 現金。"
+        }
+      ],
+      [
+        "30日補給（月票）在卡池結束前能領多少珠寶？",
+        "月票雖然只要 NT$170 就能拿到最高 3,330 顆珠寶，但其中 3,000 顆是分 30 天每日登入領取。購買前先算一下目標卡池結束前還剩幾天：",
+        {
+          "headers": [
+            "卡池截止前可領天數",
+            "立即獲得付費珠寶",
+            "每日累積免費珠寶",
+            "合計珠寶（NT$170）"
+          ],
+          "rows": [
+            [
+              "購買當下",
+              "330 顆",
+              "0 顆（當日登入另領 100）",
+              "330～430 顆"
+            ],
+            [
+              "領滿 10 天",
+              "330 顆",
+              "1,000 顆",
+              "1,330 顆"
+            ],
+            [
+              "領滿 20 天",
+              "330 顆",
+              "2,000 顆",
+              "2,330 顆"
+            ],
+            [
+              "領滿 30 天",
+              "330 顆",
+              "3,000 顆",
+              "3,330 顆"
+            ]
+          ],
+          "after": "台灣 Midasbuy 頁面標明月票不限購買次數，每次購買可延長 30 天有效期限；不過未登入的日期無法補領每日 100 珠寶。如果今天馬上要湊十連抽，建議只把當下入帳的 330 顆算進即時預算，其餘差額再對照直儲珠寶檔位（NT$33～NT$2,690，登入確認帳號是否還有首次獎勵 100%）。"
+        }
+      ],
+      [
+        "Google Play 與 Midasbuy 怎麼分配最聰明？",
+        [
+          "優先用 Google Play 內購：單買月票（NT$170）、剛好有《勝利女神：妮姬》Play Points 3倍～5倍加倍活動、或是差一點點數就要保級／升等黃金、白金、鑽石會員時。另外提醒台灣部分信用卡在 Google Play 刷卡可能產生約 1.5% 國外交易手續費，計算實付金額時別漏算信用卡回饋與手續費差額。",
+          "優先用 Midasbuy 台灣儲值中心：購買網頁標示約 4.84%～4.98% 折扣的成長精選套組、企業研究套組或技術支援禮包時；或是想使用 MyCard、GASH、LINE Pay、遠傳／台哥大電信小額支付等台灣本地管道時。"
+        ]
+      ],
+      [
+        "使用 Midasbuy 台灣儲值前的 3 個核對步驟",
+        "第一，確認進入的是台灣對應的港澳台版商品頁（nikke-hmt），避免誤選其他伺服器區。第二，登入遊戲帳號後核對指揮官 UID 與角色名稱無誤再付款。第三，外部網頁儲值不會出現在 Google Play 訂單紀錄中，也不會獲得 Play Points，結帳後請保留交易憑證或通知信，並在遊戲內重新登入確認商品入帳。"
+      ]
+    ],
+    "faq": [
+      [
+        "在台灣 Midasbuy 買妮姬月票可以累積 Google Play Points 嗎？",
+        "不行。Midasbuy 屬於獨立的網頁儲值管道，不經過 Google Play 計費系統，因此無法累積 Google Play Points，也不能折抵 Google Play 抵用金。"
+      ],
+      [
+        "月票（NT$170）在 Midasbuy 和 Google Play 價錢一樣，選哪邊好？",
+        "定價同為 NT$170 時，如果你有在累積 Google Play Points 或剛好遇到點數加倍活動，走 Google Play 內購較容易拿到額外點數回饋；若你想用 MyCard／GASH／LINE Pay 搭配通路活動，則可選 Midasbuy。"
+      ],
+      [
+        "台灣 Midasbuy 上哪些商品有折扣？",
+        "2026 年 12 月 29 日查閱台灣 Midasbuy 道具分頁時，技術專家（NT$314）、成長精選套組與職業研究套組（NT$637）、企業研究套組（NT$941）、技術支援 S I（NT$1,701）與 S II（NT$3,126）等多款禮包顯示約 4.84%～4.98% 折扣。實際折扣與品項請以登入後當下頁面為準。"
+      ],
+      [
+        "買了月票後忘記登入一天，珠寶還能補領嗎？",
+        "不行。30日補給的每日 100 免費珠寶需要當天登入遊戲領取，漏領的天數不會補發。"
+      ]
+    ],
+    "officialSourceHref": "https://www.midasbuy.com/midasbuy/tw/shop/nikke-hmt",
+    "officialSourceLink": "Midasbuy《勝利女神：妮姬》台灣官方儲值中心",
+    "officialSourceLinks": [
+      {
+        "href": "https://support.google.com/googleplay/answer/9077192?co=GENIE.CountryCode%3DTW&hl=zh-Hant",
+        "label": "Google Play Points 賺取與管理官方說明（台灣）"
+      }
+    ],
+    "nextLinks": [
+      [
+        "/tw/games/nikke/",
+        "勝利女神：妮姬 Google Play Points 計算機"
+      ],
+      [
+        "/tw/articles/web-store-external-billing-play-points.html",
+        "遊戲官方網頁商店與 Google Play Points 差異"
+      ]
+    ],
+    "publishedAt": "2026-12-29",
+    "modifiedAt": "2026-12-29"
   }
 ]

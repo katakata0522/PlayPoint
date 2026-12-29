@@ -109,6 +109,11 @@ const ROLE_RULES = Object.freeze([
 
 // 日付・決済の異なる個別の季節記事は読者の主目的を明示する。
 const SEASONAL_ROLES = Object.freeze({
+  'articles/2026-12-29-convenience-store-google-play-gift-card-new-year.html': 'decision_support',
+  'articles/2026-12-29-bluearchive-publisher-transfer-billing-webshop.html': 'game_decision',
+  'articles/2026-12-29-umamusume-cygames-id-2nd-webstore-new-year.html': 'game_decision',
+  'ko/articles/nikke-monthly-card-midasbuy-vs-google-play.html': 'game_decision',
+  'tw/articles/nikke-monthly-card-midasbuy-vs-google-play.html': 'game_decision',
   'articles/2026-12-29-gakumas-premium-mission-pass.html': 'game_decision',
   'articles/2026-12-29-fgo-paid-vs-free-saint-quartz.html': 'game_decision',
   'articles/2026-12-29-monst-webshop-year-end-cashback-2026.html': 'game_decision',

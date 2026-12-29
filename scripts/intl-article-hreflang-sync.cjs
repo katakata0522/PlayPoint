@@ -38,10 +38,11 @@ const ARTICLE_JA_ALTERNATES = Object.freeze({
   'google-play-error-codes.html': '/articles/2026-12-07-google-play-error-codes-fix.html',
   'iphone-to-android-play-points.html': '/articles/2026-12-07-iphone-to-android-google-play-points.html',
   'google-account-delete-play-points.html': '/articles/2026-12-07-google-account-delete-play-points.html',
-  'google-play-receipts-invoices.html': '/articles/2026-12-07-google-play-receipt-invoice.html'
+  'google-play-receipts-invoices.html': '/articles/2026-12-07-google-play-receipt-invoice.html',
+  'google-play-pass-after-cancellation.html': '/articles/2026-11-27-google-play-pass-after-cancellation.html'
 });
 const ARTICLE_JA_PARTIAL_ALTERNATES = Object.freeze({
-  'google-play-pass-after-cancellation.html': { jaPath: '/articles/2026-11-27-google-play-pass-after-cancellation.html', locales: ['ko', 'tw'] },
+  'nikke-monthly-card-midasbuy-vs-google-play.html': { jaPath: '/articles/2026-09-26-nikke-monthly-card-midasbuy.html', locales: ['ko', 'tw'] },
   'google-play-gift-card-not-working.html': { jaPath: '/articles/2026-11-27-google-play-gift-card-not-working.html', locales: ['en', 'ko'] },
   'google-play-gift-card-gifting.html': { jaPath: '/articles/2026-12-07-google-play-gift-card-present.html', locales: ['en', 'ko'] },
   'google-play-pass-guide.html': { jaPath: '/articles/2026-08-16-play-pass-worth-it.html', locales: ['en'] },

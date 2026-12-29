@@ -235,6 +235,12 @@
       "copyHash": "1ffaa39d31bf08476080f9232d3380da1eaadfcc311d1d1fa84faccb3d406b3d"
     },
     {
+      "source": "en/articles/google-play-pass-after-cancellation.html",
+      "image": "articles/ogp/en-google-play-pass-after-cancellation.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "6d406e0d65a083fe3658b5206cdc30a8641705e57e49bedd3ca87f7a6a4e8be8"
+    },
+    {
       "source": "en/articles/google-play-pass-guide.html",
       "image": "articles/ogp/en-google-play-pass-guide.png",
       "generator": "intl-article-ogp",
@@ -1537,6 +1543,12 @@
       "copyHash": "dc08127cb6608767232eed7dfb93235b172b5f9921a54150df1ac25f753f81c4"
     },
     {
+      "source": "ko/articles/nikke-monthly-card-midasbuy-vs-google-play.html",
+      "image": "articles/ogp/ko-nikke-monthly-card-midasbuy-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "797bdd6a659c78b6504fa01afea6406d615eb8a7517b89573f5f34e5909b3416"
+    },
+    {
       "source": "ko/articles/play-credit-rate-change-2027.html",
       "image": "articles/ogp/ko-play-credit-rate-change-2027.png",
       "generator": "intl-article-ogp",
@@ -2297,6 +2309,12 @@
       "image": "articles/ogp/tw-monster-strike-google-play-vs-web-shop.png",
       "generator": "intl-article-ogp",
       "copyHash": "ecafe60dd9cf14aa615c774196cad861abd60fe4683566622fd110a6eb302275"
+    },
+    {
+      "source": "tw/articles/nikke-monthly-card-midasbuy-vs-google-play.html",
+      "image": "articles/ogp/tw-nikke-monthly-card-midasbuy-vs-google-play.png",
+      "generator": "intl-article-ogp",
+      "copyHash": "f13d9441eb1bd8dedfd9ef664cd133002725a20a1cc51b1b590ebee2c137ca37"
     },
     {
       "source": "tw/articles/play-credit-rate-change-2027.html",

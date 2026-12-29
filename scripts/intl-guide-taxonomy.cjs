@@ -33,6 +33,7 @@ const CATEGORY_LABELS = Object.freeze({
 const GAME_GUIDE_SLUGS = new Set([
   ...ALL_GUIDES.map(item => item.slug),
   'monster-hunter-now-web-store-vs-google-play',
+  'nikke-monthly-card-midasbuy-vs-google-play',
   'pokemon-sleep-premium-pass-plans',
   'bluearchive-recruitment-stack-update-2026',
   'gakuen-idolmaster-japan-google-play-vs-web-shop'

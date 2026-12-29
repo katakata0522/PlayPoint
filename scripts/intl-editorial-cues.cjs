@@ -46,8 +46,13 @@ const CUES = {
     tw: { mark: '第二次以後，兩個通路給的寶石數量相同' }
   },
   'google-play-pass-after-cancellation': {
+    en: { mark: 'installed apps and their local data remain on your current device' },
     ko: { mark: '설치한 게임과 그 데이터는 현재 기기에 남습니다' },
     tw: { mark: '遊戲和資料會留在原本的裝置上' }
+  },
+  'nikke-monthly-card-midasbuy-vs-google-play': {
+    ko: { mark: 'Midasbuy 한국 공식 충전소 월정액은 7,500원이며' },
+    tw: { mark: '台灣 Midasbuy 月票定價為 NT$170' }
   },
   '2026-06-20-discount-gift-cards': {
     en: {mark: 'authorized retail partners'},

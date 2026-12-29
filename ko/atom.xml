@@ -5,11 +5,18 @@
   <link href="https://playpoint-sim.com/ko/articles/" rel="alternate" type="text/html" />
   <link href="https://playpoint-sim.com/ko/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://playpoint-sim.com/ko/articles/</id>
-  <updated>2026-12-16T12:00:00+09:00</updated>
+  <updated>2026-12-29T12:00:00+09:00</updated>
   <author>
     <name>Katakata</name>
     <uri>https://playpoint-sim.com/ko/author/katakata.html</uri>
   </author>
+  <entry>
+    <title>니케 과금, Midasbuy vs 구글 플레이 어디가 진짜 이득일까? 30일 보급 비교</title>
+    <link href="https://playpoint-sim.com/ko/articles/nikke-monthly-card-midasbuy-vs-google-play.html" rel="alternate" type="text/html" />
+    <id>https://playpoint-sim.com/ko/articles/nikke-monthly-card-midasbuy-vs-google-play.html</id>
+    <updated>2026-12-29T12:00:00+09:00</updated>
+    <summary>승리의 여신: 니케 한국 공식 Midasbuy(월정액 7,500원·간편결제 지원)와 Google Play 인앱 결제(Play Points 적립·배율 이벤트)를 비교하고 30일 보급 수령 일수별 쥬얼 계산과 선택 기준을 정리했습니다.</summary>
+  </entry>
   <entry>
     <title>명조: 워더링 웨이브 달빛 관측 카드 vs 공식 충전 센터와 Play Points</title>
     <link href="https://playpoint-sim.com/ko/articles/wuthering-waves-lunite-subscription-play-points.html" rel="alternate" type="text/html" />

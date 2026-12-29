@@ -114,6 +114,7 @@ const SLUG_THUMBNAIL_OVERRIDES = Object.freeze({
   'cod-mobile-cp-web-store-vs-google-play': '/images/game-icons/cod-mobile.webp',
   'codmobile-holiday': '/images/game-icons/cod-mobile.webp',
   'genshin-top-up-center-vs-google-play': '/images/game-icons/genshin.webp',
+  'nikke-monthly-card-midasbuy-vs-google-play': '/images/game-icons/nikke.webp',
   'google-play-credit-uses': '/articles/thumbnails/best-use-square-v1.webp',
   'google-play-points-use-coupons': '/articles/thumbnails/pixel-discount-coupon-square-v1.webp',
   'google-play-gift-card-not-working': '/articles/thumbnails/gift-card-square-v1.webp',
