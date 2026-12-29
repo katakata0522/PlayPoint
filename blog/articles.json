@@ -680,6 +680,49 @@
     "browseCategory": "ゲーム別課金"
   },
   {
+    "id": "2026-12-29-diamond-valley-2026-week4",
+    "title": "Google Play 大感謝祭2026の4週目攻略｜鍵は採掘で確認！少ない操作でもダイヤ獲得",
+    "listTitle": "4週目攻略｜採掘で鍵を入手・少ない操作でもダイヤ獲得",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "大感謝祭2026",
+      "DIAMOND VALLEY",
+      "ダイヤモンドバレー",
+      "週間報酬",
+      "謎の鉱山",
+      "採掘"
+    ],
+    "description": "Google Play 大感謝祭2026の第4週は採掘で黄色い鍵2/3本を確認。Lv.100で鉱石1個を運んで待つ約10回の実測、個人的におすすめの左上の穴場、1月11日8:59の終了期限を紹介。",
+    "listDescription": "採掘で黄色い鍵2/3本を確認。Lv.100で鉱石1個を運んで待つ方法、左上の穴場と1月11日8:59の終了期限を紹介。",
+    "file": "../articles/2026-12-29-diamond-valley-2026-week4.html",
+    "thumbnail": "../articles/thumbnails/2026-12-29-diamond-valley-2026-week4-scene-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2026-12-29-diamond-valley-2026-week4-scene.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/campaign/diamond-valley-2026/",
+        "Google Play 大感謝祭2026 攻略特集"
+      ],
+      [
+        "/articles/2026-12-21-diamond-valley-2026-week3.html",
+        "第3週の攻略と鍵の入手場所"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-mining-guide.html",
+        "謎の鉱山の採掘攻略"
+      ],
+      [
+        "/articles/2026-12-08-diamond-valley-2026-weekly-chests.html",
+        "週間報酬の宝箱と鍵の開け方"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-13-google-play-pc-game-dojo-2026",
     "title": "Google Play はじめてのPCゲーム道場｜3,000pt抽選の応募方法【12/15まで】",
     "listTitle": "【終了】PCゲーム道場｜3,000pt抽選の応募方法【12/15まで】",
