@@ -82,6 +82,11 @@
       const current = tab.dataset.filter === filter;
       tab.setAttribute('aria-selected', String(current));
       tab.tabIndex = current ? 0 : -1;
+      const countEl = tab.querySelector?.('[data-tab-count]');
+      if (countEl) {
+        const tabTotal = cards.filter((card, idx) => matchesFilter(states[idx], tab.dataset.filter) && matchesAudience(card.dataset, rank, pass)).length;
+        countEl.textContent = String(tabTotal);
+      }
       if (current && focus) tab.focus();
     });
     // 全件では期間限定の開催中・まもなく終了・開始予定を先に、通常特典を中段、終了済みを最後に置く。同じ区分の中は掲載順を保つ。
