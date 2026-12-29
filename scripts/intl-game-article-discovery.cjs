@@ -22,6 +22,11 @@ function metadata(href) {
     const name = locale === 'ko' ? '몬스터 헌터 나우' : 'Monster Hunter Now';
     return { id: 'monster-hunter-now', name, tags: ['shop', 'pass', 'rewards'], locale };
   }
+  if (match?.[2] === 'nikke-monthly-card-midasbuy-vs-google-play') {
+    const locale = match[1];
+    const name = locale === 'ko' ? '승리의 여신: 니케' : (locale === 'tw' ? '勝利女神：妮姬' : 'GODDESS OF VICTORY: NIKKE');
+    return { id: 'nikke', name, tags: ['shop', 'pass', 'rewards'], locale };
+  }
   const guide = match && ALL_GUIDES.find(item => item.slug === match[2]);
   if (!guide) return null;
   const locale = match[1], content = guide.content[locale], tags = [];

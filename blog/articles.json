@@ -6635,5 +6635,124 @@
         "ポケモンGOのGOパスデラックス12月版はどこで買う？Web Store購入特典比較"
       ]
     ]
+  },
+  {
+    "id": "2026-12-29-convenience-store-google-play-gift-card-new-year",
+    "title": "一番お得なコンビニはどこだ！？年末年始Google Playギフトカード3社比較",
+    "listTitle": "一番お得なコンビニはどこだ！？年末年始Google Playギフトカード3社比較",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "キャンペーン",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "Google Playギフトカード",
+      "ローソン",
+      "ファミリーマート",
+      "セブン-イレブン",
+      "年末年始キャンペーン"
+    ],
+    "description": "2026年末〜2027年始のGoogle Playギフトカード還元をローソン・ファミリーマート・セブン-イレブンで徹底比較。確定10%＋最大8万pt抽選W取りのローソン、最大10.5%山分けのファミマ、1,000円から狙えるセブンの選び方と注意点を整理します。",
+    "listDescription": "ローソン（確定10%＋8万pt抽選W取り）・ファミマ（3,000万円山分け）・セブン（1,000円〜抽選）を予算別に比較します。",
+    "file": "../articles/2026-12-29-convenience-store-google-play-gift-card-new-year.html",
+    "thumbnail": "../articles/thumbnails/convenience-store-google-play-gift-card-new-year-square-v1.webp",
+    "ogp": "../articles/ogp/2026-12-29-convenience-store-google-play-gift-card-new-year.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-15-lawson-google-play-gift-card-2026.html",
+        "ローソンでGoogle Playギフトカード最大10%分！スタンプの応募方法と3つの期限"
+      ],
+      [
+        "/articles/2025-12-25-gift-card.html",
+        "Google PlayギフトカードでPlay Pointsは貯まる？タイミングと注意点"
+      ],
+      [
+        "/articles/2026-06-20-discount-gift-cards.html",
+        "割引Google Playギフトカードのお得な買い方と注意点まとめ"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-bluearchive-publisher-transfer-billing-webshop",
+    "title": "ブルアカ運営移管で課金はどうなる？1/20までに確認したいYostar Webショップ",
+    "listTitle": "ブルアカ運営移管で課金はどうなる？1/20までに確認したいYostar Webショップ",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "ブルアカ",
+    "tags": [
+      "ブルアカ",
+      "ブルーアーカイブ",
+      "運営移管",
+      "Yostar",
+      "NEXON",
+      "Webストア",
+      "Play Points"
+    ],
+    "description": "2027年1月20日のブルーアーカイブ運営移管（Yostar→NEXON）で課金や青輝石がどうなるかを公式FAQから整理。1/17 4:00のゲーム内購入一時停止、Yostarチャージセンター終了、未使用シリアルコード期限、移管後の新Webストア利用条件まで解説します。",
+    "listDescription": "1/17のゲーム内購入一時停止・1/20のYostarチャージセンター＆コード期限・NEXONポイント不可など課金注意点を整理します。",
+    "file": "../articles/2026-12-29-bluearchive-publisher-transfer-billing-webshop.html",
+    "thumbnail": "../images/game-icons/bluearchive.webp",
+    "thumbnail2x": "../images/game-icons/bluearchive-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-bluearchive-publisher-transfer-billing-webshop.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-09-26-bluearchive-monthly-packs-guide.html",
+        "ブルアカのマンスリーはどっち？AP特典・受取日・購入先の違い"
+      ],
+      [
+        "/games/bluearchive/",
+        "ブルアカのGoogle Play Points計算機"
+      ],
+      [
+        "/articles/2026-12-29-convenience-store-google-play-gift-card-new-year.html",
+        "一番お得なコンビニはどこだ！？年末年始Google Playギフトカード3社比較"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-umamusume-cygames-id-2nd-webstore-new-year",
+    "title": "1/7まで！ウマ娘WebStore限定ジュエル1,650個はお得？新春ガチャの買い方",
+    "listTitle": "1/7まで！ウマ娘WebStore限定ジュエル1,650個はお得？新春ガチャの買い方",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "キャンペーン",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "ウマ娘",
+    "tags": [
+      "ウマ娘",
+      "Cygames WebStore",
+      "有償ジュエル",
+      "新春ガチャ",
+      "Play Points"
+    ],
+    "description": "2027年1月7日4:59までのウマ娘「Cygames ID 2周年記念 1回限定 ジュエル1,650個（2,000円）」と、12/28開始のゆく年くる年パックの単価を比較。2027年新春有償確定ガチャ4種に向けた最安の買い方とGoogle Playとの使い分けを解説します。",
+    "listDescription": "2,000円で1,650個（1/7まで）の2周年枠とゆく年くる年パックを比較し、新春確定ガチャ4種の最安ルートを整理します。",
+    "file": "../articles/2026-12-29-umamusume-cygames-id-2nd-webstore-new-year.html",
+    "thumbnail": "../images/game-icons/umamusume.webp",
+    "thumbnail2x": "../images/game-icons/umamusume-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-umamusume-cygames-id-2nd-webstore-new-year.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-07-umamusume-webstore-vs-google-play.html",
+        "ウマ娘課金はCygames WebStoreとGoogle Playどっち？有償石比較"
+      ],
+      [
+        "/games/umamusume/umasuku-value/",
+        "ウマ娘のウマスクは月980円｜毎日のジュエルと育成特典をチェック"
+      ],
+      [
+        "/articles/2026-12-29-convenience-store-google-play-gift-card-new-year.html",
+        "一番お得なコンビニはどこだ！？年末年始Google Playギフトカード3社比較"
+      ]
+    ]
   }
 ]
