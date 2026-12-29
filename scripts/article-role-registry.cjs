@@ -111,6 +111,10 @@ const ROLE_RULES = Object.freeze([
 const SEASONAL_ROLES = Object.freeze({
   'articles/2026-12-29-gakumas-premium-mission-pass.html': 'game_decision',
   'articles/2026-12-29-fgo-paid-vs-free-saint-quartz.html': 'game_decision',
+  'articles/2026-12-29-monst-webshop-year-end-cashback-2026.html': 'game_decision',
+  'articles/2026-12-29-dokkan-webstore-points-free-stones.html': 'game_decision',
+  'articles/2026-12-29-prospi-a-konami-store-year-end-campaign.html': 'game_decision',
+  'articles/2026-12-29-pokemon-go-pass-january-2027-webstore.html': 'game_decision',
   'en/articles/genshin-top-up-center-vs-google-play.html': 'game_decision',
   'en/articles/cod-mobile-cp-web-store-vs-google-play.html': 'game_decision',
   'articles/2026-12-27-mufg-google-play-points-status-match.html': 'decision_support',
