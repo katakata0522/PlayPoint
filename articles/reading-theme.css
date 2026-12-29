@@ -100,10 +100,11 @@ html body table.reading-responsive-table:not(.reading-table-keep-grid) tbody { d
 html body table.reading-responsive-table:not(.reading-table-keep-grid) tr { display:block; padding:10px 12px; margin-bottom:10px; border:1px solid var(--reading-border,#cbd5e1); border-radius:10px; background:var(--reading-surface,#fff); }
 html body table.reading-responsive-table:not(.reading-table-keep-grid) tr:last-child { margin-bottom:0; }
 html body table.reading-responsive-table:not(.reading-table-keep-grid) :is(td,tbody th) { display:block; width:auto; min-width:0; padding:5px 0; border:0; white-space:normal; overflow-wrap:anywhere; word-break:normal; text-align:left; }
+html[data-reading-theme] table.reading-responsive-table:not(.reading-table-keep-grid) :is(th,td).col-nowrap { white-space:normal; }
 html body table.reading-responsive-table:not(.reading-table-keep-grid) tr > :not(:first-child) { border-top:1px dashed var(--reading-border,#cbd5e1); padding-top:6px; margin-top:4px; }
 html body table.reading-responsive-table:not(.reading-table-keep-grid) :is(td,tbody th)::before { content:attr(data-column-label); display:block; margin-bottom:2px; font-size:.78em; font-weight:750; color:var(--reading-muted,#526176); }
-html body :is(.table-wrap,.table-card,.table-wrapper,.lp-table-wrap):has(>table.reading-responsive-table:not(.reading-table-keep-grid)) { overflow:visible; }
-html body .reading-table-hint:has(+ :is(.table-wrap,.table-card,.table-wrapper) >table.reading-responsive-table:not(.reading-table-keep-grid)) { display:none; }
+html body :is(.table-wrap,.table-card,.table-wrapper,.lp-table-wrap,.pack-table-wrap):has(>table.reading-responsive-table:not(.reading-table-keep-grid)) { overflow:visible; }
+html body .reading-table-hint:has(+ :is(.table-wrap,.table-card,.table-wrapper,.pack-table-wrap) >table.reading-responsive-table:not(.reading-table-keep-grid)) { display:none; }
 html body :is(.table-wrap,.table-scroll):has(>table.reading-table-keep-grid) { overflow-x:auto; -webkit-overflow-scrolling:touch; }
 html body table.reading-table-keep-grid { width:100%; min-width:0; font-size:13px; line-height:1.55; }
 html body table.reading-table-keep-grid:has(thead th:nth-child(4)) { min-width:540px; }

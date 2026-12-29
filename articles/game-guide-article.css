@@ -32,6 +32,9 @@ font-weight: 800;
 color: var(--reading-text, #26384a);
 white-space: nowrap;
 }
+.pack-table tbody th {
+white-space: normal;
+}
 .pack-table tbody tr:last-child td {
 border-bottom: 0;
 }
