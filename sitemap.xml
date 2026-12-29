@@ -1946,7 +1946,7 @@
   </url>
   <url>
     <loc>https://playpoint-sim.com/campaign/diamond-valley-2026/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/plaza-temple.webp</image:loc>
     </image:image>
@@ -2669,5 +2669,30 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-29-umamusume-cygames-id-2nd-webstore-new-year.html</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://playpoint-sim.com/articles/2026-12-29-diamond-valley-2026-week4.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-mining-key-drop.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-chests-screen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-diamonds-yellow-red.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-diamonds-blue.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-central-five-seconds.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-central-one-second.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12-diamond-valley/week4-upper-left-spot.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

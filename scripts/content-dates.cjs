@@ -157,7 +157,7 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   'maintenance/platinum/index.html': '2026-11-28',
   'maintenance/diamond/index.html': '2026-11-28',
   'campaign/2x/index.html': '2026-08-21',
-  'campaign/diamond-valley-2026/index.html': '2026-12-12',
+  'campaign/diamond-valley-2026/index.html': '2026-12-29',
   'campaign/3x/index.html': '2026-12-06',
   'campaign/wait/index.html': '2026-08-21',
   'amount/10000/index.html': '2026-12-06',

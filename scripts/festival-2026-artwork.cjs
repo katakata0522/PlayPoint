@@ -194,6 +194,16 @@ const cards = {
       photo('week3-chests-screen.webp', [60, 110, 1410, 560], [20, 14, 650, 400]),
       photo('week3-battle-key-drop.webp', [100, 30, 1336, 860], [690, 14, 490, 400])
     ]
+
+  },
+  '2026-12-29-diamond-valley-2026-week4': {
+    title: '4週目攻略｜鍵は採掘で確認！', theme: '#594321', paper: '#fff7e5',
+    alt: '第4週の黄色い宝箱2つ取得済みの画面と、謎の鉱山で黄色い鍵を獲得したクリア画面',
+    square: [photo('week4-chests-screen.webp', [605, 320, 255, 255])],
+    wide: [
+      photo('week4-chests-screen.webp', [45, 205, 1735, 677], [20, 14, 650, 400]),
+      photo('week4-mining-key-drop.webp', [335, 42, 1377, 863], [690, 14, 490, 400])
+    ]
   }
 };
 
