@@ -938,7 +938,7 @@
     "title": "モンストWebショップのオーブ50個は12月28日に交換回数リセット｜交換前の確認ポイント",
     "listTitle": "モンストWebショップ「オーブ50個」12/28交換リセット｜必要ptと注意点",
     "date": "2026-12-13",
-    "modified": "2026-12-13",
+    "modified": "2026-12-29",
     "category": "使い方",
     "browseCategory": "ゲーム別課金",
     "tags": [
@@ -948,8 +948,8 @@
       "モンストポイント",
       "d払い"
     ],
-    "description": "モンストWebショップのオーブ50個・英雄の書セットなど4商品が2026年12月28日に交換回数リセット予定。必要なモンストポイント数、リセット時間の考え方、12月11日開始のd払い抽選やPlay Pointsとの違いを整理します。",
-    "listDescription": "リセットされるのはポイント残高ではなく「対象4商品の交換回数」。1,000ptのオーブ50個ほか必要ポイントとd払い抽選条件を整理。",
+    "description": "モンストWebショップのオーブ50個・英雄の書セットなど4商品は2026年12月28日に交換回数リセット。必要なモンストポイント数、リセット後の確認手順、開催中のd払い抽選やみんなの銀行10%還元との違いを整理します。",
+    "listDescription": "12月28日に交換回数がリセットされたオーブ50個など4商品の確認手順と必要pt。開催中のみんなの銀行・d払いとの違いも整理します。",
     "file": "../articles/2026-12-13-monst-orb50-exchange-reset-2026.html",
     "thumbnail": "../images/game-icons/monst.webp",
     "thumbnail2x": "../images/game-icons/monst-2x.webp",
@@ -1159,7 +1159,7 @@
     "title": "ポケモンGOのGOパスデラックス12月版はどこで買う？Web Store購入特典比較",
     "listTitle": "ポケモンGO「GOパスデラックス12月版」Web Store購入特典と期限まとめ",
     "date": "2026-12-13",
-    "modified": "2026-12-13",
+    "modified": "2026-12-29",
     "category": "使い方",
     "browseCategory": "ゲーム別課金",
     "tags": [
@@ -6080,7 +6080,7 @@
     "title": "モンストのオーブ100個はいくら？通常時と大増量祭の比較",
     "listTitle": "モンストのオーブ100個｜手持ち別の購入額",
     "date": "2026-12-20",
-    "modified": "2026-12-20",
+    "modified": "2026-12-29",
     "category": "使い方",
     "browseCategory": "ゲーム別課金",
     "tags": [
@@ -6470,6 +6470,169 @@
       [
         "/games/fgo/pity-cost/",
         "FGO天井330回の予算｜2022年価格の試算と福袋の例"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-monst-webshop-year-end-cashback-2026",
+    "title": "モンストWebショップ年末年始の還元まとめ｜みんなの銀行10%・Vクーポン・d払いの使い分け",
+    "listTitle": "モンストWebショップ年末年始の還元まとめ｜みんなの銀行10%・Vクーポン・d払い",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "キャンペーン",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "モンスト",
+    "tags": [
+      "モンスト",
+      "モンストWebショップ",
+      "みんなの銀行",
+      "Vクーポン",
+      "d払い",
+      "Play Points"
+    ],
+    "description": "2026年末〜2027年1月のモンストWebショップ還元を比較。みんなの銀行かんたん決済10%現金還元（最大2,000円＋新規1,000円）、三井住友カードVクーポン（+10%・月上限500pt）、d払い抽選、月イチ200個の12月・1月先行併売、無料★6確定ガチャ玉まで整理します。",
+    "listDescription": "みんなの銀行10%現金還元（最大2,000円）と月イチ200個の12月・1月先行併売、Vクーポン、d払い抽選の使い分けを整理します。",
+    "file": "../articles/2026-12-29-monst-webshop-year-end-cashback-2026.html",
+    "thumbnail": "../images/game-icons/monst.webp",
+    "thumbnail2x": "../images/game-icons/monst-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-monst-webshop-year-end-cashback-2026.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-13-monst-orb50-exchange-reset-2026.html",
+        "モンストWebショップのオーブ50個交換回数リセットの確認ポイント"
+      ],
+      [
+        "/articles/2026-12-13-monst-webshop-v-coupon-2026.html",
+        "モンストWebショップのVクーポン最大+10%の上限と使い方"
+      ],
+      [
+        "/games/monst/google-play-vs-webshop/",
+        "モンストのオーブはどこで買う？WebショップとGoogle Playを比較"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-dokkan-webstore-points-free-stones",
+    "title": "ドッカンバトルWeb Storeの無料龍石20個と月次ポイント解説｜月末23:30リセットと1月セール",
+    "listTitle": "ドッカンバトルWeb Storeの無料龍石20個と月次ポイント｜月末23:30リセット注意",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "ドッカン",
+    "tags": [
+      "ドッカンバトル",
+      "Web Store",
+      "龍石",
+      "無料",
+      "ポイント",
+      "Play Points"
+    ],
+    "description": "ドッカンバトル公式Web Storeの無料「龍石20個＋老界王神5体」、2027年1月22日までの期間限定セール（超！特盛り龍石400個・超！大盛り250個）の単価、最大無償龍石40個もらえる月次Webストアポイントと毎月最終日23:30リセットの注意点を整理します。",
+    "listDescription": "無料「龍石20個＋老界王神5体」の受取、1/22までの超特盛り400個などセール単価一覧、月末23:30リセットのポイント仕様を解説します。",
+    "file": "../articles/2026-12-29-dokkan-webstore-points-free-stones.html",
+    "thumbnail": "../images/game-icons/dokkan.webp",
+    "thumbnail2x": "../images/game-icons/dokkan-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-dokkan-webstore-points-free-stones.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/dokkan/google-play-vs-webstore/",
+        "ドッカンバトルの龍石購入ガイド｜Web Storeの特典・受取場所と比較のコツ"
+      ],
+      [
+        "/articles/2026-08-25-dokkan-battle-dragon-ball-play-points.html",
+        "ドッカンバトルの龍石選び｜今のガシャに使う分と、次に備える分"
+      ],
+      [
+        "/games/dokkan/",
+        "ドッカンバトルの購入額からPlayポイントを計算する"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-prospi-a-konami-store-year-end-campaign",
+    "title": "プロスピA KONAMI Gamesストア年末年始キャンペーン｜無料10エナジー・限定182個・dポイント2倍",
+    "listTitle": "プロスピA KONAMI Gamesストア年末年始キャンペーン｜無料10エナジー＆限定182個",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "キャンペーン",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "プロスピA",
+    "tags": [
+      "プロスピA",
+      "KONAMI Gamesストア",
+      "エナジー",
+      "dポイント",
+      "Play Points"
+    ],
+    "description": "プロスピAのKONAMI Gamesストア年末年始キャンペーンを整理。2027年1月29日までの無料10エナジー、1月11日までのストア限定182エナジー（2,200円）などの販売キャンペーン、1月12日までのdポイント2倍＋100pt、購入パスワードのエラー対処法まで解説します。",
+    "listDescription": "無料10エナジー（〜1/29）、ストア限定182エナジー（〜1/11）、dポイント2倍＋100pt（〜1/12）と購入パスワード解除手順を整理します。",
+    "file": "../articles/2026-12-29-prospi-a-konami-store-year-end-campaign.html",
+    "thumbnail": "../images/game-icons/prospi-a.webp",
+    "thumbnail2x": "../images/game-icons/prospi-a-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-prospi-a-konami-store-year-end-campaign.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/prospi-a/google-play-vs-konami-store/",
+        "プロスピAのエナジー購入ガイド｜KONAMIストアの還元とGoogle Play Points"
+      ],
+      [
+        "/games/prospi-a/",
+        "プロスピAの購入額からPlayポイントを計算する"
+      ],
+      [
+        "/articles/2026-08-19-web-store-external-billing-points.html",
+        "ゲーム公式Webストア・外部決済でもPlay Pointsは貯まる？Google Play課金との違い"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-29-pokemon-go-pass-january-2027-webstore",
+    "title": "ポケモンGOのGOパスデラックス1月版はどこで買う？Web Store特典とキラチャーム期限",
+    "listTitle": "ポケモンGOのGOパスデラックス1月版はどこで買う？Web Store特典とキラチャーム期限",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "category": "使い方",
+    "browseCategory": "ゲーム別課金",
+    "gameTitle": "Pokémon GO",
+    "tags": [
+      "Pokémon GO",
+      "ポケモンGO",
+      "GOパス",
+      "キラチャーム",
+      "Web Store",
+      "Play Points"
+    ],
+    "description": "2027年1月5日10時開始のポケモンGO「GOパス：1月」を解説。無料枠のレシラム、デラックス最終リワード「キラチャーム」の使用期限（2027年2月7日23:59）、Web Storeのリワードロード2倍・初回15%オフとGoogle Play決済の選び方をまとめます。",
+    "listDescription": "1月5日開始のGOパス1月版。レシラムやキラチャーム（期限2/7）、Web Storeのリワードロード2倍・初回15%オフとの選び方を整理します。",
+    "file": "../articles/2026-12-29-pokemon-go-pass-january-2027-webstore.html",
+    "thumbnail": "../images/game-icons/pokemon-go.webp",
+    "thumbnail2x": "../images/game-icons/pokemon-go-2x.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/2026-12-29-pokemon-go-pass-january-2027-webstore.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/games/pokemon-go/google-play-vs-webstore/",
+        "ポケモンGOの課金はどこがお得？Google PlayとWeb Storeを比較"
+      ],
+      [
+        "/articles/2026-12-13-pokemon-go-reward-road-guide.html",
+        "ポケモンGOのリワードロードとは？貯め方・月末の期限・受け取り方"
+      ],
+      [
+        "/articles/2026-12-13-pokemon-go-pass-december-2026-webstore.html",
+        "ポケモンGOのGOパスデラックス12月版はどこで買う？Web Store購入特典比較"
       ]
     ]
   }
