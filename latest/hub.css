@@ -848,11 +848,15 @@ html[lang] body.latest-hub .guide-latest-layout .latest-calc-shortcut:hover {
 }
 
 /* 2. 注目締切カレンダー帯（横3枚チップ） */
-html[lang] body.latest-hub .guide-latest-layout .latest-deadline-board {
+html[lang] body.latest-hub .guide-latest-layout .latest-deadline-board.latest-summary-box {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 html[lang] body.latest-hub .guide-latest-layout .latest-dl-chip {
   min-inline-size: 0;
@@ -967,12 +971,12 @@ html[lang][data-reading-theme="dark"] body.latest-hub .guide-latest-layout .bene
   color: var(--reading-text);
 }
 html[lang] body.latest-hub .guide-latest-layout .benefit-tabs button[aria-selected="true"] .benefit-tab-count {
-  background: rgba(255, 255, 255, 0.22);
-  color: var(--reading-on-selected);
+  background: #0a493f;
+  color: #ffffff;
 }
 html[lang][data-reading-theme="dark"] body.latest-hub .guide-latest-layout .benefit-tabs button[aria-selected="true"] .benefit-tab-count {
-  background: rgba(11, 25, 23, 0.22);
-  color: var(--reading-on-selected);
+  background: #0b1917;
+  color: #52c7b3;
 }
 html[lang] body.latest-hub .guide-latest-layout .benefit-tab-count:empty {
   display: none;
@@ -1242,21 +1246,49 @@ html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > .benef
 html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > .benefit-reference > summary h2 {
   font-size: 15px;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-notes-drawer,
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.benefit-reference {
+html[lang] body.latest-hub .guide-latest-layout .latest-topics-strip .latest-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  padding: 8px 0 0;
+  border-top: 1px dashed var(--reading-border);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-topics-strip .latest-jump-links a {
+  min-height: 36px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel {
   margin: 0;
-  padding: 0 16px;
+  padding: 14px 16px;
   border: 1px solid var(--reading-border);
   border-radius: 12px;
   background: var(--reading-surface);
   box-shadow: none;
+  text-align: left;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.benefit-reference[open] {
-  padding-bottom: 16px;
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel > h2 {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  color: var(--reading-text);
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.benefit-reference > summary h2 {
-  font-size: 15px;
-  margin: 0;
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel > .benefit-footnote {
+  font-size: 12.5px;
+  margin: 0 0 8px;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note > summary {
+  padding: 10px 0;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note:last-child {
+  border-bottom: 0;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-title {
+  font-size: 14px;
+  margin-top: 2px;
 }
 /* 最下部のギフトコード条件セクションもダークモード意味色へ追従させる */
 html[lang][data-reading-theme] body.latest-hub .guide-latest-layout .section {
@@ -1310,9 +1342,10 @@ html[lang] body.latest-hub .guide-latest-layout .benefit-audience-controls selec
     font-size: 12px;
     min-height: 36px;
   }
-  html[lang] body.latest-hub .guide-latest-layout .latest-deadline-board {
+  html[lang] body.latest-hub .guide-latest-layout .latest-deadline-board.latest-summary-box {
     gap: 6px;
     margin-bottom: 12px;
+    padding: 0;
   }
   html[lang] body.latest-hub .guide-latest-layout .latest-dl-chip {
     flex-direction: column;
