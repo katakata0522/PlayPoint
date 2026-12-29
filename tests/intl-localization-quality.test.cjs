@@ -148,6 +148,11 @@ test('partial translations link only the languages that have real counterparts',
       const intlHtml = fs.readFileSync(path.join(root, locale, 'articles', slug), 'utf8');
       assert.ok(jaHtml.includes(tag), slug + ': Japanese return link');
       assert.ok(intlHtml.includes('hreflang="ja" href="' + SITE_ORIGIN + config.jaPath + '"'), slug + ': international return link');
+      if (!config.locales.includes('en')) {
+        const expectedDefault = 'hreflang="x-default" href="' + SITE_ORIGIN + config.jaPath + '"';
+        assert.ok(jaHtml.includes(expectedDefault), slug + ': Japanese x-default when English counterpart is absent');
+        assert.ok(intlHtml.includes(expectedDefault), slug + ': international x-default matches Japanese canonical');
+      }
     }
   }
 });

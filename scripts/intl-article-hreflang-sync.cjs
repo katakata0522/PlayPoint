@@ -77,10 +77,13 @@ function upsertJapaneseIntlSet(html, slug, jaPath, locales = INTL_LOCALES) {
     html = html.replace(/^[\t ]*<link\b[^>]*\brel=["']alternate["'][^>]*\bhreflang=["'](?:zh-HK|en-IN)["'][^>]*>[\t ]*\r?\n?/gim, '');
   }
   let next = html.replace(/^[\t ]*<link\b[^>]*\brel=["']alternate["'][^>]*\bhreflang=["'](?:ja|en|ko|zh-TW|x-default)["'][^>]*>[\t ]*\r?\n?/gim, '');
+  // 英語版があるクラスタは英語版をx-defaultとし、英語版がない部分翻訳（日・台、日・韓・台など）は日本語正本をx-defaultにする。
+  const hasEnglish = locales.some(([locale]) => locale === 'en');
+  const xDefaultHref = hasEnglish ? intlUrl('en', slug) : SITE_ORIGIN + jaPath;
   const tags = [
     '    <link rel="alternate" hreflang="ja" href="' + SITE_ORIGIN + jaPath + '">',
     ...locales.map(([locale, lang]) => '    <link rel="alternate" hreflang="' + lang + '" href="' + intlUrl(locale, slug) + '">'),
-    '    <link rel="alternate" hreflang="x-default" href="' + intlUrl(locales[0][0], slug) + '">'
+    '    <link rel="alternate" hreflang="x-default" href="' + xDefaultHref + '">'
   ].join('\n');
   const canonical = /<link\b[^>]*\brel=["']canonical["'][^>]*>/i;
   const match = next.match(canonical);
@@ -103,13 +106,14 @@ function syncIntlArticleJapaneseHreflang(rootDir) {
   for (const [slug, jaPath, locales] of groups) {
     const jaFile = sitePathToFile(rootDir, jaPath);
     if (!fs.existsSync(jaFile)) throw new Error('Japanese hreflang target is missing: ' + jaPath);
+    const hasEnglish = locales.some(([locale]) => locale === 'en');
     for (const [locale] of locales) {
       const intlFile = sitePathToFile(rootDir, new URL(intlUrl(locale, slug)).pathname);
       if (!fs.existsSync(intlFile)) throw new Error('International hreflang source is missing: ' + path.relative(rootDir, intlFile));
       checked += 1;
       const current = fs.readFileSync(intlFile, 'utf8');
-      // 手書きの地域記事も含む組は、各ページに全言語の相互リンクを揃える。
-      const next = slug === 'google-play-payment-failed.html' || slug === 'google-play-credit-uses.html'
+      // 手書きの地域記事や英語版のない部分翻訳組は、各ページに全言語の相互リンクとx-defaultを揃える。
+      const next = slug === 'google-play-payment-failed.html' || slug === 'google-play-credit-uses.html' || !hasEnglish
         ? upsertJapaneseIntlSet(current, slug, jaPath, locales) : upsertIntlJa(current, jaPath);
       if (writeIfChanged(intlFile, next)) changed += 1;
     }
