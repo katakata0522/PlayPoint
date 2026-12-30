@@ -1,5 +1,8 @@
 'use strict';
 
+const strict = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { blockExternalRequests } = require('./article-css-smoke.cjs');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
@@ -58,15 +61,21 @@ const MIME = { '.css': 'text/css; charset=utf-8', '.html': 'text/html; charset=u
 function assert(value, message) { if (!value) throw new Error(message); }
 function normalizeBaseUrl(value) { const url = new URL(value); if (!url.pathname.endsWith('/')) url.pathname += '/'; url.search = ''; url.hash = ''; return url.href; }
 
-function startLocalServer() {
+function startLocalServer(readBaseBlob = null) {
   const server = http.createServer((request, response) => {
     let pathname = decodeURIComponent(new URL(request.url || '/', 'http://localhost').pathname);
     if (pathname.endsWith('/')) pathname += 'index.html';
     const absolute = path.resolve(ROOT, '.' + pathname);
     if (!absolute.startsWith(ROOT + path.sep) || absolute.includes(path.sep + '.git' + path.sep)) return response.writeHead(403).end();
+    const headers = { 'cache-control': 'no-store', 'content-type': MIME[path.extname(absolute).toLowerCase()] || 'application/octet-stream' };
+    if (readBaseBlob) {
+      const bytes = readBaseBlob(path.relative(ROOT, absolute).split(path.sep).join('/'));
+      if (!bytes) return response.writeHead(404).end();
+      return response.writeHead(200, headers).end(request.method === 'HEAD' ? undefined : bytes);
+    }
     fs.stat(absolute, (error, stat) => {
       if (error || !stat.isFile()) return response.writeHead(404).end();
-      response.writeHead(200, { 'cache-control': 'no-store', 'content-type': MIME[path.extname(absolute).toLowerCase()] || 'application/octet-stream' });
+      response.writeHead(200, headers);
       if (request.method === 'HEAD') response.end(); else fs.createReadStream(absolute).pipe(response);
     });
   });
@@ -535,6 +544,117 @@ async function inspectMarkerThemes(browser, baseUrl) {
   } finally {await context.close();}
 }
 
+// PR Gate: compare the actual merge base and candidate only when these articles or their tool changed.
+const GIFT_CLOSURE_FILES = [
+  'articles/2026-12-13-google-play-digital-gift-20percent-2026.html',
+  'articles/2026-12-13-dpay-digital-egift-10000-lottery.html',
+  'articles/2026-12-13-google-play-digital-gift-not-delivered.html',
+  'articles/2026-12-15-lawson-google-play-gift-card-2026.html',
+];
+
+// Follow the reader-facing fragment before checking actual painted text in lazy article sections.
+async function readGiftFragment(page, fragment, selector) {
+  const url = new URL(page.url());
+  url.hash = fragment;
+  await page.goto(url.href);
+  await page.waitForFunction(id => document.querySelector(':target')?.id === id, fragment);
+  const element = page.locator(selector);
+  await element.scrollIntoViewIfNeeded();
+  await page.waitForFunction(sel => {
+    const node = document.querySelector(sel);
+    if (!node?.checkVisibility({ contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true })) return false;
+    const box = node.getBoundingClientRect();
+    return box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight &&
+      box.right > 0 && box.left < innerWidth && Boolean(node.innerText.trim());
+  }, selector, { timeout: 10000 });
+  return element;
+}
+
+async function inspectGiftArticle(browser, base, file, width, version, output) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ja-JP', reducedMotion: 'reduce', serviceWorkers: 'block' });
+  try {
+    const origin = new URL(base).origin;
+    await blockExternalRequests(context, origin);
+    const page = await context.newPage(), errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', r => { if (new URL(r.url()).origin === origin && r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
+    strict.equal((await page.goto(new URL(file, base).href, { waitUntil: 'load' })).status(), 200);
+    await page.evaluate(() => document.fonts.ready);
+    const heading = page.locator('h1');
+    strict.equal(await heading.count(), 1);
+    strict.ok(await heading.isVisible());
+    const h1 = await heading.innerText(), after = version === 'after';
+    if (after && [GIFT_CLOSURE_FILES[0], GIFT_CLOSURE_FILES[1]].includes(file)) strict.match(h1, /終了/);
+    const fits = async () => strict.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), file + ' overflows at ' + width);
+    await fits();
+    await page.screenshot({ path: path.join(output, path.basename(file, '.html') + '-' + width + '-' + version + '.jpg'), quality: 70 });
+    const structure = await page.locator('.content h2[id],.content h3[id],.related-links-section a[href], [data-dg-preset]').evaluateAll(nodes =>
+      nodes.map(n => [n.tagName, n.id, n.getAttribute('href'), n.getAttribute('data-dg-preset')]));
+    if (file !== GIFT_CLOSURE_FILES[3]) {
+      const faq = await readGiftFragment(page, 'faq-q1', '#faq-q1 + p');
+      strict.ok(await faq.isVisible());
+      if (after && file === GIFT_CLOSURE_FILES[0]) strict.match(await faq.innerText(), /新たに応募することはできません/);
+      if (after && file === GIFT_CLOSURE_FILES[1]) strict.match(await faq.innerText(), /応募受付を終了/);
+    }
+    if (file === GIFT_CLOSURE_FILES[0]) {
+      await page.locator('[data-dg-preset="14000"]').click();
+      strict.equal(await page.locator('#dg-split-amount').inputValue(), '14000');
+      strict.equal(await page.locator('#dg-split-output .dg-split-summary strong').innerText(), '2,800円分');
+      strict.equal(await page.locator('.dg-split-diff').innerText(), '+800円分');
+      if (after) {
+        strict.match(await page.locator('.dg-split-note').innerText(), /応募は終了/);
+        strict.ok(await page.locator('a[href="https://vdpro.jp/google_gifting02/inq.html"]').first().isVisible());
+      }
+      await page.locator('#dg-split-amount').fill('499');
+      strict.ok(await page.locator('#dg-split-output .dg-split-empty').isVisible());
+      await fits();
+    } else {
+      const next = await readGiftFragment(page, 'related-guides', '.related-links-section a[href="/' + GIFT_CLOSURE_FILES[0] + '"]');
+      if (after) strict.match(await next.innerText(), /受付終了/);
+      await Promise.all([page.waitForURL(new URL(GIFT_CLOSURE_FILES[0], base).href), next.click()]);
+      strict.equal(new URL(page.url()).pathname, '/' + GIFT_CLOSURE_FILES[0]);
+      strict.ok(await page.locator('h1').isVisible());
+      if (after) strict.match(await page.locator('h1').innerText(), /受付終了/);
+    }
+    strict.deepEqual(errors, []);
+    return { h1, structure };
+  } finally { await context.close(); }
+}
+
+async function compareGiftClosure(browser, candidateUrl) {
+  const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
+  const base = git('rev-parse', 'HEAD^1'), head = git('rev-parse', 'HEAD');
+  // Only this transition, not future edits to articles which already say the campaign is closed.
+  const diff = git('diff', '--unified=0', base, head, '--', GIFT_CLOSURE_FILES[0]);
+  if (!/^-\s*<h1\b[^>]*>[^<]*第1ターム終了後の応募と20%の買い方<\/h1>/m.test(diff) ||
+      !/^\+\s*<h1\b[^>]*>[^<]*最大20%分は受付終了[^<]*<\/h1>/m.test(diff)) return;
+  // Read only requested, tracked regular blobs. Never use candidate files as fallback for the old site.
+  const baseBlobs = new Map(), bytes = new Map();
+  for (const entry of git('ls-tree', '-rz', base).split('\0')) {
+    const match = /^100(?:644|755) blob ([0-9a-f]+)\t([\s\S]+)$/.exec(entry);
+    if (match) baseBlobs.set(match[2], match[1]);
+  }
+  const baseline = await startLocalServer(file => {
+    const id = baseBlobs.get(file);
+    if (!id) return null;
+    if (!bytes.has(id)) bytes.set(id, execFileSync('git', ['cat-file', 'blob', id], { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 }));
+    return bytes.get(id);
+  });
+  try {
+    const output = path.join(ARTIFACT_DIR, 'gift-closure');
+    fs.mkdirSync(output, { recursive: true });
+    const cases = [];
+    for (const file of GIFT_CLOSURE_FILES) for (const width of [320, 390, 768, 1280]) {
+      const before = await inspectGiftArticle(browser, baseline.baseUrl, file, width, 'before', output);
+      const after = await inspectGiftArticle(browser, candidateUrl, file, width, 'after', output);
+      strict.deepEqual(after.structure, before.structure, file + ': headings, related navigation or calculator controls changed');
+      cases.push({ file, width, before: before.h1, after: after.h1, structureItems: after.structure.length });
+      console.log('[gift-closure] ' + file + ' ' + width + 'px before/after OK');
+    }
+    fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ base, head, cases }, null, 2) + '\n');
+  } finally { await baseline.close(); }
+}
+
 async function main() {
   assert(CHROME_PATH, 'CHROME_PATH is required');
   fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -544,6 +664,9 @@ async function main() {
   try {
     const tasks = [
       ...INTL_READING_CASES.map(item => () => inspectIntlReadingCase(browser, baseUrl, item)),
+      ...(!local || process.env.GITHUB_EVENT_NAME !== 'pull_request' ? [] : [
+        () => compareGiftClosure(browser, baseUrl)
+      ]),
       () => inspectGameReading(browser, baseUrl),
       () => inspectMarkerThemes(browser, baseUrl),
       ...CASES.map(article => () => inspectArticle(browser, baseUrl, article))
