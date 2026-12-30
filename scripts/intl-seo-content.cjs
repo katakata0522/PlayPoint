@@ -1459,7 +1459,7 @@ const POINT_VALUE_100_ARTICLES = [
   },
   {
     "badge": "한국 100포인트 가이드",
-    "ctaHref": "/ko/?points=100",
+    "ctaHref": "/ko/points-cost/?points=100",
     "description": "한국에서 Google Play Points 100포인트를 모으는 데 필요한 결제액을 등급별로 계산하고, 100포인트의 사용 가치가 고정 현금가가 아닌 이유를 설명합니다.",
     "faq": [
       [
@@ -1556,7 +1556,7 @@ const POINT_VALUE_100_ARTICLES = [
   },
   {
     "badge": "台灣 100 點指南",
-    "ctaHref": "/tw/?points=100",
+    "ctaHref": "/tw/points-cost/?points=100",
     "description": "依台灣各等級積點率計算 Google Play Points 100 點所需消費，並說明 100 點沒有固定現金價值、兌換前應確認哪些條件。",
     "faq": [
       [

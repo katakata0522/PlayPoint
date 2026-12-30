@@ -212,3 +212,16 @@ test('公開中の全国際記事はRoleに応じたgenerated prompt有無を守
   assert.equal(checked, expectedPublished, '現在公開中の全国際記事をすべて監査する');
   assert.ok(auditedLegacyIntroPages > 0, 'published audit must exercise legacy div-intro pages');
 });
+
+test('100pt記事末の計算リンクが、同じ地域・100ptの必要額を直接開く', () => {
+  const { INTL_ARTICLES } = require('../scripts/intl-seo-content.cjs');
+  for (const locale of locales) {
+    const file = calculatorBridgePath(locale);
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    const url = '/' + locale + '/points-cost/?points=100';
+    const cta = html.match(/<a\b[^>]*class="cta-btn"[^>]*href="([^"]+)"[^>]*>/g) || [];
+    assert.ok(cta.some(tag => tag.includes('href="' + url + '"')), file + ': 100ptの地域別必要額計算機へ');
+    // 韓国・台湾は旧生成素材と手動記事の双方で同じ行き先を維持する。
+    if (locale !== 'en') assert.equal(INTL_ARTICLES.find(article => article.file === file)?.ctaHref, url, file);
+  }
+});
