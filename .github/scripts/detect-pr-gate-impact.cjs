@@ -166,6 +166,9 @@ function classifyPrGateImpact(changedPaths, { regular = true, editorialRegular =
   } else if (!regular && uniqueBrowserPaths.length && browserScope !== 'editorial') {
     browserScope = 'full';
   }
+  // Fullゲートの代表集合に加え、実際に変えた記事・最新情報だけを直接検査する。
+  if (browserScope === 'full') pages = [...new Set(normalized.filter(file =>
+    isFocusedPage(file) || STANDALONE_ARTICLE_HTML.test(file) || isEditorialContentPage(file)))];
   const analytics = analyticsRegular && normalized.some(file => ANALYTICS_SCRIPTS.has(file))
     && normalized.every(file => ANALYTICS_INPUTS.has(file));
   return {
@@ -195,7 +198,12 @@ function fromRevision(base, head = 'HEAD') {
     .every(file => onlyPageDates(file, git('show', base + ':' + file), git('show', head + ':' + file), pages));
   const analyticsRegular = headers.every((header, index) => /^:100644 100644 [0-9a-f]+ [0-9a-f]+ M$/.test(header)
     || (/^:000000 100644 0+ [0-9a-f]+ A$/.test(header) && paths[index].startsWith('docs/') && ANALYTICS_INPUTS.has(paths[index])));
-  return classifyPrGateImpact(paths, { regular, editorialRegular, datesVerified, analyticsRegular });
+  const impact = classifyPrGateImpact(paths, { regular, editorialRegular, datesVerified, analyticsRegular });
+  if (impact.browserScope === 'full') {
+    const present = new Set(paths.filter((_, i) => /^:\d{6} 100(?:644|755) [0-9a-f]+ [0-9a-f]+ [AM]$/.test(headers[i])));
+    impact.pages = impact.pages.filter(file => present.has(file));
+  }
+  return impact;
 }
 
 if (require.main === module) {

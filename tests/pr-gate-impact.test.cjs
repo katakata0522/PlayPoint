@@ -210,3 +210,23 @@ test('記事+一覧更新はeditorial scopeへ分類し、全8本をcore/editori
   });
   assert.deepEqual(executed, []);
 });
+
+test('fullでも少数の変更記事と最新情報だけをeditorialで1回直接検査する', async t => {
+  const { pages, browserScope } = classifyPrGateImpact(['js/main.js', 'latest/index.html',
+    'ko/articles/google-play-points-100-value.html', 'articles/2025-12-25-best-use.html', 'blog/page/2/index.html']);
+  assert.equal(browserScope, 'full');
+  assert.deepEqual(pages, ['latest/index.html', 'ko/articles/google-play-points-100-value.html', 'articles/2025-12-25-best-use.html']);
+  const old = process.env.PLAYPOINT_CHANGED_PAGES, directory = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-direct-pages-'));
+  t.after(() => { if (old === undefined) delete process.env.PLAYPOINT_CHANGED_PAGES; else process.env.PLAYPOINT_CHANGED_PAGES = old; fs.rmSync(directory, {recursive:true, force:true}); });
+  for (const [scope, shard, list, expected] of [
+    ['full', 'editorial', pages, 1], ['full', 'core', pages, 0], ['full', 'editorial', [], 0],
+    ['full', 'editorial', Array.from({length:33}, (_, i) => 'articles/sample-' + i + '.html'), 0],
+    ['pages', 'editorial', pages, 1], ['articles', 'editorial', pages, 1], ['editorial', 'editorial', pages, 1]
+  ]) {
+    process.env.PLAYPOINT_CHANGED_PAGES = JSON.stringify(list);
+    const calls = [];
+    await runPrChecks({ scope, shard, directory, run: async script => { calls.push(script); } });
+    assert.equal(calls.filter(script => script === 'changed-page-smoke.cjs').length, expected);
+    for (const required of resolveChecks(scope, shard)) assert.ok(calls.includes(required), required);
+  }
+});

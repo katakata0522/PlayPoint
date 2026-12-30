@@ -348,7 +348,8 @@ test('秋から12月の特典は終了後の申込を促さず、応募済みの
   const lawson = card('lawson-gift-code-2026-autumn');
   const digital = card('google-play-digital-gift-202611');
   assert.ok(family && rakuten && previousRakuten && nextRakuten && lawson && digital);
-  assert.match(digital, /12月1日に応募終了.*12月22日まで/);
+  assert.match(digital, /応募は12月1日に終了し、特典メールの配信予定日は12月22日まででした/);
+  assert.match(digital, /未着のお問い合わせは2027年1月8日まで、受け取ったコードのチャージは1月15日まで/);
   assert.doesNotMatch(digital, /benefit-featured|対象と応募方法を見る|応募すると最大/);
   assert.doesNotMatch(latestHtml, /対象デジタルギフトの(?:購入|応募)締切|楽天認定店の7％OFFクーポン利用開始/);
   assert.match(family, /購入・応募は終了/);

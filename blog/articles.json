@@ -724,10 +724,10 @@
   },
   {
     "id": "2026-12-13-google-play-pc-game-dojo-2026",
-    "title": "Google Play はじめてのPCゲーム道場｜3,000pt抽選の応募方法【12/15まで】",
-    "listTitle": "【終了】PCゲーム道場｜3,000pt抽選の応募方法【12/15まで】",
+    "title": "Google Play はじめてのPCゲーム道場｜3,000pt抽選は終了・公式特番のアーカイブ",
+    "listTitle": "Google Play はじめてのPCゲーム道場｜3,000pt抽選は終了・公式特番のアーカイブ",
     "date": "2026-12-13",
-    "modified": "2026-12-14",
+    "modified": "2026-12-30",
     "category": "キャンペーン",
     "browseCategory": "貯める・キャンペーン",
     "tags": [
@@ -737,8 +737,8 @@
       "鳴潮",
       "異環"
     ],
-    "description": "Google Play「はじめてのPCゲーム道場」のX抽選は12月15日23:59まで。公式アカウントをフォローし、A賞・B賞いずれかの指定タグを付けて対象投稿を引用。B賞はPlay ポイント3,000ptが100名に当たります。",
-    "listDescription": "公式Xをフォローし、希望する賞のタグを付けて対象投稿を引用。12月15日23:59締切、機材50名・3,000ptは100名の抽選。",
+    "description": "「Google Play はじめての PC ゲーム道場」のXプレゼント企画は、2026年12月15日に応募を終了しました。公式特番はアーカイブで視聴できます。",
+    "listDescription": "「Google Play はじめての PC ゲーム道場」のXプレゼント企画は、2026年12月15日に応募を終了しました。公式特番はアーカイブで視聴できます。",
     "file": "../articles/2026-12-13-google-play-pc-game-dojo-2026.html",
     "thumbnail": "../images/game-icons/google-play-games.webp",
     "thumbnail2x": "../images/game-icons/google-play-games-2x.webp",
@@ -981,7 +981,7 @@
     "title": "モンストWebショップのオーブ50個は12月28日に交換回数リセット｜交換前の確認ポイント",
     "listTitle": "モンストWebショップ「オーブ50個」12/28交換リセット｜必要ptと注意点",
     "date": "2026-12-13",
-    "modified": "2026-12-29",
+    "modified": "2026-12-30",
     "category": "使い方",
     "browseCategory": "ゲーム別課金",
     "tags": [
@@ -1021,7 +1021,7 @@
     "title": "Googleストア ホリデーセール2026｜Pixel 11 Proの値引きとストアポイント、結局いくら得？",
     "listTitle": "Googleストア ホリデーセール2026｜Pixel 11 Proの値引きとストアポイント内訳",
     "date": "2026-12-13",
-    "modified": "2026-12-13",
+    "modified": "2026-12-30",
     "category": "キャンペーン",
     "browseCategory": "貯める・キャンペーン",
     "tags": [
@@ -1031,8 +1031,8 @@
       "Googleストアポイント",
       "Play Points"
     ],
-    "description": "2026年12月11日〜12月29日開催のGoogleストア ホリデーセールを解説。Pixel 11シリーズやWatch 5の即時値引き・Googleストアポイント・下取りの内訳と、Play Points・Playクレジットとの違いを整理します。",
-    "listDescription": "12月29日まで。「最大11万3,800円分お得」を即時値引き・次回使えるストアポイント・下取りの3つに分けて解説。",
+    "description": "Googleストアのホリデーセール2026は、12月29日23:59に終了しました。Pixel 11 Proの「実質最大11万3,800円分お得」は開催時の条件で、現在の販売価格ではありません。",
+    "listDescription": "Googleストアのホリデーセール2026は、12月29日23:59に終了しました。Pixel 11 Proの「実質最大11万3,800円分お得」は開催時の条件で、現在の販売価格ではありません。",
     "file": "../articles/2026-12-13-google-store-holiday-sale-2026.html",
     "thumbnail": "../articles/thumbnails/2026-12-13-google-store-holiday-sale-2026-square-v1.webp",
     "thumbnailKind": "generic",
@@ -1814,7 +1814,7 @@
     "id": "2026-11-28-fgo-new-year-2027-lucky-bag-play-points",
     "title": "FGO 2027年正月福袋は有償聖晶石いくつ必要？Google Playでお得に準備する手順",
     "date": "2026-11-28",
-    "modified": "2026-12-29",
+    "modified": "2026-12-30",
     "category": "キャンペーン",
     "browseCategory": "ゲーム別課金",
     "source": "editorial",
@@ -4327,7 +4327,7 @@
     "id": "2026-10-23-google-play-gift-card-comparison",
     "title": "Google Playギフトカードはどこで買うと得？楽天・コンビニの特典比較",
     "date": "2026-10-28",
-    "modified": "2026-12-15",
+    "modified": "2026-12-30",
     "category": "キャンペーン",
     "tags": [
       "Google Play",
@@ -6684,7 +6684,7 @@
     "title": "一番お得なコンビニはどこだ！？年末年始Google Playギフトカード3社比較",
     "listTitle": "一番お得なコンビニはどこだ！？年末年始Google Playギフトカード3社比較",
     "date": "2026-12-29",
-    "modified": "2026-12-29",
+    "modified": "2026-12-30",
     "category": "キャンペーン",
     "browseCategory": "貯める・キャンペーン",
     "tags": [
@@ -6694,8 +6694,8 @@
       "セブン-イレブン",
       "年末年始キャンペーン"
     ],
-    "description": "2026年末〜2027年始のGoogle Playギフトカード還元をローソン・ファミリーマート・セブン-イレブンで徹底比較。確定10%＋最大8万pt抽選W取りのローソン、最大10.5%山分けのファミマ、1,000円から狙えるセブンの選び方と注意点を整理します。",
-    "listDescription": "ローソン（確定10%＋8万pt抽選W取り）・ファミマ（3,000万円山分け）・セブン（1,000円〜抽選）を予算別に比較します。",
+    "description": "2026年末〜2027年始のGoogle Playギフトカード還元をローソン・ファミリーマート・セブン-イレブンで徹底比較。確実な特典ならローソンは5,000円ごとに500円分。1,000円からの抽選はセブン。",
+    "listDescription": "ローソン（5,000円ごとに500円分＋最大8万ptの抽選）・ファミマ（3,000万円山分け）・セブン（1,000円〜抽選）を予算別に比較します。",
     "file": "../articles/2026-12-29-convenience-store-google-play-gift-card-new-year.html",
     "thumbnail": "../articles/thumbnails/convenience-store-google-play-gift-card-new-year-square-v1.webp",
     "ogp": "../articles/ogp/2026-12-29-convenience-store-google-play-gift-card-new-year.jpg",

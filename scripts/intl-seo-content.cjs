@@ -1887,7 +1887,7 @@ const ARTICLE_HUB_CONTENT = {
       ['/en/articles/google-play-points-refund.html', 'What happens to Play Points after a refund?'],
       ['/en/articles/google-play-points-family-sharing.html', 'Can Play Points be shared with family?']
     ],
-    extraModifiedAt: '2026-09-22',
+    extraModifiedAt: '2026-12-30',
     extraArticles: [
       ['/en/articles/2026-06-20-discount-gift-cards.html', 'Gift card discounts: checks before buying'],
       ['/en/articles/google-play-points-weekly-reward.html', 'Weekly Play Points rewards'],
