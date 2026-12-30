@@ -85,12 +85,16 @@
       const countEl = tab.querySelector?.('[data-tab-count]');
       if (countEl) {
         const tabTotal = cards.filter((card, idx) => matchesFilter(states[idx], tab.dataset.filter) && matchesAudience(card.dataset, rank, pass)).length;
-        countEl.textContent = String(tabTotal);
+        countEl.textContent = tabTotal > 0 ? String(tabTotal) : '';
       }
       if (current && focus) tab.focus();
     });
     // 全件では期間限定の開催中・まもなく終了・開始予定を先に、通常特典を中段、終了済みを最後に置く。同じ区分の中は掲載順を保つ。
-    cards.map((card, index) => ({ card, index })).sort((a, b) => sortBucket(states[a.index], a.card.dataset) - sortBucket(states[b.index], b.card.dataset)).forEach(({ card, index }, position) => {
+    const ordered = cards.map((card, index) => ({ card, index, bucket: sortBucket(states[index], card.dataset) }))
+      .sort((a, b) => a.bucket - b.bucket);
+    let hasDatedVisible = false;
+    let firstEvergreenCard = null;
+    ordered.forEach(({ card, index, bucket }, position) => {
       const state = states[index];
       const badge = card.querySelector('[data-benefit-status]');
       const positionedCard = [...grid.children].filter(child => cards.includes(child))[position];
@@ -98,9 +102,22 @@
       const shown = matchesFilter(state, filter) && matchesAudience(card.dataset, rank, pass);
       card.dataset.benefitState = state;
       card.hidden = !shown;
-      if (shown) visible++;
+      if (shown) {
+        visible++;
+        if (bucket < 2) hasDatedVisible = true;
+        else if (bucket <= 3 && !firstEvergreenCard) firstEvergreenCard = card;
+      }
       badge.textContent = state === 'ended' ? '終了' : state === 'upcoming' ? '開始予定' : state === 'registration' ? '事前登録受付中' : state === 'soon' ? 'まもなく終了' : card.dataset.kind === 'report' ? '配布報告・条件は個別確認' : state === 'unknown' ? '日時を確認中' : card.dataset.category === 'other' ? '個別の対象を確認' : card.dataset.kind === 'weekly' ? '毎週チェック' : card.dataset.kind === 'account' ? 'アカウント別' : '開催中';
     });
+    const evergreenDivider = grid.querySelector?.('[data-benefit-divider="evergreen"]');
+    if (evergreenDivider) {
+      if (hasDatedVisible && firstEvergreenCard) {
+        evergreenDivider.hidden = false;
+        grid.insertBefore(evergreenDivider, firstEvergreenCard);
+      } else {
+        evergreenDivider.hidden = true;
+      }
+    }
     note.textContent = descriptions[filter];
     count.textContent = visible + '件の情報';
     note.hidden = visible === 0;

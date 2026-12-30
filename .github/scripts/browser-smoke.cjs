@@ -830,9 +830,10 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     }), 'すべてでは終了済みを最後に置く');
     await page.locator('[data-benefit-id="play-fest-2026"]').evaluate((card, original) => Object.assign(card.dataset,original), originalPeriod);
     await page.getByRole('tab', { name: '開催中', exact: true }).click();
-    await page.locator('.latest-jump-links a[href="#personal-offer-check"]').click();
+    await page.locator('[data-benefit-id="personal-promotion"] a[href="#personal-offer-check"]').click();
     await page.waitForFunction(() => document.querySelector('.personal-offer-check').open);
     assert(await page.locator('.personal-offer-check').getAttribute('open') !== null, '手順へのアンカーで折りたたみが開かない');
+    await page.locator('.latest-archive-drawer > summary').click();
     await page.locator('#current-notes .latest-note > summary').first().click();
     assert(await page.locator('#current-notes .latest-note[open] a').count() > 0, '条件メモから出典を読めない');
     await page.setViewportSize(latestViewport);
