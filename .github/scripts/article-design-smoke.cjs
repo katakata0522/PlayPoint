@@ -621,6 +621,86 @@ async function inspectGiftArticle(browser, base, file, width, version, output) {
   } finally { await context.close(); }
 }
 
+function startRevisionServer(git, base) {
+  // Read only requested, tracked regular blobs. Never use candidate files as fallback for the old site.
+  const baseBlobs = new Map(), bytes = new Map();
+  for (const entry of git('ls-tree', '-rz', base).split('\0')) {
+    const match = /^100(?:644|755) blob ([0-9a-f]+)\t([\s\S]+)$/.exec(entry);
+    if (match) baseBlobs.set(match[2], match[1]);
+  }
+  return startLocalServer(file => {
+    const id = baseBlobs.get(file);
+    if (!id) return null;
+    if (!bytes.has(id)) bytes.set(id, execFileSync('git', ['cat-file', 'blob', id], { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 }));
+    return bytes.get(id);
+  });
+}
+
+const POINT_PRESETS = {
+  ko: { label: '계산기 열기', result: '₩100,000' },
+  tw: { label: '開啟計算機', result: 'NT$3,000' },
+};
+
+async function comparePointPresetTransition(browser, candidateUrl) {
+  const pages = JSON.parse(process.env.PLAYPOINT_CHANGED_PAGES || '[]');
+  const candidates = Object.keys(POINT_PRESETS).map(locale => ({
+    locale, file: locale + '/articles/google-play-points-100-value.html'
+  })).filter(item => pages.includes(item.file));
+  if (!candidates.length) return;
+  const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
+  const base = git('rev-parse', 'HEAD^1'), head = git('rev-parse', 'HEAD');
+  // 一回の修正遷移だけ。将来の記事更新で過去のバグ状態を再要求しない。
+  const affected = candidates.filter(({ locale, file }) => {
+    const lines = git('diff', '--unified=0', base, head, '--', file).split('\n');
+    return lines.some(line => line[0] === '-' && line.includes('href="/' + locale + '/?points=100"')) &&
+      lines.some(line => line[0] === '+' && line.includes('href="/' + locale + '/points-cost/?points=100"'));
+  });
+  if (!affected.length) return;
+  const baseline = await startRevisionServer(git, base), cases = [];
+  try {
+    const output = path.join(ARTIFACT_DIR, 'point-cta');
+    fs.mkdirSync(output, { recursive: true });
+    for (const { locale, file } of affected) for (const width of [320, 390, 768, 1280]) {
+      for (const [version, source] of [['before', baseline.baseUrl], ['after', candidateUrl]]) {
+        const context = await browser.newContext({ viewport: { width, height: 900 }, locale: locale === 'ko' ? 'ko-KR' : 'zh-TW', serviceWorkers: 'block', reducedMotion: 'reduce' });
+        try {
+          const origin = new URL(source).origin, page = await context.newPage(), errors = [];
+          await blockExternalRequests(context, origin);
+          page.on('pageerror', e => errors.push(e.message));
+          page.on('response', r => { if (new URL(r.url()).origin === origin && r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
+          const href = '/' + locale + '/' + (version === 'before' ? '' : 'points-cost/') + '?points=100';
+          const articleUrl = new URL(file, source).href, target = new URL(href, source);
+          strict.equal((await page.goto(articleUrl, { waitUntil: 'load' })).status(), 200);
+          const cta = page.locator('a.cta-btn[href="' + href + '"]');
+          strict.equal(await cta.count(), 1);
+          await cta.scrollIntoViewIfNeeded();
+          strict.equal(await cta.textContent(), POINT_PRESETS[locale].label);
+          await Promise.all([page.waitForURL(url => url.origin === origin && url.pathname === target.pathname), cta.click()]);
+          let result = null;
+          if (version === 'before') {
+            strict.ok(await page.locator('#neededPoints').isVisible());
+            strict.notEqual(await page.locator('#neededPoints').inputValue(), '100');
+            strict.equal(await page.locator('#points-cost-result').count(), 0);
+          } else {
+            await page.locator('.points-cost-result-value').waitFor({ state: 'visible' });
+            strict.equal(await page.locator('#points-target').inputValue(), '100');
+            result = await page.locator('.points-cost-result-value').innerText();
+            strict.equal(result, POINT_PRESETS[locale].result);
+          }
+          strict.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+          await page.screenshot({ path: path.join(output, locale + '-' + width + '-' + version + '.jpg'), quality: 70 });
+          await page.goBack();
+          strict.equal(page.url(), articleUrl);
+          strict.deepEqual(errors, []);
+          cases.push({ locale, width, version, href, result });
+        } finally { await context.close(); }
+      }
+    }
+    fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ base, head, cases }, null, 2));
+    console.log('[point-cta] verified changed 100-point links in ' + cases.length + ' before/after browser runs');
+  } finally { await baseline.close(); }
+}
+
 async function compareGiftClosure(browser, candidateUrl) {
   const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
   const base = git('rev-parse', 'HEAD^1'), head = git('rev-parse', 'HEAD');
@@ -628,18 +708,7 @@ async function compareGiftClosure(browser, candidateUrl) {
   const diff = git('diff', '--unified=0', base, head, '--', GIFT_CLOSURE_FILES[0]);
   if (!/^-\s*<h1\b[^>]*>[^<]*第1ターム終了後の応募と20%の買い方<\/h1>/m.test(diff) ||
       !/^\+\s*<h1\b[^>]*>[^<]*最大20%分は受付終了[^<]*<\/h1>/m.test(diff)) return;
-  // Read only requested, tracked regular blobs. Never use candidate files as fallback for the old site.
-  const baseBlobs = new Map(), bytes = new Map();
-  for (const entry of git('ls-tree', '-rz', base).split('\0')) {
-    const match = /^100(?:644|755) blob ([0-9a-f]+)\t([\s\S]+)$/.exec(entry);
-    if (match) baseBlobs.set(match[2], match[1]);
-  }
-  const baseline = await startLocalServer(file => {
-    const id = baseBlobs.get(file);
-    if (!id) return null;
-    if (!bytes.has(id)) bytes.set(id, execFileSync('git', ['cat-file', 'blob', id], { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 }));
-    return bytes.get(id);
-  });
+  const baseline = await startRevisionServer(git, base);
   try {
     const output = path.join(ARTIFACT_DIR, 'gift-closure');
     fs.mkdirSync(output, { recursive: true });
@@ -665,7 +734,8 @@ async function main() {
     const tasks = [
       ...INTL_READING_CASES.map(item => () => inspectIntlReadingCase(browser, baseUrl, item)),
       ...(!local || process.env.GITHUB_EVENT_NAME !== 'pull_request' ? [] : [
-        () => compareGiftClosure(browser, baseUrl)
+        () => compareGiftClosure(browser, baseUrl),
+        () => comparePointPresetTransition(browser, baseUrl)
       ]),
       () => inspectGameReading(browser, baseUrl),
       () => inspectMarkerThemes(browser, baseUrl),

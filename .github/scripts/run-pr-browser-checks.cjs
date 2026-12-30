@@ -112,8 +112,12 @@ function runScript(script, args = [], extraEnv = {}) {
 
 async function runPrChecks({ scope = 'full', shard = 'all', directory = evidenceDirectory, run = runScript } = {}) {
   const lanes = [...resolveLanes(scope, shard)];
-  if (shard !== 'core' && ['articles', 'editorial'].includes(scope) && JSON.parse(process.env.PLAYPOINT_CHANGED_PAGES || '[]').length) {
+  const pages = JSON.parse(process.env.PLAYPOINT_CHANGED_PAGES || '[]');
+  const boundedFull = scope === 'full' && shard === 'editorial' && pages.length <= 32;
+  if (shard !== 'core' && pages.length && (['articles', 'editorial'].includes(scope) || boundedFull)) {
     lanes.push(...resolveLanes('pages'));
+  } else if (scope === 'full' && shard === 'editorial' && pages.length > 32) {
+    console.log('[pr-browser] massive HTML delta (' + pages.length + '): representative full gate retained; direct-page supplement not run');
   }
   // 並列実行前に一度だけ前回の証跡ディレクトリを初期化する。
   fs.rmSync(directory, { recursive: true, force: true });
