@@ -552,6 +552,24 @@ const GIFT_CLOSURE_FILES = [
   'articles/2026-12-15-lawson-google-play-gift-card-2026.html',
 ];
 
+// Follow the reader-facing fragment before checking actual painted text in lazy article sections.
+async function readGiftFragment(page, fragment, selector) {
+  const url = new URL(page.url());
+  url.hash = fragment;
+  await page.goto(url.href);
+  await page.waitForFunction(id => document.querySelector(':target')?.id === id, fragment);
+  const element = page.locator(selector);
+  await element.scrollIntoViewIfNeeded();
+  await page.waitForFunction(sel => {
+    const node = document.querySelector(sel);
+    if (!node?.checkVisibility({ contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true })) return false;
+    const box = node.getBoundingClientRect();
+    return box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight &&
+      box.right > 0 && box.left < innerWidth && Boolean(node.innerText.trim());
+  }, selector, { timeout: 10000 });
+  return element;
+}
+
 async function inspectGiftArticle(browser, base, file, width, version, output) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ja-JP', reducedMotion: 'reduce', serviceWorkers: 'block' });
   try {
@@ -573,8 +591,7 @@ async function inspectGiftArticle(browser, base, file, width, version, output) {
     const structure = await page.locator('.content h2[id],.content h3[id],.related-links-section a[href], [data-dg-preset]').evaluateAll(nodes =>
       nodes.map(n => [n.tagName, n.id, n.getAttribute('href'), n.getAttribute('data-dg-preset')]));
     if (file !== GIFT_CLOSURE_FILES[3]) {
-      const faq = page.locator('#faq-q1 + p');
-      await faq.scrollIntoViewIfNeeded();
+      const faq = await readGiftFragment(page, 'faq-q1', '#faq-q1 + p');
       strict.ok(await faq.isVisible());
       if (after && file === GIFT_CLOSURE_FILES[0]) strict.match(await faq.innerText(), /新たに応募することはできません/);
       if (after && file === GIFT_CLOSURE_FILES[1]) strict.match(await faq.innerText(), /応募受付を終了/);
@@ -592,7 +609,7 @@ async function inspectGiftArticle(browser, base, file, width, version, output) {
       strict.ok(await page.locator('#dg-split-output .dg-split-empty').isVisible());
       await fits();
     } else {
-      const next = page.locator('.related-links-section a[href="/' + GIFT_CLOSURE_FILES[0] + '"]');
+      const next = await readGiftFragment(page, 'related-guides', '.related-links-section a[href="/' + GIFT_CLOSURE_FILES[0] + '"]');
       if (after) strict.match(await next.innerText(), /受付終了/);
       await Promise.all([page.waitForURL(new URL(GIFT_CLOSURE_FILES[0], base).href), next.click()]);
       strict.equal(new URL(page.url()).pathname, '/' + GIFT_CLOSURE_FILES[0]);
