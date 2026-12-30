@@ -1200,9 +1200,6 @@ html[lang] body.latest-hub .guide-latest-layout .latest-game-links {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--reading-border);
   font-size: 13px;
 }
 html[lang] body.latest-hub .guide-latest-layout .latest-game-links-label {
@@ -1213,7 +1210,7 @@ html[lang] body.latest-hub .guide-latest-layout .latest-game-links-label {
 html[lang] body.latest-hub .guide-latest-layout .latest-game-links a {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: var(--reading-soft);
   font-size: 12.5px;
@@ -1224,12 +1221,12 @@ html[lang] body.latest-hub .guide-latest-layout .latest-game-links a:hover {
   text-decoration: underline;
 }
 
-/* 6. 下部折りたたみ参考資料スタック */
+/* 6. 下部折りたたみ参考資料スタック（3行に集約） */
 html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
 }
 html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > .benefit-reference {
   margin: 0;
@@ -1246,29 +1243,15 @@ html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > .benef
 html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > .benefit-reference > summary h2 {
   font-size: 15px;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-topics-strip .latest-jump-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-top: 10px;
-  padding: 8px 0 0;
-  border-top: 1px dashed var(--reading-border);
-}
-html[lang] body.latest-hub .guide-latest-layout .latest-topics-strip .latest-jump-links a {
-  min-height: 36px;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel {
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--reading-border);
-  border-radius: 12px;
-  background: var(--reading-surface);
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   box-shadow: none;
   text-align: left;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel > h2 {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel > h2 {
   font-size: 15.5px;
   font-weight: 800;
   margin: 0 0 4px;
@@ -1276,26 +1259,40 @@ html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #curre
   border: 0;
   color: var(--reading-text);
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel > .benefit-footnote {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel > .benefit-footnote {
   font-size: 12.5px;
   margin: 0 0 8px;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note > summary {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel .latest-note > summary {
   padding: 10px 0;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note:last-child {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel .latest-note:last-child {
   border-bottom: 0;
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-title {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel .latest-note-title {
   font-size: 14px;
   margin-top: 2px;
   color: var(--reading-text);
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-body p {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel .latest-note-body p {
   color: var(--reading-text);
 }
-html[lang] body.latest-hub .guide-latest-layout .latest-reference-stack > #current-notes.latest-notes-panel .latest-note-body .meta-line {
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer #current-notes.latest-notes-panel .latest-note-body .meta-line {
   color: var(--reading-muted);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-archive-drawer > .benefit-reference {
+  margin: 10px 0;
+  padding: 0 14px;
+  border: 1px solid var(--reading-border);
+  border-radius: 10px;
+  background: var(--reading-soft);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-page-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--reading-muted);
+  text-align: left;
 }
 /* 最下部のギフトコード条件セクションもダークモード意味色へ追従させる */
 html[lang][data-reading-theme] body.latest-hub .guide-latest-layout .section {
@@ -1328,50 +1325,126 @@ html[lang] body.latest-hub .guide-latest-layout .benefit-audience-controls selec
   display: none;
 }
 
+/* ==========================================================================
+   引き算アップデート: ヒーロー最小化・1行重要日程・1カード1バッジ・区分見出し
+   ========================================================================== */
+html[lang] body.latest-hub .guide-latest-layout .lp-hero {
+  display: block;
+  margin: 0 0 10px;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-notice-bar.latest-summary-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 14px;
+  padding: 9px 14px;
+  border: 1px solid var(--reading-border);
+  border-left: 3px solid var(--reading-link);
+  border-radius: 10px;
+  background: var(--reading-surface);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-notice-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--reading-text);
+  text-decoration: none;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-notice-item:hover {
+  text-decoration: underline;
+  color: var(--reading-link);
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-notice-item time {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--reading-soft);
+  color: var(--reading-link);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+html[lang] body.latest-hub .guide-latest-layout .latest-notice-item.is-urgent time {
+  background: var(--latest-urgent-bg);
+  color: var(--latest-urgent-ink);
+}
+/* タブ内に件数が出ているため、下の重複「8件の情報」は視覚非表示（支援技術のみ残す） */
+html[lang] body.latest-hub .guide-latest-layout .benefit-count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-subbar {
+  border-bottom: 0;
+  margin: 0 0 8px;
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-audience > summary {
+  padding: 6px 0;
+  min-height: 40px;
+}
+/* 1カード1バッジ原則：開催中/まもなく終了カードが期限・区分タグを持つときは重複状態バッジを隠す */
+html[lang] body.latest-hub .guide-latest-layout .benefit-card:is([data-benefit-state="active"], [data-benefit-state="soon"]):has(.benefit-tag) .benefit-status {
+  display: none;
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-card .benefit-card-body {
+  padding: 15px 16px 14px;
+  gap: 10px;
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-card-foot {
+  padding-top: 8px;
+  border-top: 0;
+  justify-content: flex-end;
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-card-foot .benefit-action {
+  margin: 0;
+}
+/* 期間限定 vs 毎週・いつもの特典の区切り見出し */
+html[lang] body.latest-hub .guide-latest-layout .benefit-group-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 10px 0 2px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--reading-border);
+  color: var(--reading-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-group-divider small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--reading-muted);
+}
+html[lang] body.latest-hub .guide-latest-layout .benefit-board > .benefit-filter-note {
+  display: none;
+}
+
 /* 7. モバイル調整（680px未満） */
 @media (max-width: 679.98px) {
   html[lang] body.latest-hub .guide-latest-layout .lp-hero {
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 11px;
-  }
-  html[lang] body.latest-hub .guide-latest-layout .lp-hero-main {
-    flex: 1 1 190px;
+    margin-bottom: 8px;
   }
   html[lang] body.latest-hub .guide-latest-layout .lp-hero h1 {
     font-size: 20px;
   }
-  html[lang] body.latest-hub .guide-latest-layout .lp-trust-line span:nth-child(2) {
-    display: none;
+  html[lang] body.latest-hub .guide-latest-layout .latest-notice-bar.latest-summary-box {
+    gap: 6px 12px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
   }
-  html[lang] body.latest-hub .guide-latest-layout .latest-calc-shortcut {
-    padding: 6px 10px;
+  html[lang] body.latest-hub .guide-latest-layout .latest-notice-item {
     font-size: 12px;
-    min-height: 36px;
-  }
-  html[lang] body.latest-hub .guide-latest-layout .latest-deadline-board.latest-summary-box {
-    gap: 6px;
-    margin-bottom: 12px;
-    padding: 0;
-  }
-  html[lang] body.latest-hub .guide-latest-layout .latest-dl-chip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 8px 9px;
-    border-radius: 10px;
-  }
-  html[lang] body.latest-hub .guide-latest-layout .latest-dl-date {
-    font-size: 11px;
-    padding: 2px 6px;
-  }
-  html[lang] body.latest-hub .guide-latest-layout .latest-dl-title {
-    font-size: 11.5px;
-    white-space: normal;
-    line-height: 1.3;
-  }
-  html[lang] body.latest-hub .guide-latest-layout .latest-dl-sub {
-    display: none;
   }
   html[lang] body.latest-hub .guide-latest-layout .benefit-tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1393,12 +1466,17 @@ html[lang] body.latest-hub .guide-latest-layout .benefit-audience-controls selec
     gap: 10px;
   }
   html[lang] body.latest-hub .guide-latest-layout .benefit-card .benefit-card-body {
-    padding: 12px 14px 10px;
+    padding: 13px 14px 12px;
   }
   html[lang] body.latest-hub .guide-latest-layout .benefit-card h3 {
     font-size: 15px;
   }
   html[lang] body.latest-hub .guide-latest-layout .benefit-card .benefit-reward {
     font-size: 13px;
+  }
+  html[lang] body.latest-hub .guide-latest-layout .benefit-group-divider {
+    margin-top: 6px;
+    padding-top: 12px;
+    font-size: 13.5px;
   }
 }
