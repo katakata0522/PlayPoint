@@ -454,3 +454,63 @@ test('実際の年越し後の締切は開いたタブでも1分待たず切り�
   assert.equal(restored.badge.textContent, '終了', 'タイマーが停止した履歴復元でも、再表示した時点で判定');
   assert.equal(restored.timers.size, 1);
 });
+
+test('特典の移動は編集リンクだけを対象とし、時刻更新・同意拒否・外部URLを集計に混ぜない', () => {
+  const { createAnalyticsRuntime, eventCalls } = require('./helpers/analytics-runtime.cjs');
+  const origin = 'https://playpoint-sim.com';
+  const { context } = createAnalyticsRuntime({
+    consentStatus: 'granted', ready: true,
+    location: { href: origin + '/latest/', origin, pathname: '/latest/', search: '' }
+  });
+  const node = () => ({
+    dataset: {}, setAttribute() {}, focus() {}, querySelector: () => ({}),
+    addEventListener(type, fn) { this[type] = fn; }
+  });
+  const tabs = ['active', 'upcoming', 'all', 'ended'].map(filter => ({ ...node(), dataset: { filter } }));
+  const grid = node(), card = node(), rank = node(), pass = node();
+  const links = ['/articles/news.html?q=private#notice', 'https://example.org/?id=private', '#more'].map((href, i) => ({
+    ...node(), href: new URL(href, context.location.href).href,
+    hasAttribute: key => key === 'data-benefit-reference' && i === 1
+  }));
+  grid.children = [card];
+  card.dataset.benefitId = 'weekly-points';
+  card.parentElement = grid;
+  card.querySelectorAll = () => links;
+  const nodes = { '#benefit-panel .benefit-grid': grid, '#benefit-rank': rank, '#benefit-pass': pass };
+  context.document.querySelector = () => ({
+    querySelector: key => nodes[key] || node(),
+    querySelectorAll: key => key === '[role="tab"]' ? tabs : [card]
+  });
+  let tick;
+  context.setTimeout = fn => { tick = fn; return 1; };
+  context.clearTimeout = () => {};
+  vm.runInContext(fs.readFileSync(path.join(root, 'latest/hub.js'), 'utf8'), context);
+  const clicks = () => Array.from(eventCalls(context, 'lp_related_link_clicked'));
+  tabs[0].click();
+  tick();
+  tabs[1].click();
+  links[0].click({});
+  assert.equal(clicks().length, 0);
+  tabs[1].keydown({ key: 'ArrowRight', preventDefault() {} });
+  rank.value = 'gold';
+  rank.change();
+  assert.deepEqual(Array.from(eventCalls(context, 'benefit_filter_changed')), [
+    { benefit_tab: 'upcoming', results_count: 0 },
+    { benefit_tab: 'all', results_count: 1 },
+    { benefit_tab: 'all', results_count: 1, rank_filter: 'gold', pass_filter: 'all' }
+  ]);
+  for (const link of links) link.click({});
+  assert.deepEqual(clicks(), [
+    { source_path: '/latest/', target_path: '/articles/news.html', link_context: 'benefit/all/internal/action/weekly-points' },
+    { source_path: '/latest/', link_context: 'benefit/all/external/source/weekly-points' },
+    { source_path: '/latest/', link_context: 'benefit/all/section/action/weekly-points' }
+  ]);
+  links[0].click({ defaultPrevented: true });
+  links[0].href = origin + '/changed/';
+  links[0].click({});
+  context.PlayPointConsent.getStatus = () => 'denied';
+  links[1].click({});
+  tabs[3].click();
+  assert.equal(clicks().length, 3);
+  assert.equal(eventCalls(context, 'benefit_filter_changed').length, 3);
+});
