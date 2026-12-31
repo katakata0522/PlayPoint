@@ -426,12 +426,12 @@ test('実際の年越し後の締切は開いたタブでも1分待たず切り�
     function setHidden(hidden) { doc.hidden = hidden; handlers.visibilitychange(); }
     return { current, badge, timers, advance, setHidden, jump: iso => { now = Date.parse(iso); }, resume: () => handlers.pageshow?.() };
   }
-  const store = openCard('lawson-gift-card-2026-winter', '2027-01-06T23:59:58.766+09:00');
+  const store = openCard('lawson-gift-card-2026-winter', '2027-01-07T23:59:58.766+09:00');
   assert.equal(store.badge.textContent, 'まもなく終了');
   assert.equal(store.current.hidden, false);
-  store.advance('2027-01-06T23:59:59.999+09:00');
+  store.advance('2027-01-07T23:59:59.999+09:00');
   assert.equal(store.current.hidden, false);
-  store.advance('2027-01-07T00:00:00.000+09:00');
+  store.advance('2027-01-08T00:00:00.000+09:00');
   assert.equal(store.badge.textContent, '終了');
   assert.equal(store.current.hidden, true);
   assert.equal(store.timers.size, 1);
