@@ -1720,6 +1720,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `deploy-impact-classifier.test.cjs` | 公開・CI | 公開ミラーへ実際に入る変更は本番Deploy対象にする |
 | `deploy-recovery-watchdog.test.cjs` | 復旧 | 元Deployのproduction mirrorが実際に試行された時だけattemptedと判定する |
 | `deploy-revision-readiness.test.cjs` | 公開・CI | post-deploy revision readiness tolerates bounded stale reads but still requires the exact SHA |
+| `deploy-ssh-readiness.test.cjs` | 公開・CI | 読取専用の接続確認は期限付き再試行、認証・ホスト鍵エラーは即時失敗、本番変更は開始しない |
 | `diary-save-behavior.test.cjs` | 保存 | 保存失敗時は成功扱いの計測・通知・UI更新を一切行わない |
 | `editorial-summary-integrity.test.cjs` | 生成・再現性 | 壊れた平文マーカーと複数の正規ブロックをまとめて除去できる |
 | `en-locale-hygiene.test.cjs` | 地域・翻訳 | English HTML does not contain accidental Japanese-script UI or punctuation |
@@ -1819,6 +1820,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `region-runtime-wiring.test.cjs` | 地域・翻訳 | 地域結果導線の責務集約・配信参照の静的境界 |
 | `region-rule-copy-consistency.test.cjs` | 地域・翻訳 | game/embedの独立runtimeに複製した地域rule数値をcanonical region-rulesと自動照合する |
 | `region-selector-semantics.test.cjs` | 地域・翻訳 | ${file} presents Play country/region rather than language-only labels |
+| `release-browser-timeout.test.cjs` | ブラウザ検証・復旧 | 期限超過の実子・孫プロセスを止め、失敗証跡を保存し成功扱いしない |
 | `remaining-calendar-days.test.cjs` | 計算 | remaining calendar days uses date-only boundaries |
 | `repository-integrity-audit.test.cjs` | 横断監査 | ファイル名はOS差で衝突せず、一時ファイルを追跡しない |
 | `test-audit-ledger-consistency.test.cjs` | 横断監査 | 現行tests全ファイルが分類台帳に含まれることを確認する。過去の監査記録は公開の合否条件にしない |
