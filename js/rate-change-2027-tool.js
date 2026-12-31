@@ -70,11 +70,11 @@
         `<p class="rc-tool__lead">${summaryText}</p>` +
         '<dl class="rc-tool__grid">' +
         `<div><dt>予定額分の差額目安（改定対象の場合）</dt><dd>${targetCredits > 0 ? `約 ${diffTarget.toLocaleString('ja-JP')}円分` : '0円分'}</dd></div>` +
-        `<div><dt>全額を1/4までに交換した場合</dt><dd>${beforeAll.toLocaleString('ja-JP')}円分</dd></div>` +
-        `<div><dt>全額を1/5以降（150pt=100円）で交換</dt><dd>${afterAll.toLocaleString('ja-JP')}円分<small>（端数 ${afterAllRemain.toLocaleString('ja-JP')}pt 残り）</small></dd></div>` +
-        `<div><dt>全額比較の差額目安</dt><dd class="rc-tool__diff">${diffAll > 0 ? `最大 約 ${diffAll.toLocaleString('ja-JP')}円分` : '0円分'}</dd></div>` +
+        `<div><dt>改定前に交換できる金額</dt><dd>${beforeAll.toLocaleString('ja-JP')}円分</dd></div>` +
+        `<div><dt>改定後の対象枠で交換できる金額</dt><dd>${afterAll.toLocaleString('ja-JP')}円分<small>（端数 ${afterAllRemain.toLocaleString('ja-JP')}pt 残り）</small></dd></div>` +
+        `<div><dt>受け取る金額の差の目安</dt><dd class="rc-tool__diff">${diffAll > 0 ? `最大 約 ${diffAll.toLocaleString('ja-JP')}円分` : '0円分'}</dd></div>` +
         '</dl>' +
-        '<p class="rc-tool__note">※改定対象は「一部のPlayクレジット」です。交換前にPlayストアの「使う」画面で実際の額面・必要ポイント数を確認してください。</p>';
+        '<p class="rc-tool__note">※改定対象は「一部のPlayクレジット」です。100円分単位の例で、使わなかった端数のポイントは残ります。交換前にPlayストアの「使う」画面で実際の額面・必要ポイント数を確認してください。</p>';
     }
 
     pointsInput.addEventListener('input', render);

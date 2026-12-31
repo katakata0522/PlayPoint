@@ -2,7 +2,8 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const { startLocalServer, blockExternalRequests } = require('./article-css-smoke.cjs');
-const { isFocusedPage } = require('./detect-pr-gate-impact.cjs');
+const fs = require('node:fs');
+const path = require('node:path');
 
 async function main() {
   const files = JSON.parse(process.env.PLAYPOINT_CHANGED_PAGES || '[]');
@@ -15,7 +16,7 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
-    const checkedLinks = new Set();
+    const checkedLinks = new Set(), cases = [];
     const context = await browser.newContext({ viewport: { width: 320, height: 900 }, serviceWorkers: 'block' });
     await blockExternalRequests(context, origin);
     const page = await context.newPage();
@@ -33,11 +34,12 @@ async function main() {
           assert.equal((await page.goto(new URL(file, local.baseUrl).href)).status(), 200, file);
           const canonicalPath = file.replace(/(^|\/)index\.html$/, '$1');
           assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://playpoint-sim.com/' + canonicalPath);
-          for (const width of [320, 390, 1280]) {
+          for (const width of [320, 390, 768, 1280]) {
             await page.setViewportSize({ width, height: 900 });
             assert.ok(await page.locator('h1').first().isVisible(), file + ' heading');
             const fits = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
             assert.ok(fits, file + ' overflows at ' + width);
+            cases.push({ file, width });
           }
           const links = await page.locator('a[href]').evaluateAll(anchors => [...new Set(anchors.map(a => new URL(a.href))
             .filter(url => [location.origin, 'https://playpoint-sim.com'].includes(url.origin) && url.pathname !== location.pathname
@@ -58,7 +60,10 @@ async function main() {
     } finally {
       await context.close();
     }
-    console.log('Verified ' + files.length + ' changed page(s) at three viewport widths and ' + checkedLinks.size + ' internal destinations');
+    const dir = path.resolve(__dirname, '../../browser-smoke-artifacts/changed-pages');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'report.json'), JSON.stringify({ cases, checkedLinks: checkedLinks.size }, null, 2));
+    console.log('Verified ' + files.length + ' changed page(s) at four viewport widths and ' + checkedLinks.size + ' internal destinations');
   } finally {
     try { await browser?.close(); } finally { await local.close(); }
   }
