@@ -31,6 +31,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^articles/ogp/(2026-12-(?:07-diamond-valley-2026-guide|08-diamond-valley-2026-(?:items|level100|prize-entries|quiz|samsung-house|town-map|weekly-chests)))\.jpg$ /articles/ogp/$1-scene.jpg [R=301,L,NE]
   RewriteRule ^articles/thumbnails/(2026-12-(?:07-diamond-valley-2026-guide|08-diamond-valley-2026-(?:items|level100|prize-entries|quiz|samsung-house|town-map|weekly-chests)))-square-v1\.webp$ /articles/thumbnails/$1-scene-square-v1.webp [R=301,L,NE]
 
+  # 年末ランク・コンビニ比較の一覧用旧サムネイルを新しい表紙へ案内する
+  RewriteRule ^articles/thumbnails/still-in-time-play-points-status-square-v1\.webp$ /articles/thumbnails/year-end-rank-editorial-square-v1.webp [R=301,L,NE]
+  RewriteRule ^articles/thumbnails/convenience-store-google-play-gift-card-new-year-square-v1\.webp$ /articles/thumbnails/convenience-store-comparison-editorial-square-v1.webp [R=301,L,NE]
+
   # 記事ディレクトリへの直接アクセスを記事一覧へ恒久転送する（403防止）
   RewriteRule ^articles/?$ /blog/ [R=301,L,NE]
   RewriteRule ^hk/articles/?$ /tw/articles/ [R=301,L,NE]
