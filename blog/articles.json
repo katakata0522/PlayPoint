@@ -6925,5 +6925,43 @@
         "Play Pointsのランク維持は12月31日まで｜あと何ポイント・いくら必要かを徹底確認"
       ]
     ]
+  },
+  {
+    "id": "famipay-google-play-gift-code",
+    "title": "ファミペイでGoogle Playギフトコードを買う方法｜最大2.5%還元と年末年始抽選",
+    "listTitle": "ファミペイでGoogle Playギフトコードを買う方法｜最大2.5%還元",
+    "date": "2026-12-31",
+    "modified": "2026-12-31",
+    "category": "使い方",
+    "browseCategory": "貯める・キャンペーン",
+    "tags": [
+      "ファミペイ",
+      "Google Playギフトコード",
+      "デジタルプリペイドカード",
+      "ポイント還元",
+      "年末年始キャンペーン"
+    ],
+    "description": "ファミペイのアプリ内でGoogle Playギフトコードを購入する方法、通常2%・翌月払いで最大2.5%相当の還元、2027年1月11日までの年末年始抽選と店頭の山分け企画の違いを解説。",
+    "listDescription": "アプリ内でGoogle Playギフトコードを買う方法。通常2%・最大2.5%相当の還元と、店頭とは別の年末年始抽選を紹介します。",
+    "file": "../articles/famipay-google-play-gift-code.html",
+    "thumbnail": "../images/game-icons/famipay.webp",
+    "thumbnailKind": "app-icon",
+    "ogp": "../articles/ogp/famipay-google-play-gift-code.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-12-29-convenience-store-google-play-gift-card-new-year.html",
+        "年末年始Google Playギフトカード3社比較"
+      ],
+      [
+        "/articles/2026-06-20-discount-gift-cards.html",
+        "割引Google Playギフトカードのお得な買い方と注意点"
+      ],
+      [
+        "/articles/2025-12-25-gift-card.html",
+        "Google PlayギフトカードでPlay Pointsは貯まる？付与タイミング"
+      ]
+    ]
   }
 ]
