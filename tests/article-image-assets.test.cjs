@@ -17,13 +17,13 @@ const {
   syncArticleImageRoles
 } = require('../scripts/article-image-assets.cjs');
 
-test('画像役割台帳は60ゲーム記事・132一般記事・24専用OGP登録対象を持つ', () => {
-  assert.equal(Object.keys(GAME_THUMBNAILS).length, 60);
+test('画像役割台帳は61アプリ画像付き記事・132一般記事・24専用OGP登録対象を持つ', () => {
+  assert.equal(Object.keys(GAME_THUMBNAILS).length, 61);
   assert.equal(GENERIC_ARTICLE_IDS.size, 132);
   assert.equal(DEDICATED_OGP_IDS.size, 24);
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'blog/articles.json'), 'utf8'));
   const mappedIds = new Set([...Object.keys(GAME_THUMBNAILS), ...GENERIC_ARTICLE_IDS]);
-  assert.equal(mappedIds.size, 192);
+  assert.equal(mappedIds.size, 193);
   assert.ok([...mappedIds].every(id => manifest.some(article => article.id === id)), '画像役割台帳の全記事が実manifestに存在する');
   assert.ok([...DEDICATED_OGP_IDS].every(id => manifest.some(article => article.id === id)), '専用OGP対象の全記事が実manifestに存在する');
   assert.ok([...Object.values(GAME_THUMBNAILS)].every(value => /^\.\.\/images\/game-icons\/[a-z0-9-]+\.webp$/.test(value)));
@@ -31,6 +31,10 @@ test('画像役割台帳は60ゲーム記事・132一般記事・24専用OGP登�
   assert.ok([...DEDICATED_OGP_IDS].every(id => /^[-a-z0-9]+$/.test(id)));
   assert.deepEqual(expectedThumbnail({ id: 'monst-in-app-packs-guide-2026' }), {
     thumbnail: '../images/game-icons/monst.webp',
+    thumbnailKind: 'app-icon'
+  });
+  assert.deepEqual(expectedThumbnail({ id: 'famipay-google-play-gift-code' }), {
+    thumbnail: '../images/game-icons/famipay.webp',
     thumbnailKind: 'app-icon'
   });
   assert.deepEqual(expectedThumbnail({ id: 'super-weekly-reward-prize-history' }), {
