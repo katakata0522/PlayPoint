@@ -164,3 +164,17 @@ test('人気記事の正方形画像だけ正方形の表示クラスを持ち�
   const css = fs.readFileSync(path.join(root, 'articles', 'guide-editorial.css'), 'utf8');
   assert.match(css, /\.sidebar-popular-thumb\.sidebar-popular-thumb--square\s*\{[\s\S]*?aspect-ratio:1/);
 });
+
+test('人気記事の順位・期間は維持し、タイトルは現在の台帳を優先する', () => {
+  const [href, snapshotLabel] = JAPANESE_POPULAR_GUIDES[4];
+  const item = { href, listTitle: '更新後の一覧タイトル & 確認', title: '元の見出し' };
+  const sidebar = renderSidebar({ href: '/articles/current.html' }, 'reference', [], [item]);
+  assert.ok(sidebar.includes('data-rank="5"'));
+  assert.ok(sidebar.includes('集計期間 ' + POPULAR_GUIDES_WINDOW));
+  assert.ok(sidebar.includes('href="' + href + '">更新後の一覧タイトル &amp; 確認</a>'));
+  assert.ok(!sidebar.includes(snapshotLabel));
+  const current = renderSidebar({ href }, 'reference', [], [item]);
+  assert.ok(current.includes('class="sidebar-popular-current-title">更新後の一覧タイトル &amp; 確認</span>'));
+  const fallback = renderSidebar({ href: '/articles/current.html' }, 'reference', [], [{ href }]);
+  assert.ok(fallback.includes(snapshotLabel));
+});
