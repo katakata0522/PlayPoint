@@ -150,9 +150,11 @@ function renderPopularWidget(article, catalog = [], root = path.resolve(__dirnam
     const thumbDim = thumbnail ? readPublicImageDimensions(root, thumbnail, imageCache) : null;
     const squareThumbnail = thumbnail && isSquareThumbnail(meta?.thumbnail);
     const topic = showThumb && meta?.browseCategory ? `<span class="sidebar-popular-topic">${escapeHtml(meta.browseCategory)}</span>` : '';
+    // 集計順位・期間はスナップショットのまま、公開タイトルだけ現在の台帳に合わせる。
+    const label = String(meta?.listTitle || meta?.title || '').trim() || item.label;
     const title = item.isCurrent
-      ? `<span class="sidebar-popular-current-title">${escapeHtml(item.label)}</span><span class="sidebar-popular-reading">閲覧中</span>`
-      : `<a class="sidebar-popular-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+      ? `<span class="sidebar-popular-current-title">${escapeHtml(label)}</span><span class="sidebar-popular-reading">閲覧中</span>`
+      : `<a class="sidebar-popular-link" href="${escapeHtml(item.href)}">${escapeHtml(label)}</a>`;
     const rankAttr = ` data-rank="${item.rank}"`;
     if (featured) {
       return `<li class="sidebar-popular-item sidebar-popular-item--featured${thumbnail ? '' : ' sidebar-popular-item--text-only'}${item.isCurrent ? ' is-current' : ''}"${rankAttr}><span class="sidebar-popular-rank">${rank}</span>${thumbnail ? `<div class="sidebar-popular-thumb${squareThumbnail ? ' sidebar-popular-thumb--square' : ''}"><img src="${escapeHtml(thumbnail)}"${thumbDim ? ` width="${thumbDim.width}" height="${thumbDim.height}"` : ''} alt="" loading="lazy" decoding="async"></div>` : ''}<div class="sidebar-popular-feature-copy">${topic}${title}</div></li>`;

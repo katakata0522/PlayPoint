@@ -13,18 +13,68 @@ const appearanceAndRevenue = [
   'embed-widget-smoke.cjs',
 ];
 
-function runScript(script, args = []) {
+// Normal successful production runs take about 2–3 minutes altogether. Keep
+// generous per-process deadlines, while reserving time for the existing
+// in-job rollback before the overall 50-minute job timeout. No suite is skipped.
+const coreDeadlineMs = 8 * 60 * 1000;
+const secondaryDeadlineMs = 5 * 60 * 1000;
+
+function runBrowserProcess(filename, args, {
+  timeoutMs,
+  label = path.basename(filename),
+  evidence = evidenceDirectory,
+} = {}) {
+  if (!Number.isFinite(timeoutMs) || timeoutMs < 1) throw new TypeError('A positive browser deadline is required');
   const started = Date.now();
-  console.log(`[browser] start ${script}`);
+  const group = process.platform !== 'win32';
+  console.log(`[browser] start ${label} (deadline ${timeoutMs / 1000}s)`);
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [path.join(__dirname, script), ...args], { stdio: 'inherit' });
-    child.once('error', reject);
+    // The production runner is Linux. An independent process group lets a
+    // timeout stop the actual Chromium descendants too, not merely Node.
+    const child = spawn(process.execPath, [filename, ...args], { stdio: 'inherit', detached: group });
+    let timedOut = false;
+    let timer;
+    const clearDeadline = () => clearTimeout(timer);
+    child.once('error', error => { clearDeadline(); reject(error); });
     child.once('close', (code, signal) => {
+      clearDeadline();
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
-      console.log(`[browser] ${script} ${seconds}s (${signal || code})`);
-      if (code === 0) resolve();
-      else reject(new Error(`${script} failed (${signal || code})`));
+      console.log(`[browser] ${label} ${seconds}s (${signal || code})`);
+      // Even a zero exit racing a fired deadline is not a verified result.
+      if (timedOut) reject(new Error(`${label} exceeded its ${timeoutMs / 1000}s deadline (BROWSER_TIMEOUT)`));
+      else if (code === 0) resolve();
+      else reject(new Error(`${label} failed (${signal || code})`));
     });
+    timer = setTimeout(() => {
+      timedOut = true;
+      console.error(`[browser] BROWSER_TIMEOUT ${label}; stopping its process group before recovery`);
+      try {
+        fs.mkdirSync(evidence, { recursive: true });
+        fs.writeFileSync(path.join(evidence, `timeout-${path.basename(label)}.json`), JSON.stringify({
+          script: label, timeoutMs, elapsedMs: Date.now() - started, classification: 'BROWSER_TIMEOUT'
+        }, null, 2) + '\n');
+      } catch (error) {
+        console.error(`[browser] could not write timeout evidence: ${error.message}`);
+      }
+      // No retry and no pass on timeout. Wait for child close as usual, while
+      // the existing allSettled waits for the other independent suite.
+      try {
+        if (group && child.pid) process.kill(-child.pid, 'SIGKILL');
+        else child.kill('SIGKILL');
+      } catch (error) {
+        if (error.code !== 'ESRCH') {
+          console.error(`[browser] group stop failed: ${error.message}`);
+          child.kill('SIGKILL');
+        }
+      }
+    }, timeoutMs);
+  });
+}
+
+function runScript(script, args = []) {
+  return runBrowserProcess(path.join(__dirname, script), args, {
+    label: script,
+    timeoutMs: script === 'browser-smoke.cjs' ? coreDeadlineMs : secondaryDeadlineMs,
   });
 }
 
@@ -51,4 +101,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { runReleaseChecks };
+module.exports = { runReleaseChecks, runBrowserProcess, coreDeadlineMs, secondaryDeadlineMs };

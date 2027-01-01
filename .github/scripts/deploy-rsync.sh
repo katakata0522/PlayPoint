@@ -30,6 +30,10 @@ SSH_OPTIONS=(
 RSYNC_RSH="ssh -p 10022 -i $SSH_KEY -o BatchMode=yes -o IdentitiesOnly=yes -o PubkeyAuthentication=yes -o PreferredAuthentications=publickey -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ForwardAgent=no -o ClearAllForwardings=yes -o RequestTTY=no -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o LogLevel=ERROR -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=2"
 
 DEFAULT_MAX_ATTEMPTS=5
+# Read-only SSH readiness can recover a longer temporary outage before any
+# snapshot or production mutation. Leave the existing mutation retry budgets.
+CONNECTIVITY_MAX_ATTEMPTS=7
+CONNECTIVITY_TIMEOUT_SECONDS=25
 # The full mirror is the only phase that benefits from a longer outage window.
 # Snapshot/cleanup/status publication stay at the smaller default so a recovered
 # deploy cannot spend the rest of the job retrying secondary operations.
@@ -96,6 +100,35 @@ run_with_transient_retry() {
     attempt=$((attempt + 1))
   done
 }
+
+# A bounded public-key-only connection test before the snapshot step. It does
+# not create files, change the verified status, or transfer any release data.
+check_connectivity_once() {
+  local output exit_code
+  if output="$(timeout --kill-after=5s "${CONNECTIVITY_TIMEOUT_SECONDS}s" ssh "${SSH_OPTIONS[@]}" "$REMOTE_HOST" true 2>&1)"; then
+    echo "Xserver SSH readiness confirmed; no production mutation performed."
+    return 0
+  else
+    exit_code=$?
+  fi
+  if [ -n "$output" ]; then printf '%s\n' "$output" >&2; fi
+
+  # An authentication or host-key failure is not a reason to retry or weaken
+  # the trusted connection. The original hardened SSH options stay unchanged.
+  case "${output,,}" in
+    *"permission denied"*|*"host key verification failed"*|*"remote host identification has changed"*|*"bad permissions"*|*"unprotected private key"*|*"invalid format"*|*"no such identity"*)
+      echo "Xserver SSH authentication or host verification failed; no production mutation performed." >&2
+      return 2
+      ;;
+  esac
+  # GNU timeout exit 124/137 is transient only for this read-only probe.
+  if [ "$exit_code" -eq 124 ] || [ "$exit_code" -eq 137 ]; then
+    echo "Xserver readiness probe exceeded its deadline; treating as transient connection failure." >&2
+    return 255
+  fi
+  return "$exit_code"
+}
+
 
 resolve_deploy_source_root() {
   if [ -z "$DEPLOY_SOURCE_ROOT" ]; then
@@ -525,6 +558,15 @@ case "${1:-deploy}" in
     run_with_transient_retry "Deploying via rsync" "$DEPLOY_MAX_ATTEMPTS" deploy_once
     echo "Deployment succeeded!"
     run_with_transient_retry "Verifying remote cleanup" "$DEFAULT_MAX_ATTEMPTS" verify_remote_cleanup_once
+    ;;
+  --check-connectivity)
+    if run_with_transient_retry "Checking Xserver SSH readiness (read-only)" "$CONNECTIVITY_MAX_ATTEMPTS" check_connectivity_once; then
+      :
+    else
+      exit_code=$?
+      echo "Xserver readiness failed before snapshot or production mutation. If the same revision is still current, retry the failed deployment after resolving connectivity; do not bypass the verified backup." >&2
+      exit "$exit_code"
+    fi
     ;;
   --snapshot-verified)
     run_with_transient_retry "Snapshotting verified production" "$DEFAULT_MAX_ATTEMPTS" snapshot_verified_once

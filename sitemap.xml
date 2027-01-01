@@ -158,11 +158,11 @@
   </url>
   <url>
     <loc>https://playpoint-sim.com/blog/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://playpoint-sim.com/latest/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2025-12-25-best-use.html</loc>
@@ -1264,7 +1264,7 @@
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-10-13-play-fest-deals.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-10-24</lastmod>
     <image:image>
       <image:loc>https://playpoint-sim.com/articles/field-photos/2026-10/play-fest-2026-duolingo-app.webp</image:loc>
     </image:image>
@@ -1452,7 +1452,7 @@
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-11-28-fgo-new-year-2027-lucky-bag-play-points.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://playpoint-sim.com/articles/2026-11-28-genshin-starrail-year-end-topup-routes.html</loc>
@@ -2702,5 +2702,23 @@
   <url>
     <loc>https://playpoint-sim.com/articles/2026-12-29-play-points-gold-without-games.html</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://playpoint-sim.com/articles/2026-12-31-still-in-time-play-points-status.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/play-pass-3x-boost-diamond-20261231.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://playpoint-sim.com/articles/field-photos/2026-12/play-pass-3x-boost-platinum-20261231.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://playpoint-sim.com/blog/page/18/</loc>
+    <lastmod>2026-10-04</lastmod>
+  </url>
+  <url>
+    <loc>https://playpoint-sim.com/articles/famipay-google-play-gift-code.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>

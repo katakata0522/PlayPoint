@@ -57,11 +57,8 @@ global.fetch = async input => {
     assert.match(broken.stderr, pattern);
     assert.doesNotMatch(broken.stdout, /SEO health check passed/);
   }
-  for (const mode of ['inline-good', 'inline-spaced-end']) {
-    const inline = run(mode);
-    assert.equal(inline.status, 0, inline.stdout + inline.stderr);
-  }
-  for (const mode of ['inline-missing-adapter', 'inline-missing-library', 'inline-json-only', 'inline-other']) {
+  // Even the previously accepted WordPress-style inline runtime must now fail, for every public article.
+  for (const mode of ['inline-good', 'inline-spaced-end', 'inline-missing-adapter', 'inline-missing-library', 'inline-json-only', 'inline-other']) {
     const broken = run(mode);
     assert.equal(broken.status, 1, broken.stdout + broken.stderr);
     assert.match(broken.stderr, /shared article script missing/);

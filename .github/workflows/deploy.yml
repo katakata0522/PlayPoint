@@ -219,6 +219,13 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
           unset SSH_PRIVATE_KEY_B64
 
+      # Before any snapshot or mirror, recover transient connectivity failures
+      # with a bounded read-only SSH probe. A failure leaves production untouched.
+      - name: Check Xserver connectivity before snapshot
+        id: check_xserver_connectivity
+        if: steps.deploy-impact.outputs.deploy_needed == 'true'
+        run: bash .github/scripts/deploy-rsync.sh --check-connectivity
+
       - name: Snapshot current verified production
         id: snapshot_current_verified_production
         if: steps.deploy-impact.outputs.deploy_needed == 'true'
