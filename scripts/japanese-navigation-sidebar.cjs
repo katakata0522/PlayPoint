@@ -235,7 +235,7 @@ function renderJapaneseArticleFooter({ footerClass = 'site-footer' } = {}) {
   const linksHtml = FOOTER_LINK_ITEMS
     .map(([href, label]) => `    <a href="${href}">${escapeHtml(label)}</a>`)
     .join('\n    <span class="footer-separator" aria-hidden="true">|</span>\n');
-  return `<footer class="${safeClass}">\n  <p class="footer-nav-links">\n${linksHtml}\n  </p>\n  <p class="copyright">© 2026 Play Points まとめニュース / Playポイント計算機 All Rights Reserved.</p>\n  <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>\n</footer>`;
+  return `<footer class="${safeClass}">\n  <p class="footer-nav-links">\n${linksHtml}\n  </p>\n  <p class="copyright">© 2027 Play Points まとめニュース / Playポイント計算機 All Rights Reserved.</p>\n  <p class="site-footer-trademark">Google Play、Google Play ロゴ、Android は Google LLC の商標です。当サイトは個人によって運営される非公式のファンサイト・計算ツールであり、Google LLC および掲載されている各ゲームの配信元・開発会社とは一切関係ありません。</p>\n</footer>`;
 }
 
 function syncFooterHtml(html, footerClass = 'site-footer') {

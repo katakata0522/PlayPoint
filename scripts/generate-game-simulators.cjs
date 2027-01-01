@@ -2401,7 +2401,7 @@ ${readingGuidesHtml}          <section class="section game-source-section">
           <a href="${authorRelative}">${loc.authorTitle}</a>
       </div>
       <p class="site-footer-trademark">${loc.trademarkNotice}</p>
-      <p>© 2026 ${loc.siteName} All Rights Reserved.</p>
+      <p>© 2027 ${loc.siteName} All Rights Reserved.</p>
   </footer>
 
   <script defer src="${assetsRelative}js/analytics-core.js"></script>
@@ -2606,7 +2606,7 @@ function generatePortalPageHtml(localeKey) {
           <a href="${authorRelative}">${loc.authorTitle}</a>
       </div>
       <p class="site-footer-trademark">${loc.trademarkNotice}</p>
-      <p>© 2026 ${loc.siteName} All Rights Reserved.</p>
+      <p>© 2027 ${loc.siteName} All Rights Reserved.</p>
   </footer>
 
   <script defer src="${assetsRelative}js/analytics-core.js"></script>

@@ -305,7 +305,7 @@ function renderSeoPage(localeKey, pageKey, assetVersions, contentModifiedAt = ge
             <a href="/${localeKey}/terms.html">${escapeHtml(locale.termsLabel)}</a>
         </p>
         <p class="site-footer-trademark">${escapeHtml(locale.trademarkNotice)}</p>
-        <p class="copyright">© 2026 PlayPoint Simulation Tool</p>
+        <p class="copyright">© 2027 PlayPoint Simulation Tool</p>
     </footer>
 </main>
 ${pageKey === 'campaign3x' ? '<script defer src="/campaign/3x/compare.js?v=1"></script>\n' : ''}<script defer src="/js/intent-tracking.js?v=${assetVersions.intentTrackingVersion}"></script>
