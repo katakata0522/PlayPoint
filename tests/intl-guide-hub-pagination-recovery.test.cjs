@@ -9,8 +9,10 @@ const searchEngine = require('../js/article-search.js');
 const root = path.resolve(__dirname, '..');
 const hub = fs.readFileSync(path.join(root, 'js/intl-guide-hub.js'), 'utf8');
 
-function fixture({ page = 2, responses = [200], query = 'body-keyword' } = {}) {
+function fixture({ page = 2, responses = [200], query = 'body-keyword', locale = 'en' } = {}) {
   const notices = [];
+  const tracked = [];
+  const sidebarListeners = {};
   const timers = new Map();
   const requests = [];
   let nextTimerId = 0;
@@ -18,11 +20,11 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword' } = {}) {
   const attr = {};
   const base = { dataset: {}, replaceChildren() {}, append() {}, setAttribute() {},
     classList: { toggle() {}, remove() {} }, addEventListener() {} };
-  const start = new URL('https://playpoint-sim.com/en/articles/');
+  const start = new URL('https://playpoint-sim.com/' + locale + '/articles/');
   if (query) start.searchParams.set('pp_q', query);
   if (page > 1) start.searchParams.set('page', String(page));
   const cards = Array.from({ length: 31 }, (_, i) => {
-    const urlPath = '/en/articles/fixture-' + i + '.html';
+    const urlPath = '/' + locale + '/articles/fixture-' + i + '.html';
     const title = i === 0 ? 'One body-keyword refresher' : 'Reading guide ' + i;
     return { ...base, _href: new URL(urlPath, start).href,
       get href() { return this._href; },
@@ -45,13 +47,18 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword' } = {}) {
   const search = { ...base, value: '', addEventListener(n, fn) { listeners[n] = fn; },
     after(node) { notices.push(node); } };
   const grid = { ...base, dataset: { pageSize: '12' }, querySelectorAll: () => cards };
+  const sidebarSearch = { value: '' };
+  const sidebarForm = { querySelector: () => sidebarSearch, addEventListener: (name, fn) => { sidebarListeners[name] = fn; } };
+  grid.scrollIntoView = () => {};
+  grid.closest = () => grid;
   const elements = {
+    '.sidebar-search-form': sidebarForm,
     '[data-guide-grid]': grid, '[data-guide-search]': search, '[data-guide-result]': result,
     '[data-guide-empty]': empty, '[data-guide-page-summary]': pageSummary
   };
   const doc = { body: base, querySelector: name => elements[name] || null, querySelectorAll: () => [],
     createElement: () => ({ ...base, removed: false, remove() { this.removed = true; } }) };
-  const window = { PlayPointSearch: searchEngine, addEventListener() {} };
+  const window = { PlayPointSearch: searchEngine, PlayPointAnalytics: { track: (name, params) => tracked.push({ name, params }) }, addEventListener() {} };
   const storage = { getItem() { return null; } };
   const history = { replaceState() {}, pushState() {} };
   const fetch = async (url) => {
@@ -70,7 +77,8 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword' } = {}) {
   const loaded = new Function('document', 'window', 'location', 'localStorage', 'history', 'fetch',
     'setTimeout', 'clearTimeout', hub);
   loaded(doc, window, start, storage, history, fetch, setTimeout, clearTimeout);
-  return { listeners, search, requests, pageSummary, notices, attr, articles, start,
+  return { listeners, search, requests, pageSummary, notices, attr, articles, start, tracked, result,
+    submit(value) { sidebarSearch.value = value; sidebarListeners.submit({ preventDefault() {} }); },
     index: () => ({ ok: true, status: 200, json: async () => ({ articles }) }),
     async advance(delay) {
       await new Promise(resolve => setImmediate(resolve));
@@ -151,4 +159,64 @@ test('404 does not auto-retry; unsearched pagination does not fetch an index', a
   await missing.advance(350);
   assert.equal(missing.requests.length, 1);
   assert.equal(missing.pageSummary.textContent, '1-1 / 1');
+});
+
+for (const locale of ['en', 'ko', 'tw']) {
+  test(locale + ': input reports all matches, not just the first 12 cards, after the index is ready', async () => {
+    let resolveRequest;
+    const app = fixture({query:'', locale, responses:[() => new Promise(resolve => { resolveRequest = resolve; })]});
+    app.edit('body-keyword');
+    await app.advance(400);
+    assert.deepEqual(app.tracked, []);
+    resolveRequest(app.index());
+    await app.listeners.focus();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(app.tracked, [{name:'search',params:{results_count:31}}]);
+    assert.equal(app.pageSummary.textContent, '1-12 / 31');
+  });
+}
+test('sidebar submit supersedes pending typing and reports the final total only once', async () => {
+  const app = fixture({query:''});
+  app.edit('body-keyword');
+  app.submit('body-keyword');
+  await app.listeners.focus();
+  await app.advance(400);
+  assert.deepEqual(app.tracked, [{name:'search',params:{results_count:31}}]);
+});
+test('failed index does not report fallback zero as a full-search result', async () => {
+  const app = fixture({query:'',responses:[404]});
+  app.edit('missing-private@example.com');
+  await app.advance(400);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(app.tracked, [{name:'search',params:{}}]);
+  assert.equal(JSON.stringify(app.tracked), '[{"name":"search","params":{}}]');
+});
+test('ready index reports a real zero for a query with no matches', async () => {
+  const app = fixture({query:''});
+  app.edit('does-not-exist-private@example.com');
+  await app.listeners.focus();
+  await app.advance(400);
+  assert.deepEqual(app.tracked, [{name:'search',params:{results_count:0}}]);
+});
+
+test('focus without a query preserves the total result label while the index loads', async () => {
+  let resolveRequest;
+  const app = fixture({query:'',responses:[() => new Promise(resolve => { resolveRequest = resolve; })]});
+  assert.equal(app.result.textContent,'31');
+  const pending = app.listeners.focus();
+  assert.equal(app.result.textContent,'31');
+  resolveRequest(app.index()); await pending;
+  assert.equal(app.result.textContent,'31');
+});
+test('a stale debounced search is not sent after a newer query wins the index race', async () => {
+  let resolveRequest;
+  const app = fixture({query:'',responses:[() => new Promise(resolve => { resolveRequest = resolve; })]});
+  app.edit('body-keyword');
+  await app.advance(400);
+  app.edit('not-found');
+  await app.advance(400);
+  resolveRequest(app.index());
+  await app.listeners.focus();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(app.tracked,[{name:'search',params:{results_count:0}}]);
 });

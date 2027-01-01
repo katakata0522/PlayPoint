@@ -60,10 +60,12 @@ test('preflight makes the SEO/security contract a required gate', () => {
   const preflight = read('.github/scripts/preflight.cjs');
   const headAuditIndex = preflight.indexOf("runPhase('送信URLのHead監査'");
   const securityIndex = preflight.indexOf("runPhase('SEO/セキュリティ契約監査'");
-  const regressionIndex = preflight.indexOf("runPhase('全回帰テスト'");
+  const regressionIndex = preflight.indexOf("runPhase('並列回帰テスト'");
+  const deadlineRegressionIndex = preflight.indexOf("runPhase('子プロセス期限回帰テスト'");
   assert.ok(headAuditIndex >= 0, 'SEO head audit missing');
   assert.ok(securityIndex > headAuditIndex, 'security contract should follow SEO head audit');
-  assert.ok(regressionIndex > securityIndex, 'security contract should run before full regression suite');
+  assert.ok(regressionIndex > securityIndex, 'security contract should run before parallel regression suite');
+  assert.ok(deadlineRegressionIndex > regressionIndex, 'deadline regression should run after the parallel suite');
   assert.ok(fs.existsSync(path.join(root, '.github/scripts/security-seo-contract.cjs')));
 });
 

@@ -1857,6 +1857,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `trust-pages-consistency.test.cjs` | 内容・事実・対象範囲 | privacy page describes the affiliate programs that are actually shipped |
 | `tw-rank-cost-intent-boundaries.test.cjs` | 内容・事実・対象範囲 | 台湾100點・levels記事は白金/鑽石総費用ownerへscopeを譲る |
 | `ui-runtime-behavior.test.cjs` | UI・導線 | calculator tab keyboard navigation moves focus/click by WAI-ARIA order and skips disabled tabs |
+| `web-vitals-lifecycle.test.cjs` | 計測・同意・広告 | 非表示時に未配送の観測値を回収して既存の分類値を送信し、未観測値の生成や再送を防ぐ |
 | `weekly-reward-ui.test.cjs` | UI・導線 | ウィークリーリワードUIは既存の日記保存契約を変更せず表示層だけを担当する |
 | `workflow-step-ids.test.cjs` | 公開・CI | duplicate id mapping keys fail even when an if key separates them |
 

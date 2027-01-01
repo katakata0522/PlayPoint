@@ -58,3 +58,47 @@ test('weekly diary exports compliant calendar events while keeping existing sche
     assert.deepEqual(event,['calendar_reminder_added',region,'ical']);
   }
 });
+
+test('Google Calendar link follows the next Friday at interaction time across New Year without changing recurrence or analytics', () => {
+  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+  const { loadCalculatorContext, loadConfigs } = require('./helpers/playpoint-calculator-test-context.cjs');
+  const { getNextFridayCalendarWindow, getWeeklyGoogleCalendarUrl } = loadCalculatorContext();
+  const CONFIGS = loadConfigs(true);
+  const source = fs.readFileSync(path.join(__dirname, '../js/calendar-reminder.js'), 'utf8')
+    .replace(/^import .*;\s*$/gm, '').replace(/^export\s+/gm, '');
+  for (const region of ['JP','US','KR','TW','HK','IN']) {
+    const hour = region === 'US' ? '14' : '01';
+    let now = new Date('2026-12-24T23:59:00Z');
+    const DateAtInteraction = class extends Date { constructor(...args) { super(...(args.length ? args : [now.getTime()])); } };
+    const texts = CONFIGS[region].uiText, handlers = {}, tracked = [];
+    const original = getNextFridayCalendarWindow(region === 'US', now);
+    const button = {href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(texts.calSubject)
+      + '&dates=' + original.start + '/' + original.end + '&recur=RRULE:FREQ=WEEKLY;BYDAY=FR&details=' + encodeURIComponent(texts.calDetails),
+      addEventListener: (event, callback) => { handlers[event] = callback; }};
+    assert.equal(getWeeklyGoogleCalendarUrl(region, texts, now),button.href);
+    const context = { CONFIGS, STATE: {currentRegion: region, dom: {registerGoogleCalBtn:button}},
+      ANALYTICS: {track: (name,payload)=>tracked.push([name,payload.region,payload.calendar_type])},
+      getNextFridayCalendarWindow, getWeeklyGoogleCalendarUrl: (region, texts) => getWeeklyGoogleCalendarUrl(region, texts, now), Date: DateAtInteraction, encodeURIComponent };
+    vm.runInNewContext(source + '\nbindCalendarReminderEvents();',context);
+    const assertUrl = () => {
+      const url = new URL(button.href), expected = getNextFridayCalendarWindow(region === 'US', now);
+      assert.equal(url.origin,'https://calendar.google.com');
+      assert.equal(url.pathname,'/calendar/render');
+      assert.equal(url.searchParams.get('dates'),expected.start + '/' + expected.end);
+      assert.equal(url.searchParams.get('text'),texts.calSubject);
+      assert.equal(url.searchParams.get('details'),texts.calDetails);
+      assert.equal(url.searchParams.get('recur'),'RRULE:FREQ=WEEKLY;BYDAY=FR');
+    };
+    now = new Date('2027-01-01T' + hour + ':00:00Z');
+    handlers.click();
+    assertUrl();
+    assert.deepEqual(tracked,[['calendar_reminder_added',region,'google']]);
+    now = new Date('2027-01-08T' + hour + ':00:00Z');
+    handlers.focus();
+    assertUrl();
+    now = new Date('2027-01-15T' + hour + ':00:00Z');
+    handlers.pointerdown();
+    assertUrl();
+    assert.deepEqual(tracked,[['calendar_reminder_added',region,'google']]);
+  }
+});

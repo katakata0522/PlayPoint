@@ -36,6 +36,8 @@
   let sortIsExplicit = false;
   let currentPage = 1;
   let searchTimer;
+  let searchMeasurementId = 0;
+  let matchedCount = cards.length;
   let bodySearchStatus = 'idle';
   const loadingCopy = { en: 'Searching article text…', ko: '본문 검색 중…', tw: '正在搜尋內文…' }[locale];
   const categories = categoryFilter
@@ -261,6 +263,7 @@
       grid.append(card);
     }
     const visible = matched.length;
+    matchedCount = visible;
     const totalPages = Math.max(1, Math.ceil(visible / PAGE_SIZE));
     const page = Math.max(1, Math.min(currentPage, totalPages));
     // 仮のタイトル検索件数で、URLから受け取ったページ番号を上書きしない。
@@ -313,6 +316,15 @@
     writeUrl(true);
   });
   [gameFilter, topicFilter].filter(Boolean).forEach(select => select.addEventListener('change', () => { currentPage = 1; applyFilters(); writeUrl(true); trackFilter(); }));
+  // 計測はページ内の表示件数ではなく、検索全体の件数を使う。
+  // 本文検索の取得待ち・失敗を0件と誤認しない。検索語そのものは渡さない。
+  async function trackSearchResults(id) {
+    const query = search.value.trim();
+    if (query && bodySearchStatus === 'loading') await bodySearchPromise;
+    if (id !== searchMeasurementId || search.value.trim() !== query) return;
+    const params = query && bodySearchStatus !== 'ready' ? {} : { results_count: matchedCount };
+    window.PlayPointAnalytics?.track('search', params);
+  }
   search.addEventListener('focus', loadBodySearch, { once: true });
   search.addEventListener('input', () => {
     syncSidebarSearch();
@@ -326,10 +338,11 @@
     const retryBodySearch = hasQuery && bodySearchStatus === 'failed';
     if (hasQuery && !retryBodySearch) loadBodySearch();
     clearTimeout(searchTimer);
+    const measurementId = ++searchMeasurementId;
     searchTimer = setTimeout(() => {
       // 障害中の再取得は入力が止まってから。入力のたびに通信し直さない。
       if (retryBodySearch && search.value.trim()) loadBodySearch();
-      window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length });
+      trackSearchResults(measurementId);
     }, 400);
   });
   sidebarForm?.addEventListener('submit', (event) => {
@@ -344,7 +357,8 @@
     applyFilters();
     writeUrl(true);
     if (hasQuery) loadBodySearch();
-    window.PlayPointAnalytics?.track('search', { results_count: cards.filter(card => !card.hidden).length });
+    clearTimeout(searchTimer);
+    trackSearchResults(++searchMeasurementId);
     const section = grid.closest('.intl-hub-browser') || grid;
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -372,7 +386,7 @@
     bodySearchNotice?.remove();
     bodySearchNotice = null;
     bodySearchStatus = 'loading';
-    updateResult(cards.filter(card => !card.hidden).length);
+    updateResult(matchedCount);
     bodySearchPromise = fetchBodySearchIndex().then(index => {
       const byPath = new Map(index.articles.map(article => [article.path, article]));
       articles = articles.map(article => byPath.get(article.path) || article);

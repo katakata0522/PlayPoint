@@ -24,6 +24,10 @@ const testFiles = fs.readdirSync(path.join(root, 'tests'))
   .filter(file => file.endsWith('.test.cjs'))
   .sort()
   .map(file => 'tests/' + file);
+// 子プロセスの実時間を検査する既存1秒fixtureは、他のNode workerの起動競合を
+// 混ぜずに検査する。期限・assertion・実子/孫の停止確認は変更しない。
+const processDeadlineTest = 'tests/release-browser-timeout.test.cjs';
+const parallelRegressionFiles = testFiles.filter(file => file !== processDeadlineTest);
 // 全回帰は圧縮前に一度実行済み。圧縮後はCSS圧縮・asset version同期によって
 // 実際に変わる配信境界（公開HTML/モジュール参照/Service Worker）だけ再検査する。
 const postMinifyTestFiles = [
@@ -48,7 +52,8 @@ const phases = createPhaseRunner({ outputPath: path.join(evidenceDir(), 'preflig
 const phaseConfig = {
   'JavaScript構文検証': { id: 'syntax', deterministic: true },
   '生成物の再現性検証': { id: 'build-output', deterministic: true },
-  '全回帰テスト': { id: 'regression', dependsOn: ['required-tests'] },
+  '並列回帰テスト': { id: 'regression', dependsOn: ['required-tests'] },
+  '子プロセス期限回帰テスト': { id: 'process-deadline-regression', dependsOn: ['required-tests'] },
   '公開アセット圧縮': { id: 'minify', dependsOn: ['syntax', 'public-files', 'build-output', 'required-tests'] },
   '圧縮後JavaScript構文検証': { id: 'post-minify-syntax', dependsOn: ['minify'], deterministic: true },
   '圧縮後の配信境界回帰テスト': { id: 'post-minify-tests', dependsOn: ['minify', 'post-minify-syntax'] }
@@ -77,8 +82,8 @@ function restoreMutableFiles() {
 
 // 同じテスト実行を端末と保存済み証跡へ出力する。再実行や判定の書換えは行わない。
 // 出力先は公開tree外の既存CI証跡ディレクトリ。失敗時も既存always()保管で取得できる。
-function testArgs(files, reportName) {
-  const concurrency = Math.min(8, Math.max(4, (os.availableParallelism ? os.availableParallelism() : 2) * 2));
+function testArgs(files, reportName, isolated = false) {
+  const concurrency = isolated ? 1 : Math.min(8, Math.max(4, (os.availableParallelism ? os.availableParallelism() : 2) * 2));
   return ['--test', `--test-concurrency=${concurrency}`, '--test-reporter=tap', '--test-reporter-destination=stdout',
     '--test-reporter=tap', '--test-reporter-destination=' + path.join(evidenceDir(), reportName), ...files];
 }
@@ -118,10 +123,11 @@ function verifyRequiredPublicFiles() {
 
 function verifyRequiredTests() {
   if (testFiles.length === 0) throw new Error('全回帰テストが空です。自動探索へフォールバックしません。');
-  for (const relativePath of postMinifyTestFiles) {
+  if (!parallelRegressionFiles.length) throw new Error('並列回帰テストが空です。');
+  for (const relativePath of [...postMinifyTestFiles, processDeadlineTest]) {
     const absolutePath = path.join(root, relativePath);
     if (!fs.existsSync(absolutePath) || !fs.statSync(absolutePath).isFile() || !testFiles.includes(relativePath)) {
-      throw new Error('圧縮後の必須配信境界テストがありません: ' + relativePath);
+      throw new Error('必須回帰テストがありません: ' + relativePath);
     }
   }
 }
@@ -181,7 +187,8 @@ try {
     path.join(evidenceDir(), 'navigation-source-map')
   ]);
   runPhase('公開記事の到達性・クリック深度観測', process.execPath, ['scripts/site-click-depth.cjs']);
-  runPhase('全回帰テスト', process.execPath, testArgs(testFiles, 'regression.tap'));
+  runPhase('並列回帰テスト', process.execPath, testArgs(parallelRegressionFiles, 'regression.tap'));
+  runPhase('子プロセス期限回帰テスト', process.execPath, testArgs([processDeadlineTest], 'regression-process-deadline.tap', true));
   runPhase('ads.txt検証', process.execPath, ['.github/scripts/check-ads-txt.cjs']);
   runPhase('公開アセット圧縮', process.execPath, ['.github/scripts/minify.cjs']);
   runPhase('圧縮後JavaScript構文検証', process.execPath, ['.github/scripts/verify-js-syntax.cjs', '--changed', syntaxSnapshot]);

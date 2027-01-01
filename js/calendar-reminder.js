@@ -1,13 +1,19 @@
 'use strict';
 
-import { CONFIGS, STATE, ANALYTICS, getNextFridayCalendarWindow } from './config.js';
+import { CONFIGS, STATE, ANALYTICS, getNextFridayCalendarWindow, getWeeklyGoogleCalendarUrl } from './config.js';
 
 export function bindCalendarReminderEvents() {
     if (STATE.dom.downloadIcalBtn) {
         STATE.dom.downloadIcalBtn.addEventListener('click', () => downloadICS());
     }
     if (STATE.dom.registerGoogleCalBtn) {
-        STATE.dom.registerGoogleCalBtn.addEventListener('click', () => {
+        const button = STATE.dom.registerGoogleCalBtn;
+        // 長時間開いた画面でも、操作時点からの次回予定を既存の同じルールで生成する。
+        const refreshLink = () => { button.href = getWeeklyGoogleCalendarUrl(STATE.currentRegion, CONFIGS[STATE.currentRegion].uiText); };
+        button.addEventListener('focus', refreshLink);
+        button.addEventListener('pointerdown', refreshLink);
+        button.addEventListener('click', () => {
+            refreshLink();
             ANALYTICS.track('calendar_reminder_added', {
                 region: STATE.currentRegion,
                 calendar_type: 'google'

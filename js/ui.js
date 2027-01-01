@@ -1,6 +1,6 @@
 'use strict';
 
-import { CONFIGS, STATE, CONSTANTS, getNextFridayCalendarWindow } from './config.js';
+import { CONFIGS, STATE, CONSTANTS, getWeeklyGoogleCalendarUrl } from './config.js';
 
 const HTML_TEXT_KEYS = new Set(['siteDescription', 'warningRate', 'guestNotice']);
 const LOCALIZED_PAGE_PREFIXES = ['/en/', '/ko/', '/tw/', '/hk/', '/in/'];
@@ -237,12 +237,7 @@ export const UI = {
 
         const gcalBtn = document.getElementById('register-google-cal-btn');
         if (gcalBtn) {
-            const text = texts.calSubject;
-            const details = texts.calDetails;
-            const calendarWindow = getNextFridayCalendarWindow(STATE.currentRegion === 'US');
-            const dates = `${calendarWindow.start}/${calendarWindow.end}`;
-            const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${dates}&recur=RRULE:FREQ=WEEKLY;BYDAY=FR&details=${encodeURIComponent(details)}`;
-            gcalBtn.href = gcalUrl;
+            gcalBtn.href = getWeeklyGoogleCalendarUrl(STATE.currentRegion, texts);
         }
 
         bindLazyHomeExperience();

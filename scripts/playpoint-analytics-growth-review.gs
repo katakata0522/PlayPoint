@@ -178,10 +178,11 @@ function playPointGrowthTrafficGrid_(period, sources, timestamp) {
     if (entryKnown) { matched += b.n; unknown += unknownCount; }
     total += b.n; totalPv += b.pv;
     if (playPointReaderParameterMissing_(source[0]) || /\(not set\)/i.test(source[0])) unknownSource += b.n;
+    var entryDetail = !entryKnown && good('ENTRY') ? '。流入元セッション '+b.n+'、'+(l ? '入口内訳合計 '+l.total+'、差 '+(l.total-b.n) : '入口行なし・差は未評価')+'。差は欠落と断定しない' : '';
     grid.push(['流入元別',source[0],source[1],'',b.n,b.users,b.pv,playPointGrowthRatio_(b.engaged,b.n),money,success,
       success === '' ? '' : b.n > 0 ? success / b.n * 100 : '',unknownCount,
       unknownCount === '' ? '' : playPointGrowthRatio_(unknownCount,b.n),state,
-      '成功/100セッションはイベント頻度。広告収益はGA4の観測値。未返却の成果/収益は空欄。']);
+      '成功/100セッションはイベント頻度。広告収益はGA4の観測値。未返却の成果/収益は空欄'+entryDetail+'。']);
     if (l) l.rows.filter(function(x) { return playPointReaderParameterMissing_(x.path) || x.n >= 5; })
       .sort(function(a,b) {
         return Number(playPointReaderParameterMissing_(b.path))-Number(playPointReaderParameterMissing_(a.path)) || b.n-a.n;
@@ -211,15 +212,16 @@ function playPointGrowthTrafficGrid_(period, sources, timestamp) {
     });
   }
   if (orphan) grid.push(['照合警告','','','','','','','','','','','','','ENTRY_MISMATCH','流入元の集計に対応しない入口セッション: '+orphan]);
-  var totalMatches = false;
+  var totalMatches = false, totalDetail = '独立全体未取得。';
   if (good('TOTAL') && sources.TOTAL.rows.length === 1) {
     var totals = sources.TOTAL.rows[0];
-    totalMatches = playPointGrowthCount_(totals.sessions,'total sessions') === total &&
-      playPointGrowthCount_(totals.screenPageViews,'total PV') === totalPv;
+    var expectedSessions = playPointGrowthCount_(totals.sessions,'total sessions'), expectedPv = playPointGrowthCount_(totals.screenPageViews,'total PV');
+    totalMatches = expectedSessions === total && expectedPv === totalPv;
+    totalDetail = '独立セッション '+expectedSessions+'、内訳合計 '+total+'、差 '+(total-expectedSessions)+'。独立PV '+expectedPv+'、内訳合計 '+totalPv+'、差 '+(totalPv-expectedPv)+'。';
   }
   if (!totalMatches) {
     partial = true;
-    grid.push(['照合警告','','','','','','','','','','','','','TOTAL_MISMATCH','独立取得した全体セッション/PVと内訳が一致しない、または未取得。全体の入口不明率は保留。']);
+    grid.push(['照合警告','','','','','','','','','','','','','TOTAL_MISMATCH',totalDetail+'全体の入口不明率は保留。差は欠落と断定しない。']);
   }
   var state = partial ? 'PARTIAL' : concentrationAlerts.length?'CHECK':'OK';
   grid[4][2] = '偏り調査 '+concentrationAlerts.length+'件 / 全体照合 ' + (totalMatches ? 'OK' : '未確認') + ' / 不明参照元 ' + unknownSource + 'セッション / 入口照合 ' + matched + '/' + total + 'セッション / 照合済みの入口不明 ' + unknown + '。全体率は全セグメント一致時のみ。';
@@ -335,15 +337,17 @@ function playPointGrowthSearchCandidates_(grid,today) {
     throw new Error('検索語×ページのヘッダー不一致');
   }
   var periods=Object.create(null), byQuery=Object.create(null), seen=Object.create(null);
-  var anchors=0, queryVariants=0, ambiguousQueries=0;
+  var anchors=0, queryVariants=0, httpVariants=0, ambiguousQueries=0;
   grid.slice(1).forEach(function(row) {
     if (!row[1] && !row[2]) return;
     var query=String(row[1]||''), url=String(row[2]||''), period=String(row[7]||'');
-    if (row[1]==='' || row[1]===null || row[1]===undefined || !/^https:\/\/playpoint-sim\.com\//.test(url) || row[8]!=='FINAL') throw new Error('検索語×ページに未確定・不正な行');
+    if (row[1]==='' || row[1]===null || row[1]===undefined || !/^https?:\/\/playpoint-sim\.com\//.test(url) || row[8]!=='FINAL') throw new Error('検索語×ページに未確定・不正な行');
     var match=/^(\d{4}-\d{2}-\d{2}) ～ (\d{4}-\d{2}-\d{2})$/.exec(period);
     if (!match || !playPointMaintenanceIsoDate_(match[1]) || !playPointMaintenanceIsoDate_(match[2]) ||
         match[1]>match[2] || match[2]>=today) throw new Error('検索語×ページの期間が不正');
     periods[period]=true;
+    // GSCの同一ホストHTTP旧URLは原表に残す。HTTPS候補との合算やURLの書換えはしない。
+    if (url.indexOf('http://')===0) { httpVariants++;return; }
     // 旧シートの数値/日付化された検索語は元の文字列が不明。候補にせず件数を報告する。
     if(typeof row[1]!=='string'){ambiguousQueries++;return;}
     if (url.indexOf('#')>=0) { anchors++;return; }
@@ -377,8 +381,8 @@ function playPointGrowthSearchCandidates_(grid,today) {
   });
   candidates.sort(function(a,b){return Number(a.state!=='REVIEW')-Number(b.state!=='REVIEW')||
     (Number(b.scenarios[1]||0)-Number(a.scenarios[1]||0))||b.imp-a.imp;});
-  return {state:stale?'STALE':ambiguousQueries?'PARTIAL_QUERY_TYPE':'OK',period:dates[0],candidates:candidates,excludedAnchors:anchors,excludedAmbiguousQueries:ambiguousQueries,
-    detail:'API可視範囲の候補のみ。アンカー除外 '+anchors+'行・クエリ付きURL除外 '+queryVariants+'行・原文未確認の非文字列検索語除外 '+ambiguousQueries+'行。検索語ごとに主候補1URL、競合候補は試算保留。'};
+  return {state:stale?'STALE':ambiguousQueries?'PARTIAL_QUERY_TYPE':'OK',period:dates[0],candidates:candidates,excludedAnchors:anchors,excludedHttpVariants:httpVariants,excludedAmbiguousQueries:ambiguousQueries,
+    detail:'API可視範囲の候補のみ。アンカー除外 '+anchors+'行・クエリ付きURL除外 '+queryVariants+'行・HTTP旧URL除外 '+httpVariants+'行・原文未確認の非文字列検索語除外 '+ambiguousQueries+'行。検索語ごとに主候補1URL、競合候補は試算保留。'};
 }
 
 function playPointGrowthOpportunityGrid_(daily,end,pages,search,timestamp) {

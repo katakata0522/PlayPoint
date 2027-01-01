@@ -6,8 +6,8 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { runPreflight } = require('./helpers/preflight-fixture.cjs');
 
-for (const missing of ['static-calculator-delivery.test.cjs', 'runtime-module-guards.test.cjs']) {
-  test(`必須配信境界 ${missing} が欠けたら検査を黙って減らさない`, t => {
+for (const missing of ['static-calculator-delivery.test.cjs', 'runtime-module-guards.test.cjs', 'release-browser-timeout.test.cjs']) {
+  test(`必須回帰 ${missing} が欠けたら検査を黙って減らさない`, t => {
     const result = runPreflight(t, { missing: [missing] });
     assert.equal(result.exitCode, 1);
     assert.equal(result.report.passed, false);
@@ -30,11 +30,13 @@ test('全回帰は圧縮前、配信境界は圧縮後の構文検査に続け�
   const commands = result.calls.map(c => c.args);
   const minify = commands.findIndex(a => a[0] === '.github/scripts/minify.cjs');
   const regressions = commands.map((a, i) => ({ a, i })).filter(({ a }) => a[0] === '--test');
-  assert.equal(regressions.length, 2, '同じ全量を二重実行しない');
-  assert.ok(regressions[0].i < minify && regressions[1].i > minify);
+  assert.equal(regressions.length, 3, '全回帰を二群に分け、配信境界だけ再検査する');
+  assert.ok(regressions[0].i < regressions[1].i && regressions[1].i < minify && regressions[2].i > minify);
   assert.deepEqual(new Set(regressions[0].a.filter(arg => !arg.startsWith('--'))), new Set(['tests/example.test.cjs', 'tests/static-calculator-delivery.test.cjs', 'tests/runtime-module-guards.test.cjs']));
-  assert.deepEqual(new Set(regressions[1].a.filter(arg => !arg.startsWith('--'))), new Set(['tests/static-calculator-delivery.test.cjs', 'tests/runtime-module-guards.test.cjs']));
-  assert.ok(commands.slice(minify + 1, regressions[1].i).some(a => a[0] === '.github/scripts/verify-js-syntax.cjs'));
+  assert.deepEqual(regressions[1].a.filter(arg => !arg.startsWith('--')), ['tests/release-browser-timeout.test.cjs']);
+  assert.ok(regressions[1].a.includes('--test-concurrency=1'));
+  assert.deepEqual(new Set(regressions[2].a.filter(arg => !arg.startsWith('--'))), new Set(['tests/static-calculator-delivery.test.cjs', 'tests/runtime-module-guards.test.cjs']));
+  assert.ok(commands.slice(minify + 1, regressions[2].i).some(a => a[0] === '.github/scripts/verify-js-syntax.cjs'));
   assert.equal(result.css, '/* original */', '通常検証は配信用差分を残さない');
 });
 
@@ -44,7 +46,7 @@ test('圧縮後の構文エラーは配信境界を止め、全体を失敗に�
   } });
   assert.equal(result.exitCode, 1);
   assert.equal(result.report.passed, false);
-  assert.equal(result.calls.filter(c => c.args[0] === '--test').length, 1);
+  assert.equal(result.calls.filter(c => c.args[0] === '--test').length, 2);
   assert.equal(result.css, '/* original */');
 });
 
@@ -95,13 +97,13 @@ for (const prepareDeploy of [false, true]) {
     } });
     assert.equal(result.exitCode, 0);
     assert.equal(result.report.passed, true);
-    assert.equal(executions.length, 2, '全量1回＋圧縮後の配信境界1回');
-    assert.notEqual(executions[0].file, executions[1].file, '圧縮後の結果で全回帰の証跡を上書きしない');
+    assert.equal(executions.length, 3, '全回帰2群を各1回＋圧縮後配信境界1回');
+    assert.equal(new Set(executions.map(e => e.file)).size, 3, '3群の実TAPを上書きしない');
     for (const [index, { file, executed }] of executions.entries()) {
       const saved = fs.readFileSync(file, 'utf8');
       assert.equal(executed.status, 0);
       assert.equal(saved, executed.stdout, '保存内容は実際の端末TAPと一致する');
-      assert.match(saved, new RegExp(`^# tests ${index === 0 ? 3 : 2}$`, 'm'));
+      assert.match(saved, new RegExp(`^# tests ${[3, 1, 2][index]}$`, 'm'));
       assert.match(saved, /^# fail 0$/m);
     }
     assert.equal(result.css, prepareDeploy ? '/* prepared */' : '/* original */');
@@ -148,4 +150,30 @@ test('結果の保存先が書き込めない場合も成功として本番へ�
   assert.equal(result.exitCode, 1);
   assert.equal(result.report.passed, false);
   assert.equal(result.report.phases.find(p => p.id === 'regression').classification, 'CHECK_FAIL');
+});
+
+// 分離した期限テストの失敗も全体をfailにし、TAPと他群の結果を残す。
+test('子プロセス期限回帰だけの失敗を見逃さず、後続成功でも失敗を維持する', t => {
+  let deadline;
+  const result = runPreflight(t, { commandResult(call, calls, options) {
+    if (call.args[0] !== '--test') return { status: 0 };
+    if (call.args.includes('tests/release-browser-timeout.test.cjs')) {
+      fs.writeFileSync(path.join(options.cwd, 'tests/release-browser-timeout.test.cjs'),
+        "require('node:test')('deadline failure', () => { require('node:assert/strict').fail('deadline evidence'); });\n");
+      const executed = executeFixtureTests(call, options);
+      deadline = { file: reportPath(call), executed };
+      return executed;
+    }
+    return executeFixtureTests(call, options);
+  } });
+  assert.equal(result.exitCode, 1);
+  assert.equal(result.report.passed, false);
+  assert.equal(result.report.phases.find(p => p.id === 'regression').classification, 'PASS');
+  assert.equal(result.report.phases.find(p => p.id === 'process-deadline-regression').classification, 'CHECK_FAIL');
+  assert.equal(result.report.phases.find(p => p.id === 'post-minify-tests').classification, 'PASS');
+  assert.equal(deadline.executed.status, 1);
+  const saved = fs.readFileSync(deadline.file, 'utf8');
+  assert.match(saved, /not ok \d+ - deadline failure/);
+  assert.match(saved, /deadline evidence/);
+  assert.match(saved, /^# fail 1$/m);
 });

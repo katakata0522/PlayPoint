@@ -545,6 +545,29 @@ test("P2 URL Inspection stays bounded to critical and top-search URLs and record
   assert.match(data[1][13], /fixture URL failure/);
   assert.equal(data.at(-1)[12], 'OK', '個別URL失敗で後続処理を止めない');
 });
+test('URL検査はフラグメント別の観測表示を合算して30件の優先順位を決める', () => {
+  const { context } = loadP12Runtime();
+  const row = (url, impressions) => ['', '', url, '', impressions];
+  const root = 'https://playpoint-sim.com/';
+  const candidates = Array.from({length:19}, (_, i) => row(root + 'priority-' + i, 300-i));
+  candidates.push(row(root+'a#first',60), row(root+'a#second',60),
+    row(root+'b',100), row(root+'games/#old',10000),
+    row('https://example.com/a#first',99999), row(root+'a?separate=1',80));
+  const gsc = {getLastRow:()=>candidates.length+1,getLastColumn:()=>9,getRange:()=>({getValues:()=>candidates})};
+  const priority = context.playPointP12BuildInspectionPriority_({getSheetByName:()=>gsc});
+  assert.equal(priority.length,30);
+  assert.equal(priority.at(-1).url,root+'a');
+  assert.equal(priority.at(-1).source,'TOP_GSC_IMPRESSIONS');
+  assert.equal(priority.filter(item=>item.url===root+'games/').length,1);
+  assert.ok(priority.every(item=>!item.url.includes('#')));
+  assert.ok(!priority.some(item=>item.url===root+'b'));
+  // フラグメントだけをまとめる。検索パラメータの別URLは混ぜない。
+  assert.ok(!priority.some(item=>item.url===root+'a?separate=1'));
+  candidates.splice(0,3);
+  const smaller = context.playPointP12BuildInspectionPriority_({getSheetByName:()=>gsc});
+  assert.ok(smaller.some(item=>item.url===root+'a?separate=1'));
+  assert.ok(smaller.some(item=>item.url===root+'a'));
+});
 test("P1/P2 health reporting failures are logged instead of being silently swallowed", () => {
   const { context } = loadP12Runtime();
   const logs = [];
