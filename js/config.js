@@ -55,6 +55,12 @@ export function getNextFridayCalendarWindow(isGlobalTime, baseDate = new Date())
     };
 }
 
+export function getWeeklyGoogleCalendarUrl(region, texts, now = new Date()) {
+    const calendarWindow = getNextFridayCalendarWindow(region === 'US', now);
+    const dates = `${calendarWindow.start}/${calendarWindow.end}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(texts.calSubject)}&dates=${dates}&recur=RRULE:FREQ=WEEKLY;BYDAY=FR&details=${encodeURIComponent(texts.calDetails)}`;
+}
+
 export const CONFIGS = {
     'JP': {
         lang: "ja",

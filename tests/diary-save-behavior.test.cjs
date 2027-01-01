@@ -129,6 +129,7 @@ function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = n
     prizeSelect,
     button,
     diary: context.__DIARY,
+    context,
     pure: context.__DIARY_PURE,
     dispatchedEvents,
     get engagedCalls() { return engagedCalls; },
@@ -629,4 +630,42 @@ test('restore refuses duplicate accepted diary keys without losing saved or past
   ];
   for(const raw of cases){const r=createGuardedStorageRuntime(existing);r.paste.value=raw;r.restore();assert.equal(r.read(key),existing,raw);assert.deepEqual(r.writes,[],raw);assert.equal(r.paste.value,raw);assert.deepEqual(r.toasts,[['import-error','error']],raw);}
   const r=createGuardedStorageRuntime(existing);r.paste.value='{"metadata":{"a":1,"a":2},"2026":{"08":{"01":{"points":"11"}}}}';r.restore();assert.equal(JSON.parse(r.read(key))[2026][8][1].points,'11');assert.equal(r.paste.value,'');
+});
+
+
+test('selected month preserves uncommitted rows without changing clean refresh or other month navigation', () => {
+  for (const entry of [
+    { saved:'', value:'', savedPrize:'', prize:'', dirty:false },
+    { saved:'125', value:'125', savedPrize:'Silver', prize:'Silver', dirty:false },
+    { saved:'', value:'137', savedPrize:'', prize:'', dirty:true },
+    { saved:'', value:'0', savedPrize:'', prize:'', dirty:true },
+    { saved:'', value:'', savedPrize:'', prize:'Silver', dirty:true },
+    { saved:'125', value:'', savedPrize:'Silver', prize:'Silver', dirty:true },
+    { saved:'', value:'', savedPrize:'', prize:'', badInput:true, dirty:true }
+  ]) {
+    for (let month=1; month<=12; month++) {
+      const r=createRuntime();
+      const {context,diary}=r;
+      const buttons=[];
+      const field={value:entry.value, validity:{badInput:!!entry.badInput}};
+      const prize={value:entry.prize, options:[{value:''}]};
+      const row={dataset:{savedPoints:entry.saved,savedPrize:entry.savedPrize},querySelector(selector){return selector==='input[type="number"]'?field:selector==='select'?prize:null;}};
+      context.STATE.diaryState.currentMonth=month;
+      context.STATE.dom.weekInputs.querySelectorAll=selector=>selector==='.week-row'?[row]:[];
+      context.STATE.dom.monthSelector={innerHTML:'',appendChild(b){buttons.push(b)}};
+      context.document.createElement=()=>({dataset:{},classList:{add(){}},addEventListener(name,cb){if(name==='click')this.click=cb;}});
+      let redraw=0;
+      diary.renderDiary=()=>{redraw++;};
+      diary.renderMonthSelector();
+      buttons[month-1].click();
+      buttons[month-1].click();
+      assert.equal(redraw,entry.dirty?0:2);
+      assert.equal(context.STATE.diaryState.currentMonth,month);
+      const other=month===12?1:month+1;
+      buttons[other-1].click();
+      assert.equal(redraw,entry.dirty?1:3);
+      assert.equal(context.STATE.diaryState.currentMonth,other);
+      assert.deepEqual(r.savedValues,[]);
+    }
+  }
 });
