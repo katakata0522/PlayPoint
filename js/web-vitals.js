@@ -52,6 +52,7 @@ export function initWebVitalsMonitoring() {
 
     const values = new Map();
     const sent = new Set();
+    const observers = [];
 
     const remember = (name, value) => {
         if (!Number.isFinite(value) || value < 0) return;
@@ -62,6 +63,7 @@ export function initWebVitalsMonitoring() {
         try {
             const observer = new PerformanceObserver(list => callback(list.getEntries()));
             observer.observe(options);
+            observers.push({ observer, callback });
         } catch (error) {
             // 未対応ブラウザでは、その指標だけを静かに無効化する。
         }
@@ -89,6 +91,12 @@ export function initWebVitalsMonitoring() {
     }, { type: 'event', buffered: true, durationThreshold: 40 });
 
     const send = () => {
+        // ページ非表示時、callback配送前に待機している観測値も回収する。
+        for (const { observer, callback } of observers) {
+            if (typeof observer.takeRecords !== 'function') continue;
+            const entries = observer.takeRecords();
+            if (entries.length) callback(entries);
+        }
         const pageGroup = getPageGroup();
         const releaseVersion = getReleaseVersion();
         for (const [name, value] of values) {
