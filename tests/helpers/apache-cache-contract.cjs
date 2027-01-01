@@ -133,8 +133,9 @@ async function assertCacheContract(source, { outputFile = '' } = {}) {
     report.wordpressBlogAssets = { passed: true, basicAuthenticationInherited: true, parentCspUnchanged: true, privateImmutable200: true, privateImmutable304: true, unauthorized401NoStore: true, missing404NoStore: true, assetSha256Matched: true };
     if (outputFile) fs.writeFileSync(outputFile, JSON.stringify(report, null, 2) + '\n');
     console.log('Apache staging blog static assets/authentication/cache: passed');
-    if (source.includes('# BEGIN PlayPoint one-article WordPress pilot')) {
-      // 実Apacheで目印OFF→ON→OFFを確認する。PHP自体の実行は別の実WP検証が担当する。
+    {
+      // Retired pilot: the public path must stay static with or without the old marker;
+      // CMS files, login privacy, and the old staging host stay untouched.
       const cms = path.join(root, 'cms');
       fs.mkdirSync(cms, { recursive: true, mode: 0o755 });
       const cmsConfig = fs.readFileSync(path.join(__dirname, '../../.github/fixtures/wordpress-cms.htaccess'), 'utf8');
@@ -146,33 +147,36 @@ async function assertCacheContract(source, { outputFile = '' } = {}) {
       fs.writeFileSync(path.join(root, article.slice(1)), 'static-article-fixture\n');
       fs.writeFileSync(path.join(root, 'articles/other.html'), 'other-article-fixture\n');
       const get = pathname => request(new URL(pathname, baseUrl));
-      const off = await get(article + '?source=check');
-      assert.equal(off.status, 200); assert.equal(off.body, 'static-article-fixture\n');
+      const assertStatic = result => {
+        assert.equal(result.status, 200);
+        assert.equal(result.body, 'static-article-fixture\n');
+        assert.equal(result.headers.get('location'), null);
+        assert.equal(result.headers.get('x-robots-tag'), null, '公開記事へCMSのnoindexを漏らさない');
+        assert.ok(!(result.headers.get('vary') || '').includes('*'), '公開記事へCMSの保存拒否を漏らさない');
+      };
+      assertStatic(await get(article + '?source=check'));
       const marker = path.join(cms, '.playpoint-fest-enabled');
       fs.writeFileSync(marker, '');
-      const on = await get(article + '?source=check');
-      assert.equal(on.status, 200); assert.equal(on.body, 'wordpress-fixture\n');
-      assert.equal(on.headers.get('location'), null);
-      assert.equal(on.headers.get('x-robots-tag'), null, '公開記事へCMSのnoindexを漏らさない');
-      assert.ok(!(on.headers.get('vary') || '').includes('*'), '公開記事へCMSの保存拒否を漏らさない');
+      assertStatic(await get(article + '?source=check'));
+      assertStatic(await get(article));
       const other = await get('/articles/other.html');
+      assert.equal(other.status, 200);
       assert.equal(other.body, 'other-article-fixture\n');
-      assert.equal((await request(new URL(article, baseUrl), 'stg.playpoint-sim.com')).body, 'static-article-fixture\n');
+      assertStatic(await request(new URL(article, baseUrl), 'stg.playpoint-sim.com'));
       const login = await get('/cms/wp-login.php');
-      assert.equal(login.status, 200); assert.match(login.headers.get('x-robots-tag'), /noindex/);
+      assert.equal(login.status, 200);
+      assert.match(login.headers.get('x-robots-tag'), /noindex/);
       assert.ok((login.headers.get('vary') || '').split(',').some(v => v.trim() === '*'));
-      // PHP/DBに依存しない切り戻しを、転送先ファイルが故障した条件でも検証する。
       fs.renameSync(path.join(cms, 'index.php'), path.join(cms, 'index.php.off'));
-      const broken = await get(article); assert.notEqual(broken.status, 200);
+      assertStatic(await get(article));
       fs.renameSync(marker, marker + '.off');
-      const restored = await get(article);
-      assert.equal(restored.status, 200); assert.equal(restored.body, off.body);
-      report.wordpressPilot = { passed: true, offOnOff: true, sameUrlNoRedirect: true, unrelatedPathAndHostPreserved: true, publicNoindexAbsent: true, privateLoginNoindexAndVary: true, rollbackWithoutPhp: true, cmsHtaccessSha256: createHash('sha256').update(cmsConfig).digest('hex') };
+      assertStatic(await get(article));
+      report.wordpressPilot = { passed: true, retired: true, markerOffOnOffStatic: true, sameUrlNoRedirect: true, unrelatedPathAndHostPreserved: true, publicNoindexAbsent: true, privateLoginNoindexAndVary: true, staticWithoutPhp: true, cmsHtaccessSha256: createHash('sha256').update(cmsConfig).digest('hex') };
       if (outputFile) {
         fs.mkdirSync(path.dirname(outputFile), {recursive: true});
         fs.writeFileSync(outputFile, JSON.stringify(report, null, 2) + '\n');
       }
-      console.log('Apache one-article routing and private CMS headers: passed');
+      console.log('Apache retired one-article routing and private CMS headers: passed');
     }
     console.log(`Apache HTTPS cache contract: ${report.observations.length}/${report.observations.length} passed`);
     return report;

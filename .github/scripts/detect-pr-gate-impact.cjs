@@ -42,6 +42,7 @@ const CORE_SUITE_REFERENCED_ARTICLES = new Set([
   'articles/2026-09-19-play-points-calendar-schedule-guide.html',
   'articles/2026-09-26-pokemon-sleep-play-points-coupon.html',
   'articles/2026-10-10-diamond-play-pass-value.html',
+  'articles/2026-10-13-play-fest-deals.html',
   'en/articles/google-play-points-weekly-reward.html',
   'ko/articles/google-play-points-weekly-reward.html',
   'tw/articles/google-play-points-weekly-reward.html',

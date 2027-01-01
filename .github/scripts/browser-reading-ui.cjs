@@ -943,6 +943,50 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       assert.match(await fallback.locator('#main-content > article.content').innerText(), /190個/);
       report.interactions.monstComparison = { userChangedConditions:true, exactTie:true, invalidInput:true, narrowLayout:true, scriptFailureKeepsArticle:true };
     }
+    // The retired one-article WP route must use the shared static UI on every representative width.
+    {
+      const festContext = await context();
+      const fest = await festContext.newPage();
+      const errors = [];
+      fest.on('pageerror', error => errors.push(error.message));
+      const festPath = 'articles/2026-10-13-play-fest-deals.html';
+      const expected = fs.readFileSync(path.resolve(__dirname, '../../', festPath), 'utf8')
+        .match(/data-popular-snapshot="([^"]+)"/)?.[1];
+      assert(expected, 'Static Fest source has a popular-articles snapshot');
+      await goto(fest, festPath);
+      await fest.locator('.reader-toc > summary').waitFor({state:'visible'});
+      assert.deepEqual(await fest.locator('.reader-toc a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+        [1,2,3,4,5,6,7,15].map(id=>'#article-section-'+id), 'Original Fest TOC links preserved');
+      assert.equal(await fest.locator('[data-popular-snapshot]').getAttribute('data-popular-snapshot'), expected);
+      assert.equal(await fest.locator('.content script[src*="blog/article.js"]').count(), 0, 'No article-body script duplication');
+      const sharedRuntime = fest.locator('script[src*="blog/article.js"]');
+      assert.equal(await sharedRuntime.count(), 1, 'One shared external article runtime');
+      const tested = [];
+      for (const width of [320,390,768,1280]) {
+        await fest.setViewportSize({width,height:900});
+        const toc = fest.locator('.reader-toc');
+        if (!(await toc.evaluate(el=>el.open))) await toc.locator('summary').click();
+        await toc.locator('a[href="#article-section-1"]').click();
+        assert.equal(new URL(fest.url()).hash, '#article-section-1');
+        assert.equal(await fest.locator('#article-section-1').count(),1);
+        if (await toc.evaluate(el=>el.open)) await toc.locator('summary').click();
+        const sources = fest.locator('#sources');
+        if (!(await sources.evaluate(el=>el.open))) await sources.locator('summary').click();
+        assert(await sources.locator('a[href*="blog.google"]').isVisible());
+        await sources.locator('summary').click();
+        const save = fest.locator('[data-reading-tools] button');
+        await save.waitFor({state:'visible'});
+        assert.equal(await save.getAttribute('aria-pressed'),'false');
+        await save.click();
+        assert.equal(await save.getAttribute('aria-pressed'),'true');
+        await save.click();
+        assert.equal(await save.getAttribute('aria-pressed'),'false');
+        assert(await fest.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Fest page horizontal overflow at '+width);
+        tested.push(width);
+      }
+      assert.deepEqual(errors, [], 'Fest shared runtime JavaScript errors');
+      report.interactions.festStatic = { widths:tested, sharedRuntime:true, snapshot:expected, toc:true, sources:true, bookmark:true };
+    }
     fs.writeFileSync(path.join(artifactDir,'reading-ui-report.json'),JSON.stringify(report,null,2));
     return report;
   } catch(error) {
