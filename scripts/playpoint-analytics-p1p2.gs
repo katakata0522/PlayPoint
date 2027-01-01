@@ -623,7 +623,7 @@ function playPointP12PublishUrlInspection_(spreadsheet, siteUrl, rows) {
       '取得日時', playPointP12NowText_()
     ],
     [
-      '方針', '全URLを毎回検査しない。0表示や重要ページの切り分け用。',
+      '方針', '全URLを毎回検査しない。フラグメント別の観測表示合計で優先（ユニーク表示数ではない）。',
       '履歴', 'このタブは最新状態。詳細変更履歴は実行ログへ残す。',
       '', ''
     ]
@@ -1266,13 +1266,17 @@ function playPointP12BuildNonOverlapping28d_(finalEnd) {
 }
 
 function playPointP12BuildInspectionPriority_(spreadsheet) {
-  var seen = {};
+  var seen = Object.create(null);
   var rows = [];
 
-  function add(url, source) {
+  function inspectionUrl(url) {
     url = String(url || '').trim();
-    if (!/^https:\/\/playpoint-sim\.com(?:\/|$)/.test(url)) return;
-    url = url.split('#')[0];
+    return /^https:\/\/playpoint-sim\.com(?:\/|$)/.test(url) ? url.split('#')[0] : '';
+  }
+
+  function add(url, source) {
+    url = inspectionUrl(url);
+    if (!url) return;
     if (seen[url]) return;
     seen[url] = true;
     rows.push({ url: url, source: source });
@@ -1285,12 +1289,13 @@ function playPointP12BuildInspectionPriority_(spreadsheet) {
   var gscSheet = spreadsheet.getSheetByName('🔎検索語×ページ');
   if (gscSheet && gscSheet.getLastRow() >= 2) {
     var values = gscSheet.getRange(2, 1, gscSheet.getLastRow() - 1, Math.min(9, gscSheet.getLastColumn())).getValues();
-    var byUrl = {};
+    var byUrl = Object.create(null);
 
     values.forEach(function(row) {
-      var url = String(row[2] || '');
+      // 同一検査URLにまとめてから優先順位を計算する。観測表示の合計でありユニーク表示数ではない。
+      var url = inspectionUrl(row[2]);
       var impressions = Number(row[4] || 0);
-      if (!url) return;
+      if (!url || !Number.isFinite(impressions) || impressions < 0) return;
       if (!byUrl[url]) byUrl[url] = 0;
       byUrl[url] += impressions;
     });
