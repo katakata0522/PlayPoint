@@ -20,7 +20,7 @@ function runPreflight(t, { missing = [], empty = false, prepareDeploy = false, c
   write('sw.js', "const ASSETS = ['./index.html'];");
   write('style.css', '/* original */');
   for (const file of mutatedJs) write(file, '/* original js */');
-  if (!empty) for (const file of ['static-calculator-delivery.test.cjs', 'runtime-module-guards.test.cjs', 'example.test.cjs']) {
+  if (!empty) for (const file of ['static-calculator-delivery.test.cjs', 'runtime-module-guards.test.cjs', 'example.test.cjs', 'release-browser-timeout.test.cjs']) {
     if (!missing.includes(file)) write('tests/' + file, "require('node:test')('example', () => {});");
   }
   const calls = [];
