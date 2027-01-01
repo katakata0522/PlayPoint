@@ -211,7 +211,7 @@
       button.append(createBookmarkIcon(), buttonLabel);
       updateButton = () => { const saved = store.read().saved.some(item => item.path === pathname); buttonLabel.textContent = copy[saved ? 1 : 0]; button.setAttribute('aria-pressed', String(saved)); };
       buttonStatus = element('span'); buttonStatus.setAttribute('role', 'status');
-      button.addEventListener('click', () => attempt(() => { store.toggle(current); updateButton(); buttonStatus.textContent = copy[button.getAttribute('aria-pressed') === 'true' ? 11 : 12]; if (localLibrary) render(); }));
+      button.addEventListener('click', () => attempt(() => { store.toggle(current); updateButton(); buttonStatus.textContent = ''; if (localLibrary) render(); }));
       const link = element('a', copy[2]); link.href = (localLibrary ? '' : hub) + '#reading-library';
       link.dataset.readingLibraryLink = '';
       tools.replaceChildren(button, link, buttonStatus);
