@@ -131,8 +131,20 @@
     if (audienceSummary) audienceSummary.textContent = rank || pass ? '絞り込み中' : '';
     panel.setAttribute('aria-labelledby', 'benefit-tab-' + filter);
   }
+  function trackFilter(conditions = {}) {
+    window.PlayPointAnalytics?.track('benefit_filter_changed', {
+      ...conditions, benefit_tab: selected,
+      results_count: cards.filter(card => !card.hidden && card.parentElement === grid).length
+    });
+  }
+  function selectTab(tab, focus = false) {
+    const previous = selected;
+    render(tab.dataset.filter, focus);
+    // 初期描画・再選択・時刻による更新を操作数に含めない。
+    if (previous !== selected) trackFilter();
+  }
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => render(tab.dataset.filter));
+    tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', event => {
       let next;
       if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
@@ -141,15 +153,37 @@
       if (event.key === 'End') next = tabs.length - 1;
       if (next === undefined) return;
       event.preventDefault();
-      render(tabs[next].dataset.filter, true);
+      selectTab(tabs[next], true);
     });
   });
   panel.setAttribute('role', 'tabpanel');
   panel.tabIndex = 0;
   function changeAudience() {
     render(selected);
-    window.PlayPointAnalytics?.track('benefit_filter_changed', { rank_filter: rankSelect.value || 'all', pass_filter: passSelect.value || 'all', benefit_tab: selected,
-      results_count: cards.filter(card => !card.hidden && card.parentElement === grid).length });
+    trackFilter({ rank_filter: rankSelect.value || 'all', pass_filter: passSelect.value || 'all' });
+  }
+  // 初期HTMLの編集リンクだけに登録し、後から入る広告やインテントの操作は拾わない。
+  for (const card of cards) {
+    const id = card.dataset.benefitId;
+    if (!id || !/^[a-z0-9-]{1,60}$/.test(id)) continue;
+    for (const link of card.querySelectorAll('a.benefit-action[href], a[data-benefit-reference][href]')) {
+      const original = link.href;
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || card.hidden || card.parentElement !== grid || link.href !== original) return;
+        const analytics = window.PlayPointAnalytics;
+        if (!analytics?.hasConsent()) return;
+        let url;
+        try { url = new URL(original); } catch { return; }
+        if (!['https:', 'http:'].includes(url.protocol)) return;
+        const here = window.location;
+        const type = url.origin !== here.origin ? 'external'
+          : url.pathname === here.pathname && url.hash ? 'section' : 'internal';
+        const kind = link.hasAttribute('data-benefit-reference') ? 'source' : 'action';
+        const params = { source_path: here.pathname, link_context: `benefit/${selected}/${type}/${kind}/${id}` };
+        if (type === 'internal') params.target_path = url.pathname;
+        analytics.track('lp_related_link_clicked', params);
+      });
+    }
   }
   [rankSelect, passSelect].forEach(control => control?.addEventListener('change', changeAudience));
   clearAudience?.addEventListener('click', () => { rankSelect.value = ''; passSelect.value = ''; changeAudience(); });
