@@ -189,7 +189,7 @@ test('failed index does not report fallback zero as a full-search result', async
   await app.advance(400);
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(app.tracked, [{name:'search',params:{}}]);
-  assert.equal(JSON.stringify(app.tracked).includes('example.com'),false);
+  assert.equal(JSON.stringify(app.tracked), '[{"name":"search","params":{}}]');
 });
 test('ready index reports a real zero for a query with no matches', async () => {
   const app = fixture({query:''});
