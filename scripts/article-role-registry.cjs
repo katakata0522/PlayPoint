@@ -109,6 +109,7 @@ const ROLE_RULES = Object.freeze([
 
 // 日付・決済の異なる個別の季節記事は読者の主目的を明示する。
 const SEASONAL_ROLES = Object.freeze({
+  'articles/2027-01-01-new-year-greeting-2026-review-2027-goals.html': 'retention',
   'articles/famipay-google-play-gift-code.html': 'decision_support',
   'articles/2026-12-31-still-in-time-play-points-status.html': 'calculator_bridge',
   'articles/2026-12-29-pad-new-year-2027-magic-stone-sets-prices.html': 'game_decision',

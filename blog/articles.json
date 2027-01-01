@@ -680,6 +680,50 @@
     "browseCategory": "ゲーム別課金"
   },
   {
+    "id": "2027-01-01-new-year-greeting-2026-review-2027-goals",
+    "title": "あけましておめでとうございます！2026年の振り返りと、2027年に目指したいサイトのかたち",
+    "listTitle": "あけましておめでとうございます！2026年の振り返りと、2027年に目指したいサイトのかたち",
+    "date": "2027-01-01",
+    "modified": "2027-01-01",
+    "category": "キャンペーン",
+    "browseCategory": "最新情報・イベント",
+    "tags": [
+      "新年のご挨拶",
+      "2026年振り返り",
+      "2027年の抱負",
+      "ダイヤモンド",
+      "TGS2026",
+      "大感謝祭2026",
+      "Play Points"
+    ],
+    "description": "あけましておめでとうございます！2026年は年間70,618PV・12月は53,480PV（月間アクティブ17,133人）と大きく成長できた1年でした。ダイヤモンド到達で見えたTGSや大感謝祭2026の世界を振り返りつつ、2027年に目指したいサイトのかたちをお届けします。",
+    "listDescription": "2026年は年間70,618PV・12月は53,480PVへ成長。ダイヤモンド到達で広がったTGSや大感謝祭の世界を振り返りつつ、2027年の抱負をお届けします。",
+    "file": "../articles/2027-01-01-new-year-greeting-2026-review-2027-goals.html",
+    "thumbnail": "../articles/thumbnails/2027-01-01-new-year-greeting-square-v1.webp",
+    "thumbnailKind": "generic",
+    "ogp": "../articles/ogp/2027-01-01-new-year-greeting-2026-review-2027-goals.jpg",
+    "source": "editorial",
+    "listed": true,
+    "related": [
+      [
+        "/articles/2026-08-17-tgs-google-play-vip.html",
+        "TGS2026のGoogle Playブースを振り返る｜ダイヤモンドラウンジと限定グッズ【会場終了】"
+      ],
+      [
+        "/articles/2026-12-07-diamond-valley-2026-guide.html",
+        "Google Play 大感謝祭2026完全ガイド｜無課金での進め方・限定部屋・景品応募"
+      ],
+      [
+        "/articles/2026-12-29-play-points-gold-without-games.html",
+        "ゲームをしなくてもPlay Pointsのゴールドを目指せる？本・映画・日常での貯め方"
+      ],
+      [
+        "/articles/2026-12-31-still-in-time-play-points-status.html",
+        "まだ間に合え！大晦日のPlay Points最終チェック｜ちょっと無理してでも次ランクを狙う価値はある？"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-29-diamond-valley-2026-week4",
     "title": "Google Play 大感謝祭2026の4週目攻略｜鍵は採掘で確認！少ない操作でもダイヤ獲得",
     "listTitle": "4週目攻略｜採掘で鍵を入手・少ない操作でもダイヤ獲得",
