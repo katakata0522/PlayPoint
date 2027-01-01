@@ -243,9 +243,21 @@ test('流入元×端末の集計を独立したセッション/PV総量と照合
   const mismatch=c.playPointGrowthTrafficGrid_(period,{...sources,TOTAL:ok([{sessions:111,screenPageViews:190}])},'now');
   assert.equal(mismatch.state,'PARTIAL');assert.equal(mismatch.grid[4][3],'');
   assert(mismatch.grid.some(r=>r[13]==='TOTAL_MISMATCH'));
+  assert.match(mismatch.grid.find(r=>r[13]==='TOTAL_MISMATCH')[14],/独立セッション 111、内訳合計 110、差 -1.*独立PV 190、内訳合計 190、差 0/);
   const entryBad=c.playPointGrowthTrafficGrid_(period,{...sources,ENTRY:ok(sources.ENTRY.rows.slice(1))},'now');
   assert.equal(entryBad.state,'PARTIAL');assert.equal(entryBad.grid[4][3],'');
   assert.equal(entryBad.grid.find(r=>r[0]==='流入元別'&&r[1]===g.sessionSourceMedium)[12],'');
+  const incomplete=entryBad.grid.find(r=>r[0]==='流入元別'&&r[1]===g.sessionSourceMedium);
+  assert.match(incomplete[14],/流入元セッション 100、入口内訳合計 10、差 -90/);
+  assert.match(incomplete[14],/差は欠落と断定しない/);
+  const excess=c.playPointGrowthTrafficGrid_(period,{...sources,ENTRY:ok([{...g,landingPage:'/',sessions:101,screenPageViews:140},sources.ENTRY.rows[2]])},'now');
+  assert.match(excess.grid.find(r=>r[0]==='流入元別'&&r[1]===g.sessionSourceMedium)[14],/差 1/);
+  assert.equal(excess.grid[4][3],'');
+  const absent=c.playPointGrowthTrafficGrid_(period,{...sources,ENTRY:ok([sources.ENTRY.rows[2]])},'now');
+  assert.match(absent.grid.find(r=>r[0]==='流入元別'&&r[1]===g.sessionSourceMedium)[14],/入口行なし・差は未評価/);
+  const totalUnavailable=c.playPointGrowthTrafficGrid_(period,{...sources,TOTAL:{state:'ERROR',rows:[]}},'now');
+  assert.match(totalUnavailable.grid.find(r=>r[13]==='TOTAL_MISMATCH')[14],/独立全体未取得/);
+  assert.equal(totalUnavailable.grid[4][3],'');
   const noRevenue=c.playPointGrowthTrafficGrid_(period,{...sources,REVENUE:{state:'ERROR',rows:[]}},'now');
   assert.equal(noRevenue.state,'PARTIAL');assert.equal(noRevenue.grid.find(r=>r[0]==='流入元別')[8],'');
   assert.throws(()=>c.playPointGrowthTrafficGrid_(period,{...sources,TRAFFIC:ok(sources.TRAFFIC.rows.concat(sources.TRAFFIC.rows[0]))},'now'),/重複/);
@@ -323,6 +335,27 @@ test('検索改善候補は一検索語一URL、断片/URLパラメータ非合�
   assert.equal(stale.state,'STALE');assert(stale.candidates.every(r=>r.scenarios[0]===''));
   assert.throws(()=>c.playPointGrowthSearchCandidates_(grid.concat([grid[1]]),'2026-11-25'),/重複/);
   assert.throws(()=>c.playPointGrowthSearchCandidates_([header,row('q','/x',1,100,8,'PROVISIONAL')],'2026-11-25'),/未確定/);
+});
+
+test('確定GSCの同一ホストHTTP旧URLは原表に保持してHTTPS候補に合算せず、異常行は引き続き拒否',()=>{
+  const c=runtime(), period='2026-11-26 ～ 2026-12-25';
+  const header=['順位','検索キーワード','ページ','クリック数','表示回数','CTR','平均掲載順位','対象期間','データ状態'];
+  const row=(query,url,click,imp,pos=8,state='FINAL',window=period)=>[1,query,url,click,imp,click/imp,pos,window,state];
+  const canonical=row('q','https://playpoint-sim.com/',1,200);
+  const legacy=row('q','http://playpoint-sim.com/',0,1000);
+  const observed=row('グーグルプレイ大感謝祭 2026 答え','http://playpoint-sim.com/',0,6,1.5);
+  const result=c.playPointGrowthSearchCandidates_([header,canonical,legacy,observed],'2027-01-01');
+  assert.equal(result.state,'OK');assert.equal(result.excludedHttpVariants,2);
+  assert.match(result.detail,/HTTP旧URL除外 2行/);
+  assert.equal(result.candidates.length,1);assert.equal(result.candidates[0].url,canonical[2]);
+  assert.equal(result.candidates[0].imp,200);assert.equal(result.candidates[0].otherUrls,0);
+  assert.deepEqual(Array.from(result.candidates[0].scenarios),[3,7]);
+  for(const bad of [row('q','http://elsewhere.example/',0,100),row('q','http://playpoint-sim.com.evil.example/',0,100),row('q','https://elsewhere.example/',0,100),row('q','http://playpoint-sim.com/',0,6,1.5,'PROVISIONAL')]) {
+    assert.throws(()=>c.playPointGrowthSearchCandidates_([header,canonical,bad],'2027-01-01'),/未確定・不正/);
+  }
+  const mixed=row('q','http://playpoint-sim.com/',0,6,1.5,'FINAL','2026-11-27 ～ 2026-12-26');
+  assert.throws(()=>c.playPointGrowthSearchCandidates_([header,canonical,mixed],'2027-01-01'),/期間が混在/);
+  assert.throws(()=>c.playPointGrowthSearchCandidates_([header,canonical,canonical],'2027-01-01'),/重複/);
 });
 
 test('流入診断は時間予算不足時に新たなAPIを呼ばず、旧期間の結果を上書きしない',()=>{
