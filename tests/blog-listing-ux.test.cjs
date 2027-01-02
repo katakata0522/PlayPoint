@@ -257,6 +257,28 @@ test('初期カード水和時に未読込の遅延サムネイル（data-src）
   assert.match(script, /image\.loading = 'eager';\s*image\.src = source;/);
 });
 
+test('記事一覧カードのaria-labelが表示タイトル（listTitleと終了表記）に一致し、全記事のlistTitleが本文タイトルと揃っている', () => {
+  const custom = blogUtils.normalizeArticle({
+    id: 'label-in-name-test',
+    title: '長い本文タイトル',
+    listTitle: '表示用タイトル',
+    date: '2026-12-01'
+  });
+  assert.equal(blogUtils.articleCardLabel(custom), '表示用タイトル');
+  const ended = blogUtils.normalizeArticle({
+    id: 'ended-label-test',
+    title: '期限付きキャンペーン',
+    listTitle: '期限付きキャンペーン',
+    date: '2026-12-01',
+    endsAt: '2026-12-15'
+  });
+  assert.equal(blogUtils.articleCardLabel(ended), '【終了】期限付きキャンペーン');
+  assert.match(blogUtils.articleCardMarkup(ended), /<h3>【終了】期限付きキャンペーン<\/h3>/);
+  const manifest = JSON.parse(read('blog/articles.json'));
+  const mismatched = manifest.filter(article => article.listed !== false && article.listTitle !== article.title);
+  assert.deepEqual(mismatched.map(article => article.id), []);
+});
+
 test('broken thumbnails use same-origin fallback and cannot loop or replace the article link', () => {
   const responsiveAttributes = new Set(['srcset', 'data-src', 'data-srcset']);
   let pictureSourceRemoved = false;

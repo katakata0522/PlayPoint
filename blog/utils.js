@@ -237,8 +237,15 @@
 
 
     // 静的な初期カードと検索後のカードは同じ正規化・描画経路を使う。
+    function articleCardDisplayTitle(article) {
+        const baseTitle = article.listTitle || article.title || '';
+        const isEnded = Boolean(article.endsAt && article.endsAt < new Date().toISOString().slice(0, 10));
+        const hasEndedPrefix = /^【(?:受付)?終了】/.test(baseTitle);
+        return (isEnded && !hasEndedPrefix ? '【終了】' : '') + baseTitle;
+    }
     function articleCardLabel(article) {
-        return article.recommended ? 'おすすめ、' + article.title : article.title;
+        const label = articleCardDisplayTitle(article);
+        return article.recommended ? 'おすすめ、' + label : label;
     }
     function articleCardIdentity(article) {
         const key = JSON.stringify([article.title, article.listTitle, article.date, article.modified, article.category, article.tags, article.listDescription, article.file, article.thumbnail, article.thumbnailKind, article.thumbnailPosition]);
@@ -252,9 +259,7 @@
         return { width: 1200, height: 630 };
     }
     function articleCardMarkup(article, { search = '', snippet = null, isNew = false, compact = false, first = false, staticCard = false } = {}) {
-        const isEnded = Boolean(article.endsAt && article.endsAt < new Date().toISOString().slice(0, 10));
-        const hasEndedPrefix = /^【(?:受付)?終了】/.test(article.listTitle);
-        const safeTitle = BlogUtils.escapeHtml((isEnded && !hasEndedPrefix ? '【終了】' : '') + article.listTitle);
+        const safeTitle = BlogUtils.escapeHtml(articleCardDisplayTitle(article));
         const safeDesc = BlogUtils.escapeHtml(search ? (snippet?.text || article.description) : article.listDescription);
         const safeCategory = BlogUtils.escapeHtml(article.browseCategory || article.category);
         const updated = article.modified && article.modified > article.date ? article.modified : '';
