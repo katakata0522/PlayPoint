@@ -1850,6 +1850,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `status-platinum-meaning.test.cjs` | 内容・事実・対象範囲 | Platinum LP describes the current special earn-rate input |
 | `storage-safety-contract.test.cjs` | 保存 | valid diary and last-calculation schemas are accepted |
 | `storage-safety-source-contract.test.cjs` | 保存 | 保存ガードはUI・計算式へ触れず、既存first-view互換exportを維持する |
+| `storage-write-lock.test.cjs` | 保存 | 排他取得拒否・期限切れ時に別方式への書き込みや遅延書き込みを行わない |
 | `tab-keyboard-navigation.test.cjs` | アクセシビリティ | calculator tabs expose roving tabindex and tab semantics in every locale |
 | `third-party-analytics-integration.test.cjs` | 計測・同意・広告 | DOMContentLoaded後はAdSenseを先に取得しAnalyticsはload・delay・idle後まで待つ |
 | `third-party-resilience.test.cjs` | 計測・同意・広告 | analytics coreの一時失敗後もpromiseを捨てて後続ロードで復旧する |
