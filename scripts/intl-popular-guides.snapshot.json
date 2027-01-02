@@ -1,7 +1,7 @@
 {
-  "snapshot": "2026-12-26",
-  "start": "2026-11-21",
-  "end": "2026-12-20",
+  "snapshot": "2027-01-02",
+  "start": "2026-11-28",
+  "end": "2026-12-27",
   "guides": {
     "en": [
       [
@@ -61,12 +61,12 @@
         "台灣 Google Play Points 白金與鑽石：升級金額、積點率和福利比較"
       ],
       [
-        "/tw/articles/google-play-points-use-coupons.html",
-        "Google Play Points 怎麼用？優惠券、Play 抵用金與兌換方式"
-      ],
-      [
         "/tw/articles/google-play-balance-combine-payment.html",
         "Google Play 餘額可以和其他付款方式一起使用嗎？"
+      ],
+      [
+        "/tw/articles/google-play-credit-subscriptions.html",
+        "用 Google Play 抵用金付訂閱：第一次扣款與後續續訂這樣看"
       ]
     ]
   }
