@@ -598,7 +598,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
     let serviceWorker = { checked: false };
     let lazyDiary = { checked: false };
     if (locale.key === 'JP') {
-      const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js'];
+      const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js', '/js/storage-write-lock.js'];
       const offlineAssets = [
         ...diaryModules,
         '/js/third-party.js', '/js/home-experience.js',
@@ -643,7 +643,7 @@ async function verifyHydratedPage(browser, baseUrl, locale) {
       assert(!firstPartyRequests.some(path => diaryModules.includes(path)), 'Offline reload loaded a diary module before the diary tab was used');
       await page.locator('#tab-diary').click();
       await waitForStage(page, 'JP offline diary before any online use', () => Boolean(document.querySelector('#weekInputs .week-row')));
-      assert(diaryModules.every(path => firstPartyRequests.includes(path)), 'Page did not load both diary modules on first use');
+      assert(diaryModules.every(path => firstPartyRequests.includes(path)), 'Page did not load all diary modules on first use');
       await context.setOffline(false);
 
       serviceWorker = { checked: true, ready, controlled, offlineCore: true };
@@ -1127,11 +1127,18 @@ async function main() {
       report.diaryWorkerUpdate = await verifySavedDiaryAfterWorkerUpdate(browser);
       if (report.diaryWorkerUpdate.checked) console.log('ok - Existing diary survives a real Service Worker update and reloads offline');
     }
+    if (!BLOG_ONLY) {
+      stage = 'storage-lock-fallback';
+      const { verifyStorageLockFallback } = require('./storage-lock-browser.cjs');
+      report.storageLockFallback = await verifyStorageLockFallback(browser, baseUrl, blockExternalRequests);
+      assert(report.storageLockFallback.passed, 'IndexedDB storage lock fallback failed');
+      console.log('ok - IndexedDB fallback serializes actual two-tab storage writes');
+    }
     stage = 'revision-after';
     await revisionSession.check(baseUrl, 'after-browser');
     report.passed = BLOG_ONLY
       ? Boolean(report.blog?.passed)
-      : report.locales.every(result => result.passed) && report.blog.passed && report.games.passed && report.diary.passed && report.accessibility.passed && report.uiContracts.passed;
+      : report.locales.every(result => result.passed) && report.blog.passed && report.games.passed && report.diary.passed && report.accessibility.passed && report.uiContracts.passed && report.storageLockFallback.passed;
   } catch (error) {
     report.error = error.message;
     report.failedStage = stage;

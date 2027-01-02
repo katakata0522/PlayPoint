@@ -64,7 +64,7 @@ export async function buildArticleBatch(output){
    for(const attr of tag.matchAll(/\bsrcset="([^"]+)"/gi))for(const src of attr[1].split(','))await asset(src.trim().split(/\s+/)[0],pathname);
   }
  }
- for(const name of ['/blog/common-components.css','/articles/source-notice.css','/js/article-search.js','/images/article-placeholder.svg'])await asset(name,'/');
+ for(const name of ['/blog/common-components.css','/articles/source-notice.css','/js/article-search.js','/js/storage-write-lock.js','/images/article-placeholder.svg'])await asset(name,'/');
  for(const row of catalog)await asset(row.thumbnail,'/blog/');
  const linkScript=await fs.readFile(here+'/article-batch-links.js','utf8');assert.ok(!/<\/script\b/i.test(linkScript),'inline script boundary');
  const generation=sha(JSON.stringify({version:1,builderSha256:sha(await fs.readFile(fileURLToPath(import.meta.url))),linksSha256:sha(linkScript),articles:articles.map(a=>[a.path,a.sourceSha256]),assets:[...assets.values()].map(a=>[a.path,a.sourceSha256])})).slice(0,16);

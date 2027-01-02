@@ -50,6 +50,7 @@ const APP_MODULE_FILES = [
   'images/calculation-flow-compact.svg',
   'js/home-back-to-top.js',
   'js/diary.js',
+  'js/storage-write-lock.js',
   'js/weekly-experience-copy.js',
   'js/calculator.js',
   'js/calculator-core.js',

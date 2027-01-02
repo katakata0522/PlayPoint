@@ -289,6 +289,7 @@ async function inspectGameReading(browser, baseUrl) {
     await button.waitFor({ state: 'visible' });
     assert(await button.isEnabled(), 'ゲーム記事の保存ボタンが無効です');
     await button.click();
+    await button.and(page.locator('[aria-pressed="true"]')).waitFor({ state: 'visible' });
     assert(await button.getAttribute('aria-pressed') === 'true', 'ゲーム記事を保存できません');
     response = await page.goto(new URL(articlePath + 'index.html', baseUrl).href, { waitUntil: 'load' });
     assert(response?.ok(), 'ゲーム記事の別名URLを開けません');
@@ -394,6 +395,7 @@ async function inspectIntlReadingCase(browser, baseUrl, item) {
       assert(headingFrame.size >= body && headingFrame.weight >= 600, item.locale + ': section heading must be distinct from body copy');
       if (headingFrame.inAnswer) assert(headingFrame.border === 0 && headingFrame.padding === 0 && headingFrame.radius === 0, item.locale + ': answer heading must not add a second frame');
       await save.click();
+      await save.and(page.locator('[aria-pressed="true"]')).waitFor({ state: 'visible' });
       assert(await save.getAttribute('aria-pressed') === 'true', item.locale + ': saving failed');
       const headerSavedCount = page.locator('.header-saved-badge');
       await page.waitForFunction(() => document.querySelector('.header-saved-badge')?.textContent.trim() === '1');

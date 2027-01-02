@@ -26,7 +26,7 @@ test('stgの静的アセットでも共通検索と保存コード・実行順�
     const php=fs.readFileSync(path.join(folder,'playpoint-catalog-blog.php'),'utf8');
     const marker="base64_decode('",start=php.indexOf(marker)+marker.length,end=php.indexOf("'",start);
     const {html,assets}=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(php.slice(start,end),'base64')));
-    assert.equal(assets.length,4);
+    assert.equal(assets.length,5);
     assert.doesNotMatch(html, /#install-app|id="install-app"|rel="manifest"|service-worker-registration\.js/);
     assert.ok(!assets.some(asset=>asset.sources.some(name=>/home-screen(?:-install\.js|\.css)$/.test(name))));
     const bodies=new Map(assets.map(asset=>{
@@ -38,6 +38,10 @@ test('stgの静的アセットでも共通検索と保存コード・実行順�
     }));
     const runtime=assets.find(asset=>asset.sources.includes('blog/script.js'));
     const privacy=assets.find(asset=>asset.sources.includes('js/ad-url-privacy.js'));
+    const storageLock=assets.find(asset=>asset.sources.includes('js/storage-write-lock.js'));
+    assert.ok(storageLock, '保存排他モジュールも退避用パッケージに含める');
+    assert.equal(bodies.get(storageLock.name),read('js/storage-write-lock.js').replaceAll('\r\n','\n'));
+    assert.ok(bodies.get(privacy.name).includes('PlayPointStorageLockModuleUrl='+JSON.stringify(storageLock.url)));
     assert.ok(privacy, '共通HTMLに加えた広告URL保護も退避用パッケージへ保持する');
     assert.ok(bodies.get(privacy.name).endsWith(read('js/ad-url-privacy.js').replaceAll('\r\n','\n')), '広告URL保護の本文を保持する');
     assert.ok(html.indexOf(privacy.url)<html.indexOf(runtime.url), '広告URL保護がruntimeより後にある');

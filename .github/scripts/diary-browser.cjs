@@ -280,6 +280,7 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
   } finally {await chartContext.close();}
   if (new URL(baseUrl).hostname === '127.0.0.1') {
     results.push(...await verifyDiaryTwoTabs(browser, baseUrl, blockExternalRequests));
+    results.push(...await verifySimultaneousDiaryWrites(browser, baseUrl, blockExternalRequests));
   }
   return { passed: true, scenarios: results };
 }
@@ -357,6 +358,68 @@ async function verifyDiaryTwoTabs(browser, baseUrl, blockExternalRequests) {
     } finally {
       await context.close();
     }
+  }
+  return results;
+}
+
+// 2つの本物の保存操作を同じロックの待ち行列にそろえ、先着順と実際の保存先を確かめる。
+// PlaywrightのwaitForFunctionにasync述語を渡さず、query()の解決した状態を待つ。
+async function verifySimultaneousDiaryWrites(browser, baseUrl, blockExternalRequests) {
+  const results = [];
+  const lockName = 'playpoint-storage-write-v1:hokuhokuDiaryData';
+  for (const sameWeek of [false, true]) {
+    const context = await browser.newContext({locale:'ja-JP', timezoneId:'Asia/Tokyo', viewport:{width:390,height:844}, serviceWorkers:'block'});
+    try {
+      await blockExternalRequests(context, new URL(baseUrl).origin);
+      const tabs = [];
+      for (const [index, value] of ['11', '22'].entries()) {
+        const page = await context.newPage();
+        page.setDefaultTimeout(10_000);
+        const date = !sameWeek && index === 1 ? '2026-10-09' : '2026-10-02';
+        await page.clock.setFixedTime(new Date(date + 'T12:00:00+09:00'));
+        await page.goto(baseUrl, {waitUntil:'domcontentloaded'});
+        await page.waitForFunction(() => document.querySelector('#currentStatus')?.options.length >= 2
+          && Boolean(document.querySelector('style[data-weekly-reward-ui]')));
+        await page.locator('#tab-diary').click();
+        const row = page.locator('#weekInputs .is-weekly-current');
+        const field = row.locator('input[type="number"]');
+        await field.fill(value);
+        tabs.push({page, field, save:row.locator('.diary-save-btn')});
+      }
+      const [first, second] = tabs;
+      await first.page.evaluate(name => new Promise(resolve => {
+        window.__diaryTestLock = navigator.locks.request(name, () => new Promise(release => {
+          window.__releaseDiaryTestLock = release;
+          resolve();
+        }));
+      }), lockName);
+      try {
+        for (const [index, tab] of tabs.entries()) {
+          await tab.save.click();
+          const end = Date.now() + 5000;
+          let pending = 0;
+          do {
+            pending = await tab.page.evaluate(async name =>
+              (await navigator.locks.query()).pending.filter(entry => entry.name === name).length, lockName);
+            if (pending === index + 1) break;
+            await new Promise(resolve => setTimeout(resolve, 30));
+          } while (Date.now() < end);
+          assert.equal(pending,index+1,'保存要求は書き込み前に共通ロックで待機する');
+        }
+        assert.equal(await first.page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')),null);
+      } finally {
+        await first.page.evaluate(() => { window.__releaseDiaryTestLock(); return window.__diaryTestLock; });
+      }
+      await first.page.locator('#toast.show:not(.error)').waitFor();
+      await second.page.locator(sameWeek ? '#toast.show.error' : '#toast.show:not(.error)').waitFor();
+      const month = await second.page.evaluate(() => JSON.parse(localStorage.getItem('hokuhokuDiaryData'))[2026][10]);
+      assert.equal(month[1].points,'11');
+      if (sameWeek) {
+        assert.equal(await second.field.inputValue(),'22');
+        assert.equal(await second.field.isEnabled(),true,'競合したタブは下書きの編集を続けられる');
+      } else assert.equal(month[2].points,'22');
+      results.push({locale:'JP',width:390,concurrentDiarySaves:true,sameWeek,storedWeeks:Object.keys(month).length});
+    } finally { await context.close(); }
   }
   return results;
 }

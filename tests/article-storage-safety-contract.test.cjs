@@ -208,11 +208,13 @@ test('failed backup writes leave the original unreadable value unchanged', () =>
 });
 
 
-test('open reading library recovers in place after another tab repairs stored data', () => {
+test('open reading library recovers in place after another tab repairs stored data', async () => {
   const fs = require('node:fs');
   const vm = require('node:vm');
   const path = require('node:path');
-  const source = fs.readFileSync(path.join(__dirname, '../js/reading-library.js'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../js/reading-library.js'), 'utf8')
+    .replace("import(moduleHref)", 'Promise.resolve(mockLockModule)');
+  const settled = () => new Promise(resolve => setImmediate(resolve));
   class Element {
     constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.dataset = {}; this.handlers = {}; this.textContent = ''; this.isConnected = true; }
     setAttribute(name, value) { this.attrs[name] = String(value); }
@@ -258,11 +260,13 @@ test('open reading library recovers in place after another tab repairs stored da
     const root = {
       document, Storage, localStorage: new Storage(),
       location:{pathname: articlePath, href: 'https://playpoint-sim.com' + articlePath, origin: 'https://playpoint-sim.com', hash: ''},
-      URL, console, CustomEvent: class { constructor(type) {this.type = type;} },
+      URL, console, mockLockModule: { withStorageWriteLock: async (key, action) => { assert.equal(key, KEY); return action(); } },
+      CustomEvent: class { constructor(type) {this.type = type;} },
       addEventListener(type, fn) { if (!handlers.has(type)) handlers.set(type, []); handlers.get(type).push(fn); },
       dispatchEvent(event) { if(event.type === 'playpoint:reading-library-change') renderEvents++; }
     };
     vm.runInNewContext(source, root);
+    await settled();
     const events = handlers.get('storage');
     const notify = key => events.forEach(fn => fn({key}));
     const button = tools.children[0], buttonStatus = tools.children[2];
@@ -277,7 +281,7 @@ test('open reading library recovers in place after another tab repairs stored da
         const persisted = JSON.stringify({ saved: [article], recent: [], historyEnabled: initialEnabled });
         entries.set(KEY, persisted); notify(KEY);
         const checkbox = panel.children[2].children[0].children[0];
-        checkbox.checked = !initialEnabled; checkbox.handlers.change[0]();
+        checkbox.checked = !initialEnabled; await checkbox.handlers.change[0]();
         assert.equal(checkbox.checked, initialEnabled, label + ' 失敗した履歴変更を見かけだけ確定しない');
         assert.equal(entries.get(KEY), persisted);
         assert.ok(panelStatus.textContent);
@@ -308,26 +312,26 @@ test('open reading library recovers in place after another tab repairs stored da
     assert.equal(entries.get(KEY),recovered,label);
     assert.equal(writes,oldWrites,label);
     // 未通知の別タブで、先に同じ保存/解除操作を完了した場合。
-    entries.set(KEY, valid); button.click();
+    entries.set(KEY, valid); button.click(); await settled();
     assert.equal(button.getAttribute('aria-pressed'), 'false', label);
     assert.equal(entries.get(KEY), valid, label + ' 解除を押して再保存しない');
-    entries.set(KEY, recovered); button.click();
+    entries.set(KEY, recovered); button.click(); await settled();
     assert.equal(button.getAttribute('aria-pressed'), 'true', label);
     assert.equal(entries.get(KEY), recovered, label + ' 保存を押して解除しない');
     assert.equal(writes,oldWrites, label + ' 既に所望の状態なら書き込まない');
-    button.click();
+    button.click(); await settled();
     assert.equal(button.getAttribute('aria-pressed'),'false',label);
     assert.deepEqual(JSON.parse(entries.get(KEY)).saved,[],label);
     assert.equal(writes,oldWrites+1,label);
     assert.equal(buttonStatus.textContent,'',label + ' successful removal must not shift the button');
     assert.equal(button.children[1].textContent, root.PlayPointReading.COPY[locale][0], label);
-    button.click();
+    button.click(); await settled();
     assert.equal(button.getAttribute('aria-pressed'),'true',label);
     assert.equal(button.children[1].textContent, root.PlayPointReading.COPY[locale][1], label);
     assert.equal(buttonStatus.textContent,'',label + ' successful save must not shift the button');
     assert.deepEqual(JSON.parse(entries.get(KEY)).saved,[article],label);
     assert.equal(writes,oldWrites+2,label);
-    button.click();
+    button.click(); await settled();
     assert.equal(button.getAttribute('aria-pressed'),'false',label);
     assert.equal(buttonStatus.textContent,'',label);
     assert.deepEqual(JSON.parse(entries.get(KEY)).saved,[],label);
@@ -339,4 +343,21 @@ test('open reading library recovers in place after another tab repairs stored da
     if (localLibrary) assert.equal(panelStatus.textContent,'',label);
     assert.equal(entries.has(KEY),false,label);
   }
+});
+
+
+test('一括削除は確認時に見えていた同一項目だけを1回で書き込み、後から加わった記録を保持する', () => {
+  const b = {path:'/articles/b.html',title:'B'}, c = {path:'/articles/c.html',title:'C'};
+  const before = {saved:[{...articleA,title:'新しいタイトル'},b,c],recent:[b],historyEnabled:false};
+  const target = targetWith({[KEY]:JSON.stringify(before)});
+  let n = 0; const original = target.localStorage.setItem.bind(target.localStorage);
+  target.localStorage.setItem = (k,v) => {n++; original(k,v);};
+  const store = makeStore(target.localStorage);
+  store.removeShown('saved',[articleA,b]);
+  assert.deepEqual(store.read(),{...before,saved:[before.saved[0],c]});
+  assert.equal(n,1);
+  store.removeShown('saved',[articleA,b]); assert.equal(n,1);
+  target.localStorage.setItem = () => {throw new Error('quota');};
+  assert.throws(()=>store.removeShown('saved',[c]),/quota/);
+  assert.deepEqual(store.read().saved,[before.saved[0],c]);
 });

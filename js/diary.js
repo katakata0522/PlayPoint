@@ -3,6 +3,7 @@
 import { CONFIGS, STATE, CONSTANTS, ANALYTICS } from './config.js';
 import { UI } from './ui.js';
 import { SHARE } from './share.js';
+import { withStorageWriteLock } from './storage-write-lock.js';
 import { validateDiaryStore } from './language-suggestion.js';
 import { getWeeklyExperienceCopy as resolveWeeklyExperienceCopy } from './weekly-experience-copy.js';
 
@@ -123,6 +124,8 @@ function sameCalendarWeek(a, b) {
 }
 
 const savedWeekSnapshots = new WeakMap();
+const pendingWeekSaves = new WeakMap();
+const pendingImports = new WeakMap();
 // 未確定の行だけをこのタブのメモリで保持する。数値入力中の「-」などは
 // input.value から復元できないため、入力コントロールごと退避する。
 const parkedWeekDrafts = new Map();
@@ -922,116 +925,109 @@ export const DIARY = {
     },
 
     // 週ごとの入力データ保存処理
-    handleDiarySave(e, isSilent = false) {
-        if (
-            e.target.tagName !== 'BUTTON'
-            || !e.target.dataset.week
-            || !e.target.classList?.contains('diary-save-btn')
-        ) return;
+    async handleDiarySave(e, isSilent = false) {
+        const button = e.target;
+        if (button.tagName !== 'BUTTON' || !button.dataset.week
+            || !button.classList?.contains('diary-save-btn')) return;
 
-        const weekNum = e.target.dataset.week;
+        const weekNum = button.dataset.week;
         const pointsInput = STATE.dom.weekInputs.querySelector(`#week${weekNum}_points`);
         const prizeSelect = STATE.dom.weekInputs.querySelector(`#week${weekNum}_prize`);
         if (!pointsInput || !prizeSelect) return;
 
-        const texts = CONFIGS[STATE.currentRegion].uiText;
-        const normalizedPoints = DIARY_PURE.normalizePointsValue(pointsInput.value);
+        const region = STATE.currentRegion;
+        const yearKey = STATE.diaryState.currentYear;
+        const monthKey = STATE.diaryState.currentMonth;
+        const texts = CONFIGS[region].uiText;
+        const rawPoints = pointsInput.value;
+        const normalizedPoints = DIARY_PURE.normalizePointsValue(rawPoints);
         if (pointsInput.validity?.badInput || normalizedPoints === null) {
             UI.showToast(texts.errorDiaryPoints || texts.errorInput || 'ポイントは0以上の整数で入力してください。', 'error');
             return;
         }
 
-        const defaultPrize = texts.prizeOptions?.[0] || '';
-        const nextEntry = { points: normalizedPoints, prize: prizeSelect.value };
-        const data = this.loadDiaryData({ forWrite: true });
-        if (data === null) return;
-        const yearKey = STATE.diaryState.currentYear;
-        const monthKey = STATE.diaryState.currentMonth;
-        const previousEntry = data?.[yearKey]?.[monthKey]?.[weekNum];
-        const hasMeaningfulEntry = DIARY_PURE.hasMeaningfulEntry(nextEntry, defaultPrize);
-        const isUnchanged = previousEntry
-            && DIARY_PURE.normalizePointsValue(previousEntry.points) === normalizedPoints
-            && localPrize(previousEntry.prize, defaultPrize) === localPrize(nextEntry.prize, defaultPrize);
         const row = pointsInput.closest?.('.week-row');
         const savedSnapshot = row ? savedWeekSnapshots.get(row) : undefined;
-        // 別のタブで更新された同じ週を、古い画面の内容で上書きしない。
-        // 入力と最新記録が同じで書き込みが不要なときは、そのまま確定表示に戻す。
-        if (savedSnapshot !== undefined && savedSnapshot !== JSON.stringify(previousEntry ?? null)
-            && !(hasMeaningfulEntry && isUnchanged)) {
-            if (!isSilent) UI.showToast(texts.toastDiarySaveError || "日記データの保存に失敗しました。", 'error');
-            return;
-        }
-        const yearDataBeforeSave = data?.[yearKey] || {};
-        const isYearBest = normalizedPoints !== ''
-            && DIARY_PURE.isNewYearBest(yearDataBeforeSave, normalizedPoints, yearKey);
-
-        if (!hasMeaningfulEntry) {
-            if (!previousEntry) {
-                if (!isSilent) UI.showToast(texts.errorDiaryEmptyEntry || texts.errorInput || '記録する内容を入力してください。', 'error');
+        const defaultPrize = texts.prizeOptions?.[0] || '';
+        const nextEntry = { points: normalizedPoints, prize: prizeSelect.value };
+        const signature = JSON.stringify([region, yearKey, monthKey, weekNum, rawPoints, nextEntry.prize, savedSnapshot]);
+        if (pendingWeekSaves.get(button)?.signature === signature) return;
+        const intent = { signature };
+        pendingWeekSaves.set(button, intent);
+        const sameView = () => STATE.currentRegion === region
+            && STATE.diaryState.currentYear === yearKey && STATE.diaryState.currentMonth === monthKey
+            && STATE.dom.weekInputs?.querySelector(`#week${weekNum}_points`) === pointsInput
+            && STATE.dom.weekInputs?.querySelector(`#week${weekNum}_prize`) === prizeSelect;
+        const sameInput = () => !pointsInput.validity?.badInput && pointsInput.value === rawPoints
+            && prizeSelect.value === nextEntry.prize;
+        try {
+            const result = await withStorageWriteLock(CONSTANTS.DIARY_DATA_KEY, () => {
+                // 待機中の別操作や年月移動で、別の入力を元の保存要求として確定しない。
+                if (pendingWeekSaves.get(button) !== intent || !sameView() || !sameInput()) return null;
+                const data = this.loadDiaryData({ forWrite: true });
+                if (data === null) return null;
+                const previous = data?.[yearKey]?.[monthKey]?.[weekNum];
+                const meaningful = DIARY_PURE.hasMeaningfulEntry(nextEntry, defaultPrize);
+                const unchanged = previous && DIARY_PURE.normalizePointsValue(previous.points) === normalizedPoints
+                    && localPrize(previous.prize, defaultPrize) === localPrize(nextEntry.prize, defaultPrize);
+                if (savedSnapshot !== undefined && savedSnapshot !== JSON.stringify(previous ?? null)
+                    && !(meaningful && unchanged)) return { action: 'conflict' };
+                if (!meaningful && !previous) return { action: 'empty' };
+                if (meaningful && unchanged) return { action: 'unchanged', entry: previous, data };
+                const best = meaningful && normalizedPoints !== ''
+                    && DIARY_PURE.isNewYearBest(data[yearKey] || {}, normalizedPoints, yearKey);
+                if (meaningful) {
+                    if (!data[yearKey]) data[yearKey] = {};
+                    if (!data[yearKey][monthKey]) data[yearKey][monthKey] = {};
+                    data[yearKey][monthKey][weekNum] = nextEntry;
+                } else {
+                    delete data[yearKey][monthKey][weekNum];
+                    this.cleanEmptyDiaryContainers(data, yearKey, monthKey);
+                }
+                if (!this.saveDiaryData(data)) return null;
+                return { action: meaningful ? 'saved' : 'deleted', entry: meaningful ? nextEntry : null, data, best };
+            });
+            if (!result) return;
+            const { action, entry, data, best } = result;
+            if (action === 'saved') {
+                ANALYTICS.track('diary_entry_saved', { region, entry_type: 'weekly_reward' });
+                ANALYTICS.markEngaged();
+            }
+            if (pendingWeekSaves.get(button) !== intent || !sameView()) return;
+            if (!sameInput()) {
+                // 保存成功後に入力が進んでいてもその入力を保存済み扱いしない。
+                if (row && (action === 'saved' || action === 'deleted')) this.setSavedWeek(row, entry);
                 return;
             }
-
-            delete data[yearKey][monthKey][weekNum];
-            this.cleanEmptyDiaryContainers(data, yearKey, monthKey);
-            if (!this.saveDiaryData(data)) return;
-            const nextYearData = data[yearKey] || {};
-            const nextYearlySummary = DIARY_PURE.summarizeYear(nextYearData, yearKey);
-            this.reflectSavedWeek(weekNum, null);
-            this.updateSummary(data, nextYearlySummary);
-            this.refreshWeeklyAchievement(weekNum, '', nextYearData, false, '', nextYearlySummary);
+            if (action === 'conflict' || action === 'empty') {
+                if (!isSilent) UI.showToast(action === 'conflict'
+                    ? texts.toastDiarySaveError || '日記データの保存に失敗しました。'
+                    : texts.errorDiaryEmptyEntry || texts.errorInput || '記録する内容を入力してください。', 'error');
+                return;
+            }
+            if (action === 'unchanged' && isSilent) return;
+            const yearData = data[yearKey] || {};
+            const yearlySummary = DIARY_PURE.summarizeYear(yearData, yearKey);
+            this.reflectSavedWeek(weekNum, entry);
+            this.updateSummary(data, yearlySummary);
+            if (!isSilent || action === 'deleted') {
+                this.refreshWeeklyAchievement(weekNum, entry ? normalizedPoints : '', yearData, Boolean(entry),
+                    best ? this.getWeeklyExperienceCopy().yearBest : '', yearlySummary);
+            }
             if (!isSilent) {
                 UI.showToast(texts.toastDiarySaveSuccess);
-                document.dispatchEvent(new CustomEvent('playpoint:diary-saved', {
-                    detail: { region: STATE.currentRegion }
-                }));
-                this.showSaveConfirmation(e.target, texts);
+                if (action !== 'unchanged') {
+                    document.dispatchEvent(new CustomEvent('playpoint:diary-saved', { detail: { region } }));
+                }
+                if (action === 'deleted' || !this.isCurrentDiaryWeek(weekNum)) this.showSaveConfirmation(button, texts);
             }
-            return;
-        }
-
-        if (isUnchanged) {
-            if (!isSilent) {
-                this.reflectSavedWeek(weekNum, previousEntry);
-                const currentYearData = data[yearKey] || {};
-                const currentYearlySummary = DIARY_PURE.summarizeYear(currentYearData, yearKey);
-                this.updateSummary(data, currentYearlySummary);
-                this.refreshWeeklyAchievement(weekNum, normalizedPoints, currentYearData, true, '', currentYearlySummary);
-                UI.showToast(texts.toastDiarySaveSuccess);
-                if (!this.isCurrentDiaryWeek(weekNum)) this.showSaveConfirmation(e.target, texts);
+        } catch (error) {
+            console.error('日記データの保存に失敗しました:', error);
+            if (pendingWeekSaves.get(button) === intent && sameView() && sameInput()) {
+                UI.showToast(texts.toastDiarySaveError || '日記データの保存に失敗しました。', 'error');
             }
-            return;
-        }
-
-        if (!data[yearKey]) data[yearKey] = {};
-        if (!data[yearKey][monthKey]) data[yearKey][monthKey] = {};
-        data[yearKey][monthKey][weekNum] = nextEntry;
-        if (!this.saveDiaryData(data)) return;
-
-        // 有効な記録が新規作成・更新された時だけ、保存完了として計測する。
-        ANALYTICS.track('diary_entry_saved', {
-            region: STATE.currentRegion,
-            entry_type: 'weekly_reward'
-        });
-        ANALYTICS.markEngaged();
-
-        const nextYearData = data[yearKey] || {};
-        const nextYearlySummary = DIARY_PURE.summarizeYear(nextYearData, yearKey);
-        this.reflectSavedWeek(weekNum, nextEntry);
-        this.updateSummary(data, nextYearlySummary);
-        if (!isSilent) {
-            this.refreshWeeklyAchievement(
-                weekNum,
-                normalizedPoints,
-                nextYearData,
-                true,
-                isYearBest ? this.getWeeklyExperienceCopy().yearBest : '',
-                nextYearlySummary
-            );
-            UI.showToast(texts.toastDiarySaveSuccess);
-            document.dispatchEvent(new CustomEvent('playpoint:diary-saved', {
-                detail: { region: STATE.currentRegion }
-            }));
-            if (!this.isCurrentDiaryWeek(weekNum)) this.showSaveConfirmation(e.target, texts);
+        } finally {
+            if (pendingWeekSaves.get(button) === intent) pendingWeekSaves.delete(button);
         }
     },
 
@@ -1070,7 +1066,10 @@ export const DIARY = {
         STATE.dom.backupInputWrapper.hidden = !isHidden;
         STATE.dom.backupInputWrapper.setAttribute('aria-hidden', isHidden ? 'false' : 'true');
         // 閉じる・再表示は復元の確定ではない。貼り付けた原文は成功時だけ消す。
-        if (isHidden && STATE.dom.diaryBackupData) STATE.dom.diaryBackupData.focus();
+        if (STATE.dom.diaryBackupData) {
+            if (isHidden) STATE.dom.diaryBackupData.focus();
+            else pendingImports.delete(STATE.dom.diaryBackupData);
+        }
     },
 
     // HTMLエスケープ処理（描画時のXSS脆弱性対策）
@@ -1095,11 +1094,17 @@ export const DIARY = {
     },
 
     // JSONテキストから日記データをインポート（既存記録を保持しながら厳格に検証）
-    executeImport() {
-        if (!STATE.dom.diaryBackupData) return;
+    async executeImport() {
+        const input = STATE.dom.diaryBackupData;
+        if (!input) return;
         const config = CONFIGS[STATE.currentRegion];
         const texts = config.uiText;
-        const rawData = STATE.dom.diaryBackupData.value.trim();
+        const originalText = input.value;
+        const rawData = originalText.trim();
+        const region = STATE.currentRegion;
+        const wasOpen = STATE.dom.backupInputWrapper?.hidden === false;
+        if (pendingImports.get(input)?.originalText === originalText) return;
+        const intent = { originalText };
 
         if (!rawData) {
             UI.showToast(texts.errorEmptyBackup || "復元するデータが空です。", 'error');
@@ -1110,6 +1115,10 @@ export const DIARY = {
             return;
         }
 
+        pendingImports.set(input, intent);
+        const stillRequested = () => pendingImports.get(input) === intent && STATE.currentRegion === region
+            && STATE.dom.diaryBackupData === input && input.value === originalText
+            && (!wasOpen || !STATE.dom.backupInputWrapper?.hidden);
         try {
             const parsed = JSON.parse(rawData);
             (function validateBackupKeys(raw) {
@@ -1187,18 +1196,22 @@ export const DIARY = {
                 throw new Error("No valid diary entries");
             }
 
-            const existingData = this.loadDiaryData({ forWrite: true });
-            if (existingData === null) return;
-            const mergedData = JSON.parse(JSON.stringify(existingData));
-            for (const [year, monthData] of Object.entries(validatedData)) {
-                if (!mergedData[year]) mergedData[year] = {};
-                for (const [month, weekData] of Object.entries(monthData)) {
-                    if (!mergedData[year][month]) mergedData[year][month] = {};
-                    Object.assign(mergedData[year][month], weekData);
+            const saved = await withStorageWriteLock(CONSTANTS.DIARY_DATA_KEY, () => {
+                if (!stillRequested()) return false;
+                const existingData = this.loadDiaryData({ forWrite: true });
+                if (existingData === null) return;
+                const mergedData = JSON.parse(JSON.stringify(existingData));
+                for (const [year, monthData] of Object.entries(validatedData)) {
+                    if (!mergedData[year]) mergedData[year] = {};
+                    for (const [month, weekData] of Object.entries(monthData)) {
+                        if (!mergedData[year][month]) mergedData[year][month] = {};
+                        Object.assign(mergedData[year][month], weekData);
+                    }
                 }
-            }
 
-            if (!this.saveDiaryData(mergedData)) return;
+                return this.saveDiaryData(mergedData);
+            });
+            if (!saved || !stillRequested()) return;
             this.renderDiary();
             if (STATE.dom.backupInputWrapper) {
                 STATE.dom.backupInputWrapper.classList.add(CONSTANTS.CLASS_HIDDEN);
@@ -1212,7 +1225,9 @@ export const DIARY = {
             }
         } catch (e) {
             console.error("データの読み込みに失敗しました:", e);
-            UI.showToast(texts.importError, 'error');
+            if (stillRequested()) UI.showToast(texts.importError, 'error');
+        } finally {
+            if (pendingImports.get(input) === intent) pendingImports.delete(input);
         }
     }
 };

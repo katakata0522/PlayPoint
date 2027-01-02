@@ -55,9 +55,9 @@ test('オンラインで温めなくても日本語ホームと日記の初回�
     ...Array.from(read('region-selector.css').matchAll(/url\("(images\/flags\/[^"]+)"\)/g), match => [
       new URL(match[1], ORIGIN).href, 'image'
     ]),
-    ...['diary', 'weekly-experience-copy'].map(name => [`${ORIGIN}/js/${name}.js`, 'script'])
+    ...['diary', 'weekly-experience-copy', 'storage-write-lock'].map(name => [`${ORIGIN}/js/${name}.js`, 'script'])
   ];
-  assert.equal(dependencies.length, 11);
+  assert.equal(dependencies.length, 12);
   let online = true;
   const worker = createRuntime({ cacheStorage: new Map(), networkHandler: async request => {
     if (!online) throw new Error(`Offline before first visits: ${request.url}`);
@@ -74,7 +74,7 @@ test('オンラインで温めなくても日本語ホームと日記の初回�
 });
 
 test('旧版を使った後は日記と海外ページ用の既存資産を新世代でオフライン取得できる', async () => {
-  const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js'];
+  const diaryModules = ['/js/diary.js', '/js/weekly-experience-copy.js', '/js/storage-write-lock.js'];
   const regionalAssets = [
     ['/en/', /\.\.\/js\/intl-copy-overrides\.js\?v=[^"]+/g, 'script'],
     ['/ko/', /\.\.\/visitor-thanks\.css\?v=[^"]+/g, 'style'],
@@ -92,7 +92,7 @@ test('旧版を使った後は日記と海外ページ用の既存資産を新�
   const oldCache = 'playpoint-calc-vold-diary';
   const oldSource = workerSource
     .replace(/const CACHE_NAME = '[^']+';/, "const CACHE_NAME = '" + oldCache + "';")
-    .replace(/^.*['"]\.\/js\/(?:diary|weekly-experience-copy)\.js['"],\s*\n/gm, '');
+    .replace(/^.*['"]\.\/js\/(?:diary|weekly-experience-copy|storage-write-lock)\.js['"],\s*\n/gm, '');
   const cacheStorage = new Map();
   let generation = 'old';
   let online = true;

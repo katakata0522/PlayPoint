@@ -257,7 +257,13 @@ test('3記事の移行パッケージは原文を再構成でき、表・画像�
    assert.ok(entry.content.includes('id="article-section-1"'));
   }
   for(const name of ['/js/article-search.js','/js/reading-library.js'])assert.equal(data.assets[data.generation+name].text,await fs.readFile(repo+name,'utf8'));
-  for(const row of Object.values(data.assets))if(row.path.endsWith('.js'))assert.doesNotThrow(()=>new vm.Script(row.text,{filename:row.path}));
+  for(const row of Object.values(data.assets))if(row.path.endsWith('.js')){
+   if(row.path==='/js/storage-write-lock.js'){
+    // This dependency is an ES module, imported by the classic reading runtime.
+    assert.equal(row.text,await fs.readFile(repo+row.path,'utf8'));
+    assert.match(row.text,/export function withStorageWriteLock\(/);
+   }else assert.doesNotThrow(()=>new vm.Script(row.text,{filename:row.path}));
+  }
   const navigation=data.assets[data.generation+'/js/guide-navigation.js'].text;
   assert.ok(navigation.includes("JSON.parse(doc.getElementById('ppab-search-snapshot').textContent)"));
   assert.ok(!navigation.includes("fetch(hub + 'article-search-index.json'"));

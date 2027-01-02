@@ -20,7 +20,7 @@ function validateStoredDiaryInFixture() {
 
 const toPlain = (value) => JSON.parse(JSON.stringify(value));
 
-function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = null, week = '1', renderFirstWeek = false, exportIO } = {}) {
+function createRuntime({ writeLock = async (_key, fn) => fn(), saveFails = false, pointsValue = '125', sharedDiary = null, week = '1', renderFirstWeek = false, exportIO } = {}) {
   const analyticsEvents = [];
   const dispatchedEvents = [];
   const toastCalls = [];
@@ -41,6 +41,7 @@ function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = n
 
   const context = {
     console: { log() {}, warn() {}, error() {} },
+    withStorageWriteLock: writeLock,
     Date,
     CONFIGS: {
       JP: {
@@ -140,14 +141,14 @@ function createRuntime({ saveFails = false, pointsValue = '125', sharedDiary = n
 }
 
 
-test('incomplete browser number does not erase a saved diary entry', () => {
+test('incomplete browser number does not erase a saved diary entry', async () => {
   const storedDiary = JSON.stringify({ 2026: { 8: { 1: { points: '125', prize: '' } } } });
   const runtime = createRuntime({ pointsValue: '' });
   runtime.diary.loadDiaryData = () => JSON.parse(storedDiary);
   runtime.prizeSelect.value = '';
   runtime.pointsInput.validity = { badInput: true };
 
-  runtime.diary.handleDiarySave({ target: runtime.button });
+  await runtime.diary.handleDiarySave({ target: runtime.button });
 
   assert.deepEqual(runtime.savedValues, []);
   assert.deepEqual(runtime.analyticsEvents, []);
@@ -156,7 +157,7 @@ test('incomplete browser number does not erase a saved diary entry', () => {
   assert.deepEqual(runtime.toastCalls.map(call => call.type), ['error']);
 });
 
-test('actually blank points clear the record; zero saves a valid record', () => {
+test('actually blank points clear the record; zero saves a valid record', async () => {
   const storedDiary = JSON.stringify({ 2026: { 8: { 1: { points: '125', prize: '' } } } });
   for (const pointsValue of ['', '0']) {
     const runtime = createRuntime({ pointsValue });
@@ -164,7 +165,7 @@ test('actually blank points clear the record; zero saves a valid record', () => 
     runtime.prizeSelect.value = '';
     runtime.pointsInput.validity = { badInput: false };
 
-    runtime.diary.handleDiarySave({ target: runtime.button });
+    await runtime.diary.handleDiarySave({ target: runtime.button });
 
     assert.equal(runtime.savedValues.length, 1);
     assert.deepEqual(JSON.parse(runtime.savedValues[0].value), pointsValue === '' ? {} : {
@@ -186,10 +187,10 @@ function tabsWithDiary(first = { points: '42', prize: '' }) {
   };
 }
 
-function writeWeek(runtime, points, prize = '') {
+async function writeWeek(runtime, points, prize = '') {
   runtime.pointsInput.value = points;
   runtime.prizeSelect.value = prize;
-  runtime.diary.handleDiarySave({ target: runtime.button });
+  await runtime.diary.handleDiarySave({ target: runtime.button });
 }
 
 for (const {label,start,aPoints,bPoints,bPrize,bExpected} of [
@@ -199,11 +200,11 @@ for (const {label,start,aPoints,bPoints,bPrize,bExpected} of [
   {label:'先に消した記録を別タブの下書きで復活させない',start:{points:'42',prize:''},aPoints:'75',bPoints:'',bPrize:'',bExpected:undefined},
   {label:'別タブで景品だけ追加した記録を消さない',start:{points:'42',prize:''},aPoints:'75',bPoints:'42',bPrize:'イヤホン',bExpected:{points:'42',prize:'イヤホン'}}
 ]) {
-  test(label, () => {
+  test(label, async () => {
     const { a, b, read } = tabsWithDiary(start);
-    writeWeek(b,bPoints,bPrize);
+    await writeWeek(b,bPoints,bPrize);
     assert.deepEqual(read()[2026]?.[8]?.[1],bExpected);
-    writeWeek(a,aPoints);
+    await writeWeek(a,aPoints);
     assert.deepEqual(read()[2026]?.[8]?.[1],bExpected);
     assert.deepEqual(a.savedValues,[]);
     assert.deepEqual(a.dispatchedEvents,[]);
@@ -215,61 +216,61 @@ for (const {label,start,aPoints,bPoints,bPrize,bExpected} of [
   });
 }
 
-test('実際に描画した未記録の行も新規保存でき、空の初期値を既存記録と誤認しない', () => {
+test('実際に描画した未記録の行も新規保存でき、空の初期値を既存記録と誤認しない', async () => {
   const sharedDiary = { raw: '{}' };
   const rendered = createRuntime({ sharedDiary, renderFirstWeek: true });
-  writeWeek(rendered,'0');
+  await writeWeek(rendered,'0');
   assert.equal(JSON.parse(sharedDiary.raw)[2026][8][1].points,'0');
   assert.equal(rendered.savedValues.length,1);
 });
 
-test('別の週は引き続き別タブでも保存でき、同じタブで続けて訂正できる', () => {
+test('別の週は引き続き別タブでも保存でき、同じタブで続けて訂正できる', async () => {
   const { a, open, read } = tabsWithDiary();
   const second = open('2');
-  writeWeek(second,'101','');
-  writeWeek(a,'65','');
-  writeWeek(a,'75','');
+  await writeWeek(second,'101','');
+  await writeWeek(a,'65','');
+  await writeWeek(a,'75','');
   assert.deepEqual(read(),{2026:{8:{1:{points:'75',prize:''},2:{points:'101',prize:''}}}});
   assert.equal(a.savedValues.length,2);
 });
 
-test('描画し直した画面の最初の保存は最新値を基準にし、再描画していない別タブは古いまま保護する', () => {
+test('描画し直した画面の最初の保存は最新値を基準にし、再描画していない別タブは古いまま保護する', async () => {
   const { a,b,open,read } = tabsWithDiary();
-  writeWeek(b,'60');
+  await writeWeek(b,'60');
   const refreshed = open('1',true);
-  writeWeek(refreshed,'80');
-  writeWeek(a,'65');
+  await writeWeek(refreshed,'80');
+  await writeWeek(a,'65');
   assert.equal(refreshed.savedValues.length,1);
   assert.deepEqual(a.savedValues,[]);
   assert.equal(a.pointsInput.value,'65');
   assert.deepEqual(read()[2026][8][1],{points:'80',prize:''});
 });
 
-test('同じ最新値を確定する場合は追加書き込みなしで成功し、以後に訂正できる', () => {
+test('同じ最新値を確定する場合は追加書き込みなしで成功し、以後に訂正できる', async () => {
   const { a,b,read } = tabsWithDiary();
-  writeWeek(b,'19','');
-  writeWeek(a,'19','');
+  await writeWeek(b,'19','');
+  await writeWeek(a,'19','');
   assert.equal(a.toastCalls.at(-1).message,'保存しました');
   assert.deepEqual(a.savedValues,[]);
-  writeWeek(a,'23','');
+  await writeWeek(a,'23','');
   assert.deepEqual(read()[2026][8][1],{points:'23',prize:''});
   assert.equal(a.savedValues.length,1);
 });
 
-test('先頭ゼロ付きの既存記録を同じ値で確定しても二回目の変更を妨げない', () => {
+test('先頭ゼロ付きの既存記録を同じ値で確定しても二回目の変更を妨げない', async () => {
   const { a,read } = tabsWithDiary({points:'0042',prize:''});
-  writeWeek(a,'42','');
+  await writeWeek(a,'42','');
   assert.deepEqual(read()[2026][8][1],{points:'0042',prize:''});
   assert.deepEqual(a.savedValues,[]);
-  writeWeek(a,'43','');
+  await writeWeek(a,'43','');
   assert.deepEqual(read()[2026][8][1],{points:'43',prize:''});
   assert.equal(a.savedValues.length,1);
 });
 
-test('保存失敗時は成功扱いの計測・通知・UI更新を一切行わない', () => {
+test('保存失敗時は成功扱いの計測・通知・UI更新を一切行わない', async () => {
   const runtime = createRuntime({ saveFails: true });
 
-  runtime.diary.handleDiarySave({ target: runtime.button });
+  await runtime.diary.handleDiarySave({ target: runtime.button });
 
   assert.deepEqual(runtime.analyticsEvents, []);
   assert.equal(runtime.engagedCalls, 0);
@@ -281,10 +282,10 @@ test('保存失敗時は成功扱いの計測・通知・UI更新を一切行わ
   assert.equal(runtime.toastCalls.some(call => call.type === 'error'), true, '保存失敗をユーザーへ通知していません');
 });
 
-test('通常保存が成功した時だけ保存データ・計測・成功通知を一度ずつ確定する', () => {
+test('通常保存が成功した時だけ保存データ・計測・成功通知を一度ずつ確定する', async () => {
   const runtime = createRuntime();
 
-  runtime.diary.handleDiarySave({ target: runtime.button });
+  await runtime.diary.handleDiarySave({ target: runtime.button });
 
   assert.equal(runtime.savedValues.length, 1);
   assert.equal(runtime.savedValues[0].key, 'hokuhokuDiaryData');
@@ -305,10 +306,10 @@ test('通常保存が成功した時だけ保存データ・計測・成功通�
   assert.equal(runtime.button.disabled, false);
 });
 
-test('サイレント保存はデータと計測を確定するが成功toast・公開イベントを出さない', () => {
+test('サイレント保存はデータと計測を確定するが成功toast・公開イベントを出さない', async () => {
   const runtime = createRuntime();
 
-  runtime.diary.handleDiarySave({ target: runtime.button }, true);
+  await runtime.diary.handleDiarySave({ target: runtime.button }, true);
 
   assert.equal(runtime.savedValues.length, 1);
   assert.equal(runtime.analyticsEvents.length, 1);
@@ -354,7 +355,7 @@ test('現在週の入力・blur・景品変更は自動保存せず変更状態�
   assert.deepEqual(runtime.dispatchedEvents, []);
 });
 
-test('X共有ボタンは委譲クリックを通っても日記保存処理を起動しない', () => {
+test('X共有ボタンは委譲クリックを通っても日記保存処理を起動しない', async () => {
   const runtime = createRuntime();
   const shareButton = {
     tagName: 'BUTTON',
@@ -364,7 +365,7 @@ test('X共有ボタンは委譲クリックを通っても日記保存処理を�
     disabled: false
   };
 
-  runtime.diary.handleDiarySave({ target: shareButton });
+  await runtime.diary.handleDiarySave({ target: shareButton });
 
   assert.equal(runtime.savedValues.length, 0);
   assert.equal(runtime.analyticsEvents.length, 0);
@@ -383,10 +384,10 @@ test('5桁以上だけ「本当に？」対象にし、4桁は通常値として
   assert.equal(runtime.pure.shouldQuestionLargePoints('abc'), false);
 });
 
-test('5桁のポイントも警告止まりで、そのまま記録すれば正規データとして保存する', () => {
+test('5桁のポイントも警告止まりで、そのまま記録すれば正規データとして保存する', async () => {
   const runtime = createRuntime({ pointsValue: '10000' });
 
-  runtime.diary.handleDiarySave({ target: runtime.button });
+  await runtime.diary.handleDiarySave({ target: runtime.button });
 
   assert.equal(runtime.savedValues.length, 1);
   assert.equal(JSON.parse(runtime.savedValues[0].value)[2026][8][1].points, '10000');
@@ -426,7 +427,7 @@ const recovery = 'hokuhokuDiaryDataRecoveryV1';
 const existing = JSON.stringify({2026:{8:{2:{points:'0042', prize:'マウス'},3:{points:0, prize:'（景品なし）'},4:{prize:'イヤホン'}}}});
 const backupText = JSON.stringify({2026:{8:{1:{points:'11', prize:'マウス'}}}});
 
-function createGuardedStorageRuntime(raw, { failRead = false } = {}) {
+function createGuardedStorageRuntime(raw, { failRead = false, writeLock = async (_key, fn) => fn() } = {}) {
   const writes = [], toasts = [], events = [];
   let renders = 0;
   class Storage {
@@ -444,7 +445,7 @@ function createGuardedStorageRuntime(raw, { failRead = false } = {}) {
   const paste = {value:backupText};
   const wrapper = {hidden:false, classList:{add(){}}, setAttribute(){}};
   const context = {
-    console:{error(){}}, Storage, localStorage:storage,
+    console:{error(){}}, Storage, localStorage:storage, withStorageWriteLock:writeLock,
     STATE:{currentRegion:'JP',diaryState:{currentYear:2026,currentMonth:8},dom:{
       weekInputs:{querySelector:q=>q.endsWith('_points')?points:prize},
       diaryBackupData:paste, backupInputWrapper:wrapper
@@ -474,9 +475,9 @@ function createGuardedStorageRuntime(raw, { failRead = false } = {}) {
 
 
 for (const op of ['save','restore']) {
-  test(op + ' は最初の読み込みだけ失敗しても保存済みデータや入力を保ち、再試行できる', () => {
+  test(op + ' は最初の読み込みだけ失敗しても保存済みデータや入力を保ち、再試行できる', async () => {
     const r = createGuardedStorageRuntime(existing,{failRead:true});
-    r[op]();
+    await r[op]();
     assert.deepEqual(r.writes, []);
     assert.deepEqual(r.toasts, [['read-error','error']]);
     assert.deepEqual(r.events, []);
@@ -486,7 +487,7 @@ for (const op of ['save','restore']) {
     assert.equal(r.points.value,'10');
     assert.equal(r.paste.value,backupText);
     assert.equal(r.wrapper.hidden,false);
-    r[op]();
+    await r[op]();
     assert.deepEqual(r.writes, [key]);
     const data = JSON.parse(r.read(key));
     assert.deepEqual(data[2026][8][2],{points:'0042',prize:'マウス'});
@@ -495,16 +496,16 @@ for (const op of ['save','restore']) {
     assert.equal(data[2026][8][1].points,op==='save'?'10':'11');
   });
 
-  test(op + ' は壊れた原本と別に保管済みの復旧枠を書き換えない', () => {
+  test(op + ' は壊れた原本と別に保管済みの復旧枠を書き換えない', async () => {
     for (const raw of ['','{broken','null','[{}]','"log"','{"2026":{"8":[]}}','{"2026":{"8":{"1":{"points":"不明"}}}}']) {
       const r = createGuardedStorageRuntime(raw);
-      r[op]();
+      await r[op]();
       assert.deepEqual(r.writes, [], raw);
       assert.equal(r.read(key),raw);
       assert.equal(r.read(recovery),null);
       r.storage.data.set(recovery,'既存の別の復旧枠');
       r.toasts.length = 0;
-      r[op]();
+      await r[op]();
       assert.deepEqual(r.writes, [], raw);
       assert.deepEqual(r.events, [], raw);
       assert.deepEqual(r.toasts, [['read-error','error']], raw);
@@ -516,10 +517,10 @@ for (const op of ['save','restore']) {
     }
   });
 
-  test(op + ' は正常な空データと過去形式の記録を保存できる', () => {
+  test(op + ' は正常な空データと過去形式の記録を保存できる', async () => {
     for (const raw of [null,'{}',existing,'{"2020":{"1":{"5":{"points":"0004","prize":null}}}}','{"2026":{"2":{"5":{"points":"40"}}}}']) {
       const r = createGuardedStorageRuntime(raw);
-      r[op]();
+      await r[op]();
       assert.deepEqual(r.writes,[key],raw);
       assert.equal(r.toasts[0][0],op==='save'?'saved':'imported');
       const result = JSON.parse(r.read(key));
@@ -556,13 +557,13 @@ for (const [name, raw, readError, writeError, expected] of [
 }
 
 for (const scenario of ['add','remove','same-remote','silent','stale']) {
- test('unchanged diary refresh latest summary: '+scenario,()=>{
+ test('unchanged diary refresh latest summary: '+scenario, async () => {
   const {a,b,open,read}=tabsWithDiary({points:'42',prize:''});const second=open('2');
-  writeWeek(second,'30','');if(scenario==='remove')writeWeek(second,'','');
-  if(scenario==='same-remote'||scenario==='stale')writeWeek(b,'60','');
+  await writeWeek(second,'30','');if(scenario==='remove')await writeWeek(second,'','');
+  if(scenario==='same-remote'||scenario==='stale')await writeWeek(b,'60','');
   let captures=[];a.diary.updateSummary=(data,summary)=>captures.push({data:toPlain(data),summary:toPlain(summary)});
   const before=read();const value=scenario==='same-remote'?'60':'42';
-  a.pointsInput.value=value;a.prizeSelect.value='';a.diary.handleDiarySave({target:a.button},scenario==='silent');
+  a.pointsInput.value=value;a.prizeSelect.value='';await a.diary.handleDiarySave({target:a.button},scenario==='silent');
   assert.deepEqual(read(),before);assert.deepEqual(a.savedValues,[]);assert.deepEqual(a.analyticsEvents,[]);assert.deepEqual(a.dispatchedEvents,[]);
   if(scenario==='silent'||scenario==='stale')assert.equal(captures.length,0);
   else{assert.equal(captures.length,1);assert.deepEqual(captures[0].data,before);assert.equal(captures[0].summary.total,scenario==='remove'?42:scenario==='same-remote'?90:72);}
@@ -606,20 +607,20 @@ test('calendar summaries match actual Friday rows, excluding invisible legacy en
 });
 
 
-test('unchanged save refresh uses calendar-aware summary after independent retention fix',()=>{
+test('unchanged save refresh uses calendar-aware summary after independent retention fix', async () => {
  const initial={2026:{8:{1:{points:'42',prize:''},5:{points:'5000',prize:'legacy'}}}};
  const sharedDiary={raw:JSON.stringify(initial)};
  const r=createRuntime({sharedDiary});
  const summary=[];r.diary.updateSummary=(data,yearly)=>summary.push(toPlain(yearly));
  r.pointsInput.value='42';r.prizeSelect.value='';
- r.diary.handleDiarySave({target:r.button});
+ await r.diary.handleDiarySave({target:r.button});
  assert.equal(summary.length,1);assert.equal(summary[0].total,42);
  assert.equal(summary[0].recordedWeeks,1);assert.equal(sharedDiary.raw,JSON.stringify(initial));
  assert.deepEqual(r.savedValues,[]);assert.deepEqual(r.analyticsEvents,[]);assert.deepEqual(r.dispatchedEvents,[]);
 });
 
 
-test('restore refuses duplicate accepted diary keys without losing saved or pasted data', () => {
+test('restore refuses duplicate accepted diary keys without losing saved or pasted data', async () => {
   const cases = [
     '{"2026":{"8":{"1":{"points":"1"}}},"2026":{"8":{"2":{"points":"2"}}}}',
     '{"2026":{"8":{"1":{"points":"1"}},"08":{"2":{"points":"2"}}}}',
@@ -628,8 +629,8 @@ test('restore refuses duplicate accepted diary keys without losing saved or past
     '{"2026":{"8":{"1":{"points":"1","\\u0070oints":"2"}}}}',
     '{"2026":{"8":{"1":{"prize":"x","prize":"y"}}}}'
   ];
-  for(const raw of cases){const r=createGuardedStorageRuntime(existing);r.paste.value=raw;r.restore();assert.equal(r.read(key),existing,raw);assert.deepEqual(r.writes,[],raw);assert.equal(r.paste.value,raw);assert.deepEqual(r.toasts,[['import-error','error']],raw);}
-  const r=createGuardedStorageRuntime(existing);r.paste.value='{"metadata":{"a":1,"a":2},"2026":{"08":{"01":{"points":"11"}}}}';r.restore();assert.equal(JSON.parse(r.read(key))[2026][8][1].points,'11');assert.equal(r.paste.value,'');
+  for(const raw of cases){const r=createGuardedStorageRuntime(existing);r.paste.value=raw;await r.restore();assert.equal(r.read(key),existing,raw);assert.deepEqual(r.writes,[],raw);assert.equal(r.paste.value,raw);assert.deepEqual(r.toasts,[['import-error','error']],raw);}
+  const r=createGuardedStorageRuntime(existing);r.paste.value='{"metadata":{"a":1,"a":2},"2026":{"08":{"01":{"points":"11"}}}}';await r.restore();assert.equal(JSON.parse(r.read(key))[2026][8][1].points,'11');assert.equal(r.paste.value,'');
 });
 
 
@@ -670,7 +671,7 @@ test('selected month preserves uncommitted rows without changing clean refresh o
   }
 });
 
-test('月・年の往復でも週ごとの未確定入力と保存開始時の比較基準が保たれる', () => {
+test('月・年の往復でも週ごとの未確定入力と保存開始時の比較基準が保たれる', async () => {
   const shared = { raw: JSON.stringify({ 2027: { 1: { 1: { points: '42', prize: '' } } } }) };
   const r = createRuntime({ sharedDiary: shared });
   const { context, diary } = r;
@@ -725,25 +726,25 @@ test('月・年の往復でも週ごとの未確定入力と保存開始時の�
   view(2026,2); assert.equal(rows[0].select.value,'景品');
   shared.raw=JSON.stringify({2027:{1:{1:{points:'99',prize:''}}}}); // 別タブで更新
   view(2027,1);
-  diary.handleDiarySave({target:jan.button});
+  await diary.handleDiarySave({target:jan.button});
   assert.equal(JSON.parse(shared.raw)[2027][1][1].points,'99');
   assert.equal(jan.field.value,'137'); assert.equal(r.toastCalls.at(-1).type,'error');
   assert.deepEqual(r.savedValues,[]);
   view(2027,2);
-  diary.handleDiarySave({target:feb.button});
+  await diary.handleDiarySave({target:feb.button});
   assert.equal(JSON.parse(shared.raw)[2027][2][1].points,'0');
   view(2027,1); view(2027,2);
   assert.notEqual(rows[0],feb,'確定後は退避せず、保存した0を再描画');
   assert.equal(rows[0].field.value,'0');
 });
 
-test('復元は実在する第5金曜だけを受け付け、混在した不正な記録は1件も書き込まない', () => {
+test('復元は実在する第5金曜だけを受け付け、混在した不正な記録は1件も書き込まない', async () => {
   const r=createGuardedStorageRuntime(existing);
   let allowed=0, denied=0;
-  const check = (obj, valid) => {
+  const check = async (obj, valid) => {
     const raw=JSON.stringify(obj); r.storage.data.set(key,existing);
     r.writes.length=r.toasts.length=0; r.paste.value=raw;
-    r.restore();
+    await r.restore();
     assert.equal(r.paste.value, valid ? '' : raw);
     assert.deepEqual(r.writes,valid ? [key] : []);
     assert.deepEqual(r.toasts,valid ? [['imported',undefined]] : [['import-error','error']]);
@@ -754,7 +755,7 @@ test('復元は実在する第5金曜だけを受け付け、混在した不正�
     const fifth=new Date(Date.UTC(year,month-1,1));
     while(fifth.getUTCDay()!==5) fifth.setUTCDate(fifth.getUTCDate()+1);
     const valid=fifth.getUTCDate()+28<=lastDay.getUTCDate();
-    check({[year]:{[month]:{5:{points:'137'}}}},valid);
+    await check({[year]:{[month]:{5:{points:'137'}}}},valid);
     if(valid) allowed++; else denied++;
   }
   assert.deepEqual([allowed,denied],[339,633]);
@@ -763,11 +764,11 @@ test('復元は実在する第5金曜だけを受け付け、混在した不正�
     {2027:{1:good,13:good}}, {2027:{1:good,2:[]}}, {2027:{1:good},2101:{1:good}},
     {2027:{1:{...good,2:{points:'3',prize:[]}}}}, {2027:{1:{...good,2:{points:[3]}}}},
     {2027:{1:{...good,2:{points:'3',unsupported:'other'}}}}
-  ]) check(data,false);
+  ]) await check(data,false);
   assert.equal(r.read(recovery),null);
 });
 
-test('異なる地域の「景品なし」は未選択扱い。実在の景品、0pt、過去データの原文は保つ', () => {
+test('異なる地域の「景品なし」は未選択扱い。実在の景品、0pt、過去データの原文は保つ', async () => {
   const sentinels={JP:'（景品なし）',US:'No Prize',KR:'경품 없음',TW:'無獎品',HK:'無獎賞',IN:'No prize'};
   const shared={raw:'{}'}, r=createRuntime({sharedDiary:shared});
   for (const [region,none] of Object.entries(sentinels)) {
@@ -782,7 +783,7 @@ test('異なる地域の「景品なし」は未選択扱い。実在の景品�
       const data={points:'0',prize:original}; shared.raw=JSON.stringify({2026:{8:{1:data}}});
       r.diary.setSavedWeek(row,data); assert.equal(row.dataset.savedPrize,none);
       const before=shared.raw;
-      writeWeek(r,'0',none);
+      await writeWeek(r,'0',none);
       assert.equal(shared.raw,before);
       assert.equal(r.pure.hasMeaningfulEntry({ points:'', prize:original }, none), false);
       assert.equal(r.pure.hasMeaningfulEntry({ points:'', prize:'景品' }, none), true);
@@ -791,7 +792,7 @@ test('異なる地域の「景品なし」は未選択扱い。実在の景品�
   assert.deepEqual(r.savedValues,[]);
 });
 
-test('復元欄は閉じる・再表示で貼付原文を保持し、復元成功後だけ空にする', () => {
+test('復元欄は閉じる・再表示で貼付原文を保持し、復元成功後だけ空にする', async () => {
   const r = createGuardedStorageRuntime(existing);
   const classes = new Set();
   r.wrapper.classList = {
@@ -818,13 +819,13 @@ test('復元欄は閉じる・再表示で貼付原文を保持し、復元成�
   closeAndOpen(); // 未実行のキャンセルも原文を保つ
   const bad = '  {"2027":{"2":{"1":{"points":"20"},"5":{"points":"137"}}}}  ';
   r.paste.value = bad;
-  r.restore();
+  await r.restore();
   assert.deepEqual(r.toasts.at(-1), ['import-error','error']);
   closeAndOpen();
   assert.equal(r.paste.value, bad);
   r.paste.value = backupText;
   closeAndOpen();
-  r.restore();
+  await r.restore();
   assert.equal(r.wrapper.hidden, true);
   assert.equal(r.paste.value, '');
   assert.equal(JSON.parse(r.read(key))[2026][8][1].points, '11');
@@ -865,4 +866,116 @@ test('別の週を編集中に金曜をまたいでも、保存済みの前週�
     assert.equal(shared.raw,before);
     assert.deepEqual(r.savedValues,[]);
   }
+});
+
+function pausedDiaryWrites() {
+  const waiting = [];
+  return {
+    waiting,
+    lock(key, change) { return new Promise((resolve, reject) => waiting.push({
+      key, run() { try { resolve(change()); } catch (error) { reject(error); } }, reject
+    })); }
+  };
+}
+
+test('同じ日記ロックで別週を再読して併合し、同じ週への競合は後の入力を残す', async () => {
+  for (const sameWeek of [false, true]) {
+    const gate = pausedDiaryWrites(), shared = { raw: '{}' };
+    const a = createRuntime({ sharedDiary: shared, writeLock: gate.lock, week: '1' });
+    const b = createRuntime({ sharedDiary: shared, writeLock: gate.lock, week: sameWeek ? '1' : '2' });
+    const first = writeWeek(a, '10'), second = writeWeek(b, '20');
+    assert.deepEqual(gate.waiting.map(req => req.key), [key, key]);
+    assert.equal(shared.raw, '{}'); assert.equal(a.analyticsEvents.length + b.analyticsEvents.length, 0);
+    for (const request of gate.waiting) request.run();
+    await Promise.all([first, second]);
+    assert.deepEqual(JSON.parse(shared.raw)[2026][8], sameWeek
+      ? {1:{points:'10',prize:''}} : {1:{points:'10',prize:''},2:{points:'20',prize:''}});
+    assert.equal(b.pointsInput.value, '20');
+    assert.equal(b.savedValues.length, sameWeek ? 0 : 1);
+    if (sameWeek) assert.equal(b.toastCalls.at(-1).type, 'error');
+  }
+});
+
+test('待機中の二重確定・入力変更・月移動は別の値や週を確定しない', async () => {
+  for (const action of ['duplicate', 'edit', 'month', 'resubmit']) {
+    const gate = pausedDiaryWrites(), shared = {raw:'{}'};
+    const a = createRuntime({sharedDiary:shared, writeLock:gate.lock});
+    const first=writeWeek(a,'10');
+    let second;
+    if(action==='duplicate') second=writeWeek(a,'10');
+    else if(action==='month') a.context.STATE.diaryState.currentMonth = 9;
+    else if(action==='resubmit') second=writeWeek(a,'11');
+    else a.pointsInput.value='11';
+    assert.equal(gate.waiting.length, action==='resubmit' ? 2 : 1);
+    for(const request of gate.waiting) request.run();
+    await Promise.all([first, second]);
+    assert.equal(a.savedValues.length, ['duplicate','resubmit'].includes(action) ? 1 : 0);
+    if(a.savedValues.length) assert.equal(JSON.parse(shared.raw)[2026][8][1].points, action==='resubmit'?'11':'10');
+    else assert.equal(shared.raw,'{}');
+  }
+});
+
+test('ロック取得拒否では保存成功・データ更新・入力消去をしない', async () => {
+  const denied = async () => { throw Error('storage coordination unavailable'); };
+  const d = createRuntime({sharedDiary:{raw:'{}'}, writeLock:denied});
+  await writeWeek(d,'123'); assert.equal(d.pointsInput.value,'123');
+  assert.equal(d.savedValues.length+d.analyticsEvents.length+d.dispatchedEvents.length,0);
+  assert.equal(d.toastCalls.at(-1).type,'error');
+  const r = createGuardedStorageRuntime(existing,{writeLock:denied});
+  await r.restore(); assert.equal(r.read(key),existing); assert.equal(r.paste.value,backupText);
+  assert.equal(r.wrapper.hidden,false); assert.equal(r.renders,0); assert.deepEqual(r.writes,[]);
+  assert.deepEqual(r.toasts,[['import-error','error']]);
+});
+
+test('削除と復元も同じロックを使い、取得前の別週を消さず復元仕様は従来通り', async () => {
+  const gate=pausedDiaryWrites(), r=createGuardedStorageRuntime(existing,{writeLock:gate.lock});
+  const ready = r.restore(), duplicate=r.restore();
+  assert.equal(gate.waiting.length,1); assert.equal(gate.waiting[0].key,key);
+  const updated=JSON.parse(existing); updated[2026][8][1]={points:'999',prize:'同じ週'};
+  updated[2027]={1:{1:{points:'77',prize:'別の年'}}};r.storage.data.set(key,JSON.stringify(updated));
+  gate.waiting[0].run();await Promise.all([ready,duplicate]);
+  const final=JSON.parse(r.read(key)); assert.equal(final[2026][8][1].points,'11'); assert.deepEqual(final[2027],updated[2027]);
+  assert.deepEqual(r.writes,[key]);assert.equal(r.paste.value,'');
+  const shared={raw:JSON.stringify({2026:{8:{1:{points:'5',prize:''}}}})};
+  const d=createRuntime({sharedDiary:shared,writeLock:gate.lock});
+  const deleting=writeWeek(d,'');
+  assert.equal(gate.waiting[1].key,key);const latest=JSON.parse(shared.raw);latest[2026][8][2]={points:'8',prize:''};shared.raw=JSON.stringify(latest);
+  gate.waiting[1].run();await deleting;assert.deepEqual(JSON.parse(shared.raw)[2026][8],{2:{points:'8',prize:''}});
+});
+
+test('復元待機中に貼付原文を変更・パネルを閉じたら旧操作は書き込まない', async () => {
+  for (const cancel of ['edit','close']) {
+    const gate=pausedDiaryWrites(),r=createGuardedStorageRuntime(existing,{writeLock:gate.lock});
+    const operation=r.restore();
+    if(cancel==='edit') r.paste.value='新しく入力中';else r.wrapper.hidden=true;
+    gate.waiting[0].run();await operation;
+    assert.deepEqual(r.writes,[]);assert.equal(r.read(key),existing);assert.equal(r.renders,0);
+    assert.equal(r.paste.value,cancel==='edit'?'新しく入力中':backupText);
+  }
+});
+
+
+test('復元待機中に一度閉じて同じ原文を開き直しても再確定までは書き込まない', async () => {
+  const gate=pausedDiaryWrites(),r=createGuardedStorageRuntime(existing,{writeLock:gate.lock});
+  let hiddenClass=false;
+  r.wrapper.classList={contains:()=>hiddenClass,toggle:(_name,next)=>{hiddenClass=next;},add:()=>{hiddenClass=true;}};
+  r.paste.focus=()=>{};
+  const pending=r.restore();
+  r.diary.toggleImportArea();assert.equal(r.wrapper.hidden,true);
+  r.diary.toggleImportArea();assert.equal(r.wrapper.hidden,false);
+  gate.waiting[0].run();await pending;
+  assert.equal(r.read(key),existing);assert.deepEqual(r.writes,[]);assert.equal(r.paste.value,backupText);
+  const explicit=r.restore();gate.waiting[1].run();await explicit;
+  assert.deepEqual(r.writes,[key]);assert.equal(r.paste.value,'');
+});
+
+
+test('取消済みの待機操作が後から拒否されても旧操作のエラーを表示しない', async () => {
+  const gate=pausedDiaryWrites(),r=createGuardedStorageRuntime(existing,{writeLock:gate.lock});
+  const operation=r.restore();r.wrapper.hidden=true;gate.waiting[0].reject(Error('cancelled timeout'));await operation;
+  assert.deepEqual(r.writes,[]);assert.deepEqual(r.toasts,[]);assert.equal(r.paste.value,backupText);
+  const g=pausedDiaryWrites(),d=createRuntime({sharedDiary:{raw:'{}'},writeLock:g.lock});
+  const first=writeWeek(d,'10'),second=writeWeek(d,'11');
+  g.waiting[0].reject(Error('old timeout'));g.waiting[1].run();await Promise.all([first,second]);
+  assert.equal(d.toastCalls.some(t=>t.type==='error'),false);assert.equal(d.savedValues.length,1);
 });

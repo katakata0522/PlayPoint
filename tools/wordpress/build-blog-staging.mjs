@@ -84,7 +84,9 @@ html=html.replace(/<script type="speculationrules">[\s\S]*?<\/script>/,'<!-- stg
 html=html.replace(/<script>\(function\(\)\{var d=document\.documentElement,t='';[\s\S]*?<\/script>\r?\n?/,'');
 const scripts=[],headScripts=[],styles=[],compiledScripts=[];
 const linkHelper=await fs.readFile(here+'/blog-links.js','utf8');sources['tools/wordpress/blog-links.js']=sha(linkHelper);
-const bootstrap="window['ga-disable-G-HED6D0FR4L']=true;window['ga-disable-G-V9EZD7RBM3']=true;\n"+linkHelper+'\n;\n';
+const storageLockSource=await read('js/storage-write-lock.js');sources['js/storage-write-lock.js']=sha(storageLockSource);
+const storageLockAsset=await asset('storage-write-lock','js',storageLockSource,['js/storage-write-lock.js']);
+const bootstrap="window['ga-disable-G-HED6D0FR4L']=true;window['ga-disable-G-V9EZD7RBM3']=true;\n"+linkHelper+'\n;\nwindow.PlayPointStorageLockModuleUrl='+JSON.stringify(storageLockAsset.url)+';\n';
 for(const match of [...html.matchAll(/<script\b([^>]*\bsrc="([^"]+)"[^>]*)>\s*<\/script>/g)]) {
   const name=resolveFile(match[2],'blog/index.html'),body=await script(name);compiledScripts.push({name,body});
   if(/\bdefer\b/.test(match[1]) && name!=='js/reading-theme.js'){scripts.push({name,body});html=html.replace(match[0],'');}else {
@@ -123,7 +125,7 @@ html=html.replace('<html lang="ja"','<html lang="ja" data-pp-staging-blog="1"');
 html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow,noarchive">');
 for(const [key,body] of headScripts)html=html.replace(key,()=>body);
 const runtimeAsset=await asset('blog-runtime','js',scripts.map(row=>row.body).join('\n;\n'),scripts.map(row=>row.name));
-html=html.replace('</head>',()=>'<link rel="preload" as="script" href="'+runtimeAsset.url+'" integrity="'+integrity(runtimeAsset)+'"></head>');
+html=html.replace('</head>',()=>'<link rel="modulepreload" href="'+storageLockAsset.url+'" integrity="'+integrity(storageLockAsset)+'">'+'<link rel="preload" as="script" href="'+runtimeAsset.url+'" integrity="'+integrity(runtimeAsset)+'"></head>');
 // body末尾の通常scriptとして、既存stgと同じDOMContentLoaded登録順を保持する。
 html=html.replace('</body>',()=>['catalog','search','games','config'].map(name=>'<script type="application/json" id="pp-blog-'+name+'">__PP_BLOG_'+name.toUpperCase()+'__</script>').join('\n')+'\n'+scriptTag(runtimeAsset)+'\n</body>');
 for(const {name,body} of compiledScripts){const entry=assets.find(row=>row.sources.includes(name));assert.ok((await fs.readFile(path.join(out,'assets/wp-catalog',entry.name),'utf8')).includes(body),'static source must remain literal: '+name);}

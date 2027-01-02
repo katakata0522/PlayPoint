@@ -21,6 +21,58 @@ async function verifyDiscoveryControls(page, width) {
   assert.deepEqual(failures, [], `記事一覧の操作部 ${width}px: ${JSON.stringify(failures)}`);
 }
 
+async function verifyReadingWriteLock(browser, baseUrl, blockExternalRequests) {
+  const context = await browser.newContext({ viewport:{width:390,height:844}, serviceWorkers:'block', reducedMotion:'reduce', locale:'ja-JP' });
+  const key = 'playpoint_reading_library_v1', lockName = 'playpoint-storage-write-v1:' + key;
+  const errors = [];
+  try {
+    await blockExternalRequests(context, new URL(baseUrl).origin);
+    const paths = ['/articles/2025-12-25-best-use.html','/articles/2025-12-25-campaign.html','/articles/2025-12-25-check-balance.html'];
+    const [a,b,c,hub] = await Promise.all(paths.concat('/blog/#reading-library').map(async route => {
+      const page = await context.newPage();
+      page.on('pageerror',err=>errors.push(err.message));
+      const res = await page.goto(new URL(route,baseUrl).href,{waitUntil:'domcontentloaded'});
+      assert(res?.ok(),route+' did not load');
+      return page;
+    }));
+    await hub.waitForFunction(({key,paths})=>paths.every(path=>JSON.parse(localStorage.getItem(key) || '{}').recent?.some(item=>item.path===path)),{key,paths});
+    // Hold the real lock so both independent transactions are queued before either can read/write.
+    await hub.evaluate(name=>new Promise(started=>{
+      window.__readingHold = navigator.locks.request(name,()=>new Promise(release=>{window.__readingRelease=release;started();}));
+    }),lockName);
+    const save = page => page.locator('[data-reading-tools] button');
+    async function pending(n) {
+      const end = Date.now()+5000;
+      do {
+        if (await hub.evaluate(async ({name,n})=>(await navigator.locks.query()).pending.filter(l=>l.name===name).length>=n,{name:lockName,n})) return;
+        await new Promise(resolve=>setTimeout(resolve,25));
+      } while (Date.now()<end);
+      throw Error('Reading lock waiters were not observed: '+n);
+    }
+    const release = () => hub.evaluate(()=>{window.__readingRelease(); return window.__readingHold;});
+    await Promise.all([save(a).click(),save(b).click()]);
+    await pending(2);
+    const state=()=>hub.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+    assert.equal((await state()).saved.length,0,'Pending bookmarks must not write before obtaining the lock');
+    await release();
+    await hub.waitForFunction(({key,paths})=>paths.slice(0,2).every(path=>JSON.parse(localStorage.getItem(key)).saved.some(i=>i.path===path)),{key,paths});
+    await Promise.all([a,b].map(p=>p.locator('[data-reading-tools] button[aria-pressed="true"]').waitFor({state:'visible'})));
+    // A third article waiting to be added must not be swept up by an already confirmed clear.
+    const clear = hub.locator('[data-reading-focus="clear:saved"]');
+    await clear.waitFor({state:'attached'});
+    await hub.evaluate(name=>new Promise(started=>{window.__readingHold=navigator.locks.request(name,()=>new Promise(release=>{window.__readingRelease=release;started();}));}),lockName);
+    await save(c).click(); await pending(1);
+    hub.once('dialog',dialog=>dialog.accept());
+    await clear.evaluate(el=>el.click());
+    await pending(2);
+    await release();
+    await hub.waitForFunction(({key,path})=>{const s=JSON.parse(localStorage.getItem(key));return s.saved.length===1 && s.saved[0].path===path;},{key,path:paths[2]});
+    assert.equal((await state()).recent.length,3,'Clearing saved articles must preserve history');
+    assert.deepEqual(errors,[]);
+    return { tabs:4, parallelBookmarks:2, clearOnlyConfirmedSnapshot:true, historyPreserved:true };
+  } finally { await context.close(); }
+}
+
 // 同じPR Gate/本番ブラウザsuiteに統合。外部広告は押さず、故障条件はこのcontextだけへ注入する。
 async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifactDir, { syntheticFixtures = true } = {}) {
   const origin = new URL(baseUrl).origin;
@@ -567,13 +619,13 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       api.makeStore(localStorage).setSaved({ path: '/games/fgo/pity-cost/', title: document.querySelector('main h1, h1').textContent.trim() }, true);
     });
     await save.click();
-    assert.equal(await save.getAttribute('aria-pressed'),'true');
+    await save.and(page.locator('[aria-pressed="true"]')).waitFor({state:'visible'});
     await goto(page,'blog/#reading-library');
     await page.locator('#reading-library[open]').waitFor({state:'visible'});
     assert(await page.locator('#reading-library a[href="/games/fgo/pity-cost/"]').count()>0,'Saved game article discoverable');
     assert(await page.locator('[data-reading-resume] a[href="/games/fgo/pity-cost/"]').isVisible(),'前回読んだ記事から再開できる');
     const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')));
-    const failedHistoryChange = await page.evaluate(() => {
+    const failedHistoryChange = await page.evaluate(async () => {
       const key = 'playpoint_reading_library_v1', raw = localStorage.getItem(key), original = Storage.prototype.setItem;
       const checkbox = document.querySelector('#reading-library input[type=checkbox]');
       try {
@@ -582,11 +634,15 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
           return original.call(this, name, value);
         };
         checkbox.click();
-        return { checked: checkbox.checked, unchanged: raw === localStorage.getItem(key), error: document.querySelector('#reading-library [role=status]').textContent };
+        const status = document.querySelector('#reading-library [role=status]');
+        const deadline = performance.now() + 3000;
+        while (!status.textContent && performance.now() < deadline) await new Promise(resolve=>setTimeout(resolve,20));
+        return { checked: document.querySelector('#reading-library input[type=checkbox]').checked, unchanged: raw === localStorage.getItem(key), error: status.textContent };
       } finally { Storage.prototype.setItem = original; }
     });
     assert(failedHistoryChange.checked && failedHistoryChange.unchanged && failedHistoryChange.error, 'Failed history setting must not display a false opt-out');
-    await page.locator('#reading-library input[type=checkbox]').uncheck();
+    await page.locator('#reading-library input[type=checkbox]').click();
+    await page.waitForFunction(()=>document.querySelector('#reading-library input[type=checkbox]')?.checked === false);
     assert(await page.locator('[data-reading-resume]').isHidden(),'履歴停止中は再開欄を表示しない');
     const paused=await page.evaluate(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')));
     assert.deepEqual(paused.recent,prior.recent,'Stopping history does not erase past visits');
@@ -594,6 +650,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     page.once('dialog',dialog=>dialog.dismiss()); await clearRecent.click();
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')).recent),prior.recent);
     page.once('dialog',dialog=>dialog.accept()); await clearRecent.click();
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')).recent.length===0);
     const cleared=await page.evaluate(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')));
     assert.equal(cleared.recent.length,0); assert.deepEqual(cleared.saved,prior.saved);
     report.storage.pausePreservesHistory=true; report.storage.confirmedClear=true;
@@ -857,9 +914,11 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     const st=await storageContext.newPage();await goto(st,'blog/#reading-library');
     const recover=st.getByRole('button',{name:'退避して保存機能を初期化'});await recover.waitFor({state:'visible'});
     st.once('dialog',dialog=>dialog.accept());await recover.click();
+    await st.waitForFunction(()=>{try { return Array.isArray(JSON.parse(localStorage.getItem('playpoint_reading_library_v1'))?.saved); }catch{return false;}});
     const recovered=await st.evaluate(()=>({raw:JSON.parse(localStorage.getItem('playpointReadingLibraryRecoveryV1')).raw,state:JSON.parse(localStorage.getItem('playpoint_reading_library_v1'))}));
     assert.equal(recovered.raw,'{broken');assert.equal(recovered.state.saved.length,0);
     report.storage.backupRecovery=true;
+    if (syntheticFixtures) report.storage.concurrentWrites = await verifyReadingWriteLock(browser, baseUrl, blockExternalRequests);
     // 内部のif文ではなく、実ページの通信とDOMで海外記事の境界を守る。
     const intlContext=await context(), ip=await intlContext.newPage();
     report.interactions.internationalResources=[];
@@ -1064,9 +1123,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         await save.waitFor({state:'visible'});
         assert.equal(await save.getAttribute('aria-pressed'),'false');
         await save.click();
-        assert.equal(await save.getAttribute('aria-pressed'),'true');
+        await save.and(fest.locator('[aria-pressed="true"]')).waitFor({state:'visible'});
         await save.click();
-        assert.equal(await save.getAttribute('aria-pressed'),'false');
+        await save.and(fest.locator('[aria-pressed="false"]')).waitFor({state:'visible'});
         assert(await fest.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Fest page horizontal overflow at '+width);
         tested.push(width);
       }
@@ -1082,4 +1141,4 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     throw error;
   } finally { for(const value of contexts) await value.close(); }
 }
-module.exports={verifyReadingUi,verifyDiscoveryControls};
+module.exports={verifyReadingUi,verifyDiscoveryControls,verifyReadingWriteLock};

@@ -63,7 +63,7 @@ function validateStoredDiaryInFixture() {
   return vm.runInNewContext(source + '\nvalidateDiaryStore');
 }
 
-test('空・無関係な復元データは既存日記を上書きせず、有効な0pt記録はマージする', () => {
+test('空・無関係な復元データは既存日記を上書きせず、有効な0pt記録はマージする', async () => {
   const source = stripEsm(fs.readFileSync(path.join(root, 'js/diary.js'), 'utf8'));
   const toastCalls = [];
   let storageValue = JSON.stringify({ 2026: { 8: { 2: { points: '55', prize: '既存' } } } });
@@ -91,6 +91,7 @@ test('空・無関係な復元データは既存日記を上書きせず、有�
     ANALYTICS: {},
     UI: { showToast(message, type) { toastCalls.push({ message, type }); } },
     validateDiaryStore: validateStoredDiaryInFixture(),
+    withStorageWriteLock: async (_key, fn) => fn(),
     SHARE: {},
     localStorage: {
       getItem() { return storageValue; },
@@ -106,16 +107,16 @@ test('空・無関係な復元データは既存日記を上書きせず、有�
   const diary = context.__DIARY;
   diary.renderDiary = () => {};
 
-  diary.executeImport();
+  await diary.executeImport();
   assert.equal(writes.length, 0, '空オブジェクトで既存データを書き換えてはいけない');
   assert.equal(JSON.parse(storageValue)[2026][8][2].points, '55');
 
   backup.value = JSON.stringify({ notDiary: true });
-  diary.executeImport();
+  await diary.executeImport();
   assert.equal(writes.length, 0, '日記と無関係なJSONで既存データを書き換えてはいけない');
 
   backup.value = JSON.stringify({ 2026: { 8: { 1: { points: 0, prize: '未選択' } } } });
-  diary.executeImport();
+  await diary.executeImport();
   assert.equal(writes.length, 1);
   const merged = JSON.parse(storageValue);
   assert.equal(merged[2026][8][1].points, '0');

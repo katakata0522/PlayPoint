@@ -162,6 +162,16 @@
           s[type].splice(index, 1);
         });
       },
+      removeShown(type, shown) {
+        if (!['saved', 'recent'].includes(type)) throw Error('Invalid list');
+        const snapshot = new Map(shown.map(item => [item.path, item.title]));
+        return change(state => {
+          // Only clear the items the person saw, not concurrently added entries or other languages.
+          const remaining = state[type].filter(item => !snapshot.has(item.path) || snapshot.get(item.path) !== item.title);
+          if (remaining.length === state[type].length) return false;
+          state[type] = remaining;
+        });
+      },
       history(enabled) {
         return change(s => {
           if (s.historyEnabled === Boolean(enabled)) return false;
@@ -220,14 +230,61 @@
     function describeError(error) {
       if (error?.code === 'future_version') return recoveryCopy[4];
       if (error?.code === 'recovery_conflict') return recoveryCopy[5];
-      if (error?.name === 'SyntaxError') return recoveryCopy[0];
+      if (error?.name === 'SyntaxError' || error?.code === 'recovery_source_changed') return recoveryCopy[0];
       if (error?.name === 'QuotaExceededError') return recoveryCopy[8];
       if (error?.code === 'saved_limit') return { ja: '保存は100件までです。不要な記事を削除してから保存してください。', en: 'You can save up to 100 articles. Remove one before saving another.', ko: '최대 100개까지 저장할 수 있습니다. 기존 글을 삭제한 뒤 저장해 주세요.', tw: '最多可儲存100篇，請先移除不需要的文章再儲存。' }[locale];
       return copy[10];
     }
     let buttonStatus;
     function attempt(action) { try { if (!store) throw storeError || Error('No storage'); action(); } catch (error) { status.textContent = describeError(error); if (buttonStatus) buttonStatus.textContent = status.textContent; } }
-    let button, current, updateButton;
+    let button, current, updateButton, refreshView;
+    let writeQueue = Promise.resolve(), viewEpoch = 0;
+    root.addEventListener('pagehide', () => { viewEpoch++; });
+    root.addEventListener('pageshow', event => {
+      if (event.persisted) { refreshStore(); attempt(() => refreshView?.()); }
+    });
+    function mutate(action, success, allowRecovery = false) {
+      const epoch = viewEpoch;
+      const work = async () => {
+        if (epoch !== viewEpoch) return;
+        try {
+          if (!allowRecovery && !store) {
+            refreshStore();
+            if (!store) throw storeError || Error('No storage');
+          }
+          // Bundled staging pages may use a generation-specific asset. Never import across origins.
+          const fallback = new URL('/js/storage-write-lock.js', root.location.href);
+          let moduleHref = fallback.href;
+          try {
+            const configured = root.PlayPointStorageLockModuleUrl || root.PlayPointArticleBatch?.asset?.('/js/storage-write-lock.js');
+            const candidate = new URL(configured || fallback.href, root.location.href);
+            if (/^https?:$/.test(candidate.protocol) && candidate.origin === fallback.origin) moduleHref = candidate.href;
+          } catch { /* An invalid override must not prevent use of the same-origin default. */ }
+          const { withStorageWriteLock } = await import(moduleHref);
+          const outcome = await withStorageWriteLock(KEY, () => {
+            if (epoch !== viewEpoch) return null;
+            const storage = root.localStorage;
+            return { result: action(makeStore(storage), storage) };
+          });
+          if (outcome && epoch === viewEpoch) {
+            status.textContent = '';
+            if (buttonStatus) buttonStatus.textContent = '';
+            success?.(outcome.result);
+          }
+        } catch (error) {
+          if (epoch !== viewEpoch) return;
+          // An intervening tab may have changed the persisted value while we were waiting.
+          refreshStore();
+          if (store) attempt(() => refreshView?.());
+          const message = describeError(error);
+          status.textContent = message;
+          if (buttonStatus) buttonStatus.textContent = message;
+        }
+      };
+      // Preserve this tab's intent order even when loading the module for the first time.
+      writeQueue = writeQueue.then(work, work);
+      return writeQueue;
+    }
     const localLibrary = Boolean(document.querySelector('.guide-header'));
     const BOOKMARK_NS = 'http://www.w3.org/2000/svg';
     function createBookmarkIcon() {
@@ -253,9 +310,15 @@
       button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-pressed', 'false');
       const buttonLabel = element('span', copy[0]); buttonLabel.className = 'reading-bookmark-label';
       button.append(createBookmarkIcon(), buttonLabel);
-      updateButton = () => { const saved = store.read().saved.some(item => item.path === pathname); buttonLabel.textContent = copy[saved ? 1 : 0]; button.setAttribute('aria-pressed', String(saved)); };
+      updateButton = (state = store.read()) => { const saved = state.saved.some(item => item.path === pathname); buttonLabel.textContent = copy[saved ? 1 : 0]; button.setAttribute('aria-pressed', String(saved)); };
       buttonStatus = element('span'); buttonStatus.setAttribute('role', 'status');
-      button.addEventListener('click', () => attempt(() => { store.setSaved(current, button.getAttribute('aria-pressed') !== 'true'); updateButton(); buttonStatus.textContent = ''; if (localLibrary) render(); }));
+      refreshView = updateButton;
+      button.addEventListener('click', () => {
+        const desired = button.getAttribute('aria-pressed') !== 'true';
+        return mutate(latest => latest.setSaved(current, desired), () => {
+          refreshView(); buttonStatus.textContent = '';
+        });
+      });
       const link = element('a', copy[2]); link.href = (localLibrary ? '' : hub) + '#reading-library';
       link.dataset.readingLibraryLink = '';
       tools.replaceChildren(button, link, buttonStatus);
@@ -266,7 +329,14 @@
         else (header && !header.classList.contains('site-header') ? header : h1).after(tools);
       }
       // 履歴の書き込みに失敗しても、読み取れた保存状態は表示する。
-      attempt(() => { updateButton(); store.visit(current); });
+      attempt(() => {
+        const state = store.read();
+        updateButton(state);
+        const first = state.recent[0];
+        if (state.historyEnabled && (first?.path !== current.path || first.title !== current.title)) {
+          void mutate(latest => latest.visit(current), () => { if (localLibrary) render(); });
+        }
+      });
       if (!localLibrary) {
         root.addEventListener('storage', event => {
           if (event.key !== KEY && event.key !== null) return;
@@ -304,10 +374,12 @@
     };
     const itemsForLocale = (items) => (Array.isArray(items) ? items.filter(item => item && localeFromPath(item.path) === locale) : []);
     function render() {
-      updateButton?.();
+      // Use one successful read for both the bookmark and panel; a read error keeps the previous controls.
+      const state = store.read();
+      updateButton?.(state);
       const focused = controls.querySelector(':focus');
       const restoreKey = focused?.dataset.readingFocus;
-      controls.replaceChildren(); const state = store.read();
+      controls.replaceChildren();
       // 再訪時の入口は既存の履歴を使う。記録停止・空リストでは表示しない。
       const resume = isHub && locale === 'ja' && document.querySelector('[data-reading-resume]');
       if (resume) {
@@ -325,14 +397,7 @@
         const desired = checkbox.checked;
         // 保存拒否や別タブでの破損時に、設定が変わったように見せない。
         checkbox.checked = state.historyEnabled;
-        attempt(() => {
-          try { checkbox.checked = store.history(desired).historyEnabled; }
-          catch (error) {
-            try { checkbox.checked = store.read().historyEnabled; } catch { /* 最後に読めた状態を維持する。 */ }
-            throw error;
-          }
-          render();
-        });
+        return mutate(latest => latest.history(desired), render);
       });
       label.append(checkbox, document.createTextNode(' ' + copy[9])); controls.append(label);
       ['saved', 'recent'].forEach((type, index) => {
@@ -342,15 +407,23 @@
         for (const item of listItems) {
           const row = element('li'), link = element('a', item.title); link.href = item.path;
           const remove = element('button', '×'); remove.className = 'reading-library-remove'; remove.type = 'button'; remove.dataset.readingFocus = type + ':' + item.path; remove.setAttribute('aria-label', copy[5] + ': ' + item.title);
-          remove.addEventListener('click', () => attempt(() => { store.remove(type, item.path); render(); })); row.append(link, remove); list.append(row);
+          remove.addEventListener('click', () => mutate(latest => latest.removeShown(type, [item]), render)); row.append(link, remove); list.append(row);
         }
         controls.append(list);
-        if (listItems.length) { const clear = element('button', copy[6]); clear.type = 'button'; clear.dataset.readingFocus = 'clear:' + type; clear.addEventListener('click', () => { if (root.confirm(recoveryCopy[6])) attempt(() => { for (const item of listItems) store.remove(type, item.path); render(); status.textContent = recoveryCopy[7]; }); }); controls.append(clear); }
+        if (listItems.length) {
+          const clear = element('button', copy[6]); clear.type = 'button'; clear.dataset.readingFocus = 'clear:' + type;
+          clear.addEventListener('click', () => {
+            if (!root.confirm(recoveryCopy[6])) return;
+            return mutate(latest => latest.removeShown(type, listItems), () => { render(); status.textContent = recoveryCopy[7]; });
+          });
+          controls.append(clear);
+        }
       });
       if (restoreKey) (Array.from(controls.querySelectorAll('[data-reading-focus]')).find(el => el.dataset.readingFocus === restoreKey) || controls.querySelector('input'))?.focus({ preventScroll: true });
       root.dispatchEvent(new root.CustomEvent('playpoint:reading-library-change'));
     }
     function openFromHash() { if (root.location.hash === '#reading-library') { panel.open = true; panel.scrollIntoView({ block: 'start' }); } }
+    refreshView = render;
     if (store) attempt(render);
     else {
       status.textContent = describeError(storeError);
@@ -359,9 +432,22 @@
         if (kind === 'malformed-json' || kind === 'invalid-schema') {
           const recover = element('button', recoveryCopy[1]); recover.type = 'button';
           recover.addEventListener('click', () => {
-            if (!root.confirm(recoveryCopy[2])) return;
-            try { recoverStore(root.localStorage); store = makeStore(root.localStorage); render(); status.textContent = recoveryCopy[3]; controls.querySelector('input')?.focus(); }
-            catch (error) { status.textContent = describeError(error); }
+            try {
+              const expected = inspectStore(root.localStorage);
+              if (expected.kind === 0 || expected.kind === 1) { refreshStore(); render(); status.textContent = ''; return; }
+              if (!root.confirm(recoveryCopy[2])) return;
+              return mutate((latest, storage) => {
+                const current = inspectStore(storage);
+                if (current.kind === 0 || current.kind === 1) return false;
+                if (current.kind === 'future-version') throw Object.assign(Error('Newer version is protected'), {code: 'future_version'});
+                if (current.raw !== expected.raw) throw Object.assign(Error('Recovery source changed'), {code: 'recovery_source_changed'});
+                return recoverStore(storage);
+              }, restored => {
+                refreshStore(); render(); status.textContent = restored ? recoveryCopy[3] : '';
+                if (buttonStatus) buttonStatus.textContent = '';
+                controls.querySelector('input')?.focus();
+              }, true);
+            } catch (error) { status.textContent = describeError(error); }
           });
           controls.append(recover);
         }
