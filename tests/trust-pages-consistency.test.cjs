@@ -16,13 +16,40 @@ const {
 const ROOT = path.resolve(__dirname, '..');
 const read = relativePath => fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
 
-test('privacy page describes the affiliate programs that are actually shipped', () => {
-  const html = read('privacy.html');
-  assert.ok(html.includes('Google AdSense'));
-  assert.ok(html.includes('楽天アフィリエイト'));
-  assert.ok(html.includes('アフィリエイトリンク'));
-  assert.ok(!html.includes('各種アフィリエイトプログラム'));
-  assert.ok(!html.includes('各携帯電話会社等'));
+test('privacy pages describe the advertising services that are actually shipped and omit removed Rakuten Affiliate', () => {
+  for (const [file, forbidden] of [
+    ['privacy.html', ['楽天アフィリエイト', 'アフィリエイトリンク', '各種アフィリエイトプログラム', '各携帯電話会社等']],
+    ['en/privacy.html', ['Rakuten Affiliate', 'Rakuten Ichiba']],
+    ['ko/privacy.html', ['라쿠텐 제휴', 'Rakuten Affiliate']],
+    ['tw/privacy.html', ['Rakuten Affiliate', '日本樂天']]
+  ]) {
+    const html = read(file);
+    assert.ok(html.includes('Google AdSense'), `${file} must describe Google AdSense`);
+    for (const phrase of forbidden) {
+      assert.ok(!html.includes(phrase), `${file} must not include removed phrase: ${phrase}`);
+    }
+  }
+});
+
+test('terms and privacy pages avoid unlawful blanket disclaimers across all 4 locales', () => {
+  for (const [file, required, forbidden] of [
+    ['terms.html', ['故意または重過失', '公式決済画面', 'Google、各ゲーム運営会社、各種オンラインストア等'], ['一切責任を負いません', '一切の責任を負いません']],
+    ['privacy.html', ['故意または重過失', '公式決済画面', 'Google、各ゲーム運営会社、各種オンラインストア等'], ['一切の責任を負いかねます', '一切の責任を負いません']],
+    ['en/terms.html', ['willful misconduct or gross negligence', 'always take precedence', 'Google, game publishers, online retailers, etc.'], ['shall not be liable for any damages', 'assumes no responsibility for transactions']],
+    ['en/privacy.html', ['willful misconduct or gross negligence', 'always take precedence', 'Google, game publishers, online retailers, etc.'], ['assumes no responsibility for damages']],
+    ['ko/terms.html', ['고의 또는 중대한 과실', '항상 Google Play 결제 화면', 'Google, 각 게임 운영사, 각종 온라인 스토어 등'], ['손해에 대해 책임을 지지 않습니다']],
+    ['ko/privacy.html', ['고의 또는 중대한 과실', '항상 Google Play 결제 화면', 'Google, 각 게임 운영사, 각종 온라인 스토어 등'], ['손해에 대해 운영자는 책임을 지지 않습니다']],
+    ['tw/terms.html', ['故意或重大過失', '一律以 Google Play 結帳畫面', 'Google、各遊戲營運商、各類線上商店等'], ['不負任何責任']],
+    ['tw/privacy.html', ['故意或重大過失', '一律以 Google Play 結帳頁面', 'Google、各遊戲營運商、各類線上商店等'], ['一切損害，營運者不負賠償責任']]
+  ]) {
+    const html = read(file);
+    for (const phrase of required) {
+      assert.ok(html.includes(phrase), `${file} missing required compliance phrase: ${phrase}`);
+    }
+    for (const phrase of forbidden) {
+      assert.ok(!html.includes(phrase), `${file} still contains blanket disclaimer: ${phrase}`);
+    }
+  }
 });
 
 test('terms page does not assume user registration or stored account contact details', () => {

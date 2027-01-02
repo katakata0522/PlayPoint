@@ -144,8 +144,8 @@ const CONTENT_DATE_OVERRIDES = Object.freeze({
   'hk/google-play-points-guide.html': '2026-12-09',
   'in/google-play-points-guide.html': '2026-12-09',
   ...REGIONAL_ARTICLE_DATES,
-  'privacy.html': '2026-09-15',
-  'terms.html': '2026-09-15',
+  'privacy.html': '2027-01-02',
+  'terms.html': '2027-01-02',
   'sitemap.html': '2026-12-14',
   'embed.html': '2026-12-14',
   // キャンペーン本文の更新日。未再確認の制度説明の公式確認日とは分ける。

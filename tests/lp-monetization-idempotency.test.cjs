@@ -21,11 +21,14 @@ test('LP収益セクションの正規化は全対象でbyte-idempotent', () => 
 
     assert.equal(twice, once, `${file}: 2回目の正規化で差分が出ています`);
     assert.equal(
-      (once.match(/class="lp-affiliate-box"/g) || []).length,
+      (once.match(/class="lp-ad-container"/g) || []).length,
       1,
-      `${file}: managed monetization section must appear exactly once`
+      `${file}: managed AdSense section must appear exactly once`
     );
     assert.ok(once.includes(affiliateSection.trim()), `${file}: canonical monetization section drifted`);
+    assert.doesNotMatch(once, /class="lp-affiliate-box"|class="lp-affiliate-btn"/, `${file}: 削除済みの楽天アフィリエイト枠が残っています`);
+    assert.doesNotMatch(once, /hb\.afl\.rakuten\.co\.jp|www\.rakuten\.co\.jp\/gpgiftcard/, `${file}: 削除済みの楽天リンクが残っています`);
+    assert.doesNotMatch(once, /rel="sponsored/, `${file}: 不要なsponsored属性が残っています`);
   }
 });
 
