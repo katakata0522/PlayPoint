@@ -298,13 +298,17 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
           titleLeft:card.querySelector('h3').getBoundingClientRect().left,
           titleRight:card.querySelector('h3').getBoundingClientRect().right,
           titleTop:card.querySelector('h3').getBoundingClientRect().top,
+          titleBottom:card.querySelector('h3').getBoundingClientRect().bottom,
           imageTop:card.querySelector('.card-thumb').getBoundingClientRect().top,
+          imageBottom:card.querySelector('.card-thumb').getBoundingClientRect().bottom,
           imageRight:card.querySelector('.card-thumb').getBoundingClientRect().right,
+          cardTop:card.getBoundingClientRect().top,
+          cardBottom:card.getBoundingClientRect().bottom,
           cardRight:card.getBoundingClientRect().right,
           cardWidth:card.getBoundingClientRect().width,
           imageFrames:card.querySelectorAll('.card-thumb img').length
         })));
-        assert(visualCards.length>0&&visualCards.every(card=>card.titleWidth>=150&&card.titleLeft>=card.imageRight+8&&card.titleRight<=card.cardRight+1&&card.imageFrames===1&&Math.abs(card.titleTop-card.imageTop)<=1),`スマホの記事は画像と見出しを同じ開始行に揃え、見出しの可読幅を確保する: ${width}: ${JSON.stringify(visualCards)}`);
+        assert(visualCards.length>0&&visualCards.every(card=>card.titleWidth>=150&&card.titleLeft>=card.imageRight+8&&card.titleRight<=card.cardRight+1&&card.imageFrames===1&&card.imageTop>=card.cardTop-1&&card.imageBottom<=card.cardBottom+1&&Math.abs((card.cardBottom-card.imageBottom)-13)<=2&&card.titleBottom<=card.imageBottom+2),`スマホの記事は画像を下揃えに配置し、見出しの可読幅を確保する: ${width}: ${JSON.stringify(visualCards)}`);
       } else if(width<1024) {
         const visualCards=await page.evaluate(()=>[...document.querySelectorAll('.article-card--visual')].map(card=>({
           cardLeft:card.getBoundingClientRect().left,
