@@ -1004,6 +1004,7 @@
         // 絞り込み中は検索結果を優先し、解除すると入門案内を戻す。
         const filtering = Boolean(currentSearch || currentGameTitle || currentBrowseCategory || currentCategory !== 'all');
         document.body.classList.toggle('blog-is-filtered', filtering);
+        document.body.classList.toggle('blog-has-search', Boolean(currentSearch));
         document.body.classList.remove('reader-initial-filter');
         renderSearchDestinations();
 

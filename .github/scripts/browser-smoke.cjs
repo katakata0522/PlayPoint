@@ -942,7 +942,7 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
       if ([390, 768, 1280].includes(width)) await saveScreenshot(page, `blog-thumbnails-${width}.png`);
     }
 
-    // 記事トップで疑問を選べる。記事一覧へ進んだ後は見出し・説明と画像を読む。
+    // 記事トップで疑問を選べる。記事一覧へ進んだ後は見出しとサムネイル画像を読む（スマホ通常一覧では説明文を省きタイトル視認数を優先）。
     await page.setViewportSize({ width:390, height:844 });
     await page.evaluate(() => scrollTo(0, 0));
     const requiredEntryHrefs = [
@@ -959,12 +959,14 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
       const card = document.querySelector('.article-card');
       if (!card) return false;
       const rect = card.getBoundingClientRect();
-      const readable = [...card.querySelectorAll('h3,.card-desc')];
+      const title = card.querySelector('h3');
+      const thumb = card.querySelector('.card-thumb img');
       const visibleHeight = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-      return rect.top < 540 && visibleHeight >= Math.min(rect.height, 160) && readable.length === 2 && readable.every(element => {
-        const text = element.getBoundingClientRect();
-        return element.checkVisibility() && element.textContent.trim() && text.height > 0 && text.top >= 0 && text.bottom <= innerHeight;
-      });
+      if (!(rect.top < 540 && visibleHeight >= Math.min(rect.height, 96) && title && thumb)) return false;
+      const titleBox = title.getBoundingClientRect();
+      const thumbBox = thumb.getBoundingClientRect();
+      return title.checkVisibility() && title.textContent.trim() && titleBox.height > 0 && titleBox.top >= 0 && titleBox.bottom <= innerHeight
+        && thumb.checkVisibility() && thumbBox.height > 0 && thumbBox.top >= 0 && thumbBox.bottom <= innerHeight;
     }, null, { polling:'raf', timeout:5_000 });
     await page.screenshot({ path:path.join(ARTIFACT_DIR,'blog-first-view-390.png'), fullPage:false });
 
