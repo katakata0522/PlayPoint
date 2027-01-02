@@ -1360,6 +1360,8 @@ html[lang] body.latest-hub .guide-latest-layout .latest-notice-item:hover {
 html[lang] body.latest-hub .guide-latest-layout .latest-notice-item time {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 2px 7px;
   border-radius: 6px;
   background: var(--reading-soft);

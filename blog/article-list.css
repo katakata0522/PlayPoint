@@ -548,7 +548,7 @@ html[lang="ja"] body.blog-index-compact .blog-discovery {
 }
 html[lang="ja"] body.blog-index-compact .hub-search-controls {
   display:grid;
-  grid-template-columns:minmax(0,1fr) 168px;
+  grid-template-columns:minmax(0,1fr) 216px;
   align-items:end;
   gap:8px;
   margin:0 0 6px;
@@ -649,14 +649,19 @@ html[lang="ja"] body.blog-index-compact #game-title-filter {
 /* Result toolbar & Article list */
 html[lang="ja"] body.blog-index-compact .hub-result-toolbar {
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:8px 12px;
   padding:0 0 10px;
   border-bottom:2px solid var(--hub-text);
 }
 html[lang="ja"] body.blog-index-compact .hub-result-toolbar .article-list-heading {
   display:block;
+  flex:0 1 auto;
+  width:auto;
+  min-width:0;
+  max-width:100%;
   padding:0;
   margin:0;
   border:0;
@@ -670,7 +675,9 @@ html[lang="ja"] body.blog-index-compact #article-list-title {
   scroll-margin-top:76px;
 }
 html[lang="ja"] body.blog-index-compact .hub-result-toolbar .article-result-status {
-  margin:3px 0 0;
+  justify-content:flex-start;
+  text-align:left;
+  margin:4px 0 0;
   font-size:13px;
   color:var(--hub-muted);
 }
@@ -697,16 +704,23 @@ html[lang="ja"] body.blog-index-compact .hub-result-toolbar label {
   margin:0;
 }
 html[lang="ja"] body.blog-index-compact #sort-toggle {
-  width:136px;
+  display:revert;
+  align-items:revert;
+  justify-content:revert;
+  gap:revert;
+  width:auto;
+  min-width:168px;
+  max-width:100%;
   height:40px;
   min-height:40px;
   margin:0;
-  padding:6px 10px;
+  padding:6px 12px;
   border:1px solid var(--hub-border);
   border-radius:8px;
   background:var(--hub-surface);
   color:var(--hub-text);
   font-size:13.5px;
+  box-sizing:border-box;
 }
 html[lang="ja"] body.blog-index-compact .article-page-summary {
   margin:8px 0 0;
@@ -748,7 +762,7 @@ html[lang="ja"] body.blog-index-compact .article-card--visual .card-thumb {
   padding:0;
   box-sizing:border-box;
   aspect-ratio:1;
-  align-self:start;
+  align-self:end;
   overflow:hidden;
   border-radius:8px;
   background:var(--hub-surface-2);
@@ -1592,6 +1606,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
   html[lang="ja"] body.blog-index-compact .article-card--visual .card-thumb {
     width:100%;
     aspect-ratio:1;
+    align-self:stretch;
     border-radius:0;
     outline:0;
     border-bottom:1px solid var(--hub-border);
@@ -1605,9 +1620,12 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     min-width:0;
   }
   html[lang="ja"] body.blog-index-compact .article-card .card-meta {
+    order:2;
     gap:4px 6px;
     font-size:11px;
-    margin-bottom:4px;
+    margin-top:auto;
+    padding-top:8px;
+    margin-bottom:0;
   }
   html[lang="ja"] body.blog-index-compact .article-card .card-topic,
   html[lang="ja"] body.blog-index-compact .article-card .card-category {
@@ -1615,6 +1633,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     padding:2px 6px;
   }
   html[lang="ja"] body.blog-index-compact .article-card .card-main {
+    order:1;
     display:flex;
     flex-direction:column;
     flex:1 1 auto;
@@ -1725,7 +1744,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     margin:0 0 8px;
   }
   html[lang="ja"] body.blog-index-compact .hub-search-controls {
-    grid-template-columns:minmax(0,1fr) 136px;
+    grid-template-columns:minmax(0,1fr) 232px;
     gap:8px;
     margin:0;
   }
@@ -1733,8 +1752,7 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     font-size:16px;
   }
   html[lang="ja"] body.blog-index-compact #browse-category-filter {
-    font-size:13px;
-    padding:8px 6px;
+    padding:8px 10px;
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
@@ -1752,7 +1770,10 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     gap:6px;
   }
   html[lang="ja"] body.blog-index-compact #sort-toggle {
-    width:112px;
+    width:auto;
+    min-width:176px;
+    max-width:100%;
+    padding:6px 10px;
     font-size:16px;
   }
   html[lang="ja"] body.blog-index-compact #browse-category-filter,
@@ -1767,26 +1788,34 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
     margin:5px 0 0;
     font-size:12px;
   }
-  /* Mobile card geometry preserving thumbnail-headline alignment */
+  /* Mobile card geometry: Plan B (Meta top, Thumbnail bottom-aligned) */
   html[lang="ja"] body.blog-index-compact .article-card,
   html[lang="ja"] body.blog-index-compact .article-card.article-card--visual {
     grid-template-columns:clamp(64px, 20vw, 88px) minmax(0,1fr);
+    grid-template-rows:auto 1fr;
     grid-template-areas:
-      ". meta"
+      "thumb meta"
       "thumb main";
     column-gap:12px;
     row-gap:0;
-    padding:14px 0;
+    padding:12px 0;
   }
   html[lang="ja"] body.blog-index-compact .article-card .card-content { display:contents; }
-  html[lang="ja"] body.blog-index-compact .article-card .card-meta { grid-area:meta; }
+  html[lang="ja"] body.blog-index-compact .article-card .card-meta { grid-area:meta; margin-bottom:3px; }
   html[lang="ja"] body.blog-index-compact .article-card .card-main { grid-area:main; min-width:0; }
   html[lang="ja"] body.blog-index-compact .article-card .card-main h3 {
     margin-top:0;
+    margin-bottom:0;
     font-size:15.5px;
-    line-height:1.5;
+    line-height:1.48;
     -webkit-line-clamp:3;
     line-clamp:3;
+  }
+  html[lang="ja"] body.blog-index-compact:not(.blog-has-search) .article-card .card-desc {
+    display:none;
+  }
+  html[lang="ja"] body.blog-index-compact.blog-has-search .article-card .card-main h3 {
+    margin-bottom:4px;
   }
   html[lang="ja"] body.blog-index-compact .article-card .card-desc {
     font-size:13px;
@@ -1795,11 +1824,12 @@ html[lang="ja"] body.blog-index-compact #guide-menu {
   html[lang="ja"] body.blog-index-compact .article-card .card-thumb,
   html[lang="ja"] body.blog-index-compact .article-card--visual .card-thumb {
     grid-area:thumb;
+    align-self:end;
     margin-top:0;
   }
 }
 
-@media(max-width:360px) {
+@media(max-width:600px) {
   html[lang="ja"] body.blog-index-compact .hub-search-controls {
     grid-template-columns:minmax(0,1fr);
   }
