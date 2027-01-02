@@ -1,6 +1,36 @@
 (function () {
     'use strict';
 
+    // 公開フォームの上限と固定レートでは、積の整数部は安全な整数範囲に収まる。
+    // 小数桁を右から整数で掛け、整数部と非ゼロの端数に分ける。
+    // 外部サイトは従来どおり、このスクリプト1本で計算できる。
+    function scaledParts(value, factor) {
+        const parts = String(value).toLowerCase().split('e');
+        const [whole, fractional = ''] = parts[0].split('.');
+        const scale = fractional.length - Number(parts[1] || 0);
+        const digits = whole + fractional;
+        let i = digits.length, carry = 0, tail = false;
+        for (let j = 0; j < scale && (i || carry); j++) {
+            const product = (i ? digits.charCodeAt(--i) - 48 : 0) * factor + carry;
+            if (product % 10) tail = true;
+            carry = Math.floor(product / 10);
+        }
+        return [Number(digits.slice(0, i) || 0) * factor * (scale < 0 ? 10 ** (-scale) : 1) + carry, tail];
+    }
+
+    function requiredSpend(points, rate, unit) {
+        const denominator = Math.round(rate * 100);
+        const [scaled, tail] = scaledParts(points, unit * 100);
+        return Math.floor(scaled / denominator) + (scaled % denominator !== 0 || tail ? 1 : 0);
+    }
+
+    function earnedPoints(amount, rate, unit) {
+        const [scaled] = scaledParts(amount, Math.round(rate * 100));
+        // 分母は偶数なので、整数部だけでちょうど半分の境界も区別できる。
+        const denominator = unit * 100;
+        return Math.floor((scaled + denominator / 2) / denominator);
+    }
+
     // 日本語・英語・韓国語・繁体字中国語の多言語翻訳辞書（通常計算と逆算の両方の文言を含む）
     const I18N = {
         ja: {
@@ -654,7 +684,7 @@
 
             const finalRate = Math.max(rate, multiplier);
             const unit = t.unit || (lang === 'en' ? 1 : 100);
-            const totalAmountNeeded = Math.ceil((neededPoints / finalRate) * unit);
+            const totalAmountNeeded = requiredSpend(neededPoints, finalRate, unit);
 
             const localeCode = lang === 'en' ? 'en-US' : lang === 'ko' ? 'ko-KR' : lang === 'zh' ? 'zh-TW' : 'ja-JP';
             const remainingMonths = this.getRemainingMonths();
@@ -686,7 +716,7 @@
             }
 
             const unit = t.unit || (lang === 'en' ? 1 : 100);
-            const points = Math.round((amount / unit) * Math.max(rate, multiplier));
+            const points = earnedPoints(amount, Math.max(rate, multiplier), unit);
 
             const localeCode = lang === 'en' ? 'en-US' : lang === 'ko' ? 'ko-KR' : lang === 'zh' ? 'zh-TW' : 'ja-JP';
             result.textContent = `${t.resultPointsPrefix}${points.toLocaleString(localeCode)}${t.resultPointsSuffix}`;
