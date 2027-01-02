@@ -154,6 +154,17 @@ async function blockExternalRequests(context, origin) {
   });
 }
 
+// waitForFunction treats a returned Promise as truthy before its resolved value is known.
+// Poll the resolved browser-side result explicitly, with a bounded deadline.
+async function waitForResolvedBrowserCondition(page, predicate, argument, description, timeoutMs = 15_000) {
+  const deadline = Date.now() + timeoutMs;
+  do {
+    if (await page.evaluate(predicate, argument) === true) return;
+    await new Promise(resolve => setTimeout(resolve, 50));
+  } while (Date.now() < deadline);
+  throw new Error(`Timed out waiting for ${description}`);
+}
+
 async function verifySavedDiaryAfterWorkerUpdate(browser) {
   const previousWorker = execFileSync('git', ['show', 'HEAD^1:sw.js'], { cwd: ROOT, encoding: 'utf8' });
   const candidateWorker = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
@@ -189,10 +200,13 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     try {
       await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
       await openPage(page, server.baseUrl);
-      await page.waitForFunction(async old => (
-        Boolean(navigator.serviceWorker.controller) &&
-        (await caches.keys()).includes(old)
-      ), previousCache);
+      await waitForResolvedBrowserCondition(page, async old => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        return Boolean(reg?.active?.state === 'activated'
+          && reg.active === navigator.serviceWorker.controller
+          && !reg.installing && !reg.waiting
+          && (await caches.keys()).includes(old));
+      }, previousCache, 'the previous worker to activate and control the page');
       await page.locator('#tab-diary').click();
       const current = page.locator('#weekInputs .is-weekly-current');
       await current.locator('input[type="number"]').fill('42');
@@ -210,13 +224,14 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       });
       await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
       await previousController.dispose();
-      await page.waitForFunction(async ({ previousCache, candidateCache }) => {
+      await waitForResolvedBrowserCondition(page, async ({ previousCache, candidateCache }) => {
         const keys = await caches.keys();
         const reg = await navigator.serviceWorker.getRegistration();
         return keys.includes(candidateCache)
           && !keys.includes(previousCache)
-          && Boolean(reg && !reg.installing && !reg.waiting && reg.active?.state === 'activated');
-      }, { previousCache, candidateCache });
+          && Boolean(reg && !reg.installing && !reg.waiting && reg.active?.state === 'activated'
+            && reg.active === navigator.serviceWorker.controller);
+      }, { previousCache, candidateCache }, 'the candidate worker to activate, control the page and retire the previous cache');
       await context.setOffline(true);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => (
