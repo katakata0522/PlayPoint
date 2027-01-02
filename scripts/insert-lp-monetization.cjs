@@ -20,26 +20,7 @@ const lpFiles = [
   'latest/index.html'
 ];
 
-const affiliateSection = `    <section class="section">
-        <h2>課金前に確認したいギフトコード購入条件</h2>
-        <div class="lp-affiliate-box">
-            <div class="lp-affiliate-box-header">
-                <span style="font-size: 1.3rem;">🛒</span>
-                <h3 class="lp-affiliate-box-title">楽天市場のGoogle Playギフトコード認定店の還元条件を確認</h3>
-            </div>
-            <p class="lp-affiliate-box-text">
-                楽天市場の「Google Play ギフトコード認定店」では、<strong>楽天市場側のキャンペーンや会員条件によってポイント還元の対象になる場合があります。</strong> 付与率・上限・エントリー要否・コードの受取条件は変わるため、購入画面とキャンペーン詳細を確認してください。
-            </p>
-            <div class="lp-affiliate-box-actions">
-                <a class="lp-affiliate-btn" href="https://hb.afl.rakuten.co.jp/hgc/56983677.8efa0dbe.56983678.1b999667/?pc=https%3A%2F%2Fwww.rakuten.co.jp%2Fgpgiftcard%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJoeWJyaWRfdXJsIiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MTcxMDEwMCwiY1W1wIjp1YWxYODQ%3D" target="_blank" rel="sponsored noopener noreferrer">
-                    🛒 楽天市場 認定店でギフトコードを見る ➔
-                </a>
-                <a class="lp-affiliate-sublink" href="/articles/2026-06-20-discount-gift-cards.html">
-                    お得な買い方・還元上限の注意点 ➔
-                </a>
-            </div>
-        </div>
-
+const affiliateSection = `    <section class="section lp-ad-section">
         <!-- 広告ユニット（レスポンシブ） -->
         <div class="lp-ad-container">
             <span class="lp-ad-label">スポンサーリンク</span>
@@ -54,7 +35,7 @@ const affiliateSection = `    <section class="section">
 
 // Consume the surrounding whitespace together with an old/new managed section.
 // Otherwise each rebuild can leave an indented blank line behind and add another one.
-const existingSectionPattern = /(?:\r?\n[ \t]*)*<section class="section">\s*<h2>(?:課金前にやっておくべき実質割引テクニック|課金前に確認したいギフトコード購入条件)<\/h2>[\s\S]*?<\/section>[ \t]*(?:\r?\n)?/g;
+const existingSectionPattern = /(?:\r?\n[ \t]*)*<section class="section(?:\s+lp-ad-section)?">\s*(?:<h2>(?:課金前にやっておくべき実質割引テクニック|課金前に確認したいギフトコード購入条件)<\/h2>|<!-- 広告ユニット（レスポンシブ） -->)[\s\S]*?<\/section>[ \t]*(?:\r?\n)?/g;
 
 function insertBeforeClosingTag(content, tagPattern, closingTag) {
   if (!tagPattern.test(content)) return null;

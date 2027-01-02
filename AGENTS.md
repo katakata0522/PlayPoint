@@ -19,6 +19,7 @@
 - HTML/CSS/Vanilla JavaScriptを基本とし、機能固有のコードは近くに置く。analytics、consent、asset versioning、content dates、共通CSS、生成処理など既存の共有契約は二重化しない。
 - 分割や抽象化は今回の問題を解決する場合だけ行う。コメントとコミットは日本語。
 - 変更に関係する入力境界・例外・権限を確認する。テストは挙動・出力を優先し、同じ保証が既存の検査にある場合は重複した静的ガードを追加しない。
+- **アフィリエイト導入時の規約・プライバシー同期ルール**：今後アフィリエイトリンクを新規追加する場合は、リンク設置と同時に全4言語の `privacy.html`（第3条等）へ該当プログラム名・所定表記を必ず追記し、PR表記（`rel="sponsored"`・景表法/FTC）・外部送信・規約整合を確認する（利用していないプログラムは記載しない）。
 - 影響する検証から始め、合格済みの同じ差分に対する検査は繰り返さない。失敗は原因を修正して該当項目を再検証する。
 - UIは影響する画面幅・操作を実ブラウザで確認する。公開後は変更URLと必要な挙動・アセットを確認する。
 - OGP画像は1200×630（幅1200px以上、比率1.91:1、Discover最適化）で制作・配置する。記事ごとの重複を禁止し、個別記事は専用画像を割り当てる。articles/ogp/配下はJPEG実体契約（.htaccess ForceType image/jpeg）を守り、og:image:width="1200", og:image:height="630", og:image:alt, og:image:type, og:locale, twitter:imageを完備する（詳細は docs/OGP_SPECIFICATION_POLICY.md）。

@@ -26,11 +26,13 @@ test('4地域のゲーム一覧はタイトルを主役にして全件の導線�
   }
 });
 
-test('日本語一覧はウマ娘の購入プランを説明し、広告を識別できる', () => {
+test('日本語一覧はウマ娘の購入プランを説明し、撤去済みの楽天リンク枠を残さない', () => {
   const html = fs.readFileSync(path.join(root, 'games/index.html'), 'utf8');
   assert.match(html, /ウマ娘の購入プランで貯まるPlayポイントを計算できます。/);
-  assert.match(html, /広告・アフィリエイト/);
-  assert.match(html, /rel="sponsored noopener noreferrer"/);
+  assert.doesNotMatch(html, /広告・アフィリエイト/);
+  assert.doesNotMatch(html, /game-giftcard-cta|rakuten-primary-btn/);
+  assert.doesNotMatch(html, /hb\.afl\.rakuten\.co\.jp|www\.rakuten\.co\.jp\/gpgiftcard/);
+  assert.doesNotMatch(html, /rel="sponsored/);
   assert.match(html, /href="\.\/games|href="\.\/genshin\//);
   assert.match(html, /href="\.\/efootball\//);
 });
@@ -42,11 +44,13 @@ test('一覧のスタイルは個別ゲーム計算機を巻き込まない', ()
   assert.match(css, /@media \(max-width: 650px\)/);
 });
 
-test('個別ゲームページのギフトカードCTAは誇張を避け広告表記を備える', () => {
+test('個別ゲームページは撤去済みの楽天リンク枠や誇張表現を残さない', () => {
   for (const slug of ['genshin', 'fgo']) {
     const html = fs.readFileSync(path.join(root, 'games', slug, 'index.html'), 'utf8');
     assert.doesNotMatch(html, /さらにお得にする裏技/);
-    assert.match(html, /class="game-directory-ad-label">広告・アフィリエイト</);
-    assert.match(html, /ギフトコードの購入条件も確認/);
+    assert.doesNotMatch(html, /広告・アフィリエイト/);
+    assert.doesNotMatch(html, /game-giftcard-cta|rakuten-primary-btn/);
+    assert.doesNotMatch(html, /hb\.afl\.rakuten\.co\.jp|www\.rakuten\.co\.jp\/gpgiftcard/);
+    assert.doesNotMatch(html, /rel="sponsored/);
   }
 });

@@ -266,8 +266,13 @@ function syncPortal(rootDir, locale) {
   const marker = 'data-game-seo-wave5="true"';
   if (html.includes(marker)) return false;
   const cards = `<div ${marker} hidden></div>\n${GAME_ORDER.map(slug => portalCard(slug, locale)).join('\n')}`;
-  const needle = '\n          </div>\n\n          <div class="game-giftcard-cta game-portal-purchase-check">';
-  if (!html.includes(needle)) throw new Error(`[game-seo-wave5] ${file}: games-grid closing marker not found`);
+  const needles = [
+    '\n          </div>\n\n          <div class="game-giftcard-cta game-portal-purchase-check">',
+    '\n          </div>\n\n          <p class="game-portal-lead">',
+    '\n          </div>\n\n          <details class="game-directory-notes">'
+  ];
+  const needle = needles.find(candidate => html.includes(candidate));
+  if (!needle) throw new Error(`[game-seo-wave5] ${file}: games-grid closing marker not found`);
   html = html.replace(needle, `\n${cards}${needle}`);
   fs.writeFileSync(full, html, 'utf8');
   return true;

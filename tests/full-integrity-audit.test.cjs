@@ -125,11 +125,13 @@ test('2pt/100円LPはランク通常率へ2を掛けた旧金額を残さない'
   }
 });
 
-test('LPアフィリエイト文言は固定還元や二重取りを断定しない', () => {
+test('LP収益セクションは楽天アフィリエイト枠を持たずAdSense枠のみを保持する', () => {
   const source = read('scripts/insert-lp-monetization.cjs');
   assert.ok(!source.includes('ポイント二重取り'));
-  assert.ok(!source.includes('場合</strong>されます'));
-  assert.ok(source.includes('ポイント還元の対象になる場合があります'));
+  assert.ok(!source.includes('lp-affiliate-box'));
+  assert.ok(!source.includes('rakuten.co.jp'));
+  assert.ok(source.includes('class="lp-ad-container"'));
+  assert.ok(source.includes('class="adsbygoogle"'));
 });
 
 test('レビューで見つかった表示破損と旧倍率コピーを残さない', () => {

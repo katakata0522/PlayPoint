@@ -28,15 +28,13 @@ const DIRECTORY_COPY = Object.freeze({
   }
 });
 function polishJapaneseGiftCardCta(html) {
-  html = html.replace(
-    '<div class="game-giftcard-cta-title">💳 課金前にチェック！さらにお得にする裏技</div>',
-    '<p class="game-directory-ad-label">広告・アフィリエイト</p>\n                  <div class="game-giftcard-cta-title">ギフトコードの購入条件も確認</div>'
+  return html.replace(
+    /(?:\r?\n[ \t]*)*<!-- ギフトカード収益化CTAカード -->\r?\n[ \t]*<div class="game-giftcard-cta(?: [^"]*)?">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>[ \t]*(?:\r?\n)?/g,
+    '\n'
+  ).replace(
+    /(?:\r?\n[ \t]*)*<div class="game-giftcard-cta game-portal-purchase-check">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>[ \t]*(?:\r?\n)?/g,
+    '\n'
   );
-  html = html.replace(/(<a class="game-giftcard-cta-btn rakuten-primary-btn"[^>]*>)[\s\S]*?(<\/a>)/,
-    '$1楽天市場の認定店を確認する →$2');
-  html = html.replace(/(<a class="game-giftcard-cta-sublink"[^>]*>)[\s\S]*?(<\/a>)/,
-    '$1ギフトコードの購入ガイド →$2');
-  return html;
 }
 function polishGameDirectory(html, locale) {
   const copy = DIRECTORY_COPY[locale] || DIRECTORY_COPY.ja;

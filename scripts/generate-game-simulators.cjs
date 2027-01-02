@@ -72,11 +72,6 @@ const LOCALES = {
     copyLinkText: '🔗 結果リンクをコピー',
     copiedAlert: '結果リンクをクリップボードにコピーしました！',
     disclaimerText: '※獲得ポイントはGoogle Play公式の国別通常獲得率と四捨五入ルールを基準にした目安です。ランク表示は年間累計0ptから見た参考で、現在の年間進捗は反映しません。購入前にGoogle Play画面の獲得予定ポイントとステータス進捗をご確認ください。',
-    giftCardCtaTitle: '💳 課金前にチェック！さらにお得にする裏技',
-    giftCardCtaText: '楽天市場のGoogle Play ギフトコード認定店では、楽天側のキャンペーンや会員条件に応じてポイント還元が付く場合があります。購入前に当日の還元条件・上限を確認してください。キャンペーンやポイント還元とあわせて比較したいときに便利です。',
-    giftCardCtaBtn: '🛒 楽天市場 認定店でギフトコードを見る ➔',
-    giftCardCtaAffiliateUrl: 'https://hb.afl.rakuten.co.jp/hgc/56983677.8efa0dbe.56983678.1b999667/?pc=https%3A%2F%2Fwww.rakuten.co.jp%2Fgpgiftcard%2F&link_type=hybrid_url&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJoeWJyaWRfdXJsIiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MTcxMDEwMCwiY1W1wIjp1YWxYODQ%3D',
-    giftCardGuideBtn: '📖 お得な買い方・注意点ガイド ➔',
     giftCardCtaHref: 'articles/2026-06-20-discount-gift-cards.html',
     tableTitle: '課金パック別 Playポイント還元早見表',
     tableThPack: '課金パック名',
@@ -2252,7 +2247,7 @@ ${gameDetailV4 ? totalResultHtml : ''}                      <div class="result-s
                       <button type="button" id="btn-copy-link" class="game-share-btn copy-btn">
                           <span>${loc.copyLinkText}</span>
                       </button>
-                  </div>
+                  </div>${localeKey === 'ja' ? '' : `
 
                   <!-- ギフトカード収益化CTAカード -->
                   <div class="game-giftcard-cta">
@@ -2260,15 +2255,8 @@ ${gameDetailV4 ? totalResultHtml : ''}                      <div class="result-s
                           <div class="game-giftcard-cta-title">${loc.giftCardCtaTitle}</div>
                           <p class="game-giftcard-cta-text">${loc.giftCardCtaText} <span id="cta-dynamic-savings" class="dynamic-savings-badge" style="display:none;"></span></p>
                       </div>
-                      ${localeKey === 'ja' ? `
-                      <div class="game-giftcard-cta-actions">
-                          <a class="game-giftcard-cta-btn rakuten-primary-btn" href="${loc.giftCardCtaAffiliateUrl}" target="_blank" rel="sponsored noopener noreferrer">${loc.giftCardCtaBtn}</a>
-                          <a class="game-giftcard-cta-sublink" href="${assetsRelative}${loc.giftCardCtaHref}">${loc.giftCardGuideBtn}</a>
-                      </div>
-                      ` : `
                       <a class="game-giftcard-cta-btn" href="${assetsRelative}${loc.giftCardCtaHref}">${loc.giftCardCtaBtn}</a>
-                      `}
-                  </div>
+                  </div>`}
 
                   <p style="font-size:0.85rem; color:#64748b; margin-top:12px; margin-bottom:0;">
                       ${loc.disclaimerText}
@@ -2545,22 +2533,15 @@ function generatePortalPageHtml(localeKey) {
 
           <div class="games-grid">
               ${cardsHtml}
-          </div>
+          </div>${localeKey === 'ja' ? '' : `
 
           <div class="game-giftcard-cta game-portal-purchase-check">
               <div class="game-giftcard-cta-content">
                   <div class="game-giftcard-cta-title">${loc.giftCardCtaTitle}</div>
                   <p class="game-giftcard-cta-text">${loc.giftCardCtaText}</p>
               </div>
-              ${localeKey === 'ja' ? `
-              <div class="game-giftcard-cta-actions">
-                  <a class="game-giftcard-cta-btn rakuten-primary-btn" href="${loc.giftCardCtaAffiliateUrl}" target="_blank" rel="sponsored noopener noreferrer">${loc.giftCardCtaBtn}</a>
-                  <a class="game-giftcard-cta-sublink" href="${assetsRelative}${loc.giftCardCtaHref}">${loc.giftCardGuideBtn}</a>
-              </div>
-              ` : `
               <a class="game-giftcard-cta-btn" href="${assetsRelative}${loc.giftCardCtaHref}">${loc.giftCardCtaBtn}</a>
-              `}
-          </div>
+          </div>`}
 
           <p class="game-portal-lead">${loc.portalLead}</p>
 
