@@ -849,11 +849,11 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     assert(!(await visualImage.getAttribute('src')).includes('article-placeholder'), '通常サムネイルの原本を読み込む');
     assert(await page.locator('.article-card--visual .card-thumb :is(.card-category, .badge-new)').count() === 0, 'サムネイル上に一覧ラベルを重ねない');
 
-    // モバイル(<=760px: 64px/96px)とPC(>=1024px: 120px)は1列横型、タブレット(761-1023px)は2列縦型カード。正方形スロットとobjectFitを維持する。
+    // モバイル(<=760px: clamp(64px, 20vw, 88px))とPC(>=1024px: 120px)は1列横型、タブレット(761-1023px)は2列縦型カード。正方形スロットとobjectFitを維持する。
     for (const width of [320, 390, 760, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const isTabletGrid = width > 760 && width < 1024;
-      const expectedThumbWidth = width <= 360 ? 64 : width <= 760 ? 96 : width >= 1024 ? 120 : null;
+      const expectedThumbWidth = width <= 760 ? Math.min(88, Math.max(64, width * 0.2)) : width >= 1024 ? 120 : null;
       await page.waitForFunction(({ expectedWidth, isTabletGrid, expectedThumbWidth }) => {
         if (innerWidth !== expectedWidth) return false;
         const cards = [...document.querySelectorAll('.article-card')];
