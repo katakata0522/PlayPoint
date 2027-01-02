@@ -260,7 +260,7 @@ test('3記事の移行パッケージは原文を再構成でき、表・画像�
   for(const row of Object.values(data.assets))if(row.path.endsWith('.js'))assert.doesNotThrow(()=>new vm.Script(row.text,{filename:row.path}));
   const navigation=data.assets[data.generation+'/js/guide-navigation.js'].text;
   assert.ok(navigation.includes("JSON.parse(doc.getElementById('ppab-search-snapshot').textContent)"));
-  assert.ok(!navigation.includes("fetch(hub + 'article-search-index.json')"));
+  assert.ok(!navigation.includes("fetch(hub + 'article-search-index.json'"));
   assert.ok(data.assets[data.generation+'/blog/article.js'].text.includes('data-pp-stg-batch'));
   const listeners=new Map(),appended=[],created=[],scheduled=[];
   const document={documentElement:{dataset:{readingTheme:'light'},hasAttribute:()=>true},body:{dataset:{}},head:{appendChild:node=>appended.push(node)},addEventListener:(event,listener)=>listeners.set(event,listener),querySelector:selector=>selector==='link[data-common-components-style]'||selector==='header'||selector==='footer'?{}:null,createElement:tag=>{const node={tag,addEventListener(){},setAttribute(){}};created.push(node);return node;}};

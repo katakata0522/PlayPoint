@@ -1807,6 +1807,7 @@ S08完了後の次順として、基準930ケースに含まれる「計測・�
 | `playpoint-result-contracts.test.cjs` | UI・導線 | 通常計算の補足導線は1グループに統合し最大3件だけ表示する |
 | `playpoint-revenue-diagnostics.test.cjs` | 計測・同意・広告 | 日次収益の外れ値をアクセス・クリック・広告単価へ分離し、AdSense drilldownとfail-closed契約を守る |
 | `playpoint-safety-guards.test.cjs` | 計算 | 削除済みのウィークリーリワード自動差し引きは設定にも計算処理にも残さない |
+| `points-cost-behavior.test.cjs` | 計算・UI | 4地域の最小通貨単位の切り上げ、古い結果・共有条件の失効、不正なURLの復元拒否 |
 | `post-147-integrity.test.cjs` | 横断監査 | Speculation Rules normalizer groups multiple href matches under OR |
 | `public-deployment-tree.test.cjs` | 公開・CI | repository root has no unreviewed deployment entries |
 | `public-navigation-contract.test.cjs` | SEO・公開整合 | 公開ページのリンク先・言語横断・fragmentを全件検証し、案内自体を削らない |

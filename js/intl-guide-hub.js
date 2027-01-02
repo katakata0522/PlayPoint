@@ -97,7 +97,7 @@
     for (const [key, value] of [['pp_q', search.value.trim()], ['game', gameFilter?.value], ['topic', topicFilter?.value], ['category', activeCategory]]) {
       if (value && value !== 'all') url.searchParams.set(key, value); else url.searchParams.delete(key);
     }
-    if (sortIsExplicit && sortMode !== 'newest' && !(search.value.trim() && sortMode === 'relevance')) {
+    if (sortIsExplicit) {
       url.searchParams.set('sort', sortMode);
     } else {
       url.searchParams.delete('sort');

@@ -26,7 +26,7 @@ function loadShare({ search = '', href = 'https://playpoint-sim.com/?utm_source=
   const STATE = { dom, currentRegion: 'JP' };
   const CALC = {
     getValidNumberInput(element, min, max = Infinity) {
-      if (!element) return null;
+      if (!element || element.validity?.valid === false) return null;
       const value = Number(element.value);
       return Number.isFinite(value) && value >= min && value <= max ? value : null;
     },
@@ -53,7 +53,7 @@ function loadShare({ search = '', href = 'https://playpoint-sim.com/?utm_source=
     .replace(/^export\s+/gm, '')
     .concat('\n;globalThis.__testShare = SHARE;');
   const context = {
-    CONFIGS: Object.fromEntries(Object.entries(require('../js/region-rules.js').REGION_RULES).map(([key, rule]) => [key, { ...rule, uiText: {errorEligibleAmount: 'eligible-error'} }])),
+    CONFIGS: Object.fromEntries(Object.entries(require('../js/region-rules.js').REGION_RULES).map(([key, rule]) => [key, { ...rule, uiText: {errorEligibleAmount: 'eligible-error', errorInput: 'main-error', errorInputReverse: 'reverse-error', errorNeededPoints: 'points-error', errorPromotionRate: 'rate-error-{max}'} }])),
     STATE,
     CONSTANTS,
     CALC,
@@ -178,7 +178,7 @@ test('share URL hydration rejects unsupported status and out-of-range numeric va
     'updateBaseRateAndTarget',
     'updateNeededPointsConstraint',
     ['switchMode', 'main'],
-    'calculate'
+    ['displayResult', 'rate-error-15', true]
   ]);
 });
 
@@ -382,7 +382,8 @@ test('タブだけのリンクは直接遷移・一時プリセットのどち�
     }
     const invalid = loadShare({ search: '?mode=' + mode + '&' + field + '=invalid' });
     invalid.SHARE.applyFromUrl();
-    assert.equal(invalid.calls.at(-1), calculation, '明示的な不正値は既存の入力検証に渡す');
+    assert.deepEqual(invalid.calls.at(-1), ['displayResult', mode === 'main' ? 'points-error' : 'reverse-error', true]);
+    assert.equal(invalid.calls.includes(calculation), false, '他の条件で自動計算しない');
   }
 });
 
@@ -400,4 +401,61 @@ test('main calculation clipboard preserves failure notification and invocation r
   if(['success','delayed'].includes(mode)){assert.deepEqual(toasts,[['success']]);assert.equal(events.length,1);assert.equal(events[0][1].region,region);assert.equal(copies[0],'Gold 1,000$ https://playpoint-sim.com/');}
   else {assert.deepEqual(toasts,[['error','error']]);assert.equal(events.length,0);}
  }
+});
+
+test('共有URLが指定した条件がひとつでも不正なら全6地域で自動計算しない', () => {
+  for (const [region, rule] of Object.entries(require('../js/region-rules.js').REGION_RULES)) {
+    for (const mode of ['main', 'reverse']) {
+      const rates = rule.tiers.map(tier => tier.rate);
+      const calculation = mode === 'main' ? 'calculate' : 'reverseCalculate';
+      const field = (initial, step) => ({
+        value: initial,
+        get validity() {
+          const n = Number(this.value);
+          return { valid: this.value !== '' && Number.isFinite(n) && Math.abs(n / step - Math.round(n / step)) < 1e-8 };
+        }
+      });
+      for (const [fragment, expected] of [
+        ['status=1', null],
+        ['status=' + rates[1] + '&multiplier=2.5&baseRate=2.15', null],
+        ['status=9', mode === 'main' ? 'main-error' : 'reverse-error'],
+        ['multiplier=999', 'rate-error-' + rule.maxPromotionRate],
+        ['multiplier=1.23', 'rate-error-' + rule.maxPromotionRate],
+        ['multiplier=', 'rate-error-' + rule.maxPromotionRate],
+        ['baseRate=bad', mode === 'main' ? 'main-error' : 'reverse-error'],
+        ['baseRate=0.001', mode === 'main' ? 'main-error' : 'reverse-error'],
+        ...(mode === 'main' ? [['target=unknown', 'main-error']] : [])
+      ]) {
+        const dom = {
+          currentStatus: createSelect(rates), reverseStatus: createSelect(rates),
+          targetStatus: createSelect([250], 250, {250:'Silver'}), neededPoints:{value:'250',max:'250'},
+          amountYen:field('10000',.01), baseRate:field('1',.01), reverseBaseRate:field('1',.01),
+          multiplier:field('1',.1), reverseMultiplier:field('1',.1)
+        };
+        const query = '?mode=' + mode + '&' + (mode === 'main' ? 'points=100' : 'amount=10000') + '&' + fragment;
+        const ctx = loadShare({search:query,dom});
+        ctx.STATE.currentRegion = region;
+        ctx.SHARE.applyFromUrl();
+        assert.equal(ctx.calls.includes(calculation), expected === null, region + query);
+        if (expected) assert.deepEqual(ctx.calls.at(-1), ['displayResult',expected,true], region + query);
+      }
+    }
+  }
+});
+
+test('通常入力で作った高額の逆算URLも、同じ支払額・対象額・獲得率で復元する', () => {
+  for (const amount of ['100000000', '100000000.01', '100000001', '1234567890.12']) {
+    const dom = {
+      reverseStatus:createSelect([1,1.25],1.25), amountYen:{value:amount},
+      reverseEligibleAmount:{value:amount}, reverseBaseRate:{value:'1.25'}, reverseMultiplier:{value:'2.5'}
+    };
+    const url = new URL(loadShare({dom}).SHARE.buildReverseShareUrl());
+    dom.amountYen.value = ''; dom.reverseEligibleAmount.value = ''; dom.reverseMultiplier.value = '1';
+    const ctx = loadShare({search:url.search,dom});
+    ctx.SHARE.applyFromUrl();
+    assert.equal(ctx.calls.at(-1),'reverseCalculate');
+    assert.equal(dom.amountYen.value,amount);
+    assert.equal(dom.reverseEligibleAmount.value,amount);
+    assert.equal(dom.reverseMultiplier.value,'2.5');
+  }
 });

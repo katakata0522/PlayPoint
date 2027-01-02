@@ -669,3 +669,124 @@ test('selected month preserves uncommitted rows without changing clean refresh o
     }
   }
 });
+
+test('月・年の往復でも週ごとの未確定入力と保存開始時の比較基準が保たれる', () => {
+  const shared = { raw: JSON.stringify({ 2027: { 1: { 1: { points: '42', prize: '' } } } }) };
+  const r = createRuntime({ sharedDiary: shared });
+  const { context, diary } = r;
+  const dom = context.STATE.dom;
+  const rows = [];
+  dom.diaryMode = { hidden: false };
+  dom.currentYear = {}; dom.selectedMonth = {};
+  dom.weekInputs = {
+    set innerHTML(_) { rows.length = 0; },
+    appendChild(row) { rows.push(row); },
+    querySelectorAll() { return rows; },
+    querySelector(selector) { return rows.map(row => row.querySelector(selector)).find(Boolean); }
+  };
+  r.pure.currentWeek = () => ({ year: 2027, month: 1, week: 1 });
+  diary.ensureWeeklyExperienceStyle = diary.renderMonthSelector = diary.bindCalendarSync = () => {};
+  diary.decorateExplicitCurrentWeek = (row, week) => {
+    if (diary.isCurrentDiaryWeek(week)) row.classList.add('is-weekly-current');
+  };
+  diary.renderWeeklyAchievement = () => {};
+  diary.getWeeklyExperienceCopy = () => ({});
+  context.document.createElement = () => {
+    const classes = new Set();
+    const row = { dataset: {}, classList: { add: (...names) => names.forEach(n => classes.add(n)), contains: n => classes.has(n) },
+      set innerHTML(html) {
+        const week = this.week = html.match(/data-week="(\d+)"/)[1];
+        this.button = {tagName:'BUTTON', dataset:{week}, classList:{contains:n=>n==='diary-save-btn'}};
+        this.field = {value:html.match(/id="week\d+_points"[^>]* value="([^"]*)"/)[1], validity:{}, closest:()=>this, addEventListener(){}};
+        this.select = {value:'', options:[{value:''}]};
+      },
+      querySelector(selector) {
+        if (selector === 'input[type="number"]' || selector === '#week' + this.week + '_points') return this.field;
+        if (selector === 'select' || selector === '#week' + this.week + '_prize') return this.select;
+        return selector === '.diary-save-btn' ? this.button : null;
+      }
+    };
+    return row;
+  };
+  function view(year, month) { Object.assign(context.STATE.diaryState, {currentYear:year,currentMonth:month}); diary.renderDiary(); }
+  view(2027,1);
+  const jan = rows[0], partial = rows[1], clean = rows[2];
+  jan.field.value='137';
+  partial.field.value=''; partial.field.validity.badInput=true; // number入力中の '-' は.valueでは表せない。
+  view(2027,2); const feb = rows[0]; feb.field.value='0';
+  view(2026,2); assert.equal(rows[0].field.value,'');
+  rows[0].select.value='景品';
+  view(2027,2); assert.equal(rows[0],feb); assert.equal(rows[0].field.value,'0');
+  view(2027,1);
+  assert.equal(rows[0],jan); assert.equal(jan.field.value,'137');
+  assert.equal(rows[1],partial); assert.equal(partial.field.validity.badInput,true);
+  assert.notEqual(rows[2],clean,'変更していない週は最新の保存内容から描画');
+  assert.deepEqual(r.savedValues,[]); assert.equal(JSON.parse(shared.raw)[2027][1][1].points,'42');
+  view(2026,2); assert.equal(rows[0].select.value,'景品');
+  shared.raw=JSON.stringify({2027:{1:{1:{points:'99',prize:''}}}}); // 別タブで更新
+  view(2027,1);
+  diary.handleDiarySave({target:jan.button});
+  assert.equal(JSON.parse(shared.raw)[2027][1][1].points,'99');
+  assert.equal(jan.field.value,'137'); assert.equal(r.toastCalls.at(-1).type,'error');
+  assert.deepEqual(r.savedValues,[]);
+  view(2027,2);
+  diary.handleDiarySave({target:feb.button});
+  assert.equal(JSON.parse(shared.raw)[2027][2][1].points,'0');
+  view(2027,1); view(2027,2);
+  assert.notEqual(rows[0],feb,'確定後は退避せず、保存した0を再描画');
+  assert.equal(rows[0].field.value,'0');
+});
+
+test('復元は実在する第5金曜だけを受け付け、混在した不正な記録は1件も書き込まない', () => {
+  const r=createGuardedStorageRuntime(existing);
+  let allowed=0, denied=0;
+  const check = (obj, valid) => {
+    const raw=JSON.stringify(obj); r.storage.data.set(key,existing);
+    r.writes.length=r.toasts.length=0; r.paste.value=raw;
+    r.restore();
+    assert.equal(r.paste.value, valid ? '' : raw);
+    assert.deepEqual(r.writes,valid ? [key] : []);
+    assert.deepEqual(r.toasts,valid ? [['imported',undefined]] : [['import-error','error']]);
+    if (!valid) assert.equal(r.read(key),existing);
+  };
+  for (let year=2020;year<=2100;year++) for (let month=1;month<=12;month++) {
+    const lastDay=new Date(Date.UTC(year,month,0));
+    const fifth=new Date(Date.UTC(year,month-1,1));
+    while(fifth.getUTCDay()!==5) fifth.setUTCDate(fifth.getUTCDate()+1);
+    const valid=fifth.getUTCDate()+28<=lastDay.getUTCDate();
+    check({[year]:{[month]:{5:{points:'137'}}}},valid);
+    if(valid) allowed++; else denied++;
+  }
+  assert.deepEqual([allowed,denied],[339,633]);
+  const good={1:{points:'20'}};
+  for (const data of [
+    {2027:{1:good,13:good}}, {2027:{1:good,2:[]}}, {2027:{1:good},2101:{1:good}},
+    {2027:{1:{...good,2:{points:'3',prize:[]}}}}, {2027:{1:{...good,2:{points:[3]}}}},
+    {2027:{1:{...good,2:{points:'3',unsupported:'other'}}}}
+  ]) check(data,false);
+  assert.equal(r.read(recovery),null);
+});
+
+test('異なる地域の「景品なし」は未選択扱い。実在の景品、0pt、過去データの原文は保つ', () => {
+  const sentinels={JP:'（景品なし）',US:'No Prize',KR:'경품 없음',TW:'無獎品',HK:'無獎賞',IN:'No prize'};
+  const shared={raw:'{}'}, r=createRuntime({sharedDiary:shared});
+  for (const [region,none] of Object.entries(sentinels)) {
+    r.context.CONFIGS[region]={lang:'en',uiText:{prizeOptions:[none,'景品'],saveButton:'Save',toastDiarySaveSuccess:'saved'}};
+  }
+  for (const [locale,none] of Object.entries(sentinels)) {
+    r.context.STATE.currentRegion=locale;
+    for (const original of Object.values(sentinels)) {
+      const row=r.pointsInput.closest('.week-row');
+      r.diary.setSavedWeek(row,{points:'',prize:original});
+      assert.equal(row.dataset.savedPrize,undefined);
+      const data={points:'0',prize:original}; shared.raw=JSON.stringify({2026:{8:{1:data}}});
+      r.diary.setSavedWeek(row,data); assert.equal(row.dataset.savedPrize,none);
+      const before=shared.raw;
+      writeWeek(r,'0',none);
+      assert.equal(shared.raw,before);
+      assert.equal(r.pure.hasMeaningfulEntry({ points:'', prize:original }, none), false);
+      assert.equal(r.pure.hasMeaningfulEntry({ points:'', prize:'景品' }, none), true);
+    }
+  }
+  assert.deepEqual(r.savedValues,[]);
+});

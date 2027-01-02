@@ -48,7 +48,7 @@ async function script(name) {
   let s=await read(name);sources[name]=sha(s);
   if(name==='blog/script.js') {
     s=once(s,"        const response = await fetch(CONFIG.articlesUrl, { cache });\n        if (!response.ok) throw new Error('Failed to load articles');\n        const articles = await response.json();","        const articles = JSON.parse(document.getElementById('pp-blog-catalog').textContent);",'catalog input');
-    s=once(s,"fetch('/blog/article-search-index.json', { signal: controller.signal }).then(response => {\n            if (!response.ok) throw new Error('Search index unavailable');\n            return response.json();\n        })","Promise.resolve().then(() => JSON.parse(document.getElementById('pp-blog-search').textContent))",'body search input');
+    s=once(s,"fetch('/blog/article-search-index.json', { signal: controller.signal, cache: bodySearchRetry ? 'reload' : 'default' }).then(response => {\n            if (!response.ok) throw new Error('Search index unavailable');\n            return response.json();\n        })","Promise.resolve().then(() => JSON.parse(document.getElementById('pp-blog-search').textContent))",'body search input');
     s=once(s,"fetch('/blog/game-calculators.json').then(response => {\n            if (!response.ok) throw new Error('Game links unavailable');\n            return response.json();\n        })","Promise.resolve().then(() => JSON.parse(document.getElementById('pp-blog-games').textContent))",'calculator links input');
     s=once(s,"            if (url.href !== window.location.href)","            url.pathname = '/blog/'; url.searchParams.set('pp_flow','normal'); url.searchParams.set('pp_catalog','live');\n            if (Number(state.page)>1) url.searchParams.set('page',state.page); else url.searchParams.delete('page');\n            if (url.href !== window.location.href)",'history route');
     s=once(s,'            return url.pathname + url.search;','            return window.PlayPointStagingLink(url.pathname + url.search);','pagination route');
@@ -62,7 +62,7 @@ async function script(name) {
     s=once(s,"new URL(link.getAttribute('href'), doc.baseURI).origin === location.origin","[location.origin,'https://playpoint-sim.com'].includes(new URL(link.getAttribute('href'), doc.baseURI).origin)",'public navigation consent');
     s=once(s,"const hub = locale === 'ja' ? '/blog/' : `/${locale}/articles/`;","const hub = locale === 'ja' ? '/blog/?pp_flow=normal&pp_catalog=live' : `/${locale}/articles/`;",'search hub');
     s=once(s,"all.href = hub + (query ? '?pp_q=' + encodeURIComponent(query) : '');","all.href = hub + (query ? '&q=' + encodeURIComponent(query) : '');",'search query');
-    s=once(s,"fetch(hub + 'article-search-index.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })","Promise.resolve().then(() => JSON.parse(document.getElementById('pp-blog-search').textContent))",'dialog search input');
+    s=once(s,"fetch(hub + 'article-search-index.json', { cache: requestCache }).then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })","Promise.resolve().then(() => JSON.parse(document.getElementById('pp-blog-search').textContent))",'dialog search input');
   }
   if(name==='blog/utils.js') {
     s=once(s,"const PLACEHOLDER_IMAGE = '/images/article-placeholder.svg';","const PLACEHOLDER_IMAGE = window.PlayPointStagingImage('/images/article-placeholder.svg');",'placeholder');

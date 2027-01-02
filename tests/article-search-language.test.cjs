@@ -270,3 +270,51 @@ test('article-specific alternative terms remain AND search only, without changin
   fixture.path = '/articles/other.html';
   assert.equal(search.matches(fixture, '\u5024\u6bb5', 'ja'), false);
 });
+test('実索引の各言語の掲載タイトルをそのまま入力して記事へ戻れる', () => {
+  for (const locale of ['ja', 'en', 'ko', 'tw']) {
+    const rows = locale === 'ja' ? index : require(`../${locale}/articles/article-search-index.json`).articles;
+    for (const row of rows) {
+      for (const q of new Set([row.title, row.title.replace(/[’‘]/g, "'")])) {
+        assert.ok(search.matches(row, q, locale), locale + ': ' + q);
+      }
+    }
+    if (locale !== 'ja') {
+      const overLimit = Array.from({length:25}, (_, n) => 'word'+n).join(' ');
+      assert.equal(search.matches({title:overLimit}, overLimit, locale), false);
+    }
+  }
+});
+
+test('質問末尾の句読点は海外検索でも語の一部にせず、空の記号検索には一致しない', () => {
+  for (const [locale, q] of [['en','gift card'],['ko','유효기간'],['tw','優惠券'],['ja','ギフトカード']]) {
+    const rows = locale === 'ja' ? index : require(`../${locale}/articles/article-search-index.json`).articles;
+    const paths = query => rows.filter(item => search.matches(item, query, locale)).map(item => item.path);
+    const expected = paths(q);
+    assert.ok(expected.length > 1);
+    for (const mark of ['?', '？', '!', '！', '。', '??']) {
+      assert.deepEqual(paths(q + mark), expected);
+      assert.deepEqual(paths(mark), []);
+    }
+  }
+});
+
+test('数字・pt・桁区切りは同じ額だけを検索し、辞書の内部番号とは混同しない', () => {
+  for (const locale of ['ja','en','ko','tw']) {
+    const aliasOnly = {title:'Play Points',description:''};
+    assert.equal(search.matches(aliasOnly,'0',locale),false);
+    assert.equal(search.score(aliasOnly,'0',locale),0);
+    assert.deepEqual(search.suggest([aliasOnly],'0',locale),[]);
+    assert.equal(search.matches({title:'15,000'},'15000',locale),true);
+    assert.equal(search.matches({title:'15000'},'１５，０００',locale),true);
+    assert.equal(search.matches({title:'1,500'},'15000',locale),false);
+  }
+  for (const n of ['1','10','100','150','1000']) {
+    for (const query of [n+'pt', n+' pt', n+'ポイント']) {
+      assert.equal(search.matches({title:n+'ポイント'},query,'ja'),true,query);
+      assert.equal(search.matches({title:'改定'},query,'ja'),false,query);
+      for (const other of ['10','100','150','1000'].filter(x=>x!==n)) {
+        assert.equal(search.matches({title:other+'pt'},query,'ja'),false,n+' vs '+other);
+      }
+    }
+  }
+});

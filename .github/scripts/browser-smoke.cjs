@@ -227,7 +227,14 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       await current.locator('input[type="number"]').waitFor({ state: 'visible' });
       assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
       assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
-      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+      // 未訪問の海外記事は、その言語の保存済みホームを正しいURLで起動する。
+      await page.goto(new URL('ko/articles/2026-06-20-discount-gift-cards.html', server.baseUrl).href, { waitUntil: 'domcontentloaded' });
+      assert(new URL(page.url()).pathname === '/ko/', 'Offline article fallback must navigate to the Korean home URL');
+      await page.waitForFunction(() => document.documentElement.lang === 'ko'
+        && document.documentElement.dataset.playpointReady === 'true'
+        && document.querySelector('#currentStatus')?.options.length >= 2);
+      assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Regional offline fallback changed the diary payload');
+      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true, regionalOfflineFallback: 'ko/' };
     } catch (error) {
       const snapshot = await page.evaluate(async () => ({
         ready: document.documentElement.dataset.playpointReady || null,
@@ -802,6 +809,17 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     await page.locator('.benefit-audience > summary').click();
     await page.getByRole('tab', { name: 'すべて', exact: true }).press('End');
     assert(await page.getByRole('tab', { name: '終了', exact: true }).getAttribute('aria-selected') === 'true', 'キーボードで末尾のタブへ移れない');
+    for (const width of [390, 768, 1366]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.getByRole('tab', { name: 'すべて', exact: true }).click();
+      await page.getByRole('tab', { name: '終了', exact: true }).click();
+      assert(new URL(page.url()).searchParams.get('filter') === 'ended', `最新情報タブURL未保存 ${width}`);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('.benefit-tabs:not([hidden])').waitFor();
+      assert(await page.getByRole('tab', { name: '終了', exact: true }).getAttribute('aria-selected') === 'true', `再読込でタブを復元できない ${width}`);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `最新情報タブ再読込で横スクロール ${width}`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
     // 開始前・終了後の配信データを模し、同じカードの表示先と詳細導線を確認する。
     const originalPeriod = await page.locator('[data-benefit-id="play-fest-2026"]').evaluate(card => {
       const original = { start:card.dataset.start, end:card.dataset.end };

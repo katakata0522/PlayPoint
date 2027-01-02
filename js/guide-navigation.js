@@ -424,7 +424,7 @@
     } else if (doc.body.classList.contains('blog-index-compact')) {
       all.hidden = true;
     }
-    let articles, fullLoaded = false, pending;
+    let articles, fullLoaded = false, loadFailed = false, pending;
     const filterItems = list => list.filter(a => locale === 'ja' ? /^\/(?:articles\/[^/]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/(?:index\.html)?)$/.test(a.path) : a.path.startsWith(hub) && a.path.endsWith('.html'));
     function render() {
       const query = input.value.trim(); results.replaceChildren();
@@ -435,13 +435,14 @@
         if (query) all.textContent = `「${query}」で記事一覧を絞り込む →`;
       }
       if (!articles) return;
-      if (!query) { status.textContent = copy[6]; return; }
+      if (!query) { status.textContent = loadFailed ? copy[8] : copy[6]; return; }
       const engine = window.PlayPointSearch;
       const matches = articles.filter(article => engine.matches(article, query, locale))
         .map(article => ({ article, score: engine.score(article, query, locale) }))
         .sort((a, b) => b.score - a.score);
       const count = matches.length, limit = count > 20;
       status.textContent = count ? ({ja:`${count}件の記事が見つかりました${limit ? '（上位20件を表示）' : ''}`,en:`${count} guides found${limit ? ' (top 20 shown)' : ''}`,ko:`가이드 ${count}개${limit ? ' (상위 20개 표시)' : ''}`,tw:`找到 ${count} 篇指南${limit ? '（顯示前20篇）' : ''}`})[locale] : (!fullLoaded && pending ? copy[7] : copy[9]);
+      if (loadFailed) status.textContent = copy[8];
       for (const { article } of matches.slice(0,20)) {
         const link = el('a', 'guide-search-result'); link.href = article.path.replace(/index\.html$/, '');
         link.append(el('strong', '', article.title), el('span', '', engine.excerpt(article, query, locale).text)); results.append(link);
@@ -449,10 +450,12 @@
     }
     function load() {
       if (fullLoaded || pending) return;
-      retry.hidden = true; if (!articles) status.textContent = copy[7];
+      const requestCache = loadFailed ? 'reload' : 'default';
+      loadFailed = false; retry.hidden = true; status.textContent = copy[7];
       const cache = window.__playpointSearchIndexCache = window.__playpointSearchIndexCache || Object.create(null);
       const modPromise = window.PlayPointSearch ? Promise.resolve() : import(searchModule);
-      if (!cache[hub] && !doc.documentElement.hasAttribute('data-pp-stg-batch')) {
+      const cachedIndex = cache[hub];
+      if (!cachedIndex && !doc.documentElement.hasAttribute('data-pp-stg-batch')) {
         Promise.all([
           modPromise,
           fetch(hub + 'article-search-meta.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })
@@ -463,17 +466,24 @@
           }
         }).catch(() => {});
       }
-      const indexPromise = cache[hub] ? Promise.resolve(cache[hub]) : fetch(hub + 'article-search-index.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); });
+      const indexPromise = cachedIndex ? Promise.resolve(cachedIndex) : fetch(hub + 'article-search-index.json', { cache: requestCache }).then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); });
       pending = Promise.all([
         modPromise,
         indexPromise
       ]).then(([,index]) => {
         if (!Array.isArray(index.articles) || !window.PlayPointSearch) throw Error('Invalid search index');
+        const records = filterItems(index.articles);
+        if (!records.length || records.some(item => !Array.isArray(item.sections) || !item.sections.length)) throw Error('Incomplete search index');
+        articles = records;
         cache[hub] = index;
         fullLoaded = true;
-        articles = filterItems(index.articles);
         render();
-      }).catch(() => { pending = null; if (!articles) { status.textContent = copy[8]; retry.hidden = false; } else if (input.value.trim()) render(); }).finally(() => { pending = null; });
+      }).catch(() => {
+        if (cachedIndex && cache[hub] === cachedIndex) delete cache[hub];
+        loadFailed = true; retry.hidden = false;
+        status.textContent = copy[8];
+        if (articles) render();
+      }).finally(() => { pending = null; });
     }
     trigger.addEventListener('click', () => { if (menu?.dialog.open) menu.dialog.close(); input.focus(); render(); load(); });
     input.addEventListener('input', render);

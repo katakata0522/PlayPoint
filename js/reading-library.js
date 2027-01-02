@@ -113,17 +113,47 @@
       const raw = JSON.parse(inspected.raw || '{}');
       return { saved: cleanItems(raw?.saved, 100), recent: cleanItems(raw?.recent, 20), historyEnabled: raw?.historyEnabled !== false };
     }
-    function change(callback) { const state = read(); callback(state); storage.setItem(KEY, JSON.stringify(state)); return state; }
+    function change(callback) {
+      const state = read();
+      // 無変更時に古いスナップショットを書き戻して別タブの更新を消さない。
+      if (callback(state) !== false) storage.setItem(KEY, JSON.stringify(state));
+      return state;
+    }
     return {
       read,
       toggle(item) { if (!safePath(item?.path)) throw Error('Invalid article'); item = { ...item, path: normalizeArticlePath(item.path) }; return change(s => {
         if (s.saved.some(x => x.path === item.path)) s.saved = s.saved.filter(x => x.path !== item.path);
         else { if (s.saved.length >= 100) throw Object.assign(Error('Saved list full'), { code: 'saved_limit' }); s.saved = cleanItems([item, ...s.saved], 100); }
       }); },
-      visit(item) { if (!safePath(item?.path)) return read(); item = { ...item, path: normalizeArticlePath(item.path) }; return change(s => { if (s.historyEnabled) s.recent = cleanItems([item, ...s.recent.filter(x => x.path !== item.path)], 20); }); },
-      clear(type) { if (!['saved', 'recent'].includes(type)) throw Error('Invalid list'); return change(s => { s[type] = []; }); },
-      remove(type, articlePath) { if (!['saved', 'recent'].includes(type)) throw Error('Invalid list'); return change(s => { s[type] = s[type].filter(x => x.path !== normalizeArticlePath(articlePath)); }); },
-      history(enabled) { return change(s => { s.historyEnabled = Boolean(enabled); }); }
+      visit(item) {
+        const articlePath = normalizeArticlePath(item?.path);
+        if (!articlePath || typeof item.title !== 'string') return read();
+        const article = { path: articlePath, title: item.title.slice(0, 240) };
+        return change(s => {
+          const first = s.recent[0];
+          if (!s.historyEnabled || (first?.path === article.path && first.title === article.title)) return false;
+          s.recent = [article, ...s.recent.filter(x => x.path !== article.path)].slice(0, 20);
+        });
+      },
+      clear(type) {
+        if (!['saved', 'recent'].includes(type)) throw Error('Invalid list');
+        return change(s => { if (!s[type].length) return false; s[type] = []; });
+      },
+      remove(type, articlePath) {
+        if (!['saved', 'recent'].includes(type)) throw Error('Invalid list');
+        const path = normalizeArticlePath(articlePath);
+        return change(s => {
+          const index = s[type].findIndex(x => x.path === path);
+          if (index === -1) return false;
+          s[type].splice(index, 1);
+        });
+      },
+      history(enabled) {
+        return change(s => {
+          if (s.historyEnabled === Boolean(enabled)) return false;
+          s.historyEnabled = Boolean(enabled);
+        });
+      }
     };
   }
   const COPY = {
@@ -221,7 +251,8 @@
         if (intlHero) intlHero.append(tools);
         else (header && !header.classList.contains('site-header') ? header : h1).after(tools);
       }
-      attempt(() => { store.visit(current); updateButton(); });
+      // 履歴の書き込みに失敗しても、読み取れた保存状態は表示する。
+      attempt(() => { updateButton(); store.visit(current); });
       if (!localLibrary) {
         root.addEventListener('storage', event => {
           if (event.key !== KEY && event.key !== null) return;

@@ -141,7 +141,15 @@
     const previous = selected;
     render(tab.dataset.filter, focus);
     // 初期描画・再選択・時刻による更新を操作数に含めない。
-    if (previous !== selected) trackFilter();
+    if (previous !== selected) {
+      // 選択したタブだけ共有URLに保持し、個別のランク・加入状況はURLに含めない。
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('filter', selected);
+        window.history.replaceState(window.history.state, '', url.toString());
+      } catch { /* 履歴APIが使えない環境でも絞り込みは継続する。 */ }
+      trackFilter();
+    }
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));

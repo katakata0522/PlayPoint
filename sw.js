@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'playpoint-calc-v';
-const CACHE_NAME = 'playpoint-calc-v20261230_1548-ed9a9dcb';
+const CACHE_NAME = 'playpoint-calc-v20261230_1548-f9429f42';
 // 計算機・日記と記事一覧の起動画面を先読みし、個別の記事は閲覧時に保存する。
 const ASSETS = [
   './js/ad-url-privacy.js?v=23412c06ee',
@@ -198,11 +198,23 @@ function trackResponseStorage(event) {
   return finish;
 }
 
+async function getNavigationFallback(cache, cacheKey) {
+  const exact = await matchRuntimeCache(cache, cacheKey);
+  if (exact || !cache) return exact;
+  // 記事URLのままホームHTMLを返すと、相対URLのJS/CSSが記事階層を指す。
+  const region = new URL(cacheKey).pathname.match(/^\/(en|ko|tw|hk|in)(?:\/|$)/)?.[1];
+  const homes = region
+    ? [new URL('./' + region + '/', self.registration.scope).href, OFFLINE_FALLBACK_URL]
+    : [OFFLINE_FALLBACK_URL];
+  for (const home of homes) {
+    if (home !== cacheKey && await matchRuntimeCache(cache, home)) return Response.redirect(home, 302);
+  }
+}
+
 async function handleNavigationRequest(request, cacheKey, event) {
   const finish = trackResponseStorage(event);
   const cache = await openRuntimeCache();
-  const cachedResponse = await matchRuntimeCache(cache, cacheKey);
-  const fallback = cachedResponse || await matchRuntimeCache(cache, OFFLINE_FALLBACK_URL);
+  const fallback = await getNavigationFallback(cache, cacheKey);
   const preloadPromise = event.preloadResponse
     ? Promise.resolve(event.preloadResponse).catch(() => null)
     : null;

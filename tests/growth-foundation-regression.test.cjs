@@ -92,7 +92,7 @@ test('計算機系モジュールは同期scriptを増やさず計測コアを�
 
 test('points-cost.js の台湾(TWD)通貨表記は NT$ プレフィックスを使う', () => {
   const vm = require('node:vm');
-  const source = read('js/points-cost.js').replace(/^import\s+[^;]+;\s*/m, '');
+  const source = read('js/points-cost.js').replace(/^import[^\n]+$/gm, '');
   const context = {
     Intl,
     Math,

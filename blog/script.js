@@ -89,7 +89,7 @@
         trackSearch: function (query, resultsCount) {
             this.track('search', {
                 intent_id: window.PlayPointSearch?.intentId(query, 'ja') || 'other',
-                results_count: resultsCount
+                ...(Number.isInteger(resultsCount) ? { results_count: resultsCount } : {})
             });
         },
         trackCategoryFilter: function (category) {
@@ -529,6 +529,7 @@
     // 本文検索は検索欄を使う時に取得し、記事一覧の初期表示を待たせない。
     let bodySearchPromise = null;
     let bodySearchReady = false;
+    let bodySearchRetry = false;
     let searchDestinations = [];
     function searchNotice(message, retry = false) {
         let notice = document.getElementById('body-search-notice');
@@ -559,20 +560,29 @@
             searchNotice('本文も検索できるように読み込んでいます…');
             dom.grid?.setAttribute('aria-busy', 'true');
         }
-        const indexPromise = cachedIndex ? Promise.resolve(cachedIndex) : fetch('/blog/article-search-index.json', { signal: controller.signal }).then(response => {
+        const indexPromise = cachedIndex ? Promise.resolve(cachedIndex) : fetch('/blog/article-search-index.json', { signal: controller.signal, cache: bodySearchRetry ? 'reload' : 'default' }).then(response => {
             if (!response.ok) throw new Error('Search index unavailable');
             return response.json();
         });
         bodySearchPromise = indexPromise.then(index => {
             if (!Array.isArray(index?.articles)) throw new Error('Invalid search index');
-            cache['/blog/'] = index;
             const byPath = new Map(index.articles.map(item => [item.path, item]));
+            // 台帳の相対パスの基点は、いま表示中の物理ページではなく /blog/。
+            const catalogBase = new URL('/blog/', window.location.href);
+            const records = allArticles.map(article => byPath.get(new URL(article.file, catalogBase).pathname));
+            if (byPath.size !== index.articles.length || records.some(item => !Array.isArray(item?.sections) || !item.sections.length)) {
+                throw new Error('Incomplete search index');
+            }
             searchDestinations = (index.destinations || []).filter(item => /^\/(?:latest\/|guides\/(?:ranks|using-points|troubleshooting)\/)$/.test(item.path));
-            allArticles.forEach(article => { article.sections = byPath.get(new URL(article.file, window.location.href).pathname)?.sections || []; });
+            allArticles.forEach((article, i) => { article.sections = records[i].sections; });
+            cache['/blog/'] = index;
+            bodySearchRetry = false;
             bodySearchReady = true;
             searchNotice('');
             return true;
         }).catch(() => {
+            bodySearchRetry = true;
+            if (cachedIndex && cache['/blog/'] === cachedIndex) delete cache['/blog/'];
             searchNotice('本文検索を読み込めませんでした。現在はタイトル・説明・タグから検索できます。', true);
             return false;
         }).finally(() => {
@@ -703,7 +713,7 @@
                     if (currentSearch !== value) return;
                     if (loaded) visibleCount = render();
                 }
-                if (value) Analytics.trackSearch(value, visibleCount);
+                if (value) Analytics.trackSearch(value, bodySearchReady ? visibleCount : undefined);
             };
             const debouncedSearch = debounce(applySearchValue, CONFIG.searchDebounceMs);
             if (dom.searchInput && !dom.searchInput.dataset.bound) {

@@ -6,10 +6,13 @@ import { UI } from './ui.js';
 
 // 復元値にも、通常入力と同じ範囲・刻み幅の検証を通す。
 export function restoreRateInput(input, raw, min, max) {
-    if (!input || raw == null || String(raw).trim() === '') return;
+    if (raw == null) return true;
+    if (!input || String(raw).trim() === '') return false;
     const previous = input.value;
     input.value = String(raw);
-    if (CALC.getValidNumberInput(input, min, max) === null) input.value = previous;
+    if (input.value !== '' && CALC.getValidNumberInput(input, min, max) !== null) return true;
+    input.value = previous;
+    return false;
 }
 
 export const SHARE = {
@@ -70,16 +73,19 @@ export const SHARE = {
 
     setTargetFromParam(select, target) {
         const normalized = this.normalizeTarget(target);
-        if (!select || !normalized) return;
+        if (target == null) return true;
+        if (!select || !normalized) return false;
         const optionIndex = Array.from(select.options).findIndex(option => {
             return this.normalizeTarget(option.dataset.statusLabel) === normalized;
         });
-        if (optionIndex >= 0) select.selectedIndex = optionIndex;
+        if (optionIndex < 0) return false;
+        select.selectedIndex = optionIndex;
+        return true;
     },
 
     buildReverseShareUrl() {
         const dom = STATE.dom;
-        const amount = CALC.getValidNumberInput(dom.amountYen, 0);
+        const amount = CALC.getValidNumberInput(dom.amountYen, 0.01);
         const multiplier = CALC.getValidNumberInput(dom.reverseMultiplier, 1);
         if (amount === null || multiplier === null || !dom.reverseStatus) return '';
 
@@ -123,15 +129,31 @@ export const SHARE = {
         const mode = params.get('mode');
         const status = this.getNumber(params, 'status', 1, 2);
         const target = params.get('target');
-        const maxPromotionRate = CONFIGS[STATE.currentRegion].maxPromotionRate;
+        const { maxPromotionRate, uiText: texts } = CONFIGS[STATE.currentRegion];
         const multiplier = this.getNumber(params, 'multiplier', 1, maxPromotionRate);
         const dom = STATE.dom;
 
+        // 明示された条件を復元できないときは、既定値による別条件の自動計算をしない。
+        const restoreStatus = select => {
+            if (!params.has('status')) return true;
+            if (!this.isAllowedStatusValue(select, status)) return false;
+            select.value = String(status);
+            return true;
+        };
+        const restoreRates = (base, promotion) => {
+            const baseValid = restoreRateInput(base, params.get('baseRate'), 0.1, 100);
+            const promotionValid = restoreRateInput(promotion, params.get('multiplier'), 1, maxPromotionRate);
+            if (!promotionValid) return texts.errorPromotionRate.replace('{max}', maxPromotionRate);
+            if (!baseValid) return mode === 'reverse' ? texts.errorInputReverse : texts.errorInput;
+            return null;
+        };
+
         if (mode === 'reverse') {
-            const amount = this.getNumber(params, 'amount', 0, 100000000);
-            if (this.isAllowedStatusValue(dom.reverseStatus, status)) dom.reverseStatus.value = String(status);
+            // 通常入力・共有URL生成と同じ下限を使用。HTMLにない独自の上限を設けない。
+            const amount = this.getNumber(params, 'amount', 0.01, Infinity);
+            const statusValid = restoreStatus(dom.reverseStatus);
             CALC.updateReverseBaseRate();
-            restoreRateInput(dom.reverseBaseRate, params.get('baseRate'), 0.1, 100);
+            const rateError = restoreRates(dom.reverseBaseRate, dom.reverseMultiplier);
             if (amount !== null && dom.amountYen) dom.amountYen.value = String(amount);
             const explicitEligible = Boolean(params.get('eligible')?.trim());
             let invalidEligible = false;
@@ -143,12 +165,13 @@ export const SHARE = {
                 const settings = dom.reverseEligibleAmount.closest?.('details');
                 if (settings) settings.open = explicitEligible;
             }
-            restoreRateInput(dom.reverseMultiplier, multiplier, 1, maxPromotionRate);
             UI.switchMode(CONSTANTS.MODE_REVERSE);
 
             // 入力例を持つ共有URLだけを自動計算し、タブだけのリンクでは入力を待つ。
             if (params.get('amount')?.trim()) {
-                if (invalidEligible && CALC.getValidNumberInput(dom.amountYen, 0.01) !== null) {
+                if (!statusValid || rateError || amount === null) {
+                    UI.displayResult(dom.reverseResult, rateError || texts.errorInputReverse, true);
+                } else if (invalidEligible && CALC.getValidNumberInput(dom.amountYen, 0.01) !== null) {
                     UI.displayResult(dom.reverseResult, CONFIGS[STATE.currentRegion].uiText.errorEligibleAmount, true);
                 } else {
                     CALC.reverseCalculate();
@@ -158,17 +181,17 @@ export const SHARE = {
         }
 
         if (mode !== 'main') return;
-        if (this.isAllowedStatusValue(dom.currentStatus, status)) dom.currentStatus.value = String(status);
+        const statusValid = restoreStatus(dom.currentStatus);
         CALC.updateBaseRateAndTarget();
-        restoreRateInput(dom.baseRate, params.get('baseRate'), 0.1, 100);
-        this.setTargetFromParam(dom.targetStatus, target);
+        const rateError = restoreRates(dom.baseRate, dom.multiplier);
+        const targetValid = this.setTargetFromParam(dom.targetStatus, target);
         CALC.updateNeededPointsConstraint();
         const points = this.getNumber(params, 'points', 0, 1000000);
-        const maxPoints = Number(dom.neededPoints && dom.neededPoints.max);
-        if (Number.isSafeInteger(points) && dom.neededPoints && (!Number.isFinite(maxPoints) || points <= maxPoints)) {
+        const maxPoints = dom.neededPoints?.max ? Number(dom.neededPoints.max) : Infinity;
+        const pointsValid = Number.isSafeInteger(points) && points <= maxPoints;
+        if (pointsValid && dom.neededPoints) {
             dom.neededPoints.value = String(points);
         }
-        restoreRateInput(dom.multiplier, multiplier, 1, maxPromotionRate);
         if ((multiplier > 1 || this.getNumber(params, 'baseRate', 0.1, 100) > 0) && typeof document !== 'undefined') {
             const advancedWrapper = document.getElementById?.('calculator-advanced-settings');
             const advancedToggle = advancedWrapper?.querySelector?.('.calculator-advanced-settings__toggle');
@@ -182,7 +205,14 @@ export const SHARE = {
         UI.switchMode(CONSTANTS.MODE_MAIN);
 
         // 0ptも有効な共有条件。未入力のタブ切り替えでは計算しない。
-        if (params.get('points')?.trim()) CALC.calculate();
+        if (params.get('points')?.trim()) {
+            if (!statusValid || !targetValid || rateError || !pointsValid) {
+                const error = rateError || (!statusValid || !targetValid ? texts.errorInput : texts.errorNeededPoints);
+                UI.displayResult(dom.result, error, true);
+            } else {
+                CALC.calculate();
+            }
+        }
     },
 
     buildRewardShareUrl(points, prize) {

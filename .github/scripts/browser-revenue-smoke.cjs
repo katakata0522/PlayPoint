@@ -469,11 +469,27 @@ async function main() {
             const expectedAction = new URL(target, baseUrl).href;
             strictAssert.equal(await page.locator('#points-cost-form').evaluate(form => form.action), expectedAction);
             await page.locator('#points-target').fill('138');
+            strictAssert.equal(await page.locator('#points-cost-result').textContent(), '');
+            strictAssert.equal(await page.locator('#points-cost-result').getAttribute('data-share-url'), null);
+            strictAssert.equal(await page.locator('#copy-points-cost-link').isHidden(), true);
             await page.locator('#points-cost-form button[type="submit"]').click();
             await page.waitForFunction(() => new URL(document.querySelector('#points-cost-result').dataset.shareUrl).searchParams.get('points') === '138');
             strictAssert.equal(new URL(page.url()).searchParams.get('points'), '138', '計算条件をURLへ保持する');
             await assertAdPrivacy(page, true, '履歴更新後');
             strictAssert.equal(await page.locator('#points-cost-form').evaluate(form => form.action), expectedAction, '履歴更新後も自動フォームの送信先は入力値なし');
+            // 4地域とも不正な共有URLを既定値に置換せず、入力を直せば再計算できる。
+            if (width === 390) {
+              await page.goto(new URL(target + '?points=1000001&status=0&multiplier=1.4', baseUrl).href, {waitUntil:'load'});
+              await page.locator('#points-cost-result.is-error').waitFor();
+              strictAssert.equal(new URL(page.url()).searchParams.get('points'), '1000001');
+              strictAssert.equal(await page.locator('#copy-points-cost-link').isHidden(), true);
+              await page.locator('#points-target').fill('21');
+              await page.locator('#points-cost-form button[type="submit"]').click();
+              const displayAmount = await page.locator('.points-cost-result-value').innerText();
+              const expected = {'points-cost/':1500,'en/points-cost/':15,'ko/points-cost/':15000,'tw/points-cost/':450};
+              strictAssert.equal(Number(displayAmount.replace(/[^0-9.]/g,'')), expected[target], target + ': 端数境界');
+              strictAssert.equal(await page.locator('#copy-points-cost-link').isVisible(), true);
+            }
             console.log(`ok - points-cost shared restore and private form destination: ${target}/${width}px`);
           } finally { await context.close(); }
         });

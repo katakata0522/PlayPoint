@@ -423,6 +423,9 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     }
     await goto(paged, searchPage);
     const pageTwoArticle = await assertRestoredSearchPage();
+    // 同じ共有条件を物理的な2ページ目のURLで開いても、本文索引・現在ページが一致する。
+    await goto(paged, 'blog/page/2/?q=Play+Pass&sort=updated&page=2');
+    assert.equal(await assertRestoredSearchPage(), pageTwoArticle, '深いURLでも索引と記事を正しく対応付ける');
     await paged.reload({waitUntil:'domcontentloaded'});
     assert.equal(await assertRestoredSearchPage(), pageTwoArticle, '再読込後も同じ2ページ目を表示する');
     await paged.locator('.article-card').first().click();
@@ -434,6 +437,12 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     await goto(paged, 'blog/?q=nonexistent-query-xyz123&page=999');
     await paged.locator('.empty-state').waitFor({state:'visible'});
     assert.equal(new URL(paged.url()).searchParams.has('page'), false, '0件では存在しないページ番号を残さない');
+    await goto(paged, 'blog/page/2/'); await cards(paged);
+    const deepInput = paged.locator('#sidebar-search-input:visible, #search-input:visible').first();
+    await deepInput.focus();
+    await paged.waitForFunction(()=>Boolean(window.__playpointSearchIndexCache?.['/blog/']));
+    await deepInput.fill('329回以内');
+    await paged.locator('.article-card[href*="fgo/pity-cost"]').waitFor({state:'visible'});
     report.interactions.searchPageRestoration={delayedIndex:true,reload:true,articleBack:true,outOfRange:true,empty:true};
     // 入力途中の履歴ではなく、検索前と確定した検索結果を往復できる。
     await goto(page,'blog/'); await cards(page);
@@ -732,7 +741,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         };
       });
       let indexAllowed=false,indexAttempts=0;
-      await f.route('**/blog/article-search-index.json*',async route=>{indexAttempts++;if(!indexAllowed)return route.fulfill({status:503,body:'temporarily unavailable'});return route.continue();});
+      await f.route('**/blog/article-search-index.json*',async route=>{indexAttempts++;if(!indexAllowed)return route.fulfill({status:200,contentType:'application/json',body:'{"articles":[]}'});return route.continue();});
       await f.route(/\/images\/game-icons\/fgo(?:-2x)?\.webp(?:\?.*)?$/,route=>route.fulfill({status:404,body:'fixture image failure'}));
       const fault=await f.newPage(),faultErrors=[];fault.on('pageerror',e=>faultErrors.push(e.message));
       await goto(fault,'blog/?game=FGO');await cards(fault);
@@ -743,17 +752,51 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         const image = document.querySelector(selector);
         return image?.currentSrc.endsWith('/images/article-placeholder.svg') && image.complete && image.naturalWidth > 0;
       }, faultImageSelector);
+      await fault.evaluate(()=>{
+        const analytics=window.PlayPointAnalytics;
+        window.__auditSearchEvents=[];
+        window.PlayPointAnalytics={...analytics,track(name,params){if(name==='search')window.__auditSearchEvents.push(params);}};
+      });
       await fault.locator('#search-input').fill('329回以内');
       await fault.locator('#body-search-notice button').waitFor({state:'visible'});
+      await fault.waitForFunction(()=>window.__auditSearchEvents.length>0);
+      assert.equal(await fault.evaluate(()=>Object.hasOwn(window.__auditSearchEvents.at(-1),'results_count')),false,'不完全な索引の件数を送信しない');
       indexAllowed=true; await fault.locator('#body-search-notice button').click();
       await fault.locator('.article-card[href*="fgo/pity-cost"]').waitFor({state:'visible'});
-      assert(indexAttempts>=2,'Index retries after transient failure');
+      assert(indexAttempts>=2,'Index retries after incomplete response');
+      await fault.locator('#search-input').fill('no-match-fixture-987xyz');
+      await fault.waitForFunction(()=>window.__auditSearchEvents.at(-1)?.results_count===0);
       await fault.locator('#article-result-status button').click(); await cards(fault);
       await openOptionalFilters(fault);
       for(let i=0;i<20;i++) await fault.locator('#sort-toggle').selectOption(i%2?'newest':'oldest');
       assert(await fault.evaluate(()=>window.__readingObservers.every(o=>[...o.targets].every(t=>t.isConnected))),'Detached image targets are released');
       assert.equal(faultErrors.length,0,JSON.stringify(faultErrors));
       report.faults = {indexAttempts,localImageFallback:true,observerCleanup:true,uncaughtErrors:faultErrors};
+
+      const modalContext = await context();
+      try {
+        const modalPage = await modalContext.newPage();
+        let failFull, allowFull = false;
+        const waitFailure = new Promise(resolve => { failFull = resolve; });
+        await modalPage.route('**/blog/article-search-index.json*', async route => {
+          if (allowFull) return route.continue();
+          await waitFailure;
+          return route.fulfill({status:503,body:'temporarily unavailable'});
+        });
+        await goto(modalPage, 'articles/2025-12-25-best-use.html');
+        await modalPage.locator('[aria-controls="guide-search"]').first().click();
+        try {
+          await modalPage.locator('#guide-search-input').fill('Play Pass');
+          await modalPage.locator('#guide-search .guide-search-result').first().waitFor({state:'visible'});
+        } finally { failFull(); }
+        const retry = modalPage.locator('#guide-search .guide-search-retry');
+        await retry.waitFor({state:'visible'});
+        await modalPage.locator('#guide-search-input').fill('329回以内');
+        assert.match(await modalPage.locator('#guide-search .guide-search-status').innerText(), /検索を読み込めませんでした/);
+        allowFull = true; await retry.click();
+        await modalPage.locator('#guide-search .guide-search-result[href*="fgo/pity-cost"]').waitFor({state:'visible'});
+        assert.equal(await retry.isVisible(), false);
+      } finally { await modalContext.close(); }
 
       // 異なる関連度・公開日・更新日を持つ合成レコードで、成功検索の実際の順を比較。
       const sortContext=await context();
@@ -762,7 +805,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         {id:'new',title:'auditneedle new guide',description:'New guide',date:'2026-09-13',modified:'2026-09-13',category:'使い方',tags:[],file:'../games/fgo/pity-cost/index.html',thumbnail:'../ogp.png'}
       ];
       await sortContext.route('**/blog/articles.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)}));
-      await sortContext.route('**/blog/article-search-index.json*',route=>route.fulfill({status:200,contentType:'application/json',body:'{"articles":[]}'}));
+      await sortContext.route('**/blog/article-search-index.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({articles:fixture.map(item=>({path:new URL(item.file,new URL('blog/',baseUrl)).pathname,sections:[{id:'fixture',heading:'Details',text:'Fixture body'}]}))})}));
       const sp=await sortContext.newPage();await goto(sp,'blog/?q=auditneedle');await cards(sp);
       await openOptionalFilters(sp);
       const orders={};
@@ -864,6 +907,17 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       await ip.waitForFunction(()=>document.querySelector('[data-guide-grid] .intl-guide-card__excerpt'));
       assert.equal(await ip.locator('[data-guide-search]').inputValue(),query);
       assert.equal(await visibleGuides.count(),1,locale+': shared URL restores text and game');
+      await goto(ip, locale+'/articles/?pp_q='+encodeURIComponent({en:'gift card',ko:'기프트카드',tw:'禮物卡'}[locale])+'&sort=newest');
+      await ip.waitForFunction(()=>document.querySelector('[data-guide-grid] .intl-guide-card__excerpt') && document.querySelector('[data-guide-result]')?.getAttribute('aria-busy')==='false');
+      const secondPage=ip.locator('[data-guide-pagination] .pagination-page').filter({hasText:/^2$/});
+      await secondPage.click();
+      assert.equal(new URL(ip.url()).searchParams.get('sort'),'newest',locale+': explicit newest survives pagination');
+      const secondHref=await visibleGuides.first().getAttribute('href');
+      await ip.reload({waitUntil:'domcontentloaded'});
+      await ip.waitForFunction(()=>document.querySelector('[data-guide-pagination] [aria-current="page"]')?.textContent.trim()==='2');
+      await ip.waitForFunction(()=>document.querySelector('[data-guide-grid] .intl-guide-card__excerpt') && document.querySelector('[data-guide-result]')?.getAttribute('aria-busy')==='false');
+      assert.equal(await ip.locator('[data-guide-sort]').inputValue(),'newest');
+      assert.equal(await visibleGuides.first().getAttribute('href'),secondHref,locale+': reloaded search keeps order');
       report.interactions.internationalResources.at(-1).gameDiscovery=true;
     }
     if (syntheticFixtures && new Set(['127.0.0.1', 'localhost']).has(new URL(baseUrl).hostname)) {

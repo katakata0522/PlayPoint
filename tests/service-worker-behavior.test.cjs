@@ -192,8 +192,35 @@ test('画面遷移のnetwork失敗時は同一ページcache、なければト�
   assert.equal(cachedResult.response, cached);
 
   const fallbackResult = await runtime.fireFetch(request(`${ORIGIN}/missing/?utm_source=x`));
-  assert.equal(fallbackResult.response, fallback);
+  assert.equal(fallbackResult.response.status, 302);
+  assert.equal(fallbackResult.response.headers.get('location'), fallbackKey);
   assert.ok(runtime.matchCalls.includes(fallbackKey));
+});
+
+test('未保存記事の圏外・5xxは保存済み地域ホームの正規URLへ戻す', async () => {
+  for (const region of ['en', 'ko', 'tw', 'hk', 'in']) {
+    const home = ORIGIN + '/' + region + '/';
+    const deep = home + 'article/uncached.html?utm_source=example';
+    for (const offline of [true, false]) for (const regionalHomeCached of [true, false]) {
+      const entries = new Map([[ORIGIN + '/', basicResponse('jp-home')]]);
+      if (regionalHomeCached) entries.set(home, basicResponse('region-home'));
+      const runtime = createRuntime({
+        cacheEntries: entries,
+        networkHandler: async () => {
+          if (offline) throw Error('offline');
+          return { ...basicResponse('unavailable'), ok: false, status: 503 };
+        }
+      });
+      const destination = regionalHomeCached ? home : ORIGIN + '/';
+      const redirect = (await runtime.fireFetch(request(deep))).response;
+      assert.equal(redirect.status, 302);
+      assert.equal(redirect.headers.get('location'), destination);
+      // 二度目は同じURLのキャッシュを返し、リダイレクトループを作らない。
+      assert.equal((await runtime.fireFetch(request(destination))).response, entries.get(destination));
+      assert.equal(entries.size, regionalHomeCached ? 2 : 1);
+      await runtime.settleBackground();
+    }
+  }
 });
 
 test('静的assetのcache keyは版番号vだけを残し追跡queryを捨てる', async () => {
