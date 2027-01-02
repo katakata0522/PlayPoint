@@ -234,7 +234,7 @@ test('圏外の旧URLは同一の保存済み正規ページへ必要な状態�
     ['/index.html','/','mode=diary&week=current'],
     ['/en','/en/','mode=reverse&amount=150'],
     ['/ko/index.html','/ko/','mode=reverse&eligible=0'],
-    ['/calculator.html','/','mode=main&points=100'],
+    ['/in/articles','/en/articles/','pp_q=test'],
     ['/points-cost','/points-cost/','points=3'],
     ['/latest/index.html','/latest/','filter=ended']
   ]) for (const status of ['offline', 503, 404, 200]) {
@@ -267,6 +267,7 @@ test('圏外の旧URLは同一の保存済み正規ページへ必要な状態�
   const cacheEntries = new Map([[ORIGIN+'/',basicResponse('home')],[ORIGIN+'/unknown/',basicResponse('other')]]);
   const mock = createRuntime({cacheEntries,networkHandler:async()=>{throw Error('offline');}});
   assert.equal((await mock.fireFetch(request(ORIGIN+'/unknown?mode=reverse'))).response.headers.get('location'), ORIGIN+'/', '未知の末尾スラッシュや別ページに条件を渡さない');
+  assert.equal((await mock.fireFetch(request(ORIGIN+'/calculator.html?mode=main&points=100'))).response.headers.get('location'), ORIGIN+'/', '廃止済みの計算機パスを復活させず条件も引き継がない');
   await mock.settleBackground();
 });
 

@@ -199,9 +199,8 @@ function trackResponseStorage(event) {
 }
 
 function cachedDirectoryAlias(path) {
-  // 公開側のindex.html正規化・旧計算機/記事ハブ転送と同じ行き先に限る。
+  // 公開側のindex.html正規化・記事ハブ転送と同じ行き先に限る。
   const dir = path.replace(/\/index\.html$/, '/');
-  if (dir === '/calculator.html') return '/';
   if (/^\/articles\/?$/.test(dir)) return '/blog/';
   if (/^\/hk\/articles\/?$/.test(dir)) return '/tw/articles/';
   if (/^\/in\/articles\/?$/.test(dir)) return '/en/articles/';
