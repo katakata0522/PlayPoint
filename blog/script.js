@@ -221,6 +221,7 @@
         if (!source) return;
         if (image.dataset.srcset) { image.srcset = image.dataset.srcset; delete image.dataset.srcset; }
         image.closest('picture')?.querySelector('source')?.remove();
+        image.loading = 'eager';
         image.src = source;
         delete image.dataset.src;
     }
@@ -1038,7 +1039,12 @@
                 const image = card.querySelector('img');
                 if (image) {
                     image.onerror = () => BlogUtils.handleImageError(image);
-                    if (image.complete && !image.naturalWidth) BlogUtils.handleImageError(image);
+                    if (image.dataset.src) {
+                        if (isCompactArticleList()) observeDeferredThumbnail(image);
+                        else loadDeferredThumbnail(image);
+                    } else if (image.complete && !image.naturalWidth) {
+                        BlogUtils.handleImageError(image);
+                    }
                 }
             });
             dom.grid.querySelector('.error-state')?.remove();

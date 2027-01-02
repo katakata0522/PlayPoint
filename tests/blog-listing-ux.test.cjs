@@ -248,6 +248,15 @@ test('URL and page-input normalization rejects fractional, negative and malforme
   assert.equal(blogUtils.validArticleDate('2024-02-29'),'2024-02-29');
 });
 
+test('初期カード水和時に未読込の遅延サムネイル（data-src）を破損扱いしてplaceholderへ置換しない', () => {
+  const script = read('blog/script.js');
+  assert.match(
+    script,
+    /if \(image\.dataset\.src\) \{\s*if \(isCompactArticleList\(\)\) observeDeferredThumbnail\(image\);\s*else loadDeferredThumbnail\(image\);\s*\} else if \(image\.complete && !image\.naturalWidth\) \{\s*BlogUtils\.handleImageError\(image\);\s*\}/
+  );
+  assert.match(script, /image\.loading = 'eager';\s*image\.src = source;/);
+});
+
 test('broken thumbnails use same-origin fallback and cannot loop or replace the article link', () => {
   const responsiveAttributes = new Set(['srcset', 'data-src', 'data-srcset']);
   let pictureSourceRemoved = false;
