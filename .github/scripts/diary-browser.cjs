@@ -5,12 +5,63 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { runWithConcurrency } = require('./browser-concurrency.cjs');
 
+// 保存せずに年月を離れても下書きが同じ週へ戻り、保存領域には書き込まない。
+async function roundTripDraft(page, year, month, field) {
+  const before = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+  const draft = await field.evaluate(el => ({value:el.value, badInput:el.validity.badInput}));
+  const picker = page.locator('.weekly-month-picker');
+  const wasOpen = await picker.evaluate(el => el.open);
+  if (!wasOpen) await picker.locator('summary').click();
+  const monthButton = m => page.locator('#monthSelector button[data-month="' + m + '"]');
+  const waitView = (y, m) => page.waitForFunction(({y,m}) =>
+    Number.parseInt(document.querySelector('#currentYear')?.textContent, 10) === y &&
+    document.querySelector('#monthSelector button.active')?.dataset.month === String(m), {y,m});
+  const otherMonth = month === 12 ? 1 : month + 1;
+  await monthButton(otherMonth).click();
+  await waitView(year, otherMonth);
+  await page.locator('#nextYearBtn').click();
+  await waitView(year + 1, otherMonth);
+  await page.locator('#prevYearBtn').click();
+  await waitView(year, otherMonth);
+  await monthButton(month).click();
+  await waitView(year, month);
+  if (!wasOpen) await picker.locator('summary').click();
+  assert.deepEqual(await field.evaluate(el => ({value:el.value, badInput:el.validity.badInput})), draft);
+  assert.equal(await field.isEnabled(), true, '未保存の編集モードを保持する');
+  assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), before, '月・年移動は保存操作ではない');
+}
+
+async function verifyInvalidFifthFridayImport(page) {
+  const before = await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData'));
+  const tools = page.locator('.weekly-tools-details');
+  await tools.locator(':scope > summary').click();
+  await page.locator('#importDiaryBtn').click();
+  const field = page.locator('#diaryBackupData');
+  const mixed = JSON.stringify({2027:{2:{1:{points:'20'},5:{points:'137'}}}});
+  await field.fill(mixed);
+  await page.locator('#confirmImportBtn').click();
+  await page.locator('#toast.show.error').waitFor();
+  assert.equal(await field.inputValue(), mixed, '失敗した貼付内容を保持する');
+  assert.equal(await field.isVisible(), true);
+  assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), before, '正しい週も含めて部分復元しない');
+  const toggle = page.locator('#importDiaryBtn');
+  await toggle.click();
+  await field.waitFor({ state: 'hidden' });
+  await toggle.click();
+  await field.waitFor({ state: 'visible' });
+  assert.equal(await field.inputValue(), mixed, '閉じて開いても修正用の原文を保つ');
+  assert.equal(await field.evaluate(el => el === document.activeElement), true);
+  assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), before);
+  await tools.locator(':scope > summary').click();
+}
+
 // 既存のbrowser-smokeから実行し、日時・遅延読み込み・実際の保存操作をまとめて検証する。
 async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalRequests, artifactDir) {
   const scenarios = [
     ...locales.map(locale => ({ locale, date: '2026-10-01T12:00:00+09:00', year: 2026, month: 9, week: 4, width: 390 })),
     { locale: locales[0], date: '2026-01-01T12:00:00+09:00', year: 2025, month: 12, week: 4, width: 320 },
     { locale: locales[0], date: '2026-10-02T12:00:00+09:00', year: 2026, month: 10, week: 1, width: 390 },
+    { locale: locales[0], date: '2026-10-01T12:00:00+09:00', year: 2026, month: 9, week: 4, width: 768 },
     { locale: locales[0], date: '2026-10-01T12:00:00+09:00', year: 2026, month: 9, week: 4, width: 1440 }
   ];
   const scenarioResults = new Array(scenarios.length);
@@ -80,6 +131,7 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
       await current.locator('input[type="number"]').fill('20');
       assert.equal(await current.locator('.weekly-record-state').evaluate(el => el.classList.contains('is-dirty')), true);
       assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), saveBeforeEditing);
+      await roundTripDraft(page, year, month, field);
       await current.locator('.diary-save-btn').click();
       await page.waitForFunction(({ year, month, week }) =>
         JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week]?.points === '20',
@@ -106,6 +158,7 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
         await field.fill('');
         await field.pressSequentially(value);
         assert.deepEqual(await field.evaluate(input => [input.value, input.validity.badInput]), ['', true]);
+        if (width === 768 && value === '-') await roundTripDraft(page, year, month, field);
         if (viaEnter) await field.press('Enter');
         else await current.locator('.diary-save-btn').click();
         await page.locator('#toast.show.error').waitFor({ state: 'attached' });
@@ -158,12 +211,30 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
       assert.equal(await page.locator('#weekInputs .is-weekly-current input[type="number"]').inputValue(), '20');
       assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), saved);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      if (locale.key === 'JP' && width === 768) {
+        await verifyInvalidFifthFridayImport(page);
+        const previous = page.locator('#week' + week + '_points');
+        const draft = page.locator('#week1_points');
+        await draft.locator('xpath=ancestor::div[contains(@class,"week-row")]').locator('.weekly-edit-toggle').click();
+        await draft.fill('37');
+        await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
+        await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+        await page.waitForFunction(id => !document.getElementById(id).disabled, 'week' + week + '_points');
+        assert.equal(await draft.inputValue(), '37');
+        assert.equal(await draft.evaluate(el => el === document.activeElement), true, '別行で入力中のフォーカスを奪わない');
+        assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), saved);
+        await previous.fill('21');
+        await page.locator('.diary-save-btn[data-week="' + week + '"]').click();
+        await page.waitForFunction(({year,month,week}) =>
+          JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week]?.points === '21', {year,month,week});
+        assert.equal(await draft.inputValue(), '37');
+      }
       assert.deepEqual(errors, []);
       if (artifactDir && locale.key === 'JP') {
         fs.mkdirSync(artifactDir, { recursive: true });
         await page.screenshot({ path: path.join(artifactDir, 'diary-' + date.slice(0, 10) + '-' + width + '.png'), fullPage: true });
       }
-      scenarioResults[index] = { locale: locale.key, date, width, currentWeek: { year, month, week }, saveEditReload: true, otherMonthSave: true, invalidInputPreserved: true, nativeBadInputPreserved: true };
+      scenarioResults[index] = { locale: locale.key, date, width, currentWeek: { year, month, week }, draftMonthYearRoundTrip: true, invalidFifthFridayVerified: locale.key === 'JP' && width === 768, saveEditReload: true, otherMonthSave: true, invalidInputPreserved: true, nativeBadInputPreserved: true };
     } catch (error) {
       error.message = locale.key + '/' + date + '/' + width + ': ' + error.message;
       if (artifactDir) {
@@ -264,6 +335,8 @@ async function verifyDiaryTwoTabs(browser, baseUrl, blockExternalRequests) {
       const latestRaw = await load(current);
       assert.equal(JSON.parse(latestRaw)?.[2026]?.[10]?.[1]?.points, latest);
       assert.equal(await load(stale), latestRaw, '2タブで同じ保存域を使用する');
+      // 月・年移動で、競合比較用の保存時点が最新記録にすり替わらない。
+      await roundTripDraft(stale.page, 2026, 10, stale.field);
       await stale.page.locator('#toast.show').waitFor({ state:'hidden' });
       await stale.page.evaluate(() => {
         window.__diaryTestSaved = false;

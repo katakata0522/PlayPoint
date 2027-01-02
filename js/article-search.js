@@ -7,7 +7,7 @@
     ko: [['playpoints', 'googleplaypoints', 'google playpoints', 'googleplay points', 'google play points', 'play points', '플레이 포인트', '플레이포인트', '구글플레이 포인트', '구글 플레이 포인트', '구글 플레이포인트'], ['만료', '유효기간', '유효 기간', '소멸'], ['미지급', '적립 안됨', '적립 안 됨'], ['주간', '위클리']],
     tw: [['playpoints', 'googleplaypoints', 'google playpoints', 'googleplay points', 'google play points', 'play points', 'play 點數', 'play點數', 'google play 點數', 'google play點數', 'googleplay點數'], ['到期', '有效期限', '過期', '失效'], ['未入帳', '沒有入帳', '沒收到', '未收到'], ['每週', '每周', '週獎勵']]
   };
-  function normalize(value) { return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function normalize(value) { return String(value || '').normalize('NFKC').replace(/[’‘]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim(); }
   // 海外版でもアクセントの有無や現地のゲーム名から同じ記事へ辿れる。
   groups.en.push(['quest', 'quests']);
   groups.ko.push(['포켓몬 슬립', 'Pokémon Sleep', 'Pokemon Sleep']);
@@ -82,7 +82,7 @@
     ['何がもらえる', '何が貰える', '何が当たる', '何が出る'],
     ['今週', '現在', '今の'], ['予定', '開催予定', 'スケジュール'],
     ['クレカ', 'クレジットカード', 'カード決済'],
-    ['改悪', '改定', 'レート改定', 'レート変更', '交換レート改定', '150pt'],
+    ['改悪', '改定', 'レート改定', 'レート変更', '交換レート改定'],
     ['楽天', '楽天市場', '認定店']
   );
   const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -131,7 +131,9 @@
   ].map(([words, owner]) => [words.map(word => dictionaries.ja.map.get(fold(word, 'ja')) || fold(word, 'ja')).sort().join(' '), owner]));
   function canonical(value, locale = 'ja') {
     const dictionary = dictionaries[locale] || dictionaries.en;
-    return fold(value, locale).replace(dictionary.pattern, word => dictionary.map.get(word));
+    let input = fold(value, locale).replace(/(^|[^0-9,])(\d{1,3}(?:,\d{3})+)(?![0-9,])/g, (_, prefix, number) => prefix + number.replace(/,/g, ''));
+    if (locale === 'ja') input = input.replace(/(^|[^a-z0-9])(\d+)\s*pt(?![a-z0-9])/g, '$1$2ポイント');
+    return input.replace(dictionary.pattern, word => dictionary.map.get(word));
   }
   // 長い既知の名前に限り1文字の挿入・削除・置換・隣接入れ替えを補正する。
   // 短い語や同距離の別候補は推測せず、未知の条件も検索から捨てない。
@@ -144,7 +146,7 @@
     return left.length > right.length ? left.slice(i + 1) === right.slice(i) : left.slice(i) === right.slice(i + 1);
   }
   function correct(token, locale) {
-    if (locale !== 'ja' || token.length < 4 || token.length > 48 || /^zzalias\d+zz$/.test(token)) return token;
+    if (locale !== 'ja' || /\d/.test(token) || token.length < 4 || token.length > 48) return token;
     if (dictionaries.ja.map.has(token)) return token;
     const variants = [token, token.replace(/(?:ガ|ハ|ヲ|ノ|ニ|デ|ト){1,2}$/, '')];
     const candidates = new Set(dictionaries.ja.words.filter(([word]) => word.length >= 4 && word[0] === token[0] && variants.some(value => value.length >= 4 && oneEdit(value, word))).map(([, id]) => id));
@@ -158,14 +160,14 @@
     if (input.length > 256) return ['zzquerytoolongzz'];
     const key = locale + ':' + input;
     if (queryCache.has(key)) return queryCache.get(key).slice();
-    let value = canonical(fold(input, locale).split(/\s+/).map(token => correct(token, locale)).join(' '), locale);
+    let value = canonical(fold(input, locale).replace(/[?!。]+/g, ' ').split(/\s+/).map(token => correct(token, locale)).join(' '), locale);
     if (locale === 'ja') {
       value = value.replace(/(?:教エテ(?:クダサイ)?|知リタイ|調ベタイ|探シタイ|ニツイテ|ドウヤッテ|ドウシタラ|ドウスレバ|ナゼ|ドウシテ|ニナルニハ)/g, ' ')
         .replace(domainPattern, ' $& ').replace(/[、。？！!?「」『』（）()：:・]/g, ' ')
         .replace(/(?:^|\s)(?:(?:ガ|ハ|ヲ|ノ|ニ|デ|ト|モ|ヘ|カ){1,3}|デス|デスカ|マス|マスカ|スル|シタイ|シテ|シタ|サレル|ナ|コト|方法|理由|原因|ンダケド|ンデスガ|(?:ハ|ガ|ヲ|ノ)?(?:イクラ|イツ|ドコ|ドレ|ナニ|何)(?:デスカ|カ)?)(?=\s|$)/g, ' ');
     }
     const terms = [...new Set(value.split(/\s+/).filter(Boolean).map(token => correct(token, locale)))];
-    const result = terms.length > 12 ? ['zzquerytoolongzz'] : terms;
+    const result = terms.length > (locale === 'ja' ? 12 : 24) ? ['zzquerytoolongzz'] : terms;
     if (queryCache.size >= 64) queryCache.delete(queryCache.keys().next().value);
     queryCache.set(key, result);
     return result.slice();
@@ -195,7 +197,10 @@
   }
   function contains(text, token) {
     // 1を100や1000の部分一致として採点しない。
-    return /^\d+$/.test(token) ? new RegExp('(^|[^0-9])' + token + '(?![0-9])').test(text) : text.includes(token);
+    if (!/^\d+$/.test(token)) return text.includes(token);
+    // 同義語の内部番号は金額・ポイント数ではない。
+    for (const match of text.matchAll(/zzalias\d+zz|\d+/g)) if (match[0] === token) return true;
+    return false;
   }
   function sections(article) { return Array.isArray(article.sections) ? article.sections : []; }
   const jpArticleAliases = Object.freeze({
@@ -217,13 +222,45 @@
       headings: canonical(sections(article).map(s => s.heading).join(' '), locale) };
     articleCache.set(article, index); return index;
   }
+  // 数量だけの問い合わせでは「100円で1ポイント」を100ptと扱わない。
+  // 自然文のAND検索・目的別の案内には、この厳密一致を適用しない。
+  function amountKey(number, unit) {
+    const [integer, fraction = ''] = number.replace(/,/g, '').split('.');
+    const decimal = fraction.replace(/0+$/, '');
+    return integer.replace(/^0+(?=\d)/, '') + (decimal ? '.' + decimal : '') + (unit === '円' ? '円' : 'pt');
+  }
+  function explicitAmount(query, locale) {
+    if (locale !== 'ja' || typeof query !== 'string' || query.length > 256 || !/[0-9０-９]/.test(query)) return '';
+    const match = /^(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(pt|ポイント|円)[?!。]*$/.exec(fold(query, locale));
+    return match ? amountKey(match[1] + (match[2] || ''), match[3]) : '';
+  }
+  function amountKeys(value) {
+    const text = fold(value, 'ja'), keys = new Set();
+    for (const m of text.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(pt(?![a-z])|ポイント|円)/g)) {
+      if (!/[\d.,]/.test(text[m.index - 1] || '')) keys.add(amountKey(m[1] + (m[2] || ''), m[3]));
+    }
+    return keys;
+  }
   function matches(article, query, locale = 'ja') {
+    const amount = explicitAmount(query, locale);
+    if (amount) {
+      const index = indexed(article, locale);
+      index.amounts ||= amountKeys([article.title, article.description, article.category, ...(article.tags || []), ...sections(article).flatMap(s => [s.heading, s.text])].join('\u0000'));
+      return index.amounts.has(amount);
+    }
     if (isIntentOwner(article, query, locale)) return true;
     const terms = tokens(query, locale);
     if (normalize(query) && !terms.length) return false;
     const index = indexed(article, locale); return terms.every(token => contains(index.text, token) || contains(index.aliasText, token));
   }
   function score(article, query, locale = 'ja') {
+    const amount = explicitAmount(query, locale);
+    if (amount) {
+      const index = indexed(article, locale);
+      index.titleAmounts ||= amountKeys(article.title);
+      index.headingAmounts ||= amountKeys(sections(article).map(section => section.heading).join('\u0000'));
+      return (index.titleAmounts.has(amount) ? 10 : 0) + (index.headingAmounts.has(amount) ? 2 : 0);
+    }
     const terms = tokens(query, locale);
     const { titleText: title, headings } = indexed(article, locale);
     const generalMissing = locale === 'ja' && terms.includes('zzalias2zz') && terms.every(term => ['zzalias0zz', 'zzalias2zz', 'ポイント'].includes(term));
@@ -253,19 +290,19 @@
   }
   function excerpt(article, query, locale = 'ja') {
     if (!normalize(query)) return { text: shortExcerpt(article.description, locale), id: '', heading: '' };
-    const terms = tokens(query, locale);
+    const terms = tokens(query, locale), amount = explicitAmount(query, locale);
     const title = canonical(article.title, locale);
-    if (terms.every(term => title.includes(term)) && article.description) {
+    if ((amount ? amountKeys(article.title).has(amount) : terms.every(term => contains(title, term))) && article.description) {
       return { text: shortExcerpt(article.description, locale), id: '', heading: '' };
     }
     let best = null, bestScore = 0;
     for (const section of sections(article)) {
       const text = canonical(section.heading + ' ' + section.text, locale);
-      const count = terms.filter(t => text.includes(t)).length;
+      const count = amount ? Number(amountKeys(section.heading + ' ' + section.text).has(amount)) : terms.filter(t => contains(text, t)).length;
       if (count > bestScore) { best = section; bestScore = count; }
     }
     if (!best) return { text: shortExcerpt(article.description, locale), id: '', heading: '' };
-    if (!terms.every(term => contains(canonical(best.text, locale), term)) && article.description && terms.every(term => contains(canonical(article.description, locale), term))) {
+    if (!amount && !terms.every(term => contains(canonical(best.text, locale), term)) && article.description && terms.every(term => contains(canonical(article.description, locale), term))) {
       return { text: shortExcerpt(article.description, locale), id: best.id || '', heading: best.heading || '' };
     }
     const text = String(best.text || best.heading).replace(/\s+/g, ' ').trim();
@@ -285,13 +322,38 @@
     if (answer) return [answer];
     return articles.map(article => {
       const haystack = indexed(article, locale).text;
-      const relatedTerms = terms.filter(t => haystack.includes(t));
+      const relatedTerms = terms.filter(t => contains(haystack, t));
       // ゼロ件時の参考候補だけを、一致する語の関連度で並べる。通常のAND検索は緩めない。
       return { article, count: relatedTerms.length, relevance: score(article, relatedTerms.join(' '), locale) };
     })
       .filter(item => item.count > 0).sort((a, b) => b.count - a.count || b.relevance - a.relevance).slice(0, 3).map(item => item.article);
   }
-  const api = { normalize, canonical, tokens, matches, score, excerpt, suggest, intentId };
+  // 一覧と検索ダイアログで同じ条件を使い、見出しのみの仮索引を全文とは扱わない。
+  function readIndex(index, locale, expectedPaths, meta = false) {
+    const rows = index?.articles;
+    if (index?.version !== 1 || index.locale !== locale || !Array.isArray(rows) || !rows.length ||
+        rows.length !== index.articleCount) throw Error('Incomplete search index');
+    const records = new Map();
+    for (const row of rows) {
+      const path = row?.path;
+      const allowed = typeof path === 'string' && (locale === 'ja'
+        ? /^\/(?:articles\/[a-z0-9-]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/index\.html)$/.test(path)
+        : path.startsWith('/' + locale + '/articles/') && /^\/[a-z]+\/articles\/[a-z0-9-]+\.html$/.test(path));
+      if (!allowed || records.has(path) || typeof row.title !== 'string' || !row.title.trim() ||
+          (row.tags != null && (!Array.isArray(row.tags) || row.tags.some(tag => typeof tag !== 'string'))) ||
+          !Array.isArray(row.sections) || !row.sections.length ||
+          row.sections.some(section => !section || typeof section.heading !== 'string' ||
+            typeof section.text !== 'string' || (!meta && (typeof section.id !== 'string' || !section.text.trim())))) throw Error('Invalid search article');
+      // 生成処理はIDなしの節を許容するが、同じアンカーの重複は確定索引にしない。
+      const ids = meta ? [] : row.sections.map(section => section.id).filter(Boolean);
+      if (new Set(ids).size !== ids.length) throw Error('Duplicate search section');
+      records.set(path, row);
+    }
+    if (expectedPaths && (expectedPaths.size !== records.size ||
+        [...expectedPaths].some(path => !records.has(path)))) throw Error('Search catalog mismatch');
+    return records;
+  }
+  const api = { normalize, canonical, tokens, matches, score, excerpt, suggest, intentId, readIndex };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.PlayPointSearch = api;
 })(typeof globalThis === 'object' ? globalThis : this);

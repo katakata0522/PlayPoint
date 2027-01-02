@@ -53,8 +53,28 @@ async function verifyUiContracts(browser, baseUrl, locales, blockExternalRequest
         await page.reload({ waitUntil: 'load' });
         await page.waitForFunction(() => document.querySelector('#currentStatus')?.options.length > 1);
         assert.equal(await page.locator('.region-switch button.active').getAttribute('data-region'), locale.key);
+        // 不正な共有条件は既定値で計算しない。両モード・6地域、3つの画面幅を通す。
+        const index = results.tabs.length;
+        const reverse = index % 2 === 1;
+        await page.setViewportSize({ width:[390,768,1280][index % 3], height:900 });
+        const query = reverse ? '?mode=reverse&amount=10000&status=9' : '?mode=main&points=100&multiplier=1.23';
+        await page.goto(new URL(locale.path + query, baseUrl).href, {waitUntil:'load'});
+        const result = page.locator(reverse ? '#reverseResult' : '#result');
+        await result.locator('.error-text').waitFor();
+        assert.ok((await result.innerText()).trim());
+        assert.equal(await result.getAttribute('data-share-url'), null);
+        assert.equal(await result.locator('[data-value]').count(), 0);
+        const calcButton = page.locator(reverse ? '#reverseCalculateButton' : '#calculateButton');
+        await calcButton.click();
+        assert.equal(await result.locator('.error-text').count(), 1, '条件未訂正の再計算を既定値で確定しない');
+        if (index === 0) {
+          for (const args of ['points=10&target=notgold', 'points=0x64', 'points=100&points=250']) {
+            await page.goto(new URL(locale.path + '?mode=main&' + args, baseUrl).href, {waitUntil:'load'});
+            await page.locator('#result .error-text').waitFor();
+          }
+        }
         assert.deepEqual(errors, [], locale.key);
-        results.tabs.push({ region: locale.key, keyboard: true, pathPriority: true });
+        results.tabs.push({ region: locale.key, keyboard: true, pathPriority: true, invalidShareRejected:true });
       }
 
       // 2つの固定日からGoogle URLと実ダウンロード内容を確認。Googleへ移動しない。
@@ -154,7 +174,15 @@ async function verifyUiContracts(browser, baseUrl, locales, blockExternalRequest
       assert.equal(await rp.locator('.contextual-guide-links.related-links-section').count(), 1);
       assert.match(await rp.locator('#rounding-result').innerText(), /1ポイント多い/);
       assert.equal(await rp.locator('#rounding-result').getAttribute('aria-live'), 'off');
+      for (const invalid of ['', '1.5']) {
+        await rp.locator('#rounding-price').fill(invalid);
+        assert.equal(await rp.locator('#rounding-result').isHidden(), true);
+        await rp.locator('#rounding-calculate').click();
+        assert.equal(await rp.locator('#rounding-result dl').count(), 0);
+        assert.ok((await rp.locator('#rounding-result').innerText()).trim(), '無効な価格を説明する');
+      }
       await rp.locator('#rounding-price').fill('200');
+      assert.equal(await rp.locator('#rounding-result').isHidden(), true);
       await rp.locator('#rounding-calculate').click();
       assert.match(await rp.locator('#rounding-result').innerText(), /差はありません/);
       assert.equal(await rp.locator('#rounding-result').getAttribute('role'), 'status');

@@ -97,7 +97,7 @@
     for (const [key, value] of [['pp_q', search.value.trim()], ['game', gameFilter?.value], ['topic', topicFilter?.value], ['category', activeCategory]]) {
       if (value && value !== 'all') url.searchParams.set(key, value); else url.searchParams.delete(key);
     }
-    if (sortIsExplicit && sortMode !== 'newest' && !(search.value.trim() && sortMode === 'relevance')) {
+    if (sortIsExplicit) {
       url.searchParams.set('sort', sortMode);
     } else {
       url.searchParams.delete('sort');
@@ -267,7 +267,7 @@
     const totalPages = Math.max(1, Math.ceil(visible / PAGE_SIZE));
     const page = Math.max(1, Math.min(currentPage, totalPages));
     // 仮のタイトル検索件数で、URLから受け取ったページ番号を上書きしない。
-    if (!query || bodySearchStatus === 'ready' || bodySearchStatus === 'failed') currentPage = page;
+    if (!query || bodySearchStatus === 'ready') currentPage = page;
     const pageStart = (page - 1) * PAGE_SIZE;
     const pageEnd = pageStart + PAGE_SIZE;
     matched.forEach(({ card, article }, index) => {
@@ -325,7 +325,8 @@
     const params = query && bodySearchStatus !== 'ready' ? {} : { results_count: matchedCount };
     window.PlayPointAnalytics?.track('search', params);
   }
-  search.addEventListener('focus', loadBodySearch, { once: true });
+  // 失敗後は同じ語のままでも再フォーカスで再試行できる。成功・取得中は重複しない。
+  search.addEventListener('focus', loadBodySearch);
   search.addEventListener('input', () => {
     syncSidebarSearch();
     currentPage = 1;
@@ -371,24 +372,35 @@
   readUrl(); applyHash(); selectCategory(activeCategory, { preservePage: true });
   let bodySearchPromise;
   let bodySearchNotice;
-  async function fetchBodySearchIndex() {
-    const request = () => fetch('article-search-index.json');
+  async function fetchBodySearchIndex(cache) {
+    const request = async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch('article-search-index.json', { cache, signal: controller.signal });
+        // 本文受信が完了するまでは期限を解除しない。
+        return { ok: response.ok, status: response.status, index: response.ok ? await response.json() : null };
+      } finally { clearTimeout(timeout); }
+    };
     const first = await request().catch(() => null);
     // 一時的な通信エラー・サーバー障害だけを1回再試行する。
     const response = !first || first.status >= 500
       ? await new Promise(resolve => setTimeout(resolve, 350)).then(request)
       : first;
     if (!response.ok) throw Error('Unavailable');
-    return response.json();
+    return response.index;
   }
   function loadBodySearch() {
     if (bodySearchPromise) return bodySearchPromise;
     bodySearchNotice?.remove();
     bodySearchNotice = null;
+    const cache = bodySearchStatus === 'failed' ? 'reload' : 'default';
     bodySearchStatus = 'loading';
     updateResult(matchedCount);
-    bodySearchPromise = fetchBodySearchIndex().then(index => {
-      const byPath = new Map(index.articles.map(article => [article.path, article]));
+    bodySearchPromise = fetchBodySearchIndex(cache).then(index => {
+      // 計算ツールへのカードは記事索引に含めない。実際の一覧記事とは全件突き合わせる。
+      const expected = new Set(articles.map(article => article.path).filter(path => path.startsWith('/' + locale + '/articles/')));
+      const byPath = window.PlayPointSearch.readIndex(index, locale, expected);
       articles = articles.map(article => byPath.get(article.path) || article);
       bodySearchStatus = 'ready';
       applyFilters();

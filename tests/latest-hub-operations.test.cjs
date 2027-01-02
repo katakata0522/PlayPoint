@@ -312,12 +312,21 @@ test('同じ状態の定期確認はDOMを書き換えず、開始・終了時�
   const nodes = { '#benefit-panel .benefit-grid': grid, '#benefit-panel': node(),
     '.benefit-count': count, '.benefit-empty': empty, '[data-filter-note]': node(), '[role="tablist"]': node() };
   const board = { querySelector: key => nodes[key], querySelectorAll: key => key === '[role="tab"]' ? tabs : [card] };
-  const boot = search => vm.runInNewContext(fs.readFileSync(path.join(root, 'latest/hub.js'), 'utf8'), {
-    Date: { now: () => now, parse: Date.parse }, window: { location: { search }, addEventListener() {},
-      setTimeout(callback) { timer = callback; return 1; }, clearTimeout() {} },
-    document: { hidden: false, querySelector: () => board, addEventListener() {} }
-  });
-  boot('?filter=upcoming');
+  let currentUrl, currentState, historyWrites = 0, browserWindow;
+  const boot = (search, state = { existing: true }, hash = '') => {
+    currentUrl = new URL('https://playpoint-sim.com/latest/' + search + hash);
+    currentState = state;
+    browserWindow = { URL, location: currentUrl, history: { state, pushState() { throw Error("unexpected pushState"); }, replaceState(next, title, href) {
+      if (this.state?.existing) assert.equal(next.existing, true);
+      assert.equal(href, undefined, '選択操作はURLを変更しない');
+      historyWrites++; currentState = next; this.state = next;
+    } }, addEventListener() {}, setTimeout(callback) { timer = callback; return 1; }, clearTimeout() {} };
+    const context = vm.createContext({ URL, Date: { now: () => now, parse: Date.parse }, window: browserWindow,
+      document: { referrer: '', hidden: false, querySelector: () => board, addEventListener() {}, getElementById() { return null; } } });
+    vm.runInContext(fs.readFileSync(path.join(root, 'js/ad-url-privacy.js'), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(root, 'latest/hub.js'), 'utf8'), context);
+  };
+  boot('?filter=upcoming&utm_source=example', { existing: true }, '#benefits');
   assert.equal(tabs[2].attributes['aria-selected'], 'true', '以前の開始予定リンクで開始予定のタブを開く');
   assert.equal(card.hidden, false, '直接リンクの初回描画で開始前の企画を表示する');
   assert.equal(badge.textContent, '開始予定');
@@ -331,10 +340,37 @@ test('同じ状態の定期確認はDOMを書き換えず、開始・終了時�
   now = Date.parse(card.dataset.end); timer(); assert.equal(card.hidden, true);
   assert.equal(count.textContent, '0件の情報'); assert.equal(badge.textContent, '終了');
   tabs[3].handlers.click(); assert.equal(card.hidden, false); assert.equal(count.textContent, '1件の情報');
+  assert.equal(currentState.playpointBenefitTab, 'ended');
+  assert.equal(currentUrl.searchParams.get('filter'), 'upcoming', '共有URL自体は変更しない');
+  assert.equal(currentUrl.searchParams.get('utm_source'), 'example');
+  assert.equal(currentUrl.hash, '#benefits');
+  const writesAfterTab = historyWrites;
+  tabs[3].handlers.click(); timer();
+  assert.equal(historyWrites, writesAfterTab, '同じタブや定期処理で履歴を書き換えない');
+  boot(currentUrl.search, currentState, currentUrl.hash);
+  assert.equal(tabs[3].attributes['aria-selected'], 'true', '再読込後も選択タブを復元');
   tabs[0].handlers.click(); assert.equal(card.hidden, false, 'すべてには終了済みも残す');
   for (const [legacy, expected] of [['points',0], ['gift',0], ['other',0], ['soon',1], ['ended',3]]) {
     boot('?filter=' + legacy);
     assert.equal(tabs[expected].attributes['aria-selected'], 'true', legacy + ' のリンクを引き継ぐ');
+  }
+  boot('');
+  assert.equal(browserWindow.PlayPointAdPrivacy.getState().paused, false);
+  tabs[3].handlers.click();
+  assert.equal(browserWindow.PlayPointAdPrivacy.getState().paused, false, 'クリーンURLからタブを選んでも広告保留にしない');
+  assert.equal(currentUrl.search, '');
+  assert.equal(currentState.playpointBenefitTab, 'ended');
+  boot('', currentState);
+  assert.equal(tabs[3].attributes['aria-selected'], 'true');
+  assert.equal(browserWindow.PlayPointAdPrivacy.getState().paused, false);
+  boot('', null);
+  tabs[3].handlers.click();
+  assert.equal(currentState.playpointBenefitTab, 'ended', '通常の初回訪問でhistory.stateがnullでも復元情報を保存');
+  for (const incompatible of [1, 'external state', ['external state']]) {
+    boot('', incompatible);
+    tabs[3].handlers.click();
+    assert.equal(tabs[3].attributes['aria-selected'], 'true');
+    assert.equal(currentState, incompatible, '他の形式の履歴状態を上書きしない');
   }
 });
 

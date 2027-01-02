@@ -155,6 +155,41 @@ test('explicit recovery backs up corrupt data, preserves other keys, and rejects
   assert.equal(future.localStorage.getItem(RECOVERY_KEY),null);
 });
 
+test('履歴停止・連続再訪などの無変更操作は、別タブの更新を上書きしない', () => {
+  let writes = 0;
+  let raw = JSON.stringify({ saved: [], recent: [], historyEnabled: false });
+  let concurrentUpdate;
+  const storage = {
+    getItem() {
+      const snapshot = raw;
+      if (concurrentUpdate) { raw = concurrentUpdate; concurrentUpdate = null; }
+      return snapshot;
+    },
+    setItem(key, value) { writes++; raw = value; }
+  };
+  const store = makeStore(storage);
+  concurrentUpdate = JSON.stringify({ saved: [articleA], recent: [], historyEnabled: false });
+  store.visit(articleA);
+  assert.deepEqual(store.read().saved, [articleA]);
+  assert.equal(writes, 0);
+  store.history(true);
+  store.visit(articleA);
+  assert.equal(writes, 2);
+  store.visit(articleA);
+  store.history(true);
+  store.remove('recent', '/articles/missing.html');
+  assert.equal(writes, 2);
+  store.visit({ ...articleA, title: 'Updated' });
+  assert.equal(writes, 3, '同じ記事でもタイトル更新は保存する');
+  store.clear('recent');
+  store.clear('recent');
+  assert.equal(writes, 4);
+  store.toggle({path: articleA.path});
+  assert.deepEqual(store.read().saved, [], '既存toggleのpathのみの解除も維持');
+  store.toggle({path: articleA.path});
+  assert.deepEqual(store.read().saved, [], 'タイトルなしの新規項目を増やさない');
+});
+
 test('failed backup writes leave the original unreadable value unchanged', () => {
   const {recoverStore} = require('../js/reading-library.js');
   let raw = '{broken';
@@ -189,16 +224,17 @@ test('open reading library recovers in place after another tab repairs stored da
     querySelector() { return null; }
     closest() { return null; }
   }
-  for (const locale of ['ja', 'en', 'ko', 'tw']) for (const localLibrary of [false, true]) for (const initial of ['malformed', 'future', 'valid-then-malformed']) {
+  for (const locale of ['ja', 'en', 'ko', 'tw']) for (const localLibrary of [false, true]) for (const initial of ['malformed', 'future', 'valid-then-malformed', 'read-only']) {
     const articlePath = (locale === 'ja' ? '' : '/' + locale) + '/articles/qa.html';
     const article = {path: articlePath, title: 'QA'};
     const valid = JSON.stringify({saved: [], recent: [], historyEnabled: false});
-    const raw = initial === 'malformed' ? '{broken' : initial === 'future' ? JSON.stringify({version: 2}) : valid;
+    const raw = initial === 'read-only' ? JSON.stringify({saved:[article],recent:[],historyEnabled:true})
+      : initial === 'malformed' ? '{broken' : initial === 'future' ? JSON.stringify({version: 2}) : valid;
     const entries = new Map([[KEY, raw]]);
     let writes = 0, renderEvents = 0;
     class Storage {
       getItem(key) { return entries.get(key) ?? null; }
-      setItem(key, value) { writes++; entries.set(key, String(value)); }
+      setItem(key, value) { writes++; if (initial === 'read-only') throw Error('read only'); entries.set(key, String(value)); }
       removeItem(key) { entries.delete(key); }
     }
     const h1 = new Element('h1'); h1.textContent = 'QA';
@@ -232,6 +268,22 @@ test('open reading library recovers in place after another tab repairs stored da
     const button = tools.children[0], buttonStatus = tools.children[2];
     const panelStatus = localLibrary ? panel.children.at(-1) : null;
     const label = [locale, localLibrary, initial].join('/');
+    if (initial === 'read-only') {
+      assert.equal(button.getAttribute('aria-pressed'), 'true', label + ' 閲覧記録の保存に失敗しても保存済みを表示');
+      assert.equal(button.children[1].textContent, root.PlayPointReading.COPY[locale][1], label);
+      assert.ok(buttonStatus.textContent, label + ' 現在のエラー表示は残す');
+      assert.equal(raw, entries.get(KEY), label);
+      if (localLibrary) for (const initialEnabled of [true, false]) {
+        const persisted = JSON.stringify({ saved: [article], recent: [], historyEnabled: initialEnabled });
+        entries.set(KEY, persisted); notify(KEY);
+        const checkbox = panel.children[2].children[0].children[0];
+        checkbox.checked = !initialEnabled; checkbox.handlers.change[0]();
+        assert.equal(checkbox.checked, initialEnabled, label + ' 失敗した履歴変更を見かけだけ確定しない');
+        assert.equal(entries.get(KEY), persisted);
+        assert.ok(panelStatus.textContent);
+      }
+      continue;
+    }
     if (initial === 'valid-then-malformed') {
       entries.set(KEY, '{broken after opening');
       notify(KEY);
@@ -255,6 +307,14 @@ test('open reading library recovers in place after another tab repairs stored da
     }
     assert.equal(entries.get(KEY),recovered,label);
     assert.equal(writes,oldWrites,label);
+    // 未通知の別タブで、先に同じ保存/解除操作を完了した場合。
+    entries.set(KEY, valid); button.click();
+    assert.equal(button.getAttribute('aria-pressed'), 'false', label);
+    assert.equal(entries.get(KEY), valid, label + ' 解除を押して再保存しない');
+    entries.set(KEY, recovered); button.click();
+    assert.equal(button.getAttribute('aria-pressed'), 'true', label);
+    assert.equal(entries.get(KEY), recovered, label + ' 保存を押して解除しない');
+    assert.equal(writes,oldWrites, label + ' 既に所望の状態なら書き込まない');
     button.click();
     assert.equal(button.getAttribute('aria-pressed'),'false',label);
     assert.deepEqual(JSON.parse(entries.get(KEY)).saved,[],label);

@@ -1,6 +1,7 @@
 'use strict';
 
 import './analytics-core.js?v=df7758e9f5';
+import { CALC_PURE } from './calculator-core.js';
 
 const REGIONS = {
   JP: {
@@ -86,14 +87,9 @@ const REGIONS = {
 };
 
 function getNumber(input, min, max) {
-  if (!input || (input.validity && !input.validity.valid)) return null;
-  const value = Number(input.value);
+  if (!input || !String(input.value).trim() || (input.validity && !input.validity.valid)) return null;
+  const value = CALC_PURE.parseDecimalInput(input.value);
   return Number.isFinite(value) && value >= min && value <= max ? value : null;
-}
-
-function roundSpend(value, precision) {
-  const factor = 10 ** precision;
-  return Math.ceil((value + Number.EPSILON) * factor) / factor;
 }
 
 function formatMoney(value, config) {
@@ -132,7 +128,8 @@ function updateUrl(points, statusIndex, multiplier) {
   url.searchParams.set('points', String(points));
   url.searchParams.set('status', String(statusIndex));
   url.searchParams.set('multiplier', String(multiplier));
-  history.replaceState(null, '', url);
+  // 履歴更新は補助。拒否されても計算結果と生成済みの共有URLを失わない。
+  try { history.replaceState(history.state, '', url); } catch { /* 現在のURLだけを維持。 */ }
   return url.toString();
 }
 
@@ -154,23 +151,35 @@ function init() {
     statusSelect.add(option);
   });
 
+  function clearResult() {
+    result.textContent = '';
+    result.classList.remove('is-error');
+    delete result.dataset.shareUrl;
+    copyButton.hidden = true;
+    copyButton.textContent = copyButton.dataset.defaultLabel;
+  }
+
   function calculate({ track = true } = {}) {
     const points = getNumber(pointsInput, 1, 1000000);
     const multiplier = getNumber(multiplierInput, 1, Number(multiplierInput.max));
-    const statusIndex = Number(statusSelect.value);
+    const statusIndex = statusSelect.value === '' ? -1 : Number(statusSelect.value);
     const status = config.statuses[statusIndex];
 
-    if (points === null || multiplier === null || !status) {
+    if (!Number.isSafeInteger(points) || multiplier === null || !status) {
+      clearResult();
       result.classList.add('is-error');
       result.textContent = multiplier === null && config.rateError
         ? config.rateError.replace('{max}', multiplierInput.max)
         : config.error;
-      copyButton.hidden = true;
       return;
     }
 
     const finalRate = Math.max(status[1], multiplier);
-    const spend = roundSpend((points / finalRate) * config.unit, config.precision);
+    // 最小通貨単位で一度だけ切り上げる。境界計算はトップ計算機と共通。
+    const factor = 10 ** config.precision;
+    const spend = CALC_PURE.computeMainResult({
+      neededPoints: points, finalRate, spendUnit: config.unit * factor
+    }).totalAmountNeeded / factor;
     const url = updateUrl(points, statusIndex, multiplier);
     const unitLabel = config.unitLabel || config.unit.toLocaleString(config.locale);
     result.classList.remove('is-error');
@@ -185,6 +194,8 @@ function init() {
     if (track) trackCalculation(region, status[0], points);
   }
 
+  form.addEventListener('input', clearResult);
+  form.addEventListener('change', clearResult);
   form.addEventListener('submit', event => {
     event.preventDefault();
     calculate();
@@ -198,24 +209,33 @@ function init() {
   });
 
   copyButton.addEventListener('click', async () => {
+    const url = result.dataset.shareUrl;
+    if (!url) return;
     try {
-      await navigator.clipboard.writeText(result.dataset.shareUrl || window.location.href);
+      await navigator.clipboard.writeText(url);
+      if (result.dataset.shareUrl !== url) return;
       copyButton.textContent = config.copied;
       window.setTimeout(() => {
         copyButton.textContent = copyButton.dataset.defaultLabel;
       }, 1800);
     } catch (error) {
-      window.prompt('', result.dataset.shareUrl || window.location.href);
+      if (result.dataset.shareUrl === url) window.prompt('', url);
     }
   });
 
   const params = new URLSearchParams(window.location.search);
-  const points = Number(params.get('points'));
-  const status = Number(params.get('status'));
-  const multiplier = Number(params.get('multiplier'));
-  if (Number.isFinite(points) && points >= 1 && points <= 1000000) pointsInput.value = String(points);
-  if (Number.isInteger(status) && status >= 0 && status < config.statuses.length) statusSelect.value = String(status);
-  if (Number.isFinite(multiplier) && multiplier >= 1 && multiplier <= Number(multiplierInput.max)) multiplierInput.value = String(multiplier);
+  // 省略した条件だけ既定値を使う。明示した不正値を既定値へ置き換えて計算しない。
+  function restoreNumber(name, input) {
+    if (!params.has(name)) return;
+    const value = CALC_PURE.hasConflictingValues(params.getAll(name)) ? null : CALC_PURE.parseDecimalInput(params.get(name));
+    input.value = value === null ? '' : String(value);
+  }
+  restoreNumber('points', pointsInput);
+  restoreNumber('multiplier', multiplierInput);
+  if (params.has('status')) {
+    const index = CALC_PURE.hasConflictingValues(params.getAll('status')) ? null : CALC_PURE.parseDecimalInput(params.get('status'));
+    statusSelect.value = Number.isInteger(index) && config.statuses[index] ? String(index) : '';
+  }
   document.querySelectorAll('input[type="number"]').forEach((input) => {
     let suppressNextMouseUp = false;
     input.addEventListener('focus', () => {

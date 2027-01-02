@@ -154,6 +154,17 @@ async function blockExternalRequests(context, origin) {
   });
 }
 
+// waitForFunction treats a returned Promise as truthy before its resolved value is known.
+// Poll the resolved browser-side result explicitly, with a bounded deadline.
+async function waitForResolvedBrowserCondition(page, predicate, argument, description, timeoutMs = 15_000) {
+  const deadline = Date.now() + timeoutMs;
+  do {
+    if (await page.evaluate(predicate, argument) === true) return;
+    await new Promise(resolve => setTimeout(resolve, 50));
+  } while (Date.now() < deadline);
+  throw new Error(`Timed out waiting for ${description}`);
+}
+
 async function verifySavedDiaryAfterWorkerUpdate(browser) {
   const previousWorker = execFileSync('git', ['show', 'HEAD^1:sw.js'], { cwd: ROOT, encoding: 'utf8' });
   const candidateWorker = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
@@ -189,10 +200,13 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
     try {
       await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
       await openPage(page, server.baseUrl);
-      await page.waitForFunction(async old => (
-        Boolean(navigator.serviceWorker.controller) &&
-        (await caches.keys()).includes(old)
-      ), previousCache);
+      await waitForResolvedBrowserCondition(page, async old => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        return Boolean(reg?.active?.state === 'activated'
+          && reg.active === navigator.serviceWorker.controller
+          && !reg.installing && !reg.waiting
+          && (await caches.keys()).includes(old));
+      }, previousCache, 'the previous worker to activate and control the page');
       await page.locator('#tab-diary').click();
       const current = page.locator('#weekInputs .is-weekly-current');
       await current.locator('input[type="number"]').fill('42');
@@ -210,13 +224,14 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       });
       await page.waitForFunction(old => navigator.serviceWorker.controller !== old, previousController);
       await previousController.dispose();
-      await page.waitForFunction(async ({ previousCache, candidateCache }) => {
+      await waitForResolvedBrowserCondition(page, async ({ previousCache, candidateCache }) => {
         const keys = await caches.keys();
         const reg = await navigator.serviceWorker.getRegistration();
         return keys.includes(candidateCache)
           && !keys.includes(previousCache)
-          && Boolean(reg && !reg.installing && !reg.waiting && reg.active?.state === 'activated');
-      }, { previousCache, candidateCache });
+          && Boolean(reg && !reg.installing && !reg.waiting && reg.active?.state === 'activated'
+            && reg.active === navigator.serviceWorker.controller);
+      }, { previousCache, candidateCache }, 'the candidate worker to activate, control the page and retire the previous cache');
       await context.setOffline(true);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => (
@@ -227,7 +242,20 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
       await current.locator('input[type="number"]').waitFor({ state: 'visible' });
       assert(await current.locator('input[type="number"]').inputValue() === '42', 'Updated offline diary did not restore the saved 42 points');
       assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Worker update changed the saved diary payload');
-      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true };
+      // 未訪問の海外記事は、その言語の保存済みホームを正しいURLで起動する。
+      await page.goto(new URL('ko/articles/2026-06-20-discount-gift-cards.html', server.baseUrl).href, { waitUntil: 'domcontentloaded' });
+      assert(new URL(page.url()).pathname === '/ko/', 'Offline article fallback must navigate to the Korean home URL');
+      await page.waitForFunction(() => document.documentElement.lang === 'ko'
+        && document.documentElement.dataset.playpointReady === 'true'
+        && document.querySelector('#currentStatus')?.options.length >= 2);
+      assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Regional offline fallback changed the diary payload');
+      await page.goto(new URL('ko/index.html?mode=reverse&amount=1000&status=1&utm_source=smoke', server.baseUrl).href, { waitUntil: 'domcontentloaded' });
+      const alias = new URL(page.url());
+      assert(alias.pathname === '/ko/' && alias.searchParams.get('mode') === 'reverse'
+        && alias.searchParams.get('amount') === '1000' && alias.searchParams.get('status') === '1'
+        && !alias.searchParams.has('utm_source'), 'Offline home alias must keep calculator state only');
+      await page.waitForFunction(() => document.querySelector('#reverseResult')?.dataset.earnedPoints === '1');
+      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true, regionalOfflineFallback: 'ko/', aliasRestored: true };
     } catch (error) {
       const snapshot = await page.evaluate(async () => ({
         ready: document.documentElement.dataset.playpointReady || null,
@@ -802,6 +830,21 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     await page.locator('.benefit-audience > summary').click();
     await page.getByRole('tab', { name: 'すべて', exact: true }).press('End');
     assert(await page.getByRole('tab', { name: '終了', exact: true }).getAttribute('aria-selected') === 'true', 'キーボードで末尾のタブへ移れない');
+    for (const width of [390, 768, 1366]) {
+      await page.setViewportSize({ width, height: 844 });
+      const beforeUrl = page.url();
+      const paused = await page.evaluate(() => window.PlayPointAdPrivacy?.getState().paused);
+      await page.getByRole('tab', { name: 'すべて', exact: true }).click();
+      await page.getByRole('tab', { name: '終了', exact: true }).click();
+      assert(page.url() === beforeUrl, `最新情報タブ操作でURLが変わった ${width}`);
+      assert(await page.evaluate(() => history.state?.playpointBenefitTab) === 'ended', `最新情報タブ履歴状態未保存 ${width}`);
+      assert(paused !== false || await page.evaluate(() => window.PlayPointAdPrivacy?.getState().paused) === false, `最新情報タブ操作で広告保留が発生 ${width}`);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('.benefit-tabs:not([hidden])').waitFor();
+      assert(await page.getByRole('tab', { name: '終了', exact: true }).getAttribute('aria-selected') === 'true', `再読込でタブを復元できない ${width}`);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `最新情報タブ再読込で横スクロール ${width}`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
     // 開始前・終了後の配信データを模し、同じカードの表示先と詳細導線を確認する。
     const originalPeriod = await page.locator('[data-benefit-id="play-fest-2026"]').evaluate(card => {
       const original = { start:card.dataset.start, end:card.dataset.end };

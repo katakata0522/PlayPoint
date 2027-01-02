@@ -270,3 +270,87 @@ test('article-specific alternative terms remain AND search only, without changin
   fixture.path = '/articles/other.html';
   assert.equal(search.matches(fixture, '\u5024\u6bb5', 'ja'), false);
 });
+test('実索引の各言語の掲載タイトルをそのまま入力して記事へ戻れる', () => {
+  for (const locale of ['ja', 'en', 'ko', 'tw']) {
+    const rows = locale === 'ja' ? index : require(`../${locale}/articles/article-search-index.json`).articles;
+    for (const row of rows) {
+      for (const q of new Set([row.title, row.title.replace(/[’‘]/g, "'")])) {
+        assert.ok(search.matches(row, q, locale), locale + ': ' + q);
+      }
+    }
+    if (locale !== 'ja') {
+      const overLimit = Array.from({length:25}, (_, n) => 'word'+n).join(' ');
+      assert.equal(search.matches({title:overLimit}, overLimit, locale), false);
+    }
+  }
+});
+
+test('質問末尾の句読点は海外検索でも語の一部にせず、空の記号検索には一致しない', () => {
+  for (const [locale, q] of [['en','gift card'],['ko','유효기간'],['tw','優惠券'],['ja','ギフトカード']]) {
+    const rows = locale === 'ja' ? index : require(`../${locale}/articles/article-search-index.json`).articles;
+    const paths = query => rows.filter(item => search.matches(item, query, locale)).map(item => item.path);
+    const expected = paths(q);
+    assert.ok(expected.length > 1);
+    for (const mark of ['?', '？', '!', '！', '。', '??']) {
+      assert.deepEqual(paths(q + mark), expected);
+      assert.deepEqual(paths(mark), []);
+    }
+  }
+});
+
+test('数字・pt・桁区切りは同じ額だけを検索し、辞書の内部番号とは混同しない', () => {
+  for (const locale of ['ja','en','ko','tw']) {
+    const aliasOnly = {title:'Play Points',description:''};
+    assert.equal(search.matches(aliasOnly,'0',locale),false);
+    assert.equal(search.score(aliasOnly,'0',locale),0);
+    assert.deepEqual(search.suggest([aliasOnly],'0',locale),[]);
+    assert.equal(search.matches({title:'15,000'},'15000',locale),true);
+    assert.equal(search.matches({title:'15000'},'１５，０００',locale),true);
+    assert.equal(search.matches({title:'1,500'},'15000',locale),false);
+  }
+  for (const n of ['1','10','100','150','1000']) {
+    for (const query of [n+'pt', n+' pt', n+'ポイント']) {
+      assert.equal(search.matches({title:n+'ポイント'},query,'ja'),true,query);
+      assert.equal(search.matches({title:'改定'},query,'ja'),false,query);
+      for (const other of ['10','100','150','1000'].filter(x=>x!==n)) {
+        assert.equal(search.matches({title:other+'pt'},query,'ja'),false,n+' vs '+other);
+      }
+    }
+  }
+});
+
+test('明示数量だけなら値と単位の一致を要求し、別の節の数字や桁の末尾で誤採点しない', () => {
+  for (const [query, falseTitle, trueTitle] of [
+    ['100pt','100円で1ポイント付与','１００ポイント獲得'], ['10pt','10万円で150ポイント付与','10 pt獲得'],
+    ['500円','1,500円還元','税込500円'], ['1.5pt','11.5ポイント付与','1.50 pt獲得'],
+    ['1,000pt','1000円で10ポイント','1,000 ポイント獲得']
+  ]) {
+    assert.equal(search.matches({title:falseTitle},query),false);
+    assert.equal(search.matches({title:trueTitle},query),true);
+    const body = { title:falseTitle, sections: [{id:'other',heading:'別の例',text:falseTitle},{id:'target',heading:'目安',text:trueTitle}] };
+    assert.equal(search.matches(body,query),true);
+    assert.equal(search.score(body,query),0);
+    assert.equal(search.excerpt(body,query).id,'target');
+  }
+  assert.equal(search.matches({title:'価格500',description:'円ではなくドル'},'500円'),false);
+  assert.equal(search.matches({title:'500円相当を貯める方法'},'500 貯める'),true);
+});
+test('全文索引の件数・URL・本文とメタデータを区別する', () => {
+  for (const [locale,p] of [['ja','blog'],['en','en/articles'],['ko','ko/articles'],['tw','tw/articles']]) {
+    const full = require('../'+p+'/article-search-index.json'), meta = require('../'+p+'/article-search-meta.json');
+    const byPath = search.readIndex(full,locale);
+    const allPaths = new Set(byPath.keys());
+    assert.deepEqual(new Set(search.readIndex(meta,locale,allPaths,true).keys()),allPaths);
+    assert.throws(()=>search.readIndex(meta,locale));
+    const [a,b] = full.articles;
+    for (const index of [
+      {...full, articles:[a]}, {...full,articleCount:2,articles:[a,a]},
+      {...full,articleCount:1,articles:[{...a,sections:[null]}]}, {...full,articleCount:1,articles:[{...b,sections:[]}]},
+      {...full,articleCount:1,articles:[{...a,sections:[a.sections[0],{...a.sections[0],id:'other',text:''}]}]},
+      {...full,articleCount:1,articles:[{...a,sections:[a.sections[0],a.sections[0]]}]},
+      {...full,articleCount:1,articles:[{...a,sections:[{...a.sections[0],id:null}]}]},
+      {...full,articleCount:1,articles:[{...a,tags:1}]}, {...full,articleCount:1,articles:[{...a,path:'/'+locale+'/articles/index.html?query'}]}
+    ]) assert.throws(()=>search.readIndex(index,locale));
+    assert.throws(()=>search.readIndex({...full,articleCount:1,articles:[a]},locale,allPaths));
+  }
+});

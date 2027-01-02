@@ -113,17 +113,61 @@
       const raw = JSON.parse(inspected.raw || '{}');
       return { saved: cleanItems(raw?.saved, 100), recent: cleanItems(raw?.recent, 20), historyEnabled: raw?.historyEnabled !== false };
     }
-    function change(callback) { const state = read(); callback(state); storage.setItem(KEY, JSON.stringify(state)); return state; }
+    function change(callback) {
+      const state = read();
+      // 無変更時に古いスナップショットを書き戻して別タブの更新を消さない。
+      if (callback(state) !== false) storage.setItem(KEY, JSON.stringify(state));
+      return state;
+    }
+    function updateSaved(item, desired) {
+      const path = normalizeArticlePath(item?.path);
+      if (!path) throw Error('Invalid article');
+      return change(s => {
+        const index = s.saved.findIndex(x => x.path === path);
+        const present = index >= 0;
+        if (desired === present) return false;
+        if (present) s.saved.splice(index, 1);
+        else {
+          if (s.saved.length >= 100) throw Object.assign(Error('Saved list full'), { code: 'saved_limit' });
+          // 従来のtoggleはタイトルのない新規項目を登録しない（既存項目はpathだけで解除可）。
+          if (typeof item.title !== 'string') return false;
+          s.saved.unshift({ path, title: item.title.slice(0, 240) });
+        }
+      });
+    }
     return {
       read,
-      toggle(item) { if (!safePath(item?.path)) throw Error('Invalid article'); item = { ...item, path: normalizeArticlePath(item.path) }; return change(s => {
-        if (s.saved.some(x => x.path === item.path)) s.saved = s.saved.filter(x => x.path !== item.path);
-        else { if (s.saved.length >= 100) throw Object.assign(Error('Saved list full'), { code: 'saved_limit' }); s.saved = cleanItems([item, ...s.saved], 100); }
-      }); },
-      visit(item) { if (!safePath(item?.path)) return read(); item = { ...item, path: normalizeArticlePath(item.path) }; return change(s => { if (s.historyEnabled) s.recent = cleanItems([item, ...s.recent.filter(x => x.path !== item.path)], 20); }); },
-      clear(type) { if (!['saved', 'recent'].includes(type)) throw Error('Invalid list'); return change(s => { s[type] = []; }); },
-      remove(type, articlePath) { if (!['saved', 'recent'].includes(type)) throw Error('Invalid list'); return change(s => { s[type] = s[type].filter(x => x.path !== normalizeArticlePath(articlePath)); }); },
-      history(enabled) { return change(s => { s.historyEnabled = Boolean(enabled); }); }
+      toggle(item) { return updateSaved(item); },
+      setSaved(item, desired) { return updateSaved(item, Boolean(desired)); },
+      visit(item) {
+        const articlePath = normalizeArticlePath(item?.path);
+        if (!articlePath || typeof item.title !== 'string') return read();
+        const article = { path: articlePath, title: item.title.slice(0, 240) };
+        return change(s => {
+          const first = s.recent[0];
+          if (!s.historyEnabled || (first?.path === article.path && first.title === article.title)) return false;
+          s.recent = [article, ...s.recent.filter(x => x.path !== article.path)].slice(0, 20);
+        });
+      },
+      clear(type) {
+        if (!['saved', 'recent'].includes(type)) throw Error('Invalid list');
+        return change(s => { if (!s[type].length) return false; s[type] = []; });
+      },
+      remove(type, articlePath) {
+        if (!['saved', 'recent'].includes(type)) throw Error('Invalid list');
+        const path = normalizeArticlePath(articlePath);
+        return change(s => {
+          const index = s[type].findIndex(x => x.path === path);
+          if (index === -1) return false;
+          s[type].splice(index, 1);
+        });
+      },
+      history(enabled) {
+        return change(s => {
+          if (s.historyEnabled === Boolean(enabled)) return false;
+          s.historyEnabled = Boolean(enabled);
+        });
+      }
     };
   }
   const COPY = {
@@ -211,7 +255,7 @@
       button.append(createBookmarkIcon(), buttonLabel);
       updateButton = () => { const saved = store.read().saved.some(item => item.path === pathname); buttonLabel.textContent = copy[saved ? 1 : 0]; button.setAttribute('aria-pressed', String(saved)); };
       buttonStatus = element('span'); buttonStatus.setAttribute('role', 'status');
-      button.addEventListener('click', () => attempt(() => { store.toggle(current); updateButton(); buttonStatus.textContent = ''; if (localLibrary) render(); }));
+      button.addEventListener('click', () => attempt(() => { store.setSaved(current, button.getAttribute('aria-pressed') !== 'true'); updateButton(); buttonStatus.textContent = ''; if (localLibrary) render(); }));
       const link = element('a', copy[2]); link.href = (localLibrary ? '' : hub) + '#reading-library';
       link.dataset.readingLibraryLink = '';
       tools.replaceChildren(button, link, buttonStatus);
@@ -221,7 +265,8 @@
         if (intlHero) intlHero.append(tools);
         else (header && !header.classList.contains('site-header') ? header : h1).after(tools);
       }
-      attempt(() => { store.visit(current); updateButton(); });
+      // 履歴の書き込みに失敗しても、読み取れた保存状態は表示する。
+      attempt(() => { updateButton(); store.visit(current); });
       if (!localLibrary) {
         root.addEventListener('storage', event => {
           if (event.key !== KEY && event.key !== null) return;
@@ -276,7 +321,19 @@
         }
       }
       const label = element('label'), checkbox = element('input'); checkbox.type = 'checkbox'; checkbox.dataset.readingFocus = 'history'; checkbox.checked = state.historyEnabled;
-      checkbox.addEventListener('change', () => attempt(() => { store.history(checkbox.checked); render(); }));
+      checkbox.addEventListener('change', () => {
+        const desired = checkbox.checked;
+        // 保存拒否や別タブでの破損時に、設定が変わったように見せない。
+        checkbox.checked = state.historyEnabled;
+        attempt(() => {
+          try { checkbox.checked = store.history(desired).historyEnabled; }
+          catch (error) {
+            try { checkbox.checked = store.read().historyEnabled; } catch { /* 最後に読めた状態を維持する。 */ }
+            throw error;
+          }
+          render();
+        });
+      });
       label.append(checkbox, document.createTextNode(' ' + copy[9])); controls.append(label);
       ['saved', 'recent'].forEach((type, index) => {
         controls.append(element('h3', copy[3 + index])); const list = element('ul');

@@ -6,6 +6,13 @@ import { SHARE } from './share.js';
 import { validateDiaryStore } from './language-suggestion.js';
 import { getWeeklyExperienceCopy as resolveWeeklyExperienceCopy } from './weekly-experience-copy.js';
 
+// 同じ日記を各地域から開くため、表示上の「景品なし」は意味で比較する。
+function localPrize(value, defaultPrize) {
+    const prize = String(value ?? '').trim();
+    return !prize || Object.values(CONFIGS).some(config => config.uiText?.prizeOptions?.[0] === prize)
+        ? defaultPrize : prize;
+}
+
 export const DIARY_PURE = {
     // 日記の週は端末の日付で直近の金曜日にそろえる。月・年をまたぐ週も同じ記録先になる。
     currentWeek(now = new Date()) {
@@ -31,7 +38,7 @@ export const DIARY_PURE = {
 
     hasMeaningfulEntry(entry = {}, defaultPrize = '') {
         const normalizedPoints = this.normalizePointsValue(entry?.points);
-        const prize = String(entry?.prize ?? '').trim();
+        const prize = localPrize(entry?.prize, defaultPrize);
         return normalizedPoints !== '' && normalizedPoints !== null
             || (prize !== '' && prize !== String(defaultPrize ?? '').trim());
     },
@@ -116,6 +123,38 @@ function sameCalendarWeek(a, b) {
 }
 
 const savedWeekSnapshots = new WeakMap();
+// 未確定の行だけをこのタブのメモリで保持する。数値入力中の「-」などは
+// input.value から復元できないため、入力コントロールごと退避する。
+const parkedWeekDrafts = new Map();
+const boundCurrentWeekRows = new WeakSet();
+const draftKey = (view, week) => `${view.region}:${view.year}:${view.month}:${week}`;
+
+function demoteWeekRow(row) {
+    row.classList.remove('is-weekly-current', 'is-current-week');
+    row.classList.add('is-weekly-compact', 'is-weekly-expanded');
+    row.querySelector('.weekly-current-label')?.remove();
+    const active = row.ownerDocument?.activeElement;
+    let moveFocus = false;
+    for (const selector of ['.weekly-achievement-panel', '.weekly-confirm-hint', '.weekly-record-state']) {
+        const child = row.querySelector(selector);
+        if (child) {
+            if (active && child.contains(active)) moveFocus = true;
+            child.hidden = true;
+        }
+    }
+    // 保存済みの今週行も、展開した過去週と同じく直接編集・保存できるように戻す。
+    const input = row.querySelector('input[type="number"]');
+    const select = row.querySelector('select');
+    const save = row.querySelector('.diary-save-btn');
+    if (input) input.disabled = false;
+    if (select) select.disabled = false;
+    if (save) {
+        save.hidden = false;
+        save.textContent = CONFIGS[STATE.currentRegion].uiText.saveButton;
+    }
+    delete row.dataset.recordMode;
+    if (moveFocus) input?.focus({ preventScroll: true });
+}
 
 export const DIARY = {
     hasUncommittedWeek(row) {
@@ -138,13 +177,7 @@ export const DIARY = {
             // 展開中の入力を同じ曜日行のまま保ち、古い「今週」の表示だけを外す。
             for (const row of rows) {
                 if (!row.classList.contains('is-weekly-current')) continue;
-                row.classList.remove('is-weekly-current', 'is-current-week');
-                row.classList.add('is-weekly-compact', 'is-weekly-expanded');
-                row.querySelector('.weekly-current-label')?.remove();
-                for (const selector of ['.weekly-achievement-panel', '.weekly-confirm-hint']) {
-                    const child = row.querySelector(selector);
-                    if (child) child.hidden = true;
-                }
+                demoteWeekRow(row);
             }
             this.updateSummary();
             return true;
@@ -416,6 +449,8 @@ export const DIARY = {
 
         const saved = row.dataset.savedPoints !== undefined;
         this.setCurrentWeekRecordMode(row, saved ? 'saved' : 'new');
+        if (boundCurrentWeekRows.has(row)) return;
+        boundCurrentWeekRows.add(row);
 
         edit.addEventListener('click', () => {
             this.setCurrentWeekRecordMode(row, 'editing');
@@ -436,7 +471,7 @@ export const DIARY = {
         const defaultPrize = CONFIGS[STATE.currentRegion].uiText.prizeOptions?.[0] || '';
         if (DIARY_PURE.hasMeaningfulEntry(entry, defaultPrize)) {
             row.dataset.savedPoints = DIARY_PURE.normalizePointsValue(entry.points) ?? '';
-            row.dataset.savedPrize = String(entry.prize ?? defaultPrize);
+            row.dataset.savedPrize = localPrize(entry.prize, defaultPrize);
         } else {
             delete row.dataset.savedPoints;
             delete row.dataset.savedPrize;
@@ -699,6 +734,12 @@ export const DIARY = {
     renderWeekInputs(data = this.loadDiaryData(), yearlySummary = null) {
         if (!STATE.dom.weekInputs || !STATE.dom.selectedMonth) return;
         const texts = CONFIGS[STATE.currentRegion].uiText;
+        if (renderedDiaryView) {
+            for (const row of STATE.dom.weekInputs.querySelectorAll('.week-row')) {
+                const week = row.querySelector('.diary-save-btn')?.dataset.week;
+                if (week && this.hasUncommittedWeek(row)) parkedWeekDrafts.set(draftKey(renderedDiaryView, week), row);
+            }
+        }
         STATE.dom.weekInputs.innerHTML = '';
         STATE.dom.selectedMonth.textContent = texts.monthNames[STATE.diaryState.currentMonth - 1];
         const fridays = this.getFridays(STATE.diaryState.currentYear, STATE.diaryState.currentMonth);
@@ -708,6 +749,7 @@ export const DIARY = {
             STATE.dom.weekInputs.innerHTML = `<p>${texts.noWeeksMessage}</p>`;
             return;
         }
+        const view = { year: STATE.diaryState.currentYear, month: STATE.diaryState.currentMonth, region: STATE.currentRegion };
         fridays.forEach((friday, index) => {
             const weekNum = index + 1;
             const dateString = `${friday.getMonth() + 1}/${friday.getDate()}`;
@@ -715,11 +757,31 @@ export const DIARY = {
             const weekData = storedEntry || { points: '', prize: texts.prizeOptions[0] };
             const normalizedPoints = DIARY_PURE.normalizePointsValue(weekData.points);
             const displayPoints = normalizedPoints === null ? '' : normalizedPoints;
+            const key = draftKey(view, weekNum);
+            const draft = parkedWeekDrafts.get(key);
+            if (draft) {
+                parkedWeekDrafts.delete(key);
+                // 下書き開始時の保存内容との比較も保持し、別タブで更新した週を上書きしない。
+                if (this.isCurrentDiaryWeek(weekNum)) {
+                    if (!draft.classList.contains('is-weekly-current')) {
+                        draft.querySelector('.weekly-compact-summary')?.remove();
+                        this.decorateExplicitCurrentWeek(draft, weekNum, displayPoints, yearData, yearlySummary);
+                        if (draft.dataset.savedPoints !== undefined) this.setCurrentWeekRecordMode(draft, 'editing');
+                        this.updateCurrentWeekDirtyState(draft);
+                    } else {
+                        this.renderWeeklyAchievement(draft, displayPoints, yearlySummary, false);
+                    }
+                } else if (draft.classList.contains('is-weekly-current')) {
+                    demoteWeekRow(draft);
+                }
+                STATE.dom.weekInputs.appendChild(draft);
+                return;
+            }
             const row = document.createElement('div');
             row.className = 'week-row';
             this.setSavedWeek(row, storedEntry);
             const prizeOptions = Array.isArray(texts.prizeOptions) ? texts.prizeOptions : [];
-            const savedPrize = this.normalizePrizeValue(weekData.prize);
+            const savedPrize = localPrize(this.normalizePrizeValue(weekData.prize), prizeOptions[0] || '');
             const hasSavedCustomPrize = Boolean(savedPrize) && !prizeOptions.includes(savedPrize);
             const renderOptions = hasSavedCustomPrize ? [...prizeOptions, savedPrize] : prizeOptions;
             const prizeOptionsHTML = renderOptions.map(opt => {
@@ -889,7 +951,7 @@ export const DIARY = {
         const hasMeaningfulEntry = DIARY_PURE.hasMeaningfulEntry(nextEntry, defaultPrize);
         const isUnchanged = previousEntry
             && DIARY_PURE.normalizePointsValue(previousEntry.points) === normalizedPoints
-            && String(previousEntry.prize ?? '') === String(nextEntry.prize ?? '');
+            && localPrize(previousEntry.prize, defaultPrize) === localPrize(nextEntry.prize, defaultPrize);
         const row = pointsInput.closest?.('.week-row');
         const savedSnapshot = row ? savedWeekSnapshots.get(row) : undefined;
         // 別のタブで更新された同じ週を、古い画面の内容で上書きしない。
@@ -1007,10 +1069,8 @@ export const DIARY = {
         STATE.dom.backupInputWrapper.classList.toggle(CONSTANTS.CLASS_HIDDEN, !isHidden);
         STATE.dom.backupInputWrapper.hidden = !isHidden;
         STATE.dom.backupInputWrapper.setAttribute('aria-hidden', isHidden ? 'false' : 'true');
-        if (isHidden && STATE.dom.diaryBackupData) {
-            STATE.dom.diaryBackupData.value = "";
-            STATE.dom.diaryBackupData.focus();
-        }
+        // 閉じる・再表示は復元の確定ではない。貼り付けた原文は成功時だけ消す。
+        if (isHidden && STATE.dom.diaryBackupData) STATE.dom.diaryBackupData.focus();
     },
 
     // HTMLエスケープ処理（描画時のXSS脆弱性対策）
@@ -1084,19 +1144,25 @@ export const DIARY = {
 
             // 厳格なスキーマ検証と値のクレンジング (XSS防御)
             for (const [yearStr, monthData] of Object.entries(parsed)) {
+                if (yearStr === 'metadata') continue; // 旧版バックアップの補助情報。
                 const year = Number(yearStr);
-                if (!Number.isInteger(year) || year < 2020 || year > 2100) continue;
-                if (typeof monthData !== 'object' || monthData === null || Array.isArray(monthData)) continue;
+                if (!Number.isInteger(year) || year < 2020 || year > 2100) throw new Error('Invalid diary year');
+                if (typeof monthData !== 'object' || monthData === null || Array.isArray(monthData)) throw new Error('Invalid diary months');
 
                 for (const [monthStr, weekData] of Object.entries(monthData)) {
                     const month = Number(monthStr);
-                    if (!Number.isInteger(month) || month < 1 || month > 12) continue;
-                    if (typeof weekData !== 'object' || weekData === null || Array.isArray(weekData)) continue;
+                    if (!Number.isInteger(month) || month < 1 || month > 12) throw new Error('Invalid diary month');
+                    if (typeof weekData !== 'object' || weekData === null || Array.isArray(weekData)) throw new Error('Invalid diary weeks');
+                    const weekCount = this.getFridays(year, month).length;
 
                     for (const [weekStr, valueObj] of Object.entries(weekData)) {
                         const week = Number(weekStr);
-                        if (!Number.isInteger(week) || week < 1 || week > 5) continue;
-                        if (typeof valueObj !== 'object' || valueObj === null || Array.isArray(valueObj)) continue;
+                        if (!Number.isInteger(week) || week < 1 || week > weekCount) throw new Error('Invalid calendar week');
+                        if (!valueObj || typeof valueObj !== 'object' || Array.isArray(valueObj)
+                            || !Object.keys(valueObj).every(k => k === 'points' || k === 'prize')
+                            || [valueObj.points, valueObj.prize].some(v => v != null && typeof v !== 'string' && typeof v !== 'number')) {
+                            throw new Error('Invalid diary entry');
+                        }
 
                         const rawPoints = valueObj.points ?? '';
                         const points = DIARY_PURE.normalizePointsValue(rawPoints);

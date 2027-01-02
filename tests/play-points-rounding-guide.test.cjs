@@ -52,6 +52,17 @@ test('不正な購入回数と獲得率を拒否する', () => {
   assert.throws(() => calculatePurchasePoints({ price: 100, count: 1, rate: Infinity }), TypeError);
 });
 
+test('対象価格の積と各丸め方のポイントは安全な整数の範囲だけ表示する', () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  assert.doesNotThrow(() => calculatePurchasePoints({ price: max, count: 1, rate: 1 }));
+  assert.throws(() => calculatePurchasePoints({ price: max, count: 1000, rate: 1 }), /対象価格は数値/);
+  assert.equal(roundPoints(max), max);
+  assert.throws(() => roundPoints(max + 1), /ポイントは数値/);
+  // どちらか一方の合計だけが上限を超える場合も拒否する。
+  assert.throws(() => calculatePurchasePoints({ price: 100, count: 2, rate: 4503599627370495.5 }), /ポイントは数値/);
+  assert.throws(() => calculatePurchasePoints({ price: 100, count: 10, rate: 900719925474099.25 }), /ポイントは数値/);
+});
+
 test('記事は税抜・四捨五入・機能の限界を明示する', () => {
   const html = fs.readFileSync(articlePath, 'utf8');
   const section = id => {
@@ -107,8 +118,9 @@ test('シミュレーターは差が見える初期例と利用限界を明示�
     setAttribute(name, value) { attributes.set(name, value); },
     removeAttribute(name) { attributes.delete(name); }};
   const clicks = [];
-  const inputs = {'rounding-price': {value: '40'}, 'rounding-count': {value: '2'},
-    'rounding-rate': {value: '1.5'}, 'rounding-result': result,
+  const field = value => ({value, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; }});
+  const inputs = {'rounding-price': field('40'), 'rounding-count': field('2'),
+    'rounding-rate': field('1.5'), 'rounding-result': result,
     'rounding-calculate': {addEventListener(type, callback) {
       assert.equal(type, 'click'); clicks.push(callback);
     }}};
@@ -118,10 +130,27 @@ test('シミュレーターは差が見える初期例と利用限界を明示�
   assert.match(result.innerHTML, /購入ごとの丸めが 1ポイント多い試算/);
   assert.equal(clicks.length, 1);
   inputs['rounding-price'].value = '200';
+  inputs['rounding-price'].listeners.input();
+  assert.equal(result.hidden, true);
+  assert.equal(result.textContent, '');
+  assert.equal(attributes.get('aria-live'), 'off');
   clicks[0]();
+  assert.equal(result.hidden, false);
   assert.equal(attributes.get('role'), 'status');
   assert.equal(attributes.get('aria-live'), 'polite');
   assert.match(result.innerHTML, /差はありません/, '操作後に新しい値で再計算する');
+  for (const value of ['', ' ', '1.5']) {
+    inputs['rounding-price'].value = value;
+    clicks[0]();
+    assert.match(result.textContent, /対象価格/);
+  }
+  inputs['rounding-price'].value = String(Number.MAX_SAFE_INTEGER);
+  inputs['rounding-count'].value = '1000';
+  clicks[0]();
+  assert.equal(result.textContent, '対象価格は数値で入力してください。');
+  inputs['rounding-price'].value = '0';
+  clicks[0]();
+  assert.match(result.innerHTML, /差はありません/);
   inputs['rounding-count'].value = '0';
   clicks[0]();
   assert.match(result.textContent, /購入回数/, '不正入力を画面へ説明する');

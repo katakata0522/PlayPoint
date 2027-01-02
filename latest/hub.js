@@ -65,6 +65,11 @@
   // 古い種類別リンクは全件へ、終了間近・無指定時は開催中へ引き継ぐ。
   const initial = /(?:^|[?&])filter=(all|active|ended|points|gift|soon|upcoming|other)(?:&|$)/.exec(window.location?.search || '')?.[1] || 'active';
   let selected = initial === 'soon' ? 'active' : ['points', 'gift', 'other'].includes(initial) ? 'all' : initial;
+  // 同じ履歴エントリの再読み込み時だけ選択を復元し、新規訪問は従来の初期タブを使う。
+  try {
+    const restored = window.history?.state?.playpointBenefitTab;
+    if (tabs.some(tab => tab.dataset.filter === restored)) selected = restored;
+  } catch { /* 履歴が利用できない場合は既存の初期表示。 */ }
   let lastRender = '';
   function render(filter, focus = false, now = Date.now()) {
     selected = filter;
@@ -141,7 +146,16 @@
     const previous = selected;
     render(tab.dataset.filter, focus);
     // 初期描画・再選択・時刻による更新を操作数に含めない。
-    if (previous !== selected) trackFilter();
+    if (previous !== selected) {
+      // タブだけ履歴状態へ保持する。URLにクエリを作らず、広告URL保護を緩めない。
+      try {
+        const state = window.history.state;
+        if (state === null || (typeof state === 'object' && !Array.isArray(state))) {
+          window.history.replaceState({ ...state, playpointBenefitTab: selected }, '');
+        }
+      } catch { /* 履歴APIが使えない環境でも絞り込みは継続する。 */ }
+      trackFilter();
+    }
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));

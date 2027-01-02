@@ -537,3 +537,13 @@ test('必要額概算は小数の必要額を通貨の整数へ切り上げる',
 
   assert.strictEqual(result.totalAmountNeeded, 11);
 });
+
+test('通貨の最小単位を正確に保持できない金額で通常の逆算を実行しない',()=>{
+  const c=loadCalculatorContext();const d=c.PP_STATE.dom;
+  c.PP_STATE.currentRegion='US';
+  Object.assign(d,{amountYen:createInput('1'),reverseEligibleAmount:createInput(''),reverseBaseRate:createInput('100'),reverseStatus:createInput('1'),reverseMultiplier:createInput('1'),reverseResult:{dataset:{}}});
+  for(const x of ['1e308','90071992547409.91','3.005','0x64']){
+    d.amountYen.value=x;c.reverseCalculate();assert.equal(c.renderedResults.at(-1).isError,true,x);
+  }
+  d.amountYen.value='1000000000.05';c.reverseCalculate();assert.equal(c.renderedResults.at(-1).isError,false);assert.equal(d.reverseResult.dataset.earnedPoints,'100000000005');
+});

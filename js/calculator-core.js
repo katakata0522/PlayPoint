@@ -28,7 +28,34 @@ function roundedRatio(value, multiplier, divisor, mode) {
  * - ブラウザ環境なしでUnit Testが書ける
  * - 通常計算・逆算の数値計算を担当し、表示や保存は呼び出し側が担当する
  */
+// フォームが扱う最小単位（0.01）に正確に戻せる十進表記だけを受ける。
+// 指数表記は維持し、巨大な指数をそのまま累乗・展開しない。
+function minorUnitDigits(raw) {
+    const m = /^(-?)(\d*)(?:\.(\d+))?(?:e([+-]?\d+))?$/i.exec(raw);
+    if (!m || (!m[2] && !m[3])) return null;
+    const fraction = m[3] || '';
+    const digits = (m[2] + fraction).replace(/^0+/, '');
+    if (!digits) return '0';
+    const significant = digits.replace(/0+$/, '');
+    const zeros = Number(m[4] || 0) - fraction.length + 2 + digits.length - significant.length;
+    if (zeros < 0 || significant.length + zeros > 16) return null;
+    const minor = m[1] + significant + '0'.repeat(zeros);
+    return Number.isSafeInteger(Number(minor)) ? minor : null;
+}
+
 export const CALC_PURE = {
+    parseDecimalInput(value) {
+        const raw = String(value ?? '').trim();
+        const number = Number(raw);
+        if (!raw || !Number.isFinite(number)) return null;
+        const minor = minorUnitDigits(raw);
+        return minor !== null && minor === minorUnitDigits(String(number)) ? number : null;
+    },
+
+    hasConflictingValues(values, normalize = value => this.parseDecimalInput(value) ?? value.trim()) {
+        return values.length > 1 && new Set(values.map(normalize)).size > 1;
+    },
+
     // 購入ごとのポイントは購入金額全体に還元率を掛けてから丸める。
     getPointsForPurchase(amount, finalRate, spendUnit = 100) {
         return roundedRatio(amount, finalRate, spendUnit, 'nearest');

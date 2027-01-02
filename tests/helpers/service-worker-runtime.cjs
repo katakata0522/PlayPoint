@@ -84,6 +84,7 @@ function createRuntime({
     setTimeout: timers.setTimeout,
     clearTimeout: timers.clearTimeout,
     Request: FakeRequest,
+    Response,
     caches: {
       async open(name) {
         openedCaches.push(String(name));

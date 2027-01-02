@@ -9,12 +9,12 @@ const searchEngine = require('../js/article-search.js');
 const root = path.resolve(__dirname, '..');
 const hub = fs.readFileSync(path.join(root, 'js/intl-guide-hub.js'), 'utf8');
 
-function fixture({ page = 2, responses = [200], query = 'body-keyword', locale = 'en' } = {}) {
+function fixture({ page = 2, responses = [200], query = 'body-keyword', locale = 'en', sort } = {}) {
   const notices = [];
   const tracked = [];
   const sidebarListeners = {};
   const timers = new Map();
-  const requests = [];
+  const requests = [], fetchOptions = [];
   let nextTimerId = 0;
   const listeners = {};
   const attr = {};
@@ -22,6 +22,7 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword', locale =
     classList: { toggle() {}, remove() {} }, addEventListener() {} };
   const start = new URL('https://playpoint-sim.com/' + locale + '/articles/');
   if (query) start.searchParams.set('pp_q', query);
+  if (sort) start.searchParams.set('sort', sort);
   if (page > 1) start.searchParams.set('page', String(page));
   const cards = Array.from({ length: 31 }, (_, i) => {
     const urlPath = '/' + locale + '/articles/fixture-' + i + '.html';
@@ -47,12 +48,14 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword', locale =
   const search = { ...base, value: '', addEventListener(n, fn) { listeners[n] = fn; },
     after(node) { notices.push(node); } };
   const grid = { ...base, dataset: { pageSize: '12' }, querySelectorAll: () => cards };
+  const sortListeners = {};
+  const sortSelect = { ...base, querySelector: () => null, addEventListener(n, fn) { sortListeners[n] = fn; } };
   const sidebarSearch = { value: '' };
   const sidebarForm = { querySelector: () => sidebarSearch, addEventListener: (name, fn) => { sidebarListeners[name] = fn; } };
   grid.scrollIntoView = () => {};
   grid.closest = () => grid;
   const elements = {
-    '.sidebar-search-form': sidebarForm,
+    '.sidebar-search-form': sidebarForm, '[data-guide-sort]': sortSelect,
     '[data-guide-grid]': grid, '[data-guide-search]': search, '[data-guide-result]': result,
     '[data-guide-empty]': empty, '[data-guide-page-summary]': pageSummary
   };
@@ -60,13 +63,15 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword', locale =
     createElement: () => ({ ...base, removed: false, remove() { this.removed = true; } }) };
   const window = { PlayPointSearch: searchEngine, PlayPointAnalytics: { track: (name, params) => tracked.push({ name, params }) }, addEventListener() {} };
   const storage = { getItem() { return null; } };
-  const history = { replaceState() {}, pushState() {} };
-  const fetch = async (url) => {
+  const writeUrl = (_, __, url) => { start.href = url.href; };
+  const history = { replaceState:writeUrl, pushState:writeUrl };
+  const fetch = async (url, opts) => {
+    fetchOptions.push(opts);
     const response = responses[requests.length] ?? 200;
     requests.push(url);
     if (response === 'network-error') throw new TypeError('Network unavailable');
     if (typeof response === 'function') return response();
-    return { ok: response === 200, status: response, json: async () => ({ articles }) };
+    return { ok: response === 200, status: response, json: async () => ({ version:1, locale, articleCount:articles.length, articles }) };
   };
   function setTimeout(fn, delay) {
     const id = ++nextTimerId;
@@ -77,9 +82,10 @@ function fixture({ page = 2, responses = [200], query = 'body-keyword', locale =
   const loaded = new Function('document', 'window', 'location', 'localStorage', 'history', 'fetch',
     'setTimeout', 'clearTimeout', hub);
   loaded(doc, window, start, storage, history, fetch, setTimeout, clearTimeout);
-  return { listeners, search, requests, pageSummary, notices, attr, articles, start, tracked, result,
+  return { listeners, search, requests, fetchOptions, pageSummary, notices, attr, articles, start, tracked, result,
+    sortSelect, chooseSort(value) { sortSelect.value = value; sortListeners.change(); },
     submit(value) { sidebarSearch.value = value; sidebarListeners.submit({ preventDefault() {} }); },
-    index: () => ({ ok: true, status: 200, json: async () => ({ articles }) }),
+    index: () => ({ ok: true, status: 200, json: async () => ({ version:1, locale, articleCount:articles.length, articles }) }),
     async advance(delay) {
       await new Promise(resolve => setImmediate(resolve));
       for (const [id, item] of [...timers]) if (item.delay === delay) {
@@ -219,4 +225,46 @@ test('a stale debounced search is not sent after a newer query wins the index ra
   await app.listeners.focus();
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(app.tracked,[{name:'search',params:{results_count:0}}]);
+});
+
+test('海外の検索順は新着順・関連度順を明示しても共有URLと再読込で復元される', async () => {
+  for (const locale of ['en','ko','tw']) {
+    const app = fixture({locale,query:'body-keyword',page:1});
+    await app.listeners.focus();
+    for (const sort of ['newest','oldest','updated','relevance']) {
+      app.chooseSort(sort);
+      assert.equal(app.start.searchParams.get('sort'), sort, locale);
+      assert.equal(fixture({locale,sort:app.start.searchParams.get('sort')}).sortSelect.value, sort);
+    }
+  }
+});
+
+test('海外3言語の不完全な200応答を確定せず、同じ語とページのまま再試行できる', async () => {
+  for (const locale of ['en','ko','tw']) for (const mode of ['empty','missing','duplicate','meta','bad-section','wrong-locale']) {
+    let app;
+    const invalid = () => {
+      let rows = app.articles;
+      if (mode === 'empty') rows = [];
+      if (mode === 'missing') rows = rows.slice(0, 1);
+      if (mode === 'duplicate') rows = [...rows.slice(1), rows.at(-1)];
+      if (mode === 'meta') rows = rows.map(r => ({...r,sections:[{heading:'Title',text:''}]}));
+      if (mode === 'bad-section') rows = [{...rows[0],sections:[null]},...rows.slice(1)];
+      return { ok:true, status:200, json:async () => ({ version:1, locale:mode === 'wrong-locale' ? 'ja' : locale, articleCount: rows.length, articles:rows }) };
+    };
+    app = fixture({locale,responses:[() => Promise.resolve().then(invalid),200],query:'body-keyword',page:2});
+    await app.listeners.focus();
+    assert.equal(app.attr['aria-busy'], 'false', mode);
+    assert.equal(app.notices.filter(n => !n.removed).length, 1, mode);
+    assert.equal(app.pageSummary.textContent, '1-1 / 1', mode);
+    await app.listeners.focus();
+    assert.equal(app.fetchOptions[1].cache, 'reload', mode);
+    assert.equal(app.notices.filter(n => !n.removed).length, 0, mode);
+    assert.equal(app.pageSummary.textContent, '13-24 / 31', mode);
+  }
+});
+test('不完全な200応答の仮結果を0件として計測しない', async () => {
+  const broken = { ok:true,status:200,json:async()=>({version:1,locale:'en',articleCount:0,articles:[]}) };
+  const app=fixture({query:'',responses:[()=>broken]});
+  app.edit('no-such-guide'); await app.advance(400); await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(app.tracked,[{name:'search',params:{}}]);
 });

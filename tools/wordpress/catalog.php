@@ -82,6 +82,7 @@ function build(array $catalog, array $search, array $posts) {
         $indexed[] = $entry;
     }
     $search['articles'] = $indexed;
+    $search['articleCount'] = count($indexed);
     $counts = [];
     foreach ($listed as $entry) {
         if (($entry['listed'] ?? true) === false) continue;
