@@ -339,6 +339,10 @@ export const CALC = {
         return (!Number.isFinite(value) || value < effectiveMin || value > effectiveMax) ? null : value;
     },
 
+    getValidMoneyInput(element, min) {
+        return CALC_PURE.parseDecimalInput(element?.value) === null ? null : this.getValidNumberInput(element, min);
+    },
+
     // 通常獲得率とGoogle Playに表示された特別獲得率を比較し、採用理由も返す。
     // multiplierElement というID/URLパラメータ名は既存共有URLとの互換性のため維持する。
     getRateDetails(baseRateElement, statusSelectElement, multiplierElement) {
@@ -469,10 +473,10 @@ export const CALC = {
     reverseCalculate() {
         const config = CONFIGS[STATE.currentRegion];
         const texts = config.uiText;
-        const amountYen = this.getValidNumberInput(STATE.dom.amountYen, 0.01);
+        const amountYen = this.getValidMoneyInput(STATE.dom.amountYen, 0.01);
         const eligibleInput = STATE.dom.reverseEligibleAmount;
-        const hasEligibleAmount = Boolean(eligibleInput && (String(eligibleInput.value ?? '').trim() || eligibleInput.validity?.badInput));
-        const eligibleAmount = hasEligibleAmount ? this.getValidNumberInput(eligibleInput, 0) : null;
+        const hasEligibleAmount = Boolean(eligibleInput && (String(eligibleInput.value ?? '').trim() || eligibleInput.validity?.badInput || eligibleInput.validity?.customError));
+        const eligibleAmount = hasEligibleAmount ? this.getValidMoneyInput(eligibleInput, 0) : null;
         const rateDetails = this.getRateDetails(STATE.dom.reverseBaseRate, STATE.dom.reverseStatus, STATE.dom.reverseMultiplier);
         const finalRate = rateDetails ? rateDetails.finalRate : null;
         const rateSourceLabel = this.getRateSourceLabel(rateDetails, texts);
@@ -493,6 +497,9 @@ export const CALC = {
             spendUnit
         });
 
+        if (!Number.isSafeInteger(earnedPoints) || !Number.isFinite(earnedPointsRaw)) {
+            return UI.displayResult(STATE.dom.reverseResult, texts.errorInputReverse, true);
+        }
         const resultContent = renderReverseResult({
             config, earnedPoints, finalRate, rateSourceLabel, hasEligibleAmount,
             purchaseCheckContent: this.renderPurchaseCheckLink()

@@ -234,7 +234,13 @@ async function verifySavedDiaryAfterWorkerUpdate(browser) {
         && document.documentElement.dataset.playpointReady === 'true'
         && document.querySelector('#currentStatus')?.options.length >= 2);
       assert(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')) === stored, 'Regional offline fallback changed the diary payload');
-      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true, regionalOfflineFallback: 'ko/' };
+      await page.goto(new URL('ko/index.html?mode=reverse&amount=1000&status=1&utm_source=smoke', server.baseUrl).href, { waitUntil: 'domcontentloaded' });
+      const alias = new URL(page.url());
+      assert(alias.pathname === '/ko/' && alias.searchParams.get('mode') === 'reverse'
+        && alias.searchParams.get('amount') === '1000' && alias.searchParams.get('status') === '1'
+        && !alias.searchParams.has('utm_source'), 'Offline home alias must keep calculator state only');
+      await page.waitForFunction(() => document.querySelector('#reverseResult')?.dataset.earnedPoints === '1');
+      return { checked: true, previousCache, candidateCache, savedPoints: 42, restoredOffline: true, regionalOfflineFallback: 'ko/', aliasRestored: true };
     } catch (error) {
       const snapshot = await page.evaluate(async () => ({
         ready: document.documentElement.dataset.playpointReady || null,
@@ -811,9 +817,13 @@ async function verifyBlogPage(browser, baseUrl, recheckPaths = [], canRetry = fa
     assert(await page.getByRole('tab', { name: '終了', exact: true }).getAttribute('aria-selected') === 'true', 'キーボードで末尾のタブへ移れない');
     for (const width of [390, 768, 1366]) {
       await page.setViewportSize({ width, height: 844 });
+      const beforeUrl = page.url();
+      const paused = await page.evaluate(() => window.PlayPointAdPrivacy?.getState().paused);
       await page.getByRole('tab', { name: 'すべて', exact: true }).click();
       await page.getByRole('tab', { name: '終了', exact: true }).click();
-      assert(new URL(page.url()).searchParams.get('filter') === 'ended', `最新情報タブURL未保存 ${width}`);
+      assert(page.url() === beforeUrl, `最新情報タブ操作でURLが変わった ${width}`);
+      assert(await page.evaluate(() => history.state?.playpointBenefitTab) === 'ended', `最新情報タブ履歴状態未保存 ${width}`);
+      assert(paused !== false || await page.evaluate(() => window.PlayPointAdPrivacy?.getState().paused) === false, `最新情報タブ操作で広告保留が発生 ${width}`);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.locator('.benefit-tabs:not([hidden])').waitFor();
       assert(await page.getByRole('tab', { name: '終了', exact: true }).getAttribute('aria-selected') === 'true', `再読込でタブを復元できない ${width}`);

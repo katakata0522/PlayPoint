@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { CALC_PURE } = require('../js/calculator-core.js');
 
 const source = fs.readFileSync(path.join(__dirname, '../js/points-cost.js'), 'utf8').replace(/^import[^\n]+$/gm, '');
-function mount(region, search) {
+function mount(region, search, historyFails = false) {
   const writes = [], events = [], copies = [];
   function node(props = {}) {
     return Object.assign({
@@ -28,7 +28,7 @@ function mount(region, search) {
     'points-multiplier':multiplier,'points-cost-result':result,'copy-points-cost-link':copy};
   const location = { href:'https://playpoint-sim.com/points-cost/' + search, search };
   const sandbox = {
-    CALC_PURE, URL, URLSearchParams, Intl, Option:class {}, history:{replaceState(_,__,url){writes.push(url.toString())}},
+    CALC_PURE, URL, URLSearchParams, Intl, Option:class {}, history:{state:{keep:1},replaceState(state,__,url){assert.equal(state.keep,1); if(historyFails)throw Error('denied'); writes.push(url.toString())}},
     navigator:{clipboard:{writeText:async url=>copies.push(url)}},
     window:{location,PlayPointAnalytics:{track:(...e)=>events.push(e)},setTimeout(){}},
     document:{body:{dataset:{region}},getElementById:id=>nodes[id],querySelectorAll:()=>[],
@@ -77,4 +77,17 @@ test('明示された不正なURLはエラーのまま保持し、既定条件�
   }
   assert.equal(mount('JP','').writes.length,0,'条件を指定していない訪問では自動計算しない');
   assert.equal(mount('JP','?points=10').writes.length,1,'省略可能な条件は既定値を使う');
+});
+
+test('履歴API拒否でも必要額と共有を維持し、相反する条件は初期値へすり替えない',async()=>{
+  const unavailable=mount('JP','?points=21&status=0&multiplier=1.4',true);
+  assert.ok(unavailable.result.innerHTML.normalize('NFKC').includes('¥1,500'));
+  await unavailable.copy.fire('click');
+  assert.equal(new URL(unavailable.copies[0]).searchParams.get('points'),'21');
+  for(const raw of ['points=21&points=100','points=21&status=0&status=1','points=21&multiplier=1&multiplier=3','points=0x64','points=1e-1000']){
+    const p=mount('JP','?'+raw);
+    assert.equal(p.copy.hidden,true,raw); assert.deepEqual(p.writes,[],raw);
+    assert.equal(p.result.classList.flags.has('is-error'),true,raw);
+  }
+  assert.equal(mount('JP','?points=21&points=2.1e1&status=0&multiplier=1.4').copy.hidden,false);
 });

@@ -247,7 +247,7 @@ function syncArticleDiscovery(root) {
   }
   for (const [locale, articles] of Object.entries(indexes)) {
     const target = locale === 'ja' ? 'blog/article-search-index.json' : `${locale}/articles/article-search-index.json`;
-    const file = path.join(root, target), output = JSON.stringify({ version: 1, locale, articles });
+    const file = path.join(root, target), output = JSON.stringify({ version: 1, locale, articleCount: articles.length, articles });
     if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== output) fs.writeFileSync(file, output);
 
     const metaTarget = locale === 'ja' ? 'blog/article-search-meta.json' : `${locale}/articles/article-search-meta.json`;
@@ -258,7 +258,7 @@ function syncArticleDiscovery(root) {
         : []
     }));
     const metaFile = path.join(root, metaTarget);
-    const metaOutput = JSON.stringify({ version: 1, locale, articles: metaArticles });
+    const metaOutput = JSON.stringify({ version: 1, locale, articleCount: articles.length, articles: metaArticles });
     if (!fs.existsSync(metaFile) || fs.readFileSync(metaFile, 'utf8') !== metaOutput) fs.writeFileSync(metaFile, metaOutput);
   }
   for (const relative of hubs) {

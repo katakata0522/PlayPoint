@@ -14,7 +14,9 @@
   function roundPoints(value) {
     const number = toFiniteNumber(value, 'ポイント');
     if (number < 0) throw new RangeError('ポイントは0以上で計算してください。');
-    return Math.round(number);
+    const rounded = Math.round(number);
+    if (!Number.isSafeInteger(rounded)) throw new RangeError('ポイントは数値で入力してください。');
+    return rounded;
   }
 
   function calculatePurchasePoints(input) {
@@ -29,10 +31,13 @@
     }
     if (rate <= 0) throw new RangeError('獲得率は0より大きい値を選んでください。');
 
+    const totalPrice = price * count;
+    if (!Number.isSafeInteger(totalPrice)) throw new RangeError('対象価格は数値で入力してください。');
     const perPurchaseRaw = price / 100 * rate;
     const perPurchaseRounded = roundPoints(perPurchaseRaw);
     const separateTotal = perPurchaseRounded * count;
-    const combinedRaw = price * count / 100 * rate;
+    if (!Number.isSafeInteger(separateTotal)) throw new RangeError('ポイントは数値で入力してください。');
+    const combinedRaw = totalPrice / 100 * rate;
     const combinedRounded = roundPoints(combinedRaw);
 
     return {

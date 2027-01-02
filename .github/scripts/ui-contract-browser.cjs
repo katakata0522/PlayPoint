@@ -64,6 +64,15 @@ async function verifyUiContracts(browser, baseUrl, locales, blockExternalRequest
         assert.ok((await result.innerText()).trim());
         assert.equal(await result.getAttribute('data-share-url'), null);
         assert.equal(await result.locator('[data-value]').count(), 0);
+        const calcButton = page.locator(reverse ? '#reverseCalculateButton' : '#calculateButton');
+        await calcButton.click();
+        assert.equal(await result.locator('.error-text').count(), 1, '条件未訂正の再計算を既定値で確定しない');
+        if (index === 0) {
+          for (const args of ['points=10&target=notgold', 'points=0x64', 'points=100&points=250']) {
+            await page.goto(new URL(locale.path + '?mode=main&' + args, baseUrl).href, {waitUntil:'load'});
+            await page.locator('#result .error-text').waitFor();
+          }
+        }
         assert.deepEqual(errors, [], locale.key);
         results.tabs.push({ region: locale.key, keyboard: true, pathPriority: true, invalidShareRejected:true });
       }

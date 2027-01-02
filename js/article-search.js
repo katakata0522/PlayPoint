@@ -222,13 +222,45 @@
       headings: canonical(sections(article).map(s => s.heading).join(' '), locale) };
     articleCache.set(article, index); return index;
   }
+  // 数量だけの問い合わせでは「100円で1ポイント」を100ptと扱わない。
+  // 自然文のAND検索・目的別の案内には、この厳密一致を適用しない。
+  function amountKey(number, unit) {
+    const [integer, fraction = ''] = number.replace(/,/g, '').split('.');
+    const decimal = fraction.replace(/0+$/, '');
+    return integer.replace(/^0+(?=\d)/, '') + (decimal ? '.' + decimal : '') + (unit === '円' ? '円' : 'pt');
+  }
+  function explicitAmount(query, locale) {
+    if (locale !== 'ja' || typeof query !== 'string' || query.length > 256 || !/[0-9０-９]/.test(query)) return '';
+    const match = /^(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(pt|ポイント|円)[?!。]*$/.exec(fold(query, locale));
+    return match ? amountKey(match[1] + (match[2] || ''), match[3]) : '';
+  }
+  function amountKeys(value) {
+    const text = fold(value, 'ja'), keys = new Set();
+    for (const m of text.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(pt(?![a-z])|ポイント|円)/g)) {
+      if (!/[\d.,]/.test(text[m.index - 1] || '')) keys.add(amountKey(m[1] + (m[2] || ''), m[3]));
+    }
+    return keys;
+  }
   function matches(article, query, locale = 'ja') {
+    const amount = explicitAmount(query, locale);
+    if (amount) {
+      const index = indexed(article, locale);
+      index.amounts ||= amountKeys([article.title, article.description, article.category, ...(article.tags || []), ...sections(article).flatMap(s => [s.heading, s.text])].join('\u0000'));
+      return index.amounts.has(amount);
+    }
     if (isIntentOwner(article, query, locale)) return true;
     const terms = tokens(query, locale);
     if (normalize(query) && !terms.length) return false;
     const index = indexed(article, locale); return terms.every(token => contains(index.text, token) || contains(index.aliasText, token));
   }
   function score(article, query, locale = 'ja') {
+    const amount = explicitAmount(query, locale);
+    if (amount) {
+      const index = indexed(article, locale);
+      index.titleAmounts ||= amountKeys(article.title);
+      index.headingAmounts ||= amountKeys(sections(article).map(section => section.heading).join('\u0000'));
+      return (index.titleAmounts.has(amount) ? 10 : 0) + (index.headingAmounts.has(amount) ? 2 : 0);
+    }
     const terms = tokens(query, locale);
     const { titleText: title, headings } = indexed(article, locale);
     const generalMissing = locale === 'ja' && terms.includes('zzalias2zz') && terms.every(term => ['zzalias0zz', 'zzalias2zz', 'ポイント'].includes(term));
@@ -258,19 +290,19 @@
   }
   function excerpt(article, query, locale = 'ja') {
     if (!normalize(query)) return { text: shortExcerpt(article.description, locale), id: '', heading: '' };
-    const terms = tokens(query, locale);
+    const terms = tokens(query, locale), amount = explicitAmount(query, locale);
     const title = canonical(article.title, locale);
-    if (terms.every(term => contains(title, term)) && article.description) {
+    if ((amount ? amountKeys(article.title).has(amount) : terms.every(term => contains(title, term))) && article.description) {
       return { text: shortExcerpt(article.description, locale), id: '', heading: '' };
     }
     let best = null, bestScore = 0;
     for (const section of sections(article)) {
       const text = canonical(section.heading + ' ' + section.text, locale);
-      const count = terms.filter(t => contains(text, t)).length;
+      const count = amount ? Number(amountKeys(section.heading + ' ' + section.text).has(amount)) : terms.filter(t => contains(text, t)).length;
       if (count > bestScore) { best = section; bestScore = count; }
     }
     if (!best) return { text: shortExcerpt(article.description, locale), id: '', heading: '' };
-    if (!terms.every(term => contains(canonical(best.text, locale), term)) && article.description && terms.every(term => contains(canonical(article.description, locale), term))) {
+    if (!amount && !terms.every(term => contains(canonical(best.text, locale), term)) && article.description && terms.every(term => contains(canonical(article.description, locale), term))) {
       return { text: shortExcerpt(article.description, locale), id: best.id || '', heading: best.heading || '' };
     }
     const text = String(best.text || best.heading).replace(/\s+/g, ' ').trim();
@@ -296,7 +328,32 @@
     })
       .filter(item => item.count > 0).sort((a, b) => b.count - a.count || b.relevance - a.relevance).slice(0, 3).map(item => item.article);
   }
-  const api = { normalize, canonical, tokens, matches, score, excerpt, suggest, intentId };
+  // 一覧と検索ダイアログで同じ条件を使い、見出しのみの仮索引を全文とは扱わない。
+  function readIndex(index, locale, expectedPaths, meta = false) {
+    const rows = index?.articles;
+    if (index?.version !== 1 || index.locale !== locale || !Array.isArray(rows) || !rows.length ||
+        rows.length !== index.articleCount) throw Error('Incomplete search index');
+    const records = new Map();
+    for (const row of rows) {
+      const path = row?.path;
+      const allowed = typeof path === 'string' && (locale === 'ja'
+        ? /^\/(?:articles\/[a-z0-9-]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/index\.html)$/.test(path)
+        : path.startsWith('/' + locale + '/articles/') && /^\/[a-z]+\/articles\/[a-z0-9-]+\.html$/.test(path));
+      if (!allowed || records.has(path) || typeof row.title !== 'string' || !row.title.trim() ||
+          (row.tags != null && (!Array.isArray(row.tags) || row.tags.some(tag => typeof tag !== 'string'))) ||
+          !Array.isArray(row.sections) || !row.sections.length ||
+          row.sections.some(section => !section || typeof section.heading !== 'string' ||
+            typeof section.text !== 'string' || (!meta && (typeof section.id !== 'string' || !section.text.trim())))) throw Error('Invalid search article');
+      // 生成処理はIDなしの節を許容するが、同じアンカーの重複は確定索引にしない。
+      const ids = meta ? [] : row.sections.map(section => section.id).filter(Boolean);
+      if (new Set(ids).size !== ids.length) throw Error('Duplicate search section');
+      records.set(path, row);
+    }
+    if (expectedPaths && (expectedPaths.size !== records.size ||
+        [...expectedPaths].some(path => !records.has(path)))) throw Error('Search catalog mismatch');
+    return records;
+  }
+  const api = { normalize, canonical, tokens, matches, score, excerpt, suggest, intentId, readIndex };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.PlayPointSearch = api;
 })(typeof globalThis === 'object' ? globalThis : this);

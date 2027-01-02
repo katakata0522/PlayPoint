@@ -88,7 +88,7 @@ const REGIONS = {
 
 function getNumber(input, min, max) {
   if (!input || !String(input.value).trim() || (input.validity && !input.validity.valid)) return null;
-  const value = Number(input.value);
+  const value = CALC_PURE.parseDecimalInput(input.value);
   return Number.isFinite(value) && value >= min && value <= max ? value : null;
 }
 
@@ -128,7 +128,8 @@ function updateUrl(points, statusIndex, multiplier) {
   url.searchParams.set('points', String(points));
   url.searchParams.set('status', String(statusIndex));
   url.searchParams.set('multiplier', String(multiplier));
-  history.replaceState(null, '', url);
+  // 履歴更新は補助。拒否されても計算結果と生成済みの共有URLを失わない。
+  try { history.replaceState(history.state, '', url); } catch { /* 現在のURLだけを維持。 */ }
   return url.toString();
 }
 
@@ -224,12 +225,16 @@ function init() {
 
   const params = new URLSearchParams(window.location.search);
   // 省略した条件だけ既定値を使う。明示した不正値を既定値へ置き換えて計算しない。
-  if (params.has('points')) pointsInput.value = params.get('points').trim();
-  if (params.has('multiplier')) multiplierInput.value = params.get('multiplier').trim();
+  function restoreNumber(name, input) {
+    if (!params.has(name)) return;
+    const value = CALC_PURE.hasConflictingValues(params.getAll(name)) ? null : CALC_PURE.parseDecimalInput(params.get(name));
+    input.value = value === null ? '' : String(value);
+  }
+  restoreNumber('points', pointsInput);
+  restoreNumber('multiplier', multiplierInput);
   if (params.has('status')) {
-    const raw = params.get('status').trim();
-    const index = /^\d+$/.test(raw) ? Number(raw) : -1;
-    statusSelect.value = config.statuses[index] ? String(index) : '';
+    const index = CALC_PURE.hasConflictingValues(params.getAll('status')) ? null : CALC_PURE.parseDecimalInput(params.get('status'));
+    statusSelect.value = Number.isInteger(index) && config.statuses[index] ? String(index) : '';
   }
   document.querySelectorAll('input[type="number"]').forEach((input) => {
     let suppressNextMouseUp = false;

@@ -61,7 +61,15 @@ test('Hong Kong keeps its own official tier names', () => {
   assert.ok(!hk.includes('黃金級'));
   assert.ok(!hk.includes('白金級'));
   const share = fs.readFileSync(path.join(root, 'js', 'share.js'), 'utf8');
-  assert.ok(share.includes('黃金|金級'), 'shared target normalization must support both Taiwan and Hong Kong Gold labels');
+  const context = { CONFIGS:loadConfigs(true), STATE:{currentRegion:'HK'} };
+  const api = require('node:vm').runInNewContext(share.replace(/^import.*$/gm,'').replace(/^export /gm,'') + '\nSHARE', context);
+  assert.equal(api.normalizeTarget('金級'), 'gold');
+  assert.equal(api.normalizeTarget('鉑金級'), 'platinum');
+  assert.equal(api.normalizeTarget('黃金級'), '', '別地域の名称を部分一致で受理しない');
+  context.STATE.currentRegion = 'TW';
+  assert.equal(api.normalizeTarget('黃金級'), 'gold');
+  assert.equal(api.normalizeTarget('白金級'), 'platinum');
+  assert.equal(api.normalizeTarget('金級'), '');
 });
 
 test('Taiwan terminology contract covers the embeddable widget and fails instead of silently rewriting', t => {

@@ -790,3 +790,79 @@ test('異なる地域の「景品なし」は未選択扱い。実在の景品�
   }
   assert.deepEqual(r.savedValues,[]);
 });
+
+test('復元欄は閉じる・再表示で貼付原文を保持し、復元成功後だけ空にする', () => {
+  const r = createGuardedStorageRuntime(existing);
+  const classes = new Set();
+  r.wrapper.classList = {
+    contains: key => classes.has(key),
+    toggle: (key, on) => on ? classes.add(key) : classes.delete(key),
+    add: key => classes.add(key)
+  };
+  let focus = 0;
+  r.paste.focus = () => { focus++; };
+  function closeAndOpen() {
+    const before = r.paste.value, stored = r.read(key), writes = r.writes.length, oldFocus = focus;
+    r.diary.toggleImportArea();
+    assert.equal(r.wrapper.hidden, true);
+    assert.equal(r.paste.value, before);
+    assert.equal(focus, oldFocus);
+    r.diary.toggleImportArea();
+    assert.equal(r.wrapper.hidden, false);
+    assert.equal(r.paste.value, before);
+    assert.equal(focus, oldFocus + 1);
+    assert.equal(r.read(key), stored);
+    assert.equal(r.writes.length, writes);
+  }
+  r.paste.value = '  {"途中":  ';
+  closeAndOpen(); // 未実行のキャンセルも原文を保つ
+  const bad = '  {"2027":{"2":{"1":{"points":"20"},"5":{"points":"137"}}}}  ';
+  r.paste.value = bad;
+  r.restore();
+  assert.deepEqual(r.toasts.at(-1), ['import-error','error']);
+  closeAndOpen();
+  assert.equal(r.paste.value, bad);
+  r.paste.value = backupText;
+  closeAndOpen();
+  r.restore();
+  assert.equal(r.wrapper.hidden, true);
+  assert.equal(r.paste.value, '');
+  assert.equal(JSON.parse(r.read(key))[2026][8][1].points, '11');
+  r.diary.toggleImportArea();
+  assert.equal(r.wrapper.hidden, false);
+  assert.equal(r.paste.value, '', '成功済みの原文を復活させない');
+});
+
+test('別の週を編集中に金曜をまたいでも、保存済みの前週を編集でき、他の下書きを変えない', () => {
+  for (const focusInHiddenPanel of [false, true]) {
+    const shared={raw:JSON.stringify({2027:{1:{1:{points:'11',prize:''},2:{points:'10',prize:''}}}})};
+    const r=createRuntime({sharedDiary:shared});
+    const before=shared.raw, doc=r.context.document;
+    function week(current, value, saved) {
+      const css=new Set(current?['is-weekly-current']:['is-weekly-compact','is-weekly-expanded']);
+      const field={value,disabled:current,validity:{},focus(){doc.activeElement=field;}};
+      const prize={value:'',disabled:current,options:[{value:''}]}, save={hidden:current,textContent:'保存'};
+      const edit={}, state={hidden:!current,contains:el=>el===edit};
+      return {dataset:{savedPoints:saved,savedPrize:'',...(current?{recordMode:'saved'}:{})},ownerDocument:doc,
+        classList:{contains:k=>css.has(k),add:(...keys)=>keys.forEach(k=>css.add(k)),remove:(...keys)=>keys.forEach(k=>css.delete(k))},
+        querySelector:k=>({'input[type="number"]':field,select:prize,'.diary-save-btn':save,'.weekly-record-state':state}[k]||null),
+        field,prize,save,state,edit};
+    }
+    const previous=week(true,'11','11'), draft=week(false,'22','10');
+    doc.activeElement=focusInHiddenPanel?previous.edit:draft.field;
+    r.context.STATE.dom.weekInputs={querySelectorAll:()=>[previous,draft]};
+    vm.runInContext('renderedCalendarWeek=syncedCalendarWeek={year:2027,month:1,week:1};',r.context);
+    r.pure.currentWeek=()=>({year:2027,month:1,week:2});
+    assert.equal(r.diary.syncCalendarWeek(),true);
+    assert.equal(previous.classList.contains('is-weekly-expanded'),true);
+    assert.equal(previous.state.hidden,true);
+    assert.equal(previous.field.disabled,false);
+    assert.equal(previous.prize.disabled,false);
+    assert.equal(previous.save.hidden,false);
+    assert.equal(previous.field.value,'11');
+    assert.equal(draft.field.value,'22');
+    assert.equal(doc.activeElement,focusInHiddenPanel?previous.field:draft.field);
+    assert.equal(shared.raw,before);
+    assert.deepEqual(r.savedValues,[]);
+  }
+});

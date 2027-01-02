@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'playpoint-calc-v';
-const CACHE_NAME = 'playpoint-calc-v20261230_1548-f9429f42';
+const CACHE_NAME = 'playpoint-calc-v20261230_1548-6d031e7d';
 // 計算機・日記と記事一覧の起動画面を先読みし、個別の記事は閲覧時に保存する。
 const ASSETS = [
   './js/ad-url-privacy.js?v=23412c06ee',
@@ -198,10 +198,46 @@ function trackResponseStorage(event) {
   return finish;
 }
 
-async function getNavigationFallback(cache, cacheKey) {
+function cachedDirectoryAlias(path) {
+  // 公開側のindex.html正規化・旧計算機/記事ハブ転送と同じ行き先に限る。
+  const dir = path.replace(/\/index\.html$/, '/');
+  if (dir === '/calculator.html') return '/';
+  if (/^\/articles\/?$/.test(dir)) return '/blog/';
+  if (/^\/hk\/articles\/?$/.test(dir)) return '/tw/articles/';
+  if (/^\/in\/articles\/?$/.test(dir)) return '/en/articles/';
+  if (dir !== path) return dir;
+  // 既知のディレクトリ以外の末尾を推測しない。
+  return /^\/(?:en|ko|tw|hk|in|blog(?:\/page\/[1-9]\d*)?|(?:en|ko|tw)\/articles|(?:en\/|ko\/|tw\/)?points-cost|latest)$/.test(dir) ? dir + '/' : '';
+}
+
+function keepNavigationState(destination, requestUrl) {
+  const path = destination.pathname;
+  const keys = /^\/(?:en\/|ko\/|tw\/|hk\/|in\/)?$/.test(path)
+    ? ['mode', 'week', 'status', 'target', 'points', 'baseRate', 'multiplier', 'amount', 'eligible']
+    : /^\/(?:blog(?:\/page\/[1-9]\d*)?|(?:en|ko|tw)\/articles)\/$/.test(path)
+      ? ['pp_q', 'q', 'category', 'game', 'topic', 'page', 'sort']
+      : /^\/(?:en\/|ko\/|tw\/)?points-cost\/$/.test(path) ? ['points', 'status', 'multiplier']
+      : path === '/latest/' ? ['filter'] : [];
+  const query = new URL(requestUrl).searchParams;
+  for (const key of keys) {
+    if (key === 'q' && query.has('pp_q')) continue;
+    const name = key === 'q' ? 'pp_q' : key;
+    // 相反する同名条件を先頭1件に変えず、計算機本体の検証へそのまま渡す。
+    for (const value of query.getAll(key)) destination.searchParams.append(name, value);
+  }
+  return destination.href;
+}
+
+async function getNavigationFallback(cache, cacheKey, requestUrl) {
   const exact = await matchRuntimeCache(cache, cacheKey);
   if (exact || !cache) return exact;
-  // 記事URLのままホームHTMLを返すと、相対URLのJS/CSSが記事階層を指す。
+  const target = new URL(cacheKey);
+  const alias = cachedDirectoryAlias(target.pathname);
+  if (alias && alias !== target.pathname) {
+    target.pathname = alias;
+    if (await matchRuntimeCache(cache, target.href)) return Response.redirect(keepNavigationState(target, requestUrl), 302);
+  }
+  // 別ページのホームへは検索語・個別条件を引き継がない。
   const region = new URL(cacheKey).pathname.match(/^\/(en|ko|tw|hk|in)(?:\/|$)/)?.[1];
   const homes = region
     ? [new URL('./' + region + '/', self.registration.scope).href, OFFLINE_FALLBACK_URL]
@@ -214,7 +250,7 @@ async function getNavigationFallback(cache, cacheKey) {
 async function handleNavigationRequest(request, cacheKey, event) {
   const finish = trackResponseStorage(event);
   const cache = await openRuntimeCache();
-  const fallback = await getNavigationFallback(cache, cacheKey);
+  const fallback = await getNavigationFallback(cache, cacheKey, request.url);
   const preloadPromise = event.preloadResponse
     ? Promise.resolve(event.preloadResponse).catch(() => null)
     : null;

@@ -184,6 +184,10 @@ test('履歴停止・連続再訪などの無変更操作は、別タブの更�
   store.clear('recent');
   store.clear('recent');
   assert.equal(writes, 4);
+  store.toggle({path: articleA.path});
+  assert.deepEqual(store.read().saved, [], '既存toggleのpathのみの解除も維持');
+  store.toggle({path: articleA.path});
+  assert.deepEqual(store.read().saved, [], 'タイトルなしの新規項目を増やさない');
 });
 
 test('failed backup writes leave the original unreadable value unchanged', () => {
@@ -269,6 +273,15 @@ test('open reading library recovers in place after another tab repairs stored da
       assert.equal(button.children[1].textContent, root.PlayPointReading.COPY[locale][1], label);
       assert.ok(buttonStatus.textContent, label + ' 現在のエラー表示は残す');
       assert.equal(raw, entries.get(KEY), label);
+      if (localLibrary) for (const initialEnabled of [true, false]) {
+        const persisted = JSON.stringify({ saved: [article], recent: [], historyEnabled: initialEnabled });
+        entries.set(KEY, persisted); notify(KEY);
+        const checkbox = panel.children[2].children[0].children[0];
+        checkbox.checked = !initialEnabled; checkbox.handlers.change[0]();
+        assert.equal(checkbox.checked, initialEnabled, label + ' 失敗した履歴変更を見かけだけ確定しない');
+        assert.equal(entries.get(KEY), persisted);
+        assert.ok(panelStatus.textContent);
+      }
       continue;
     }
     if (initial === 'valid-then-malformed') {
@@ -294,6 +307,14 @@ test('open reading library recovers in place after another tab repairs stored da
     }
     assert.equal(entries.get(KEY),recovered,label);
     assert.equal(writes,oldWrites,label);
+    // 未通知の別タブで、先に同じ保存/解除操作を完了した場合。
+    entries.set(KEY, valid); button.click();
+    assert.equal(button.getAttribute('aria-pressed'), 'false', label);
+    assert.equal(entries.get(KEY), valid, label + ' 解除を押して再保存しない');
+    entries.set(KEY, recovered); button.click();
+    assert.equal(button.getAttribute('aria-pressed'), 'true', label);
+    assert.equal(entries.get(KEY), recovered, label + ' 保存を押して解除しない');
+    assert.equal(writes,oldWrites, label + ' 既に所望の状態なら書き込まない');
     button.click();
     assert.equal(button.getAttribute('aria-pressed'),'false',label);
     assert.deepEqual(JSON.parse(entries.get(KEY)).saved,[],label);

@@ -44,6 +44,14 @@ async function verifyInvalidFifthFridayImport(page) {
   assert.equal(await field.inputValue(), mixed, '失敗した貼付内容を保持する');
   assert.equal(await field.isVisible(), true);
   assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), before, '正しい週も含めて部分復元しない');
+  const toggle = page.locator('#importDiaryBtn');
+  await toggle.click();
+  await field.waitFor({ state: 'hidden' });
+  await toggle.click();
+  await field.waitFor({ state: 'visible' });
+  assert.equal(await field.inputValue(), mixed, '閉じて開いても修正用の原文を保つ');
+  assert.equal(await field.evaluate(el => el === document.activeElement), true);
+  assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), before);
   await tools.locator(':scope > summary').click();
 }
 
@@ -203,7 +211,24 @@ async function verifyDiaryBoundaries(browser, baseUrl, locales, blockExternalReq
       assert.equal(await page.locator('#weekInputs .is-weekly-current input[type="number"]').inputValue(), '20');
       assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), saved);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      if (locale.key === 'JP' && width === 768) await verifyInvalidFifthFridayImport(page);
+      if (locale.key === 'JP' && width === 768) {
+        await verifyInvalidFifthFridayImport(page);
+        const previous = page.locator('#week' + week + '_points');
+        const draft = page.locator('#week1_points');
+        await draft.locator('xpath=ancestor::div[contains(@class,"week-row")]').locator('.weekly-edit-toggle').click();
+        await draft.fill('37');
+        await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+09:00'));
+        await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+        await page.waitForFunction(id => !document.getElementById(id).disabled, 'week' + week + '_points');
+        assert.equal(await draft.inputValue(), '37');
+        assert.equal(await draft.evaluate(el => el === document.activeElement), true, '別行で入力中のフォーカスを奪わない');
+        assert.equal(await page.evaluate(() => localStorage.getItem('hokuhokuDiaryData')), saved);
+        await previous.fill('21');
+        await page.locator('.diary-save-btn[data-week="' + week + '"]').click();
+        await page.waitForFunction(({year,month,week}) =>
+          JSON.parse(localStorage.getItem('hokuhokuDiaryData'))?.[year]?.[month]?.[week]?.points === '21', {year,month,week});
+        assert.equal(await draft.inputValue(), '37');
+      }
       assert.deepEqual(errors, []);
       if (artifactDir && locale.key === 'JP') {
         fs.mkdirSync(artifactDir, { recursive: true });

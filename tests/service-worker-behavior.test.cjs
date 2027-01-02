@@ -223,6 +223,53 @@ test('未保存記事の圏外・5xxは保存済み地域ホームの正規URL�
   }
 });
 
+test('圏外の旧URLは同一の保存済み正規ページへ必要な状態だけを引き継ぐ', async () => {
+  for (const [legacy, target, state] of [
+    ['/blog/index.html', '/blog/', 'pp_q=gift&sort=oldest'],
+    ['/blog/page/2/index.html', '/blog/page/2/', 'pp_q=credit'],
+    ['/blog/page/2', '/blog/page/2/', 'page=2'],
+    ['/en/articles/index.html','/en/articles/','q=weekly'],
+    ['/articles', '/blog/', 'category=games'],
+    ['/hk/articles', '/tw/articles/', 'pp_q=test'],
+    ['/index.html','/','mode=diary&week=current'],
+    ['/en','/en/','mode=reverse&amount=150'],
+    ['/ko/index.html','/ko/','mode=reverse&eligible=0'],
+    ['/calculator.html','/','mode=main&points=100'],
+    ['/points-cost','/points-cost/','points=3'],
+    ['/latest/index.html','/latest/','filter=ended']
+  ]) for (const status of ['offline', 503, 404, 200]) {
+    const home = basicResponse('home'), exact = basicResponse('canonical-page');
+    const url = ORIGIN + legacy + '?' + state + '&utm_source=private&token=private&next=https%3A%2F%2Fexample.com';
+    const entries = new Map([[ORIGIN+'/', home],[ORIGIN+target, exact]]);
+    const mock = createRuntime({ cacheEntries: entries, networkHandler: async () => {
+      if (status === 'offline') throw Error('offline');
+      return { ...basicResponse('server'), status, ok: status === 200 };
+    }});
+    const first = (await mock.fireFetch(request(url))).response;
+    if (status === 404 || status === 200) { assert.equal(first.status, status); continue; }
+    const location = first.headers.get('location');
+    assert.equal(first.status, 302);
+    assert.equal(location, ORIGIN + target + '?' + state.replace(/^q=/,'pp_q='), legacy);
+    assert.equal((await mock.fireFetch(request(location))).response, exact, '同一ページから転送を繰り返さない');
+    assert.ok(mock.matchCalls.every(key => !String(key).includes('?')), '個人の検索・計算条件をキャッシュキーに入れない');
+    await mock.settleBackground();
+  }
+  for (const [legacy, target, expected] of [
+    ['/index.html?mode=reverse&amount=100&amount=200','/','?mode=reverse&amount=100&amount=200'],
+    ['/points-cost/index.html?points=4&points=9999','/points-cost/','?points=4&points=9999'],
+    ['/blog/index.html?q=legacy&pp_q=official&pp_q=second','/blog/','?pp_q=official&pp_q=second'],
+    ['/blog/index.html?q=a&q=b','/blog/','?pp_q=a&pp_q=b']
+  ]) {
+    const mock = createRuntime({cacheEntries:new Map([[ORIGIN+target,basicResponse('canonical-page')]]),networkHandler:async()=>{throw Error('offline');}});
+    assert.equal((await mock.fireFetch(request(ORIGIN+legacy))).response.headers.get('location'), ORIGIN+target+expected);
+    await mock.settleBackground();
+  }
+  const cacheEntries = new Map([[ORIGIN+'/',basicResponse('home')],[ORIGIN+'/unknown/',basicResponse('other')]]);
+  const mock = createRuntime({cacheEntries,networkHandler:async()=>{throw Error('offline');}});
+  assert.equal((await mock.fireFetch(request(ORIGIN+'/unknown?mode=reverse'))).response.headers.get('location'), ORIGIN+'/', '未知の末尾スラッシュや別ページに条件を渡さない');
+  await mock.settleBackground();
+});
+
 test('静的assetのcache keyは版番号vだけを残し追跡queryを捨てる', async () => {
   const runtime = createRuntime();
   const result = await runtime.fireFetch(

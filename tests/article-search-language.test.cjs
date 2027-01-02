@@ -318,3 +318,39 @@ test('数字・pt・桁区切りは同じ額だけを検索し、辞書の内部
     }
   }
 });
+
+test('明示数量だけなら値と単位の一致を要求し、別の節の数字や桁の末尾で誤採点しない', () => {
+  for (const [query, falseTitle, trueTitle] of [
+    ['100pt','100円で1ポイント付与','１００ポイント獲得'], ['10pt','10万円で150ポイント付与','10 pt獲得'],
+    ['500円','1,500円還元','税込500円'], ['1.5pt','11.5ポイント付与','1.50 pt獲得'],
+    ['1,000pt','1000円で10ポイント','1,000 ポイント獲得']
+  ]) {
+    assert.equal(search.matches({title:falseTitle},query),false);
+    assert.equal(search.matches({title:trueTitle},query),true);
+    const body = { title:falseTitle, sections: [{id:'other',heading:'別の例',text:falseTitle},{id:'target',heading:'目安',text:trueTitle}] };
+    assert.equal(search.matches(body,query),true);
+    assert.equal(search.score(body,query),0);
+    assert.equal(search.excerpt(body,query).id,'target');
+  }
+  assert.equal(search.matches({title:'価格500',description:'円ではなくドル'},'500円'),false);
+  assert.equal(search.matches({title:'500円相当を貯める方法'},'500 貯める'),true);
+});
+test('全文索引の件数・URL・本文とメタデータを区別する', () => {
+  for (const [locale,p] of [['ja','blog'],['en','en/articles'],['ko','ko/articles'],['tw','tw/articles']]) {
+    const full = require('../'+p+'/article-search-index.json'), meta = require('../'+p+'/article-search-meta.json');
+    const byPath = search.readIndex(full,locale);
+    const allPaths = new Set(byPath.keys());
+    assert.deepEqual(new Set(search.readIndex(meta,locale,allPaths,true).keys()),allPaths);
+    assert.throws(()=>search.readIndex(meta,locale));
+    const [a,b] = full.articles;
+    for (const index of [
+      {...full, articles:[a]}, {...full,articleCount:2,articles:[a,a]},
+      {...full,articleCount:1,articles:[{...a,sections:[null]}]}, {...full,articleCount:1,articles:[{...b,sections:[]}]},
+      {...full,articleCount:1,articles:[{...a,sections:[a.sections[0],{...a.sections[0],id:'other',text:''}]}]},
+      {...full,articleCount:1,articles:[{...a,sections:[a.sections[0],a.sections[0]]}]},
+      {...full,articleCount:1,articles:[{...a,sections:[{...a.sections[0],id:null}]}]},
+      {...full,articleCount:1,articles:[{...a,tags:1}]}, {...full,articleCount:1,articles:[{...a,path:'/'+locale+'/articles/index.html?query'}]}
+    ]) assert.throws(()=>search.readIndex(index,locale));
+    assert.throws(()=>search.readIndex({...full,articleCount:1,articles:[a]},locale,allPaths));
+  }
+});

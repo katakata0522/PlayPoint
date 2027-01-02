@@ -133,10 +133,27 @@ function demoteWeekRow(row) {
     row.classList.remove('is-weekly-current', 'is-current-week');
     row.classList.add('is-weekly-compact', 'is-weekly-expanded');
     row.querySelector('.weekly-current-label')?.remove();
+    const active = row.ownerDocument?.activeElement;
+    let moveFocus = false;
     for (const selector of ['.weekly-achievement-panel', '.weekly-confirm-hint', '.weekly-record-state']) {
         const child = row.querySelector(selector);
-        if (child) child.hidden = true;
+        if (child) {
+            if (active && child.contains(active)) moveFocus = true;
+            child.hidden = true;
+        }
     }
+    // 保存済みの今週行も、展開した過去週と同じく直接編集・保存できるように戻す。
+    const input = row.querySelector('input[type="number"]');
+    const select = row.querySelector('select');
+    const save = row.querySelector('.diary-save-btn');
+    if (input) input.disabled = false;
+    if (select) select.disabled = false;
+    if (save) {
+        save.hidden = false;
+        save.textContent = CONFIGS[STATE.currentRegion].uiText.saveButton;
+    }
+    delete row.dataset.recordMode;
+    if (moveFocus) input?.focus({ preventScroll: true });
 }
 
 export const DIARY = {
@@ -1052,10 +1069,8 @@ export const DIARY = {
         STATE.dom.backupInputWrapper.classList.toggle(CONSTANTS.CLASS_HIDDEN, !isHidden);
         STATE.dom.backupInputWrapper.hidden = !isHidden;
         STATE.dom.backupInputWrapper.setAttribute('aria-hidden', isHidden ? 'false' : 'true');
-        if (isHidden && STATE.dom.diaryBackupData) {
-            STATE.dom.diaryBackupData.value = "";
-            STATE.dom.diaryBackupData.focus();
-        }
+        // 閉じる・再表示は復元の確定ではない。貼り付けた原文は成功時だけ消す。
+        if (isHidden && STATE.dom.diaryBackupData) STATE.dom.diaryBackupData.focus();
     },
 
     // HTMLエスケープ処理（描画時のXSS脆弱性対策）

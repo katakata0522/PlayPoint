@@ -565,16 +565,12 @@
             return response.json();
         });
         bodySearchPromise = indexPromise.then(index => {
-            if (!Array.isArray(index?.articles)) throw new Error('Invalid search index');
-            const byPath = new Map(index.articles.map(item => [item.path, item]));
             // 台帳の相対パスの基点は、いま表示中の物理ページではなく /blog/。
             const catalogBase = new URL('/blog/', window.location.href);
-            const records = allArticles.map(article => byPath.get(new URL(article.file, catalogBase).pathname));
-            if (byPath.size !== index.articles.length || records.some(item => !Array.isArray(item?.sections) || !item.sections.length)) {
-                throw new Error('Incomplete search index');
-            }
+            const paths = allArticles.map(article => new URL(article.file, catalogBase).pathname);
+            const byPath = window.PlayPointSearch.readIndex(index, 'ja', new Set(paths));
             searchDestinations = (index.destinations || []).filter(item => /^\/(?:latest\/|guides\/(?:ranks|using-points|troubleshooting)\/)$/.test(item.path));
-            allArticles.forEach((article, i) => { article.sections = records[i].sections; });
+            allArticles.forEach((article, i) => { article.sections = byPath.get(paths[i]).sections; });
             cache['/blog/'] = index;
             bodySearchRetry = false;
             bodySearchReady = true;

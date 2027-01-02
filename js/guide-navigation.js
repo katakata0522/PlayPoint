@@ -424,8 +424,7 @@
     } else if (doc.body.classList.contains('blog-index-compact')) {
       all.hidden = true;
     }
-    let articles, fullLoaded = false, loadFailed = false, pending;
-    const filterItems = list => list.filter(a => locale === 'ja' ? /^\/(?:articles\/[^/]+\.html|games\/[a-z0-9-]+\/[a-z0-9-]+\/(?:index\.html)?)$/.test(a.path) : a.path.startsWith(hub) && a.path.endsWith('.html'));
+    let articles, fullLoaded = false, loadFailed = false, pending, generation = 0;
     function render() {
       const query = input.value.trim(); results.replaceChildren();
       all.href = hub + (query ? '?pp_q=' + encodeURIComponent(query) : '');
@@ -454,36 +453,43 @@
       loadFailed = false; retry.hidden = true; status.textContent = copy[7];
       const cache = window.__playpointSearchIndexCache = window.__playpointSearchIndexCache || Object.create(null);
       const modPromise = window.PlayPointSearch ? Promise.resolve() : import(searchModule);
-      const cachedIndex = cache[hub];
-      if (!cachedIndex && !doc.documentElement.hasAttribute('data-pp-stg-batch')) {
-        Promise.all([
-          modPromise,
-          fetch(hub + 'article-search-meta.json').then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })
-        ]).then(([, meta]) => {
-          if (!fullLoaded && Array.isArray(meta?.articles) && window.PlayPointSearch) {
-            articles = filterItems(meta.articles);
-            render();
-          }
-        }).catch(() => {});
-      }
-      const indexPromise = cachedIndex ? Promise.resolve(cachedIndex) : fetch(hub + 'article-search-index.json', { cache: requestCache }).then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); });
-      pending = Promise.all([
-        modPromise,
-        indexPromise
-      ]).then(([,index]) => {
-        if (!Array.isArray(index.articles) || !window.PlayPointSearch) throw Error('Invalid search index');
-        const records = filterItems(index.articles);
-        if (!records.length || records.some(item => !Array.isArray(item.sections) || !item.sections.length)) throw Error('Incomplete search index');
-        articles = records;
-        cache[hub] = index;
-        fullLoaded = true;
-        render();
-      }).catch(() => {
-        if (cachedIndex && cache[hub] === cachedIndex) delete cache[hub];
-        loadFailed = true; retry.hidden = false;
+      const cachedIndex = cache[hub], attempt = ++generation;
+      const controller = new AbortController();
+      let timeout;
+      const deadline = new Promise((_, reject) => {
+        timeout = setTimeout(() => { controller.abort(); reject(Error('Search timeout')); }, 12000);
+      });
+      let metaRecords, fullRecords, installedIndex;
+      const samePaths = (a, b) => a.size === b.size && [...a.keys()].every(path => b.has(path));
+      function fail() {
+        if (attempt !== generation) return;
+        if (cache[hub] && (cache[hub] === cachedIndex || cache[hub] === installedIndex)) delete cache[hub];
+        fullRecords = null; fullLoaded = false; loadFailed = true; retry.hidden = false;
         status.textContent = copy[8];
-        if (articles) render();
-      }).finally(() => { pending = null; });
+        articles = metaRecords ? [...metaRecords.values()] : undefined;
+        render();
+      }
+      let metaPromise;
+      if (!cachedIndex && !doc.documentElement.hasAttribute('data-pp-stg-batch')) {
+        metaPromise = Promise.race([deadline, Promise.all([
+          modPromise,
+          fetch(hub + 'article-search-meta.json', { cache: requestCache, signal: controller.signal }).then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })
+        ])]).then(([, meta]) => {
+          if (attempt !== generation) return;
+          metaRecords = window.PlayPointSearch.readIndex(meta, locale, null, true);
+          // 仮索引が後着しても完全な本文を上書きしない。世代が食い違う間は再試行可能にする。
+          if (fullRecords && !samePaths(fullRecords, metaRecords)) { fail(); return; }
+          if (!fullLoaded) { articles = [...metaRecords.values()]; render(); }
+        }).catch(() => {}); // 補助索引の不調で、正常な本文まで利用不能にしない。
+      }
+      const indexPromise = cachedIndex ? Promise.resolve(cachedIndex) : fetch(hub + 'article-search-index.json', { cache: requestCache, signal: controller.signal }).then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); });
+      pending = Promise.race([deadline, Promise.all([modPromise, indexPromise])]).then(([,index]) => {
+        const records = window.PlayPointSearch.readIndex(index, locale, metaRecords && new Set(metaRecords.keys()));
+        fullRecords = records; articles = [...records.values()]; fullLoaded = true;
+        render();
+        cache[hub] = installedIndex = index;
+      }).catch(fail).finally(() => { pending = null; });
+      Promise.allSettled([metaPromise, pending]).then(() => clearTimeout(timeout));
     }
     trigger.addEventListener('click', () => { if (menu?.dialog.open) menu.dialog.close(); input.focus(); render(); load(); });
     input.addEventListener('input', render);

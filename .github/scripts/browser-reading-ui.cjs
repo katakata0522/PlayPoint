@@ -560,13 +560,32 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
     assert(await page.locator('.reading-metadata [data-article-date="official-verified"]').isVisible(),'Official verification date remains accessible');
     await page.locator('.reading-metadata summary').click();
     await page.screenshot({path:path.join(artifactDir,'reading-game-390.png')});
-    const save=page.locator('[data-reading-tools] button'); await save.click();
+    const save=page.locator('[data-reading-tools] button');
+    // 同じ記事を別タブが先に保存した直後、表示前の保存操作を逆向きにしない。
+    await page.evaluate(() => {
+      const api = window.PlayPointReading;
+      api.makeStore(localStorage).setSaved({ path: '/games/fgo/pity-cost/', title: document.querySelector('main h1, h1').textContent.trim() }, true);
+    });
+    await save.click();
     assert.equal(await save.getAttribute('aria-pressed'),'true');
     await goto(page,'blog/#reading-library');
     await page.locator('#reading-library[open]').waitFor({state:'visible'});
     assert(await page.locator('#reading-library a[href="/games/fgo/pity-cost/"]').count()>0,'Saved game article discoverable');
     assert(await page.locator('[data-reading-resume] a[href="/games/fgo/pity-cost/"]').isVisible(),'前回読んだ記事から再開できる');
     const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')));
+    const failedHistoryChange = await page.evaluate(() => {
+      const key = 'playpoint_reading_library_v1', raw = localStorage.getItem(key), original = Storage.prototype.setItem;
+      const checkbox = document.querySelector('#reading-library input[type=checkbox]');
+      try {
+        Storage.prototype.setItem = function (name, value) {
+          if (this === localStorage && name === key) throw new DOMException('capacity', 'QuotaExceededError');
+          return original.call(this, name, value);
+        };
+        checkbox.click();
+        return { checked: checkbox.checked, unchanged: raw === localStorage.getItem(key), error: document.querySelector('#reading-library [role=status]').textContent };
+      } finally { Storage.prototype.setItem = original; }
+    });
+    assert(failedHistoryChange.checked && failedHistoryChange.unchanged && failedHistoryChange.error, 'Failed history setting must not display a false opt-out');
     await page.locator('#reading-library input[type=checkbox]').uncheck();
     assert(await page.locator('[data-reading-resume]').isHidden(),'履歴停止中は再開欄を表示しない');
     const paused=await page.evaluate(()=>JSON.parse(localStorage.getItem('playpoint_reading_library_v1')));
@@ -776,12 +795,20 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
       const modalContext = await context();
       try {
         const modalPage = await modalContext.newPage();
-        let failFull, allowFull = false;
+        let failFull, modalAttempts = 0;
         const waitFailure = new Promise(resolve => { failFull = resolve; });
         await modalPage.route('**/blog/article-search-index.json*', async route => {
-          if (allowFull) return route.continue();
-          await waitFailure;
-          return route.fulfill({status:503,body:'temporarily unavailable'});
+          modalAttempts++;
+          if (modalAttempts === 1) {
+            await waitFailure;
+            return route.fulfill({status:503,body:'temporarily unavailable'});
+          }
+          if (modalAttempts === 2) {
+            const payload = await (await route.fetch()).json();
+            payload.articles[0].sections = [null]; // 先頭だけ欠けても壊れた本文をcacheへ昇格させない。
+            return route.fulfill({status:200,contentType:'application/json',json:payload});
+          }
+          return route.continue();
         });
         await goto(modalPage, 'articles/2025-12-25-best-use.html');
         await modalPage.locator('[aria-controls="guide-search"]').first().click();
@@ -793,8 +820,13 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         await retry.waitFor({state:'visible'});
         await modalPage.locator('#guide-search-input').fill('329回以内');
         assert.match(await modalPage.locator('#guide-search .guide-search-status').innerText(), /検索を読み込めませんでした/);
-        allowFull = true; await retry.click();
+        await retry.click();
+        await retry.waitFor({state:'visible'});
+        assert.equal(modalAttempts, 2, '破損した200応答の後でも、もう一度試せる');
+        assert.equal(await modalPage.evaluate(()=>Boolean(window.__playpointSearchIndexCache?.['/blog/'])),false);
+        await retry.click();
         await modalPage.locator('#guide-search .guide-search-result[href*="fgo/pity-cost"]').waitFor({state:'visible'});
+        assert.equal(modalAttempts,3);
         assert.equal(await retry.isVisible(), false);
       } finally { await modalContext.close(); }
 
@@ -805,7 +837,7 @@ async function verifyReadingUi(browser, baseUrl, blockExternalRequests, artifact
         {id:'new',title:'auditneedle new guide',description:'New guide',date:'2026-09-13',modified:'2026-09-13',category:'使い方',tags:[],file:'../games/fgo/pity-cost/index.html',thumbnail:'../ogp.png'}
       ];
       await sortContext.route('**/blog/articles.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)}));
-      await sortContext.route('**/blog/article-search-index.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({articles:fixture.map(item=>({path:new URL(item.file,new URL('blog/',baseUrl)).pathname,sections:[{id:'fixture',heading:'Details',text:'Fixture body'}]}))})}));
+      await sortContext.route('**/blog/article-search-index.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({version:1,locale:'ja',articleCount:fixture.length,articles:fixture.map(item=>({title:item.title,path:new URL(item.file,new URL('blog/',baseUrl)).pathname,sections:[{id:'fixture',heading:'Details',text:'Fixture body'}]}))})}));
       const sp=await sortContext.newPage();await goto(sp,'blog/?q=auditneedle');await cards(sp);
       await openOptionalFilters(sp);
       const orders={};
